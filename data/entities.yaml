@@ -1,0 +1,52 @@
+# 实体别名归一表：采集脚本与站点共用。
+# aliases 中的任何写法都会被归一到 canonical，用于实体页与知识图谱。
+entities:
+  - canonical: Mem0
+    aliases: [mem0, mem0ai, Mem0 AI]
+    kind: product
+    description: 面向 LLM 应用的开源记忆层，以向量检索 + 图结构抽取为主。
+
+  - canonical: MemOS
+    aliases: [memos, MemTensor, 记忆操作系统]
+    kind: product
+    description: MemTensor 提出的记忆操作系统，把记忆当作可调度资源（MemCube）。
+
+  - canonical: Letta
+    aliases: [MemGPT, memgpt, Letta AI]
+    kind: product
+    description: 前身为 MemGPT，主打有状态 Agent 与分层记忆管理。
+
+  - canonical: LangGraph
+    aliases: [langgraph, LangChain]
+    kind: framework
+    description: LangChain 的图式 Agent 编排框架，内置 checkpoint 持久化记忆。
+
+  - canonical: Zep
+    aliases: [zep, Zep AI]
+    kind: product
+    description: 基于 temporal knowledge graph 的 Agent 记忆服务。
+
+  - canonical: A-Mem
+    aliases: [amem, A-MEM]
+    kind: research
+    description: 受 Zettelkasten 启发的 Agentic 记忆架构。
+
+  - canonical: HippoRAG
+    aliases: [hipporag]
+    kind: research
+    description: 受海马体索引理论启发的长期记忆检索方法。
+
+  - canonical: 机器之心
+    aliases: [jiqizhixin, 机器之心]
+    kind: media
+    description: 中文 AI 媒体。
+
+  - canonical: 量子位
+    aliases: [qbitai, 量子位]
+    kind: media
+    description: 中文 AI 媒体。
+
+  - canonical: Hugging Face
+    aliases: [huggingface, hf]
+    kind: community
+    description: 模型与论文社区。

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/content';
+---
+
+<Base title="搜索 · Agent Memory Info" description="全文检索已收录的论文、资讯与仓库">
+  <div class="wrap search-page">
+    <div data-pagefind-ignore>
+      <div class="page-head">
+        <h1>搜索</h1>
+        <p>索引在浏览器本地构建，支持中文与英文关键词。</p>
+      </div>
+    </div>
+
+    <div id="search"></div>
+
+    <link rel="stylesheet" href={withBase('/pagefind/pagefind-ui.css')} />
+    <script is:inline src={withBase('/pagefind/pagefind-ui.js')}></script>
+    <script is:inline>
+      window.addEventListener('DOMContentLoaded', function () {
+        if (typeof PagefindUI === 'undefined') {
+          var el = document.getElementById('search');
+          if (el) el.innerHTML = '<p style="color:#76849a">搜索索引尚未生成，请先执行构建。</p>';
+          return;
+        }
+        new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '搜索论文、资讯、仓库…',
+            clear_search: '清除',
+            load_more: '加载更多结果',
+            search_label: '搜索本站',
+            zero_results: '没有找到 [SEARCH_TERM]',
+            many_results: '找到 [COUNT] 条关于 [SEARCH_TERM] 的结果',
+            one_result: '找到 [COUNT] 条关于 [SEARCH_TERM] 的结果',
+            searching: '正在搜索 [SEARCH_TERM]…',
+          },
+        });
+      });
+    </script>
+  </div>
+</Base>

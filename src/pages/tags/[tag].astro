@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getPublished, withBase, type Item } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getPublished();
+  const map = new Map<string, Item[]>();
+  for (const it of items) {
+    for (const t of it.data.tags ?? []) {
+      const list = map.get(t) ?? [];
+      list.push(it);
+      map.set(t, list);
+    }
+  }
+  return [...map.entries()].map(([tag, list]) => ({
+    params: { tag },
+    props: { tag, list: list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  list: Item[];
+}
+
+const { tag, list } = Astro.props;
+---
+
+<Base title={`#${tag} · Agent Memory Info`} description={`标签 ${tag} 下的全部条目`}>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>
+        <span style="color:var(--cyan)">#</span>{tag}
+        <span class="count">{list.length} 条</span>
+      </h1>
+      <p>带此标签的论文、资讯与仓库。</p>
+    </div>
+
+    <div class="grid">
+      {list.map((item) => <ItemCard item={item} />)}
+    </div>
+
+    <p style="margin-top:34px">
+      <a class="btn" href={withBase('/')}>← 返回首页</a>
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getPublished, TYPE_LABEL, withBase, type ItemType } from '../../lib/content';
+
+export function getStaticPaths() {
+  return [
+    { params: { type: 'papers' }, props: { kind: 'paper' } },
+    { params: { type: 'news' }, props: { kind: 'news' } },
+    { params: { type: 'repos' }, props: { kind: 'repo' } },
+  ];
+}
+
+interface Props {
+  kind: ItemType;
+}
+
+const { kind } = Astro.props;
+const all = await getPublished();
+const items = all.filter((i) => i.data.type === kind);
+
+const tagCount = new Map<string, number>();
+for (const it of items) for (const t of it.data.tags ?? []) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<Base title={`${TYPE_LABEL[kind]} · Agent Memory Info`} description={`Agent 记忆领域的${TYPE_LABEL[kind]}索引`}>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{TYPE_LABEL[kind]}<span class="count">{items.length} 条</span></h1>
+      <p>
+        {kind === 'paper' && '来自 arXiv 的记忆相关论文，按收录时间倒序。'}
+        {kind === 'news' && '来自 RSS 的行业资讯与论文速递。'}
+        {kind === 'repo' && '值得长期跟踪的 Agent 记忆开源项目。'}
+      </p>
+    </div>
+
+    {
+      tags.length > 0 && (
+        <div class="chips" style="margin-bottom:22px">
+          {tags.map(([t, c]) => (
+            <a class="chip" href={withBase(`/tags/${encodeURIComponent(t)}`)}>
+              #{t}
+              <span class="n">{c}</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="grid">
+      {items.map((item) => <ItemCard item={item} />)}
+    </div>
+  </div>
+</Base>

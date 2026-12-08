@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# pipeline state
+.state/
+
+# logs
+npm-debug.log*
+*.log
+
+# env
+.env
+.env.local
+
+# system
+.DS_Store

@@ -1,0 +1,66 @@
+---
+import Header from '../components/Header.astro';
+import { withBase } from '../lib/content';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Agent Memory Info · Agent 记忆领域知识库',
+  description = '追踪 Agent 记忆领域的论文、开源仓库与行业资讯，构建团队共享的领域知识图谱。',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07090d" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body>
+    <Header />
+    <main data-pagefind-body>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>Agent Memory Info · 团队内部知识库，由采集流水线自动更新</span>
+        <span>
+          <a href="https://github.com/yiwang-one/agent_memory_info" target="_blank" rel="noreferrer">GitHub</a>
+          <span style="opacity:.4"> · </span>
+          <a href={withBase('/search')}>搜索</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      if (els.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

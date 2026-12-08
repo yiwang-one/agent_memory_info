@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { getPublished, TYPE_COLOR } from '../lib/content';
+import { buildGraph } from '../lib/graph';
+import { buildTimeline } from '../lib/timeline';
+
+const items = await getPublished();
+const graph = await buildGraph();
+const timeline = await buildTimeline();
+
+const entitySet = new Set<string>();
+const tagSet = new Set<string>();
+for (const it of items) {
+  for (const e of it.data.entities ?? []) entitySet.add(e);
+  for (const t of it.data.tags ?? []) tagSet.add(t);
+}
+
+const weekAgo = Date.now() - 7 * 864e5;
+const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
+---
+
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Agent Memory · Knowledge Hub</div>
+      <h1>
+        Agent 记忆，<span class="grad">一处看全</span>
+      </h1>
+      <p class="lead">
+        汇聚记忆领域的论文、主流仓库更新与行业资讯，自动抽取实体与标签，
+        用同一份数据驱动最新流、知识图谱与时间线三种视图。
+      </p>
+
+      <div class="stats reveal">
+        <div class="stat"><b>{items.length}</b><span>收录条目</span></div>
+        <div class="stat"><b>{entitySet.size}</b><span>追踪实体</span></div>
+        <div class="stat"><b>{tagSet.size}</b><span>主题标签</span></div>
+        <div class="stat"><b>{weekCount}</b><span>近 7 天更新</span></div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-view="latest" aria-selected="true">最新更新</button>
+      <button class="tab" role="tab" data-view="graph" aria-selected="false">知识图谱</button>
+      <button class="tab" role="tab" data-view="timeline" aria-selected="false">时间线</button>
+    </div>
+
+    <!-- 视图一：最新更新 -->
+    <section class="view-panel active" id="view-latest" data-panel="latest">
+      <div class="grid">
+        {items.map((item) => <ItemCard item={item} />)}
+      </div>
+    </section>
+
+    <!-- 视图二：知识图谱 -->
+    <section class="view-panel" id="view-graph" data-panel="graph">
+      <div class="graph-shell">
+        <div class="graph-toolbar">
+          <span>节点 = 条目 / 实体 / 标签，边 = 共现关系</span>
+          <span class="spacer"></span>
+          <button class="btn" id="graph-fit" type="button">适应画布</button>
+        </div>
+        <div id="graph"></div>
+      </div>
+    </section>
+
+    <!-- 视图三：时间线 -->
+    <section class="view-panel" id="view-timeline" data-panel="timeline">
+      <div class="timeline">
+        {
+          timeline.map((group) => (
+            <div class="tl-group">
+              <h4>{group.label}</h4>
+              {group.items.map((it) => (
+                <a class="tl-item" href={it.href} style={`--c:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}>
+                  <div class="t">{it.title}</div>
+                  <div class="m">
+                    <span style={`color:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}>{it.typeLabel}</span>
+                    <span>{it.date}</span>
+                    {it.tags.slice(0, 3).map((t) => (
+                      <span>#{t}</span>
+                    ))}
+                  </div>
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <script type="application/json" id="graph-data" set:html={JSON.stringify(graph)} is:inline />
+  </div>
+</Base>
+
+<script>
+  import * as echarts from 'echarts/core';
+  import { GraphChart } from 'echarts/charts';
+  import { LegendComponent, TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([GraphChart, LegendComponent, TooltipComponent, CanvasRenderer]);
+
+  type GraphPayload = {
+    categories: { name: string; itemStyle: { color: string } }[];
+    nodes: { id: string; name: string; category: number; symbolSize: number; value: number; href?: string }[];
+    links: { source: string; target: string }[];
+  };
+
+  const raw = document.getElementById('graph-data')?.textContent ?? '{}';
+  const data = JSON.parse(raw) as GraphPayload;
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.view-panel'));
+
+  let chart: echarts.ECharts | null = null;
+
+  function mountGraph() {
+    const el = document.getElementById('graph');
+    if (!el || chart) return;
+
+    chart = echarts.init(el, undefined, { renderer: 'canvas' });
+
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: '#0f141c',
+        borderColor: '#2b3a50',
+        padding: [8, 12],
+        textStyle: { color: '#e8eef6', fontSize: 12 },
+        formatter: (p: { dataType?: string; data?: { name: string; category: number; value: number } }) => {
+          if (p.dataType === 'edge') return '';
+          const d = p.data!;
+          const cat = data.categories[d.category]?.name ?? '';
+          const extra = d.category === 3 ? ` · 关联 ${d.value} 条` : '';
+          return `<b>${d.name}</b><br/><span style="color:#a9b5c6">${cat}${extra}</span>`;
+        },
+      },
+      legend: {
+        bottom: 10,
+        icon: 'circle',
+        itemWidth: 8,
+        itemHeight: 8,
+        textStyle: { color: '#a9b5c6', fontSize: 12 },
+        data: data.categories.map((c) => c.name),
+      },
+      series: [
+        {
+          type: 'graph',
+          layout: 'force',
+          roam: true,
+          draggable: true,
+          zoom: 1,
+          categories: data.categories,
+          data: data.nodes,
+          links: data.links,
+          force: {
+            repulsion: 380,
+            edgeLength: [55, 145],
+            gravity: 0.1,
+            friction: 0.6,
+            layoutAnimation: true,
+          },
+          label: {
+            show: true,
+            position: 'right',
+            color: '#cbd5e1',
+            fontSize: 11,
+            formatter: (p: { data: { category: number; name: string } }) =>
+              p.data.category === 4 ? '' : p.data.name,
+          },
+          lineStyle: { color: 'rgba(148,163,184,0.22)', width: 1, curveness: 0.15 },
+          emphasis: {
+            focus: 'adjacency',
+            lineStyle: { width: 2, color: 'rgba(34,211,238,0.6)' },
+            label: { color: '#22d3ee' },
+          },
+        },
+      ],
+    });
+
+    chart.on('click', (p: { data?: { href?: string } }) => {
+      if (p.data?.href) window.location.href = p.data.href;
+    });
+  }
+
+  function activate(name: string) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === name)));
+    panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === name));
+    if (name === 'graph') {
+      // 等面板真正可见后再初始化，否则容器宽高为 0
+      requestAnimationFrame(() => {
+        mountGraph();
+        chart?.resize();
+      });
+    }
+    if (history.replaceState) history.replaceState(null, '', `#${name}`);
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => activate(t.dataset.view ?? 'latest')));
+
+  const initial = location.hash.replace('#', '');
+  if (['latest', 'graph', 'timeline'].includes(initial)) activate(initial);
+
+  document.getElementById('graph-fit')?.addEventListener('click', () => {
+    chart?.dispatchAction({ type: 'restore' });
+  });
+
+  window.addEventListener('resize', () => chart?.resize());
+</script>

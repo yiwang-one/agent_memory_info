@@ -1,0 +1,34 @@
+---
+import { TYPE_LABEL, TYPE_COLOR, hrefOf, entitiesOf, fmtDate, withBase, type Item } from '../lib/content';
+
+interface Props {
+  item: Item;
+}
+
+const { item } = Astro.props;
+const type = item.data.type;
+const tags = item.data.tags ?? [];
+const entities = entitiesOf(item);
+---
+
+<article class="card reveal">
+  <div class="card-top">
+    <span class="badge" style={`color:${TYPE_COLOR[type]}`}>{TYPE_LABEL[type]}</span>
+    <span class="date">{fmtDate(item.data.date)}</span>
+  </div>
+
+  <h3>
+    <a href={hrefOf(item)}>{item.data.title}</a>
+  </h3>
+
+  <p class="summary">{item.data.summary}</p>
+
+  <div class="chips">
+    {entities.slice(0, 4).map((e) => (
+      <a class="chip entity" href={withBase(`/entities/${encodeURIComponent(e)}`)}>{e}</a>
+    ))}
+    {tags.slice(0, 3).map((t) => (
+      <a class="chip" href={withBase(`/tags/${encodeURIComponent(t)}`)}>#{t}</a>
+    ))}
+  </div>
+</article>
