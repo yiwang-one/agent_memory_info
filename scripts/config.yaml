@@ -64,8 +64,10 @@ rss:
   max_per_feed: 30
 
 llm:
-  model: deepseek-chat
-  base_url: https://api.deepseek.com
+  # OpenAI 兼容网关；key 放 .env 的 LLM_API_KEY（或环境变量）
+  model: glm-5.3-flash
+  base_url: https://st8tp3ajl0df3n8b8l8qu.apigateway-cn-beijing.volceapi.com/v1
+  api_key_env: LLM_API_KEY
   score_threshold: 8   # 一档制：>=8 published，<8 丢弃
   max_tags: 4
   max_bullets: 4

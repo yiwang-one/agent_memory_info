@@ -18,6 +18,25 @@ with open(ROOT / "scripts" / "config.yaml", encoding="utf-8") as f:
     CONFIG: dict[str, Any] = yaml.safe_load(f)
 
 
+# ---------- .env 加载（Schedule 定时进程没有用户 shell 环境） ----------
+
+def _load_env() -> None:
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip()
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_env()
+
+
 def http_get(url: str, params: dict | None = None, headers: dict | None = None,
              retries: int = 3, timeout: int = 30) -> requests.Response:
     """带重试的 GET；429/5xx 退避后重试。"""
@@ -100,10 +119,11 @@ def normalize_entities(names: list[str]) -> list[str]:
     return out
 
 
-# ---------- DeepSeek ----------
+# ---------- LLM 网关 ----------
 
-def deepseek_api_key() -> str | None:
-    return os.environ.get("DEEPSEEK_API_KEY")
+def llm_api_key() -> str | None:
+    env = CONFIG.get("llm", {}).get("api_key_env", "LLM_API_KEY")
+    return os.environ.get(env) or os.environ.get("DEEPSEEK_API_KEY")
 
 
 def github_token() -> str | None:

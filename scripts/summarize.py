@@ -11,7 +11,7 @@ import sys
 
 import requests
 
-from common import CONFIG, deepseek_api_key
+from common import CONFIG, llm_api_key
 
 SYSTEM_PROMPT = """你是「Agent 记忆领域」研究团队的资料编辑。给你一条来自 arXiv / GitHub / RSS 的原始内容，
 请完成三件事：
@@ -50,9 +50,9 @@ def build_user_prompt(item: dict) -> str:
 
 
 def summarize_one(item: dict) -> dict:
-    key = deepseek_api_key()
+    key = llm_api_key()
     if not key:
-        raise RuntimeError("DEEPSEEK_API_KEY 未设置")
+        raise RuntimeError("LLM_API_KEY 未设置（.env 或环境变量）")
 
     cfg = CONFIG["llm"]
     resp = requests.post(

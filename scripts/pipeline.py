@@ -149,10 +149,10 @@ def gen_digest(published: list[dict]) -> None:
     )
 
     import requests
-    from common import deepseek_api_key
+    from common import llm_api_key
 
     cfg = CONFIG["llm"]
-    key = deepseek_api_key()
+    key = llm_api_key()
     summary = "本期新增 " + str(len(published)) + " 条条目。"
     if key:
         try:
