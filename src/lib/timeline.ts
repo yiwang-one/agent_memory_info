@@ -1,4 +1,4 @@
-import { getPublished, hrefOf, TYPE_LABEL, fmtDate, type Item } from './content';
+import { getPublished, hrefOf, TYPE_LABEL, fmtDate, fmtShort, type Item } from './content';
 
 export interface TimelineItem {
   title: string;
@@ -6,6 +6,7 @@ export interface TimelineItem {
   type: string;
   typeLabel: string;
   date: string;
+  dateShort: string;
   tags: string[];
 }
 
@@ -29,6 +30,7 @@ function toItem(item: Item): TimelineItem {
     type: item.data.type,
     typeLabel: TYPE_LABEL[item.data.type],
     date: fmtDate(item.data.date),
+    dateShort: fmtShort(item.data.date),
     tags: item.data.tags ?? [],
   };
 }

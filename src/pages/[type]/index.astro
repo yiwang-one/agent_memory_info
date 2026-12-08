@@ -1,8 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import { getPublished, TYPE_LABEL, withBase, type ItemType } from '../../lib/content';
+import {
+  getPublished,
+  TYPE_LABEL,
+  PAGE_SIZE,
+  withBase,
+  type ItemType,
+} from '../../lib/content';
 
+/** 分页路由：/papers 第 1 页，/papers/page/2 起为后续页 */
 export function getStaticPaths() {
   return [
     { params: { type: 'papers' }, props: { kind: 'paper' } },
@@ -16,23 +23,26 @@ interface Props {
 }
 
 const { kind } = Astro.props;
-const all = await getPublished();
-const items = all.filter((i) => i.data.type === kind);
+const all = (await getPublished()).filter((i) => i.data.type === kind);
+const items = all.slice(0, PAGE_SIZE);
+const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
 
 const tagCount = new Map<string, number>();
-for (const it of items) for (const t of it.data.tags ?? []) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+for (const it of all) for (const t of it.data.tags ?? []) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
 const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
+
+const DESC: Record<ItemType, string> = {
+  paper: '来自 arXiv 的记忆相关论文，按收录时间倒序',
+  news: '来自 RSS 的行业资讯与论文速递',
+  repo: '值得长期跟踪的 Agent 记忆开源项目',
+};
 ---
 
 <Base title={`${TYPE_LABEL[kind]} · Agent Memory Info`} description={`Agent 记忆领域的${TYPE_LABEL[kind]}索引`}>
   <div class="wrap">
     <div class="page-head">
-      <h1>{TYPE_LABEL[kind]}<span class="count">{items.length} 条</span></h1>
-      <p>
-        {kind === 'paper' && '来自 arXiv 的记忆相关论文，按收录时间倒序。'}
-        {kind === 'news' && '来自 RSS 的行业资讯与论文速递。'}
-        {kind === 'repo' && '值得长期跟踪的 Agent 记忆开源项目。'}
-      </p>
+      <h1>{TYPE_LABEL[kind]}<span class="count">{all.length} 条</span></h1>
+      <p>{DESC[kind]}</p>
     </div>
 
     {
@@ -51,5 +61,16 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
     <div class="grid">
       {items.map((item) => <ItemCard item={item} />)}
     </div>
+
+    {
+      totalPages > 1 && (
+        <nav class="pgn">
+          <span class="cur">1</span>
+          {Array.from({ length: totalPages - 1 }, (_, i) => (
+            <a href={withBase(`/${Astro.params.type}/page/${i + 2}`)}>{i + 2}</a>
+          ))}
+        </nav>
+      )
+    }
   </div>
 </Base>

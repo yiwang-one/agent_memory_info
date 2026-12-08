@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import { getPublished, withBase, entitiesOf, type Item } from '../../lib/content';
+import {
+  getPublished,
+  withBase,
+  entitiesOf,
+  typeDistribution,
+  TYPE_LABEL,
+  type Item,
+} from '../../lib/content';
 import { entityDescription } from '../../lib/entities';
 
 export async function getStaticPaths() {
@@ -16,21 +23,16 @@ export async function getStaticPaths() {
   }
   return [...map.entries()].map(([name, list]) => ({
     params: { name },
-    props: {
-      name,
-      list: list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
-      all: items,
-    },
+    props: { name, list: list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
   }));
 }
 
 interface Props {
   name: string;
   list: Item[];
-  all: Item[];
 }
 
-const { name, list, all } = Astro.props;
+const { name, list } = Astro.props;
 const desc = entityDescription(name);
 
 // 共同出现的实体
@@ -40,26 +42,35 @@ for (const it of list) {
     if (e !== name) co.set(e, (co.get(e) ?? 0) + 1);
   }
 }
-const related = [...co.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-const total = all.length;
+const relatedEntities = [...co.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+const dist = typeDistribution(list);
 ---
 
 <Base title={`${name} · Agent Memory Info`} description={desc || `实体 ${name} 相关条目`}>
   <div class="wrap">
     <div class="page-head">
-      <div class="eyebrow">Entity</div>
-      <h1 style="margin-top:12px">
-        {name}
-        <span class="count">{list.length} 条</span>
-      </h1>
+      <h1>{name}<span class="count">{list.length} 条</span></h1>
       {desc && <p>{desc}</p>}
     </div>
 
     {
-      related.length > 0 && (
-        <div class="chips" style="margin-bottom:24px">
-          <span class="date" style="align-self:center">共现实体</span>
-          {related.map(([e, c]) => (
+      dist.length > 1 && (
+        <div class="dist">
+          {dist.map((x) => (
+            <div>
+              <b>{x.count}</b>
+              <span>{TYPE_LABEL[x.type]}</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      relatedEntities.length > 0 && (
+        <div class="chips" style="margin-top:18px">
+          <span class="ty" style="align-self:center">共现实体</span>
+          {relatedEntities.map(([e, c]) => (
             <a class="chip entity" href={withBase(`/entities/${encodeURIComponent(e)}`)}>
               {e}
               <span class="n">{c}</span>
@@ -69,7 +80,7 @@ const total = all.length;
       )
     }
 
-    <div class="grid">
+    <div class="grid" style="margin-top:22px">
       {list.map((item) => <ItemCard item={item} />)}
     </div>
 

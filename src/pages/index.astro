@@ -1,63 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
-import { getPublished, TYPE_COLOR } from '../lib/content';
+import { getPublished, TYPE_COLOR, withBase } from '../lib/content';
+import { getDigest } from '../lib/digest';
 import { buildGraph } from '../lib/graph';
 import { buildTimeline } from '../lib/timeline';
 
 const items = await getPublished();
 const graph = await buildGraph();
 const timeline = await buildTimeline();
-
-const entitySet = new Set<string>();
-const tagSet = new Set<string>();
-for (const it of items) {
-  for (const e of it.data.entities ?? []) entitySet.add(e);
-  for (const t of it.data.tags ?? []) tagSet.add(t);
-}
-
-const weekAgo = Date.now() - 7 * 864e5;
-const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
+const digest = getDigest();
 ---
 
 <Base>
   <div class="wrap">
     <section class="hero">
-      <div class="eyebrow">Agent Memory · Knowledge Hub</div>
-      <h1>
-        Agent 记忆，<span class="grad">一处看全</span>
-      </h1>
-      <p class="lead">
-        汇聚记忆领域的论文、主流仓库更新与行业资讯，自动抽取实体与标签，
-        用同一份数据驱动最新流、知识图谱与时间线三种视图。
-      </p>
-
-      <div class="stats reveal">
-        <div class="stat"><b>{items.length}</b><span>收录条目</span></div>
-        <div class="stat"><b>{entitySet.size}</b><span>追踪实体</span></div>
-        <div class="stat"><b>{tagSet.size}</b><span>主题标签</span></div>
-        <div class="stat"><b>{weekCount}</b><span>近 7 天更新</span></div>
-      </div>
+      <h1>Agent 记忆，<span class="grad">一处看全</span></h1>
     </section>
 
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-view="latest" aria-selected="true">最新更新</button>
-      <button class="tab" role="tab" data-view="graph" aria-selected="false">知识图谱</button>
-      <button class="tab" role="tab" data-view="timeline" aria-selected="false">时间线</button>
+    <!-- 本期速览：pipeline 每次采集后自动生成 -->
+    <section class="digest">
+      {
+        digest ? (
+          <>
+            <div class="hd">
+              <b>本期速览</b>
+              <span>更新于 {digest.date}</span>
+            </div>
+            <p set:html={digest.summary.replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')} />
+            <div class="nums">
+              <b>{digest.counts.total}</b>条新增
+              <i>·</i>
+              <b>{digest.counts.papers}</b>篇论文
+              <i>·</i>
+              <b>{digest.counts.repos}</b>个仓库
+              <i>·</i>
+              <b>{digest.counts.news}</b>条资讯
+            </div>
+          </>
+        ) : (
+          <div class="hd">
+            <b>本期速览</b>
+            <span>采集流水线尚未运行</span>
+          </div>
+        )
+      }
+    </section>
+
+    <div class="seg-zone">
+      <div class="seg" role="tablist">
+        <button class="tab" role="tab" data-view="latest" aria-selected="true">最新更新</button>
+        <button class="tab" role="tab" data-view="graph" aria-selected="false">知识图谱</button>
+        <button class="tab" role="tab" data-view="timeline" aria-selected="false">时间线</button>
+      </div>
     </div>
 
     <!-- 视图一：最新更新 -->
     <section class="view-panel active" id="view-latest" data-panel="latest">
       <div class="grid">
-        {items.map((item) => <ItemCard item={item} />)}
+        {items.slice(0, 9).map((item) => <ItemCard item={item} />)}
       </div>
+      {
+        items.length > 9 && (
+          <p style="text-align:center;margin-top:24px">
+            <a class="srclink" href={withBase('/papers')}>查看全部 {items.length} 条 →</a>
+          </p>
+        )
+      }
     </section>
 
     <!-- 视图二：知识图谱 -->
     <section class="view-panel" id="view-graph" data-panel="graph">
       <div class="graph-shell">
         <div class="graph-toolbar">
-          <span>节点 = 条目 / 实体 / 标签，边 = 共现关系</span>
+          <span>蓝 = 条目 · 黑 = 实体 · 灰 = 标签，点击节点跳转</span>
           <span class="spacer"></span>
           <button class="btn" id="graph-fit" type="button">适应画布</button>
         </div>
@@ -73,15 +89,16 @@ const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
             <div class="tl-group">
               <h4>{group.label}</h4>
               {group.items.map((it) => (
-                <a class="tl-item" href={it.href} style={`--c:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}>
-                  <div class="t">{it.title}</div>
-                  <div class="m">
-                    <span style={`color:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}>{it.typeLabel}</span>
-                    <span>{it.date}</span>
-                    {it.tags.slice(0, 3).map((t) => (
-                      <span>#{t}</span>
-                    ))}
-                  </div>
+                <a
+                  class="tl-item"
+                  href={it.href}
+                  style={`--c:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}
+                >
+                  <span class="t">{it.title}</span>
+                  <span class="m">
+                    <span class="ty">{it.typeLabel}</span>
+                    <span>{it.dateShort}</span>
+                  </span>
                 </a>
               ))}
             </div>
@@ -111,7 +128,7 @@ const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
   const raw = document.getElementById('graph-data')?.textContent ?? '{}';
   const data = JSON.parse(raw) as GraphPayload;
 
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab'));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.seg .tab'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('.view-panel'));
 
   let chart: echarts.ECharts | null = null;
@@ -126,16 +143,17 @@ const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'item',
-        backgroundColor: '#0f141c',
-        borderColor: '#2b3a50',
+        backgroundColor: '#ffffff',
+        borderColor: 'rgba(0,0,0,.08)',
         padding: [8, 12],
-        textStyle: { color: '#e8eef6', fontSize: 12 },
+        textStyle: { color: '#1d1d1f', fontSize: 12 },
+        extraCssText: 'box-shadow:0 8px 24px rgba(0,0,0,.1);border-radius:12px;',
         formatter: (p: { dataType?: string; data?: { name: string; category: number; value: number } }) => {
           if (p.dataType === 'edge') return '';
           const d = p.data!;
           const cat = data.categories[d.category]?.name ?? '';
           const extra = d.category === 3 ? ` · 关联 ${d.value} 条` : '';
-          return `<b>${d.name}</b><br/><span style="color:#a9b5c6">${cat}${extra}</span>`;
+          return `<b>${d.name}</b><br/><span style="color:#6e6e73">${cat}${extra}</span>`;
         },
       },
       legend: {
@@ -143,7 +161,7 @@ const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
         icon: 'circle',
         itemWidth: 8,
         itemHeight: 8,
-        textStyle: { color: '#a9b5c6', fontSize: 12 },
+        textStyle: { color: '#6e6e73', fontSize: 12 },
         data: data.categories.map((c) => c.name),
       },
       series: [
@@ -166,16 +184,16 @@ const weekCount = items.filter((i) => i.data.date.valueOf() >= weekAgo).length;
           label: {
             show: true,
             position: 'right',
-            color: '#cbd5e1',
+            color: '#424245',
             fontSize: 11,
             formatter: (p: { data: { category: number; name: string } }) =>
               p.data.category === 4 ? '' : p.data.name,
           },
-          lineStyle: { color: 'rgba(148,163,184,0.22)', width: 1, curveness: 0.15 },
+          lineStyle: { color: 'rgba(0,0,0,0.1)', width: 1, curveness: 0.15 },
           emphasis: {
             focus: 'adjacency',
-            lineStyle: { width: 2, color: 'rgba(34,211,238,0.6)' },
-            label: { color: '#22d3ee' },
+            lineStyle: { width: 2, color: 'rgba(0,113,227,0.5)' },
+            label: { color: '#0071e3' },
           },
         },
       ],

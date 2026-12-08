@@ -1,0 +1,75 @@
+# 采集流水线配置 · 改这里不用动代码
+
+arxiv:
+  # 记忆词与领域词必须同现（AND），避免 GPU memory / memory allocation 之类的噪音
+  memory_terms:
+    - "agent memory"
+    - "long-term memory"
+    - "long term memory"
+    - "episodic memory"
+    - "memory mechanism"
+    - "memory bank"
+    - "experience replay"
+    - "agentic memory"
+    - "memory architecture"
+  domain_terms:
+    - "LLM"
+    - "large language model"
+    - "language agent"
+    - "conversational agent"
+    - "AI agent"
+  categories: [cs.AI, cs.CL, cs.LG]
+  days: 7          # 只取最近 N 天提交的论文
+  max_results: 60
+
+# 锚点论文：做记忆研究的人几乎必引这些，引用链补关键词检索的漏网之鱼
+anchors:
+  papers:
+    - name: Generative Agents
+      arxiv: "2304.03442"
+    - name: MemGPT
+      arxiv: "2310.08560"
+    - name: HippoRAG
+      arxiv: "2405.14831"
+    - name: A-MEM
+      arxiv: "2502.12110"
+    - name: MemOS
+      arxiv: "2507.03724"
+    - name: Zep
+      arxiv: "2501.13956"
+  days: 30         # 引用链取最近 N 天的引用
+  per_anchor: 100
+
+github:
+  # 白名单固定；一个仓库一个条目文件，新 release 时覆盖更新
+  repos:
+    - mem0ai/mem0
+    - MemTensor/MemOS
+    - letta-ai/letta
+    - langchain-ai/langgraph
+    - getzep/graphiti
+  # 可选：设置 GITHUB_TOKEN 环境变量提升限流（60/h → 5000/h）
+  token_env: GITHUB_TOKEN
+
+rss:
+  feeds:
+    # 机器之心 RSS 已下线（/rss 跳转商业数据服务页），用白名单项目的官方博客替代
+    - name: 量子位
+      url: https://www.qbitai.com/feed
+    - name: Zep Blog
+      url: https://www.getzep.com/blog/rss.xml
+  # Hugging Face Daily Papers 走官方 API（无 RSS）
+  hf_papers: true
+  days: 3
+  max_per_feed: 30
+
+llm:
+  model: deepseek-chat
+  base_url: https://api.deepseek.com
+  score_threshold: 8   # 一档制：>=8 published，<8 丢弃
+  max_tags: 4
+  max_bullets: 4
+
+pipeline:
+  days_window: 7    # digest 统计范围
+  commit_message: "chore: 自动采集更新"

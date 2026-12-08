@@ -5,8 +5,8 @@ export const CATEGORIES = [
   { name: '论文', color: TYPE_COLOR.paper },
   { name: '资讯', color: TYPE_COLOR.news },
   { name: '仓库', color: TYPE_COLOR.repo },
-  { name: '实体', color: '#64748b' },
-  { name: '标签', color: '#334155' },
+  { name: '实体', color: '#1d1d1f' },
+  { name: '标签', color: '#c7c7cc' },
 ];
 
 export interface GraphNode {

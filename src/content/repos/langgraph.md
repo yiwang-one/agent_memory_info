@@ -6,16 +6,13 @@ url: https://github.com/lang-ai/lang-graph
 date: 2026-11-22
 tags: [agent-framework, checkpoint, stateful]
 entities: [LangGraph]
+stars: 15800
+lang: TypeScript
+version: v1.2.1
 summary: '用图（节点 + 边）描述 Agent 流程，checkpointer 提供线程级持久化，是当前最主流的 Agent 编排底座之一。'
+bullets:
+  - 'checkpointer 把每个线程的状态落盘，天然构成「短期记忆」；长期记忆外接 Mem0 / Letta / Zep，官方提供 memory store 抽象'
+  - '选型：复杂流程控制、人在环、断点续跑选 LangGraph；只要「记住用户」直接用记忆层即可，两者可叠加'
+  - '适合与记忆层组合：LangGraph 管流程，记忆层管跨会话上下文'
 status: published
 ---
-
-## 与记忆的关系
-
-LangGraph 本身不是记忆系统，但它的 **checkpointer** 把每个线程的状态落盘，天然构成了「短期记忆」。长期记忆需要外接 Mem0 / Letta / Zep 等方案，官方在 `langgraph` 生态中提供了 memory store 抽象。
-
-## 选型建议
-
-- 需要复杂流程控制、人在环、断点续跑 → LangGraph。
-- 只需要「记住用户」→ 直接用 Mem0 这类记忆层，不必引入编排框架。
-- 两者可以叠加：LangGraph 管流程，记忆层管跨会话上下文。

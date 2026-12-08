@@ -20,7 +20,7 @@ import { withBase } from '../lib/content';
       window.addEventListener('DOMContentLoaded', function () {
         if (typeof PagefindUI === 'undefined') {
           var el = document.getElementById('search');
-          if (el) el.innerHTML = '<p style="color:#76849a">搜索索引尚未生成，请先执行构建。</p>';
+          if (el) el.innerHTML = '<p style="color:#6e6e73">搜索索引尚未生成，请先执行构建。</p>';
           return;
         }
         new PagefindUI({

@@ -1,5 +1,5 @@
 ---
-import { TYPE_LABEL, TYPE_COLOR, hrefOf, entitiesOf, fmtDate, withBase, type Item } from '../lib/content';
+import { TYPE_LABEL, TYPE_COLOR, hrefOf, entitiesOf, fmtShort, sourceLabel, withBase, type Item } from '../lib/content';
 
 interface Props {
   item: Item;
@@ -13,8 +13,8 @@ const entities = entitiesOf(item);
 
 <article class="card reveal">
   <div class="card-top">
-    <span class="badge" style={`color:${TYPE_COLOR[type]}`}>{TYPE_LABEL[type]}</span>
-    <span class="date">{fmtDate(item.data.date)}</span>
+    <span class="ty" style={`color:${TYPE_COLOR[type]}`}>{TYPE_LABEL[type]}</span>
+    <span class="date">{fmtShort(item.data.date)}</span>
   </div>
 
   <h3>
@@ -23,12 +23,5 @@ const entities = entitiesOf(item);
 
   <p class="summary">{item.data.summary}</p>
 
-  <div class="chips">
-    {entities.slice(0, 4).map((e) => (
-      <a class="chip entity" href={withBase(`/entities/${encodeURIComponent(e)}`)}>{e}</a>
-    ))}
-    {tags.slice(0, 3).map((t) => (
-      <a class="chip" href={withBase(`/tags/${encodeURIComponent(t)}`)}>#{t}</a>
-    ))}
-  </div>
+  <a class="srclink" href={item.data.url} target="_blank" rel="noreferrer">{sourceLabel(item)} ↗</a>
 </article>

@@ -1,15 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ItemCard from '../../components/ItemCard.astro';
 import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
 import {
   getPublished,
   hrefOf,
   fmtDate,
+  fmtShort,
   TYPE_LABEL,
   TYPE_COLOR,
   withBase,
   entitiesOf,
+  sourceAction,
   type Item,
 } from '../../lib/content';
 import { entityDescription } from '../../lib/entities';
@@ -27,6 +28,8 @@ const { item } = Astro.props;
 const { Content } = await render(item);
 const entities = entitiesOf(item);
 const tags = item.data.tags ?? [];
+const d = item.data;
+const hasBody = Boolean(d.bullets?.length);
 
 // 相关条目：与本文共享实体的其他条目
 const all = await getPublished();
@@ -35,48 +38,70 @@ const related = all
   .map((i) => ({ item: i, score: entitiesOf(i).filter((e) => entities.includes(e)).length }))
   .filter((r) => r.score > 0)
   .sort((a, b) => b.score - a.score)
-  .slice(0, 3)
+  .slice(0, 4)
   .map((r) => r.item);
+
+const backHref = withBase(`/${item.collection}`);
+const backLabel = `‹ 返回${TYPE_LABEL[d.type]}列表`;
 ---
 
-<Base title={`${item.data.title} · Agent Memory Info`} description={item.data.summary}>
+<Base title={`${d.title} · Agent Memory Info`} description={d.summary}>
   <div class="wrap">
-    <article>
-      <div class="article-head">
-        <div class="card-top">
-          <span class={`badge ${item.data.type}`}>{TYPE_LABEL[item.data.type]}</span>
-          <span class="date">{fmtDate(item.data.date)}</span>
-        </div>
-        <h1>{item.data.title}</h1>
-        <div class="meta-row">
-          <a class="src-link" href={item.data.url} target="_blank" rel="noreferrer">
-            {item.data.source === 'arxiv' ? 'arXiv' : item.data.source === 'github' ? 'GitHub' : '原文'}
-            ↗
-          </a>
-          {entities.map((e) => (
-            <a class="chip entity" href={withBase(`/entities/${encodeURIComponent(e)}`)}>{e}</a>
-          ))}
-          {tags.map((t) => (
-            <a class="chip" href={withBase(`/tags/${encodeURIComponent(t)}`)}>#{t}</a>
-          ))}
-        </div>
+    <article class="article">
+      <a class="back" href={backHref}>{backLabel}</a>
+
+      <div class="eyebrow">
+        {TYPE_LABEL[d.type]} · <b>{fmtDate(d.date)}</b>
+        {d.version && ` · ${d.version}`}
       </div>
 
-      {item.data.summary && <div class="callout">{item.data.summary}</div>}
+      <h1 class="title">{d.title}</h1>
 
-      <div class="prose">
-        <Content />
+      {d.authors && d.authors.length > 0 && (
+        <p class="authors">{d.authors.join(' · ')}</p>
+      )}
+
+      <div class="meta-row">
+        <a class="srclink" href={d.url} target="_blank" rel="noreferrer">{sourceAction(item)}</a>
+        {d.stars !== undefined && <span class="chip">★ {d.stars >= 1000 ? `${(d.stars / 1000).toFixed(1)}k` : d.stars}</span>}
+        {d.lang && <span class="chip">{d.lang}</span>}
+        {entities.map((e) => (
+          <a class="chip entity" href={withBase(`/entities/${encodeURIComponent(e)}`)}>{e}</a>
+        ))}
+        {tags.map((t) => (
+          <a class="chip" href={withBase(`/tags/${encodeURIComponent(t)}`)}>#{t}</a>
+        ))}
       </div>
+
+      {d.summary && (
+        <div class="absblk">
+          <div class="lb">{d.source === 'github' ? (d.version ? `摘要 · ${d.version}` : '版本摘要') : '摘要'}</div>
+          <p>{d.summary}</p>
+        </div>
+      )}
+
+      {
+        hasBody && (
+          <ul class="bullets">
+            {d.bullets!.map((b) => <li>{b}</li>)}
+          </ul>
+        )
+      }
+
+      {/* 兼容手写长文内容：有正文时作为补充阅读渲染 */}
+      {!hasBody && <div class="prose"><Content /></div>}
 
       {
         related.length > 0 && (
           <>
             <h2 class="section-title">相关条目</h2>
-            <div class="grid">
-              {related.map((r) => (
-                <ItemCard item={r} />
-              ))}
-            </div>
+            {related.map((r) => (
+              <a class="relrow" href={hrefOf(r)}>
+                <b>{r.data.title}</b>
+                <span style={`color:${TYPE_COLOR[r.data.type]}`}>{TYPE_LABEL[r.data.type]}</span>
+                <span>{fmtShort(r.data.date)}</span>
+              </a>
+            ))}
           </>
         )
       }

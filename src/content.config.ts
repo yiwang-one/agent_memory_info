@@ -9,7 +9,20 @@ const baseSchema = z.object({
   date: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   entities: z.array(z.string()).default([]),
+  /** 一段式中文摘要，展示在卡片与详情页摘要块 */
   summary: z.string().default(''),
+  /** 详情页要点列表，2~4 条，由采集流水线的 LLM 生成 */
+  bullets: z.array(z.string()).default([]),
+  /** 论文作者 */
+  authors: z.array(z.string()).optional(),
+  /** 仓库 star 数 */
+  stars: z.number().optional(),
+  /** 仓库主语言 */
+  lang: z.string().optional(),
+  /** 仓库最新版本号 */
+  version: z.string().optional(),
+  /** 来源显示名（如「机器之心」），arXiv / GitHub 有默认值 */
+  source_name: z.string().optional(),
   /** draft 条目不会出现在站点任何位置，仅存在于仓库中 */
   status: z.enum(['draft', 'published']).default('draft'),
 });

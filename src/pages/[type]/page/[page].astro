@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import {
+  getPublished,
+  TYPE_LABEL,
+  PAGE_SIZE,
+  withBase,
+  type ItemType,
+} from '../../../lib/content';
+
+/** 分页路由：/papers/page/2 及以后 */
+export async function getStaticPaths() {
+  const all = await getPublished();
+  const paths = [];
+
+  for (const [type, kind] of [
+    ['papers', 'paper'],
+    ['news', 'news'],
+    ['repos', 'repo'],
+  ] as const) {
+    const list = all.filter((i) => i.data.type === kind);
+    const totalPages = Math.ceil(list.length / PAGE_SIZE);
+    for (let page = 2; page <= totalPages; page++) {
+      paths.push({
+        params: { type, page: String(page) },
+        props: { kind, page },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  kind: ItemType;
+  page: number;
+}
+
+const { kind, page } = Astro.props;
+const type = Astro.params.type!;
+const all = (await getPublished()).filter((i) => i.data.type === kind);
+const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+const items = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+---
+
+<Base title={`${TYPE_LABEL[kind]} · 第 ${page} 页 · Agent Memory Info`}>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{TYPE_LABEL[kind]}<span class="count">{all.length} 条</span></h1>
+      <p>第 {page} / {totalPages} 页</p>
+    </div>
+
+    <div class="grid">
+      {items.map((item) => <ItemCard item={item} />)}
+    </div>
+
+    <nav class="pgn">
+      <a href={withBase(`/${type}`)}>‹</a>
+      {Array.from({ length: totalPages }, (_, i) =>
+        i + 1 === page ? (
+          <span class="cur">{i + 1}</span>
+        ) : (
+          <a href={i === 0 ? withBase(`/${type}`) : withBase(`/${type}/page/${i + 1}`)}>{i + 1}</a>
+        ),
+      )}
+    </nav>
+  </div>
+</Base>
