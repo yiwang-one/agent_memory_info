@@ -2,14 +2,16 @@
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import { getPublished, TYPE_COLOR, withBase } from '../lib/content';
-import { getDigest } from '../lib/digest';
+import { getDigests, digestParts, boldify } from '../lib/digest';
 import { buildGraph } from '../lib/graph';
 import { buildTimeline } from '../lib/timeline';
 
 const items = await getPublished();
 const graph = await buildGraph();
 const timeline = await buildTimeline();
-const digest = getDigest();
+const digests = getDigests();
+const digestViews = digests.map((d) => ({ ...d, parts: digestParts(d) }));
+const latestIssue = digests[0]?.issue ?? digests.length;
 ---
 
 <Base>
@@ -18,28 +20,49 @@ const digest = getDigest();
       <h1>Agent 记忆，<span class="grad">一处看全</span></h1>
     </section>
 
-    <!-- 本期速览：pipeline 每次采集后自动生成 -->
-    <section class="digest">
+    <!-- 历期速览：滚轮 / 横向滑动查看历史 -->
+    <section class="digest-zone">
       {
-        digest ? (
+        digestViews.length > 0 ? (
           <>
-            <div class="hd">
-              <b>本期速览</b>
-              <span>更新于 {digest.date}</span>
+            <div class="digest-strip-wrap">
+              <button class="digest-nav prev" type="button" aria-label="上一期">‹</button>
+              <div class="digest-strip" id="digest-strip">
+                {digestViews.map((d) => (
+                  <article class="digest-card">
+                    <div class="hd">
+                      <b>第 {d.issue ?? latestIssue} 期</b>
+                      <span>{d.date}</span>
+                    </div>
+                    <div class="nums">
+                      <b>{d.counts.total}</b>条新增
+                      <i>·</i>
+                      <b>{d.counts.papers}</b>篇论文
+                      <i>·</i>
+                      <b>{d.counts.repos}</b>个仓库
+                      <i>·</i>
+                      <b>{d.counts.news}</b>条资讯
+                    </div>
+                    {d.parts.lead && <p class="lead" set:html={boldify(d.parts.lead)} />}
+                    {d.parts.points.length > 0 && (
+                      <ul class="pts">
+                        {d.parts.points.map((pt) => (
+                          <li set:html={boldify(pt)} />
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+              <button class="digest-nav next" type="button" aria-label="下一期">›</button>
             </div>
-            <p set:html={digest.summary.replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')} />
-            <div class="nums">
-              <b>{digest.counts.total}</b>条新增
-              <i>·</i>
-              <b>{digest.counts.papers}</b>篇论文
-              <i>·</i>
-              <b>{digest.counts.repos}</b>个仓库
-              <i>·</i>
-              <b>{digest.counts.news}</b>条资讯
+            <div class="digest-meta">
+              <span id="digest-pos">第 1 / {digestViews.length} 期</span>
+              <span class="hint">滚轮或横滑查看历史</span>
             </div>
           </>
         ) : (
-          <div class="hd">
+          <div class="digest-empty">
             <b>本期速览</b>
             <span>采集流水线尚未运行</span>
           </div>
@@ -227,4 +250,52 @@ const digest = getDigest();
   });
 
   window.addEventListener('resize', () => chart?.resize());
+
+  // ---------- 历期速览：滚轮横滑 + 箭头翻期 ----------
+  const strip = document.getElementById('digest-strip') as HTMLElement | null;
+  if (strip) {
+    const cards = Array.from(strip.querySelectorAll<HTMLElement>('.digest-card'));
+    const step = () => (cards[0]?.offsetWidth ?? 520) + 16;
+
+    // 鼠标滚轮在速览上 → 横向滑动
+    strip.addEventListener(
+      'wheel',
+      (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          const max = strip.scrollWidth - strip.clientWidth;
+          const next = strip.scrollLeft + e.deltaY;
+          if (next <= 0 || next >= max) return; // 边缘放行页面纵向滚动
+          e.preventDefault();
+          strip.scrollLeft = next;
+        }
+      },
+      { passive: false },
+    );
+
+    // 箭头
+    const wrap = strip.closest('.digest-strip-wrap');
+    wrap?.querySelector('.digest-nav.prev')?.addEventListener('click', () => {
+      strip.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    wrap?.querySelector('.digest-nav.next')?.addEventListener('click', () => {
+      strip.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+
+    // 箭头可用态 + 期数指示
+    const prevBtn = wrap?.querySelector<HTMLButtonElement>('.digest-nav.prev');
+    const nextBtn = wrap?.querySelector<HTMLButtonElement>('.digest-nav.next');
+    const posEl = document.getElementById('digest-pos');
+    const total = cards.length;
+
+    const sync = () => {
+      const idx = Math.round(strip.scrollLeft / step());
+      if (posEl && total > 0) posEl.textContent = `第 ${Math.min(idx + 1, total)} / ${total} 期`;
+      if (prevBtn) prevBtn.style.opacity = strip.scrollLeft <= 4 ? '0.25' : '1';
+      if (nextBtn)
+        nextBtn.style.opacity =
+          strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 4 ? '0.25' : '1';
+    };
+    strip.addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
 </script>

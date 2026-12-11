@@ -16,6 +16,8 @@ from common import CONFIG, ROOT, is_seen, mark_seen, normalize_entities, slugify
 
 CONTENT = ROOT / "src" / "content"
 DIGEST_FILE = ROOT / "data" / "digest.json"
+DIGESTS_FILE = ROOT / "data" / "digests.json"   # 历期速览（新的在前）
+DIGEST_HISTORY = 30                              # 最多保留期数
 
 
 def run_fetch(module_name: str) -> list[dict]:
@@ -44,13 +46,11 @@ def frontmatter(data: dict) -> str:
         elif isinstance(value, (int, float)):
             lines.append(f"{key}: {value}")
         elif isinstance(value, list):
+            # 列表项一律输出带引号的字符串，避免纯数字被 YAML 解析成 number
             items = []
             for v in value:
-                s = str(v)
-                if any(c in s for c in ":\"'{}[]#\n"):
-                    items.append(f'"{s.replace(chr(34), chr(92) + chr(34)).replace(chr(10), " ")}"')
-                else:
-                    items.append(f"{s}")
+                s = str(v).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
+                items.append(f'"{s}"')
             lines.append(f"{key}: [{', '.join(items)}]")
     lines.append("---")
     lines.append("")
@@ -126,13 +126,28 @@ def write_repo(item: dict) -> Path:
     return path
 
 
+def load_digest_history() -> list[dict]:
+    """读取历期速览；首次迁移旧的单期 digest.json。"""
+    if DIGESTS_FILE.exists():
+        try:
+            return json.loads(DIGESTS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+    if DIGEST_FILE.exists():
+        try:
+            old = json.loads(DIGEST_FILE.read_text(encoding="utf-8"))
+            old.setdefault("issue", 1)
+            return [old]
+        except Exception:
+            return []
+    return []
+
+
 def gen_digest(published: list[dict]) -> None:
-    """本期速览：LLM 对本次新增写 2~3 句总结。"""
+    """本期速览：LLM 输出导语+要点，存入历期列表（新的在前）。"""
     if not published:
         print("[pipeline] no new items, digest unchanged", file=sys.stderr)
         return
-
-    from summarize import summarize_one  # 复用 client
 
     counts = {"total": len(published), "papers": 0, "repos": 0, "news": 0}
     lines = []
@@ -142,9 +157,10 @@ def gen_digest(published: list[dict]) -> None:
         lines.append(f"- [{it['title']}] {it['summary'][:120]}")
 
     prompt = (
-        "以下是本周期新收录的 Agent 记忆领域条目（标题+摘要），"
-        "请用中文写 2~3 句话总结本周期领域动态：先说最重要的事，再说趋势，"
-        "提到关键项目名时用 **加粗**。直接输出总结文字，不要任何前后缀。\n\n"
+        "以下是本周期新收录的 Agent 记忆领域条目（标题+摘要），请输出本周期领域速览：\n"
+        "1. lead：一句话导语，点出本周期最重要的事，关键项目名用 **加粗**（不超过 60 字）\n"
+        '2. points：3~4 条要点，每条一句话说具体工作/机制/趋势，关键项目名用 **加粗**\n\n'
+        "严格按 JSON 输出：{\"lead\": \"...\", \"points\": [\"...\", \"...\"]}\n\n"
         + "\n".join(lines[:15])
     )
 
@@ -153,7 +169,8 @@ def gen_digest(published: list[dict]) -> None:
 
     cfg = CONFIG["llm"]
     key = llm_api_key()
-    summary = "本期新增 " + str(len(published)) + " 条条目。"
+    lead = f"本期新增 {len(published)} 条条目。"
+    points: list[str] = []
     if key:
         try:
             resp = requests.post(
@@ -163,22 +180,32 @@ def gen_digest(published: list[dict]) -> None:
                     "model": cfg["model"],
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.3,
+                    "response_format": {"type": "json_object"},
                 },
                 timeout=60,
             )
             resp.raise_for_status()
-            summary = resp.json()["choices"][0]["message"]["content"].strip()
+            parsed = json.loads(resp.json()["choices"][0]["message"]["content"])
+            lead = (parsed.get("lead") or lead).strip()
+            points = [str(p).strip() for p in (parsed.get("points") or []) if str(p).strip()][:5]
         except Exception as e:
             print(f"[digest] llm failed: {e}", file=sys.stderr)
 
-    digest = {
+    history = load_digest_history()
+    entry = {
+        "issue": len(history) + 1,
         "date": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "summary": summary.replace("\n\n", "\n"),
+        "lead": lead,
+        "points": points,
         "counts": counts,
     }
-    DIGEST_FILE.parent.mkdir(exist_ok=True)
-    DIGEST_FILE.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[digest] updated: {digest['date']}", file=sys.stderr)
+    history.insert(0, entry)
+    history = history[:DIGEST_HISTORY]
+
+    DIGESTS_FILE.parent.mkdir(exist_ok=True)
+    DIGESTS_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
+    DIGEST_FILE.unlink(missing_ok=True)  # 旧单期文件退役
+    print(f"[digest] issue #{entry['issue']} updated: {entry['date']}", file=sys.stderr)
 
 
 def git_push(message: str) -> None:
