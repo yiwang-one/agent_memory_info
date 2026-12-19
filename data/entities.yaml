@@ -50,3 +50,8 @@ entities:
     aliases: [huggingface, hf]
     kind: community
     description: 模型与论文社区。
+
+  - canonical: OpenViking
+    aliases: [openviking, viking, open viking]
+    kind: product
+    description: 火山引擎开源的 Agent 上下文数据库，用 viking:// 虚拟文件系统统一组织记忆、资源与技能。

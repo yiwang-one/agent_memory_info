@@ -48,6 +48,7 @@ github:
     - letta-ai/letta
     - langchain-ai/langgraph
     - getzep/graphiti
+    - volcengine/OpenViking
   # 可选：设置 GITHUB_TOKEN 环境变量提升限流（60/h → 5000/h）
   token_env: GITHUB_TOKEN
 
