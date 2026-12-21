@@ -1,5 +1,27 @@
 [
   {
+    "issue": 21,
+    "date": "2026-12-22 00:03",
+    "lead": "本期新增 1 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+        "text": "该文指出对话 Agent 长期记忆系统的瓶颈不在记忆组织结构，而在“稠密向量+余弦相似度”这一共享检索原语：均值池化会抹平用户专属的稀有标识符。IMPRINT 将回忆重构为印记追踪，用一张 Token Profile Table 充当 IDF 加权倒排索引，免训练、免 LLM 索引、免 GPU 查询，在 LoCoMo 和 LongMemEval 上以最高 +15.8 Recall@3 超越现有记忆系统。",
+        "url": "https://arxiv.org/abs/2612.30095"
+      }
+    ],
+    "points": [
+      "**IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory** 该文指出对话 Agent 长期记忆系统的瓶颈不在记忆组织结构，而在“稠密向量+余弦相似度”这一共享检索原语：均值池化会抹平用户专属的稀有标识符。IMPRINT 将回忆重构为印记追踪，用一张 Token Profile Table 充当 IDF 加权倒排索引，免训练、免 LLM 索引、免 GPU 查询，在 LoCoMo 和 LongMemEval 上以最高 +15.8 Recall@3 超越现有记忆系统。"
+    ],
+    "counts": {
+      "total": 1,
+      "papers": 1,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 20,
     "date": "2026-12-21 00:07",
     "lead": "本期新增 4 条记录。",
