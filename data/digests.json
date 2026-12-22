@@ -1,5 +1,39 @@
 [
   {
+    "issue": 22,
+    "date": "2026-12-22 11:00",
+    "lead": "本期新增 5 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos",
+        "text": "多用户职场 Agent 需在注意力与隐私预算下决定共享记忆的获取方式。论文提出 Verified Joint Inquiry（VJI）：联合 LLM 规划器每轮只发一条共享查询，回复汇入共享回执记忆（L1），再由确定性 fail-closed 关系路由器派生各用户的任务级工作记忆（L2）。在 47 个 PeopleJoin-QA 组织上比逐人规划高 9.31 个百分点，同时将隐私暴露削减 75.7%，兼顾共享效率与隔离。",
+        "url": "https://arxiv.org/abs/2612.29983"
+      },
+      {
+        "label": "AffectLedger: Preserving Affective Evidence and Reconstructing Longitudinal Context for LLM Agents",
+        "text": "该文提出 AffectLedger，一种可插拔的 Agent 记忆层，将持久证据保存与访问时的纵向上下文构建解耦：写入时以 append-only Ledger 保留源级情感观察，读取时先装配有界证据序列，再重建带跨时间关系的证据链接声明，且不改动宿主原生记忆流程。在 5 个 Host 与 2 种 CloneMem 规模的 10 组对比中准确率全部提升 3.10–13.98 个百分点。",
+        "url": "https://arxiv.org/abs/2612.30089"
+      },
+      {
+        "label": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+        "text": "针对 LLM Agent 记忆投毒攻击，现有防御仅在检索阶段筛查记忆，本质是访问控制，未教会策略应对已进入上下文的不可信信息。本文提出 OPCR 强化学习框架，让 Agent 在自身 on-policy 轨迹中反思记忆使用，把上下文记忆信任内化进行动策略，指出决定性环节是记忆是否被纳入推理与行动，而非仅被检索。",
+        "url": "https://arxiv.org/abs/2612.30670"
+      }
+    ],
+    "points": [
+      "**Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos** 多用户职场 Agent 需在注意力与隐私预算下决定共享记忆的获取方式。论文提出 Verified Joint Inquiry（VJI）：联合 LLM 规划器每轮只发一条共享查询，回复汇入共享回执记忆（L1），再由确定性 fail-closed 关系路由器派生各用户的任务级工作记忆（L2）。在 47 个 PeopleJoin-QA 组织上比逐人规划高 9.31 个百分点，同时将隐私暴露削减 75.7%，兼顾共享效率与隔离。",
+      "**AffectLedger: Preserving Affective Evidence and Reconstructing Longitudinal Context for LLM Agents** 该文提出 AffectLedger，一种可插拔的 Agent 记忆层，将持久证据保存与访问时的纵向上下文构建解耦：写入时以 append-only Ledger 保留源级情感观察，读取时先装配有界证据序列，再重建带跨时间关系的证据链接声明，且不改动宿主原生记忆流程。在 5 个 Host 与 2 种 CloneMem 规模的 10 组对比中准确率全部提升 3.10–13.98 个百分点。",
+      "**Learning to Resist Poisoned Memories: An Empirical Analysis** 针对 LLM Agent 记忆投毒攻击，现有防御仅在检索阶段筛查记忆，本质是访问控制，未教会策略应对已进入上下文的不可信信息。本文提出 OPCR 强化学习框架，让 Agent 在自身 on-policy 轨迹中反思记忆使用，把上下文记忆信任内化进行动策略，指出决定性环节是记忆是否被纳入推理与行动，而非仅被检索。"
+    ],
+    "counts": {
+      "total": 5,
+      "papers": 5,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 21,
     "date": "2026-12-22 00:03",
     "lead": "本期新增 1 条记录。",
