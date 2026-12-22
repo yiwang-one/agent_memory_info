@@ -16,7 +16,10 @@ import requests
 
 from common import CONFIG, http_get
 
-HF_API = "https://huggingface.co/api/daily_papers"
+HF_APIS = [
+    "https://huggingface.co/api/daily_papers",   # 官方源（部分企业代理不可达，失败快速跳过）
+    "https://hf-mirror.com/api/daily_papers",    # 镜像兜底，同一 API 数据
+]
 
 
 def matches(text: str) -> bool:
@@ -78,12 +81,27 @@ def today_or(published: str) -> str:
 
 
 def fetch_hf_papers(days: int) -> list[dict]:
-    """HF Daily Papers 是全 AI 领域精选，仍需粗筛记忆词。"""
-    cutoff = (dt.datetime.utcnow() - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    """HF Daily Papers 是全 AI 领域精选，仍需粗筛记忆词。
+
+    官方源不可达（如企业代理限制）时用 hf-mirror.com 镜像兜底；镜像缓存可能
+    滞后数天，此时放宽时间窗（至少 10 天）补齐断档期间的论文。
+    """
     out: list[dict] = []
     try:
-        data = http_get(HF_API, headers={"User-Agent": "agent-memory-info"}).json()
-        for p in data[:40]:
+        data = None
+        used_mirror = False
+        for api in HF_APIS:
+            try:
+                data = http_get(api, headers={"User-Agent": "agent-memory-info"}, retries=1).json()
+                used_mirror = "hf-mirror.com" in api
+                break
+            except Exception as e:
+                print(f"[hf] {api}: {e}", file=sys.stderr)
+        if data is None:
+            raise RuntimeError("all HF sources unreachable")
+        window = max(days, 10) if used_mirror else days
+        cutoff = (dt.datetime.now(dt.UTC) - dt.timedelta(days=window)).strftime("%Y-%m-%d")
+        for p in data:
             paper = p.get("paper") or {}
             title = paper.get("title", "")
             summary = (paper.get("summary") or "")[:600]
@@ -101,7 +119,8 @@ def fetch_hf_papers(days: int) -> list[dict]:
             })
     except Exception as e:
         print(f"[hf] {e}", file=sys.stderr)
-    print(f"[hf] daily papers: {len(out)} within {days}d", file=sys.stderr)
+    print(f"[hf] daily papers: {len(out)} within {window}d"
+          + (" (mirror)" if used_mirror else ""), file=sys.stderr)
     return out
 
 

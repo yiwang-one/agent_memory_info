@@ -87,7 +87,7 @@ def write_news(item: dict) -> Path:
     data = {
         "title": item["title"],
         "type": "news",
-        "source": "rss",
+        "source": item.get("source", "rss"),
         "url": item["url"],
         "date": date,
         "source_name": item.get("source_name", ""),
@@ -282,6 +282,10 @@ def main() -> None:
         r["_seen_key"] = r.get("release_url") or r.get("url")
     repos = [r for r in repos if r["_seen_key"] and not is_seen(r["_seen_key"])]
     news = fresh(news)
+    # GitHub commit 动态（channel=commits，按最新 commit URL 去重）并入 news 通道精筛
+    gh_commits = [r for r in repos if r.get("channel") == "commits"]
+    repos = [r for r in repos if r.get("channel") != "commits"]
+    news = news + gh_commits
     print(f"[pipeline] fresh: {len(papers)} papers, {len(repos)} repos, {len(news)} news", file=sys.stderr)
 
     # 3) LLM 精筛

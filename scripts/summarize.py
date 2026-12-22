@@ -38,6 +38,11 @@ def build_user_prompt(item: dict) -> str:
         parts.append(f"类型：GitHub 仓库发布（{item.get('version', '')}）")
         if item.get("notes"):
             parts.append(f"Release Notes：{item['notes'][:1200]}")
+    elif item.get("channel") == "commits":
+        parts.append(
+            f"类型：GitHub 仓库 {item.get('repo', '')} 近期合入的 {item.get('commit_count', 0)} 条 commit"
+            "（首行消息见简介，评价这批改动对 Agent 记忆开发者的价值）"
+        )
     elif item.get("authors"):
         parts.append(f"作者：{'、'.join(item['authors'][:6])}")
     if item.get("abstract"):
