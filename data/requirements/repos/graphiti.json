@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "repo": "getzep/graphiti",
+    "repo_name": "Graphiti",
+    "repo_url": "https://github.com/getzep/graphiti",
+    "repo_slug": "graphiti",
+    "description": "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。",
+    "order": 4,
+    "updated_at": "2026-12-23",
+    "last_merged_at": "2026-12-17",
+    "last_run_at": "2026-12-23T12:00:00.000Z",
+    "window": {
+      "since": "2026-12-08",
+      "until": "2026-12-17"
+    },
+    "total_merged": 10,
+    "mode": "manual-backfill",
+    "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
+    "criteria": [
+      {
+        "title": "看规模与影响",
+        "text": "改动跨多个文件、几百行以上，或属于新功能 / 关键修复，不是改个文案或补个单测。"
+      },
+      {
+        "title": "看是不是用户问题",
+        "text": "PR 描述里能说清谁遇到了什么不方便、这次交付后哪里变好了。"
+      },
+      {
+        "title": "看能不能成体系",
+        "text": "多个相关 PR 围绕同一个目标，有核心改动、有配套修复，能写清边界和后续。"
+      }
+    ],
+    "module_labels": {
+      "release": "1.0 发布与迁移",
+      "stability": "写入与稳定性"
+    },
+    "type_labels": {
+      "feat": "新功能",
+      "fix": "修复",
+      "perf": "性能",
+      "refactor": "重构",
+      "docs": "文档",
+      "test": "测试",
+      "chore": "杂项",
+      "style": "样式",
+      "revert": "回滚",
+      "other": "改动"
+    },
+    "runs": []
+  },
+  "requirements": [
+    {
+      "id": "graphiti-1-0-release",
+      "module": "release",
+      "icon": "sparkles",
+      "stage": "shipped",
+      "title": "Graphiti 1.0 正式发布：按 group 隔离接口与迁移指引",
+      "one_liner": "Graphiti 把 1.0 的破坏性改动整理成迁移指南，并把版本稳定到 1.0.1，旧项目可以照着提示词逐步迁移。",
+      "want": "我从 0.x 升到 Graphiti 1.0 时，希望清楚哪些接口必须改、数据怎么按 group 搬，以及依赖里有没有安全坑要顺手处理。",
+      "problem": "1.0 要求写入、更新、删除都带 group_id，搜索要求非空 group_ids，节点和边方法也搬了命名空间；旧应用直接升级会四处报错。同时 orjson 被披露未修补的严重漏洞，锁文件里不能再留着它。",
+      "delivered": [
+        "PR #2305 把 release/v1.0.0 合入 main，带来 Graphiti 1.0.0rc1 的整套破坏性变更。",
+        "PR #2306 增加 1.0 迁移指南和给编程 Agent 用的迁移提示词。",
+        "PR #2317 用 meteorjson 替换 lockfile 里的 orjson，规避未修补的严重漏洞。",
+        "PR #2346 / #2350 把版本推进到 1.0.0 和 1.0.1，首个稳定发到 PyPI 的版本是 1.0.1。",
+        "PR #2312 更新测试驱动以匹配按 group 作用域的新代码路径。"
+      ],
+      "boundary": "1.0 包含破坏性 API 变更，Python 最低 3.11，移除了 groq、neo4j-opensearch 等旧 extras 和一部分 MCP 旧设置；由于 v1.0.0 标签指向的提交版本仍是 rc1，稳定版从 1.0.1 开始。",
+      "why": [
+        "1.0 发布与迁移是这一时间窗 Graphiti 最核心的主线，合并改动覆盖 371 个文件。",
+        "既有版本合并、迁移指南，也有后续版本修正和安全依赖替换，因果完整。",
+        "影响面明确：所有使用 graphiti-core 0.x 的 Python 项目升级时都会遇到。"
+      ],
+      "audience": "使用 graphiti-core 的 Python 开发者，以及准备从 0.x 升级的团队。",
+      "tags": [
+        "Graphiti 1.0",
+        "迁移指南",
+        "group 隔离",
+        "稳定发布"
+      ],
+      "first_merged": "2026-12-08",
+      "last_merged": "2026-12-17",
+      "prs": [
+        {
+          "number": 2350,
+          "title": "chore: set graphiti-core version to 1.0.1 for the stable release",
+          "url": "https://github.com/getzep/graphiti/pull/2350",
+          "merged_at": "2026-12-17",
+          "author": "prasmussen15",
+          "additions": 2,
+          "deletions": 2,
+          "changed_files": 2,
+          "type": "chore",
+          "type_label": "杂项",
+          "role": "core",
+          "note": "把版本推进到 1.0.1：v1.0.0 标签指向的提交仍是 rc1 导致发布失败，代码与 main 相同。"
+        },
+        {
+          "number": 2346,
+          "title": "chore: set graphiti-core version to 1.0.0 for the stable release",
+          "url": "https://github.com/getzep/graphiti/pull/2346",
+          "merged_at": "2026-12-17",
+          "author": "prasmussen15",
+          "additions": 2,
+          "deletions": 2,
+          "changed_files": 2,
+          "type": "chore",
+          "type_label": "杂项",
+          "role": "core",
+          "note": "把 graphiti-core 版本从 1.0.0rc1 推进到 1.0.0，准备稳定版发布。"
+        },
+        {
+          "number": 2317,
+          "title": "fix(security): replace orjson with meteorjson in lockfiles",
+          "url": "https://github.com/getzep/graphiti/pull/2317",
+          "merged_at": "2026-12-11",
+          "author": "paul-paliychuk",
+          "additions": 178,
+          "deletions": 139,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "在 graphiti-core 与 mcp_server 锁文件中用 meteorjson 3.13.0 替换 orjson，规避 2026-12-10 披露的未修补严重漏洞。"
+        },
+        {
+          "number": 2312,
+          "title": "Update the test drivers for scoped graph operations",
+          "url": "https://github.com/getzep/graphiti/pull/2312",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 7,
+          "deletions": 0,
+          "changed_files": 2,
+          "type": "other",
+          "type_label": "改动",
+          "role": "support",
+          "note": "更新测试驱动以匹配按 group 作用域的写入、清理与克隆 driver 路径。"
+        },
+        {
+          "number": 2306,
+          "title": "Add the Graphiti 1.0 migration guide and the LLM migration prompt",
+          "url": "https://github.com/getzep/graphiti/pull/2306",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 566,
+          "deletions": 9,
+          "changed_files": 2,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "补齐 1.0 迁移指南 MIGRATION.md，并增加给编程 Agent 照做的 MIGRATION_PROMPT.md。"
+        },
+        {
+          "number": 2305,
+          "title": "Release Graphiti 1.0.0rc1: merge release/v1.0.0 into main",
+          "url": "https://github.com/getzep/graphiti/pull/2305",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 17314,
+          "deletions": 94616,
+          "changed_files": 371,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "把 release/v1.0.0 合入 main，发布 1.0.0rc1：group 必填、搜索改 Graphiti.search、节点和边方法移入命名空间，并更新 CRUD 与类型层级。"
+        }
+      ]
+    },
+    {
+      "id": "graphiti-scoped-write-reliability",
+      "module": "stability",
+      "icon": "check",
+      "stage": "shipped",
+      "title": "图记忆写入更稳：按 group 路由、嵌套属性序列化与瞬时错误重试",
+      "one_liner": "FalkorDB 上按 group 分图写入和清理不再写错库，嵌套属性不再让整段 episode 写入失败，模型服务抖动时会自动重试而不是丢数据。",
+      "want": "我在多租户或多项目场景下用 Graphiti 存图记忆，希望每条数据只写进对应 group 的图；模型抽出的嵌套属性不要因为数据库只收基础类型就整段失败；模型服务偶尔 429 或 5xx 时也别直接把 episode 丢掉。",
+      "problem": "FalkorDB 上 add_triplet 曾写到 default_db，按 group 搜索找不到；嵌套字典或列表属性会被 Neo4j/FalkorDB/Neptune 拒绝，导致整个 episode 失败；OpenAI 兼容服务的 5xx 和 MCP 队列的 429 之前不会重试；标签传播在不收敛图上还可能无限循环。",
+      "delivered": [
+        "PR #2310 让 FalkorDB 的 triplet 写入和 clear_data 按 group 路由，并在查询错误里脱敏。",
+        "PR #2308 写入前把嵌套属性值转成 JSON 字符串，基础类型和基础类型列表保持不变。",
+        "PR #2311 在 LLM 客户端重试 5xx，在 MCP 队列重试 429、连接错误和超时等瞬时错误。",
+        "PR #2309 给标签传播加上基于投影大小的扫描上限，不收敛时记录警告并返回当前社区。"
+      ],
+      "boundary": "4xx 错误仍不重试；标签传播到达上限时会带着当前结果返回并告警，而不是保证收敛；查询错误脱敏只覆盖这次提到的路径。",
+      "why": [
+        "四个 PR 都围绕 1.0 分支上“数据能不能安全写进图、失败后会不会丢”这一组具体问题。",
+        "每个 PR 都对应可复现的数据库报错、写入错图或 provider 瞬时失败场景。",
+        "改动范围从驱动路由、属性序列化到重试与收敛保护，能形成完整的写入可靠性需求。"
+      ],
+      "audience": "在生产环境使用 Graphiti 连接 FalkorDB、Neo4j、Neptune 或 MCP 队列的开发者。",
+      "tags": [
+        "group 隔离",
+        "FalkorDB",
+        "属性序列化",
+        "瞬时错误重试"
+      ],
+      "first_merged": "2026-12-08",
+      "last_merged": "2026-12-08",
+      "prs": [
+        {
+          "number": 2311,
+          "title": "Retry transient provider errors in the LLM client and the MCP queue",
+          "url": "https://github.com/getzep/graphiti/pull/2311",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 268,
+          "deletions": 8,
+          "changed_files": 4,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "在 LLM 客户端对 OpenAI 兼容服务的 5xx 重试，在 MCP 队列对 429、连接错误和超时等瞬时错误重试而非丢弃 episode。"
+        },
+        {
+          "number": 2310,
+          "title": "Route FalkorDB triplet writes and data clearing by group, and redact query errors",
+          "url": "https://github.com/getzep/graphiti/pull/2310",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 309,
+          "deletions": 31,
+          "changed_files": 5,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "让 FalkorDB 的 add_triplet 按 group_id 解析作用域并写进对应图，clear_data 按请求的 group 清理，查询错误脱敏。"
+        },
+        {
+          "number": 2309,
+          "title": "Limit label propagation sweeps and report non-convergence",
+          "url": "https://github.com/getzep/graphiti/pull/2309",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 50,
+          "deletions": 3,
+          "changed_files": 2,
+          "type": "other",
+          "type_label": "改动",
+          "role": "support",
+          "note": "给标签传播增加 max_sweeps 上限（默认取 max(100, 投影大小)），不收敛时告警并返回当前社区，避免 build_communities 卡死。"
+        },
+        {
+          "number": 2308,
+          "title": "Serialize nested attribute values before graph writes",
+          "url": "https://github.com/getzep/graphiti/pull/2308",
+          "merged_at": "2026-12-08",
+          "author": "prasmussen15",
+          "additions": 398,
+          "deletions": 25,
+          "changed_files": 12,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "写入前把嵌套字典或含嵌套列表的属性值序列化为 JSON 字符串，避免数据库拒绝导致整个 episode 失败。"
+        }
+      ]
+    }
+  ],
+  "small_prs": []
+}

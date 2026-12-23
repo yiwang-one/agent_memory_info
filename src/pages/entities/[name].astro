@@ -6,19 +6,28 @@ import {
   withBase,
   entitiesOf,
   typeDistribution,
+  fmtDate,
   TYPE_LABEL,
   type Item,
 } from '../../lib/content';
 import { entityDescription } from '../../lib/entities';
+import { OPT_COLOR, entitiesOfOpt, getOptimizations, optHref } from '../../lib/optimizations';
 
 export async function getStaticPaths() {
   const items = await getPublished();
+  const opts = await getOptimizations();
   const map = new Map<string, Item[]>();
   for (const it of items) {
     for (const e of entitiesOf(it)) {
       const list = map.get(e) ?? [];
       list.push(it);
       map.set(e, list);
+    }
+  }
+  // 优化点独有的实体也生成页面，避免详情页实体链接 404
+  for (const o of opts) {
+    for (const e of entitiesOfOpt(o)) {
+      if (!map.has(e)) map.set(e, []);
     }
   }
   return [...map.entries()].map(([name, list]) => ({
@@ -44,12 +53,13 @@ for (const it of list) {
 }
 const relatedEntities = [...co.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
 const dist = typeDistribution(list);
+const opts = (await getOptimizations()).filter((o) => entitiesOfOpt(o).includes(name));
 ---
 
 <Base title={`${name} · Agent Memory Info`} description={desc || `实体 ${name} 相关条目`}>
   <div class="wrap">
     <div class="page-head">
-      <h1>{name}<span class="count">{list.length} 条</span></h1>
+      <h1>{name}<span class="count">{list.length + opts.length} 条</span></h1>
       {desc && <p>{desc}</p>}
     </div>
 
@@ -80,9 +90,28 @@ const dist = typeDistribution(list);
       )
     }
 
-    <div class="grid" style="margin-top:22px">
-      {list.map((item) => <ItemCard item={item} />)}
-    </div>
+    {
+      list.length > 0 && (
+        <div class="grid" style="margin-top:22px">
+          {list.map((item) => <ItemCard item={item} />)}
+        </div>
+      )
+    }
+
+    {
+      opts.length > 0 && (
+        <>
+          <h2 class="section-title">相关优化点</h2>
+          {opts.map((o) => (
+            <a class="relrow" href={optHref(o)}>
+              <b>{o.data.title}</b>
+              <span style={`color:${OPT_COLOR}`}>优化点</span>
+              <span>{fmtDate(o.data.date)}</span>
+            </a>
+          ))}
+        </>
+      )
+    }
 
     <p style="margin-top:34px">
       <a class="btn" href={withBase('/')}>← 返回首页</a>

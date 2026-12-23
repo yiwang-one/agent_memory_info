@@ -1,0 +1,229 @@
+---
+import Base from '../../layouts/Base.astro';
+import GhIcon from '../../components/GhIcon.astro';
+import RadarDock from '../../components/RadarDock.astro';
+import { withBase } from '../../lib/content';
+import {
+  directionLabel,
+  overviewStats,
+  papers,
+  paperRequirementHref,
+  paperStats,
+  radarHref,
+  radarStats,
+  radars,
+  repoSlugOf,
+  shortDate,
+} from '../../lib/requirements';
+import '../../styles/requirements.css';
+
+const ov = overviewStats();
+const pStats = paperStats();
+
+const statCells = [
+  { value: ov.repos, label: '跟踪的记忆开源仓库' },
+  { value: ov.requirements, label: '沉淀出的需求' },
+  { value: ov.repoPrTotal, label: '已合并 PR（各仓库时间窗内）' },
+  { value: ov.papers, label: '最新论文（时间窗内）' },
+];
+
+const hubCriteria = [
+  {
+    title: '分仓库看已合并 PR',
+    text: 'OpenViking、MemOS、mem0、Graphiti、LangGraph 各占一个栏目，每天只看各自新合入的 PR，不混在一起。',
+  },
+  {
+    title: '成体系才沉淀成需求',
+    text: '多个相关 PR 围绕同一个用户问题、有核心改动也有配套修复，才归成一个需求；其余改动一条不落列在仓库页。',
+  },
+  {
+    title: '论文按研究缺口归类',
+    text: '每天抓最新记忆论文，把回答同一类问题的论文归成研究需求，写清想要什么、现有做法哪里不够、证据边界在哪。',
+  },
+];
+---
+
+<Base
+  title="需求雷达 · Agent Memory Info"
+  description="分仓库跟踪 OpenViking、MemOS、mem0、Graphiti、LangGraph 等记忆开源仓库的已合并 PR，并把每日最新记忆论文归类成研究需求，用大白话写清用户想要什么、交付了什么、边界在哪。"
+>
+  <div class="wrap radar radar-hub">
+    <section class="radar-hero">
+      <div>
+        <div class="radar-eyebrow">
+          <span class="radar-ping"></span>
+          多仓库 PR + 最新论文 · 需求沉淀
+          <span class="sep">/</span>
+          <span class="tag">每日更新</span>
+        </div>
+        <h1>需求雷达 <em>Requirement Radar</em></h1>
+        <p class="radar-hero-lede">
+          分栏目翻开源记忆仓库每天合入的 PR，也翻每天最新的记忆论文：把成体系、能说清价值的改动或论文归成需求，写成大白话；没被选进需求的也一条不落，都列在各自栏目下面。
+        </p>
+        <div class="radar-hero-meta">
+          <span>已收录 {ov.repos} 个仓库 · {papers.meta.total_papers} 篇论文</span>
+          <span>最近整理于 {papers.meta.updated_at}</span>
+        </div>
+      </div>
+
+      <div class="radar-stats" aria-label="需求雷达统计">
+        {statCells.map((s) => (
+          <div class="radar-stat">
+            <b>{s.value}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="radar-hub-layout">
+      <div class="radar-hub-main" id="repo-radar">
+        <div class="radar-sec-head">
+          <h2><span class="no">01</span>开源仓库需求雷达</h2>
+          <span class="sub">{radars.length} 个栏目 · {ov.repoReqs} 个需求覆盖 {ov.repoPrInReq} 个 PR · 点卡片进入各仓库</span>
+        </div>
+
+        <div class="radar-hub-grid">
+          {
+            radars.map((data, i) => {
+              const slug = repoSlugOf(data);
+              const stats = radarStats(data);
+              return (
+                <article class="repo-card">
+                  <div class="repo-card-top">
+                    <span class="repo-card-no">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>
+                      <a href={radarHref(slug)}>{data.meta.repo_name}</a>
+                    </h3>
+                    <a class="repo-card-ext" href={data.meta.repo_url} target="_blank" rel="noreferrer">
+                      {data.meta.repo}
+                      <GhIcon name="external" size={11} />
+                    </a>
+                  </div>
+                  <p class="repo-card-desc">{data.meta.description}</p>
+                  <dl class="repo-card-stats">
+                    <div>
+                      <dt>沉淀需求</dt>
+                      <dd>{stats.requirements}</dd>
+                    </div>
+                    <div>
+                      <dt>已合并 PR</dt>
+                      <dd>{stats.total}</dd>
+                    </div>
+                    <div>
+                      <dt>其余小改动</dt>
+                      <dd>{stats.small}</dd>
+                    </div>
+                  </dl>
+                  {stats.requirements > 0 ? (
+                    <ol class="repo-card-list">
+                      {data.requirements.slice(0, 3).map((r) => (
+                        <li>
+                          <a href={radarHref(slug, r.id)}>
+                            <span>{r.title}</span>
+                            <GhIcon name="arrow-right" size={13} />
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p class="repo-card-empty">
+                      这个时间窗内以零散改动为主，暂时没有能成体系的需求；{stats.small} 条小改动都列在仓库栏目里。
+                    </p>
+                  )}
+                  <div class="repo-card-foot">
+                    <span>{data.meta.window.since} → {data.meta.window.until}</span>
+                    <a href={radarHref(slug)}>
+                      进入 {data.meta.repo_name} 需求雷达
+                      <GhIcon name="arrow-right" size={13} />
+                    </a>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <section class="radar-criteria" aria-label="怎么挑出来的">
+          <div class="radar-criteria-grid">
+            {hubCriteria.map((c, i) => (
+              <div class="radar-crit">
+                <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            ))}
+          </div>
+          <p class="radar-criteria-note">
+            <b>怎么读</b>
+            仓库栏目依据 GitHub 已合并 PR 的标题、描述与改动规模整理，论文栏目依据 arXiv 标题与摘要整理，不补充来源之外的信息；每个 PR、每篇论文都只出现一次，可逐条点回原链接核对。
+          </p>
+        </section>
+
+        <p class="radar-back-row">
+          <a class="radar-btn" href={withBase('/')}>← 返回首页</a>
+        </p>
+      </div>
+
+      <aside class="radar-hub-rail" id="paper-radar" aria-label="论文需求雷达快捷入口">
+        <div class="paper-rail-head">
+          <div>
+            <div class="paper-rail-kicker">
+              <span class="radar-ping"></span>
+              最新论文 · 每日更新
+            </div>
+            <h2 id="paper-radar-title">
+              <span class="no">02</span>
+              论文需求雷达
+            </h2>
+          </div>
+          <a class="paper-rail-more" href={paperRequirementHref()}>全部 →</a>
+        </div>
+        <article class="paper-rail-card" aria-labelledby="paper-radar-title">
+          <p class="paper-rail-desc">{papers.meta.description}</p>
+          <dl class="repo-card-stats">
+            <div>
+              <dt>研究需求</dt>
+              <dd>{pStats.requirements}</dd>
+            </div>
+            <div>
+              <dt>收录论文</dt>
+              <dd>{pStats.total}</dd>
+            </div>
+            <div>
+              <dt>单篇小条目</dt>
+              <dd>{pStats.small}</dd>
+            </div>
+          </dl>
+          <ol class="repo-card-list paper-rail-list">
+            {papers.requirements.slice(0, 4).map((r) => (
+              <li>
+                <a href={paperRequirementHref(r.id)}>
+                  <span>
+                    <em class="paper-radar-dir">{directionLabel(r.direction)}</em>
+                    {r.title}
+                  </span>
+                  <GhIcon name="arrow-right" size={13} />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="paper-radar-window">
+            统计窗口 {papers.meta.window.since} → {papers.meta.window.until} · 更新于 {papers.meta.updated_at}
+          </p>
+          <a class="radar-btn paper-rail-btn" href={paperRequirementHref()}>
+            进入论文需求雷达（{pStats.requirements} 个研究需求）
+            <GhIcon name="arrow-right" size={13} />
+          </a>
+        </article>
+      </aside>
+    </div>
+  </div>
+
+  <RadarDock
+    repoCount={ov.repos}
+    repoReqCount={ov.repoReqs}
+    paperReqCount={pStats.requirements}
+    paperCount={pStats.total}
+  />
+</Base>

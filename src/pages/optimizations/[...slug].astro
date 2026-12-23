@@ -1,0 +1,337 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GhIcon from '../../components/GhIcon.astro';
+import OptMetric from '../../components/OptMetric.astro';
+import { fmtDate, withBase } from '../../lib/content';
+import {
+  branchesOf,
+  deltaTone,
+  entitiesOfOpt,
+  environmentIcon,
+  getOptimizations,
+  optHref,
+  prIcon,
+  prNumberText,
+  prStatusLabel,
+  repoParts,
+  repoSlug,
+  repoUrl,
+  type Optimization,
+} from '../../lib/optimizations';
+
+export async function getStaticPaths() {
+  const opts = await getOptimizations();
+  return opts.map((opt) => ({ params: { slug: opt.id }, props: { opt } }));
+}
+
+interface Props {
+  opt: Optimization;
+}
+
+const { opt } = Astro.props;
+const { Content } = await render(opt);
+const d = opt.data;
+
+const repo = repoParts(d.repo);
+const branches = branchesOf(opt);
+const entities = entitiesOfOpt(opt);
+const tags = d.tags ?? [];
+const metrics = d.verification.metrics ?? [];
+const hasNote = metrics.some((m) => m.note);
+const hasBody = Boolean(opt.body && opt.body.trim());
+const pr = d.pr;
+const prNum = prNumberText(pr.number);
+const prLabel = prStatusLabel(pr.status);
+const envList = Array.isArray(d.environment) ? d.environment : [];
+const envText = typeof d.environment === 'string' ? d.environment : '';
+
+const all = await getOptimizations();
+const related = all
+  .filter((o) => o.id !== opt.id && repoSlug(o.data.repo) === repoSlug(d.repo))
+  .slice(0, 4);
+---
+
+<Base title={`${d.title} · 优化点 · Agent Memory Info`} description={d.summary}>
+  <div class="wrap">
+    <article class="opt-detail">
+      <a class="opt-back" href={withBase('/optimizations')}>
+        <GhIcon name="arrow-right" size={13} />
+        返回优化点列表
+      </a>
+
+      <header class="opt-detail-hero">
+        <div class="opt-detail-top">
+          <a class="opt-repo-link" href={repoUrl(d.repo)} target="_blank" rel="noreferrer">
+            <span class="opt-repo-mark">
+              <GhIcon name="repo" size={17} />
+            </span>
+            <span>
+              {repo.owner && <span class="owner">{repo.owner}/</span>}
+              <b>{repo.name}</b>
+            </span>
+            <GhIcon name="external" size={13} />
+          </a>
+          <span class="opt-detail-date">
+            <GhIcon name="calendar" size={13} />
+            {fmtDate(d.date)}
+          </span>
+        </div>
+
+        <div class="opt-detail-badges">
+          <span class:list={['pr-badge', 'lg', pr.status]}>
+            <GhIcon name={prIcon(pr.status)} size={14} />
+            {prLabel}
+            {prNum && <span class="pr-num">#{prNum}</span>}
+          </span>
+          <span class="opt-branch-count">
+            <GhIcon name="branch" size={13} />
+            {branches.length} 个源码分支
+          </span>
+          {
+            entities.map((e) => (
+              <a class="chip entity" href={withBase(`/entities/${encodeURIComponent(e)}`)}>
+                {e}
+              </a>
+            ))
+          }
+          {
+            tags.map((t) => (
+              <a class="chip" href={withBase(`/tags/${encodeURIComponent(t)}`)}>
+                #{t}
+              </a>
+            ))
+          }
+        </div>
+
+        <h1 class="title">{d.title}</h1>
+
+        {
+          d.summary && (
+            <div class="opt-tldr">
+              <span class="lb">
+                <GhIcon name="sparkles" size={13} />
+                摘要
+              </span>
+              <p>{d.summary}</p>
+            </div>
+          )
+        }
+      </header>
+
+      {
+        metrics.length > 0 && (
+          <section class="opt-metrics">
+            <div class="opt-metrics-head">
+              <h2>关键指标</h2>
+              <span>优化前 → 优化后</span>
+            </div>
+            <div class="opt-metrics-grid">
+              {metrics.map((m) => (
+                <OptMetric metric={m} variant="full" />
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <div class="opt-layout">
+        <div class="opt-main">
+          {
+            hasBody && (
+              <section class="opt-section">
+                <div class="opt-section-head">
+                  <span class="opt-section-icon">
+                    <GhIcon name="file" size={15} />
+                  </span>
+                  <h2>优化点详述</h2>
+                </div>
+                <div class="opt-panel opt-prose">
+                  <div class="prose">
+                    <Content />
+                  </div>
+                </div>
+              </section>
+            )
+          }
+
+          <section class="opt-section">
+            <div class="opt-section-head">
+              <span class="opt-section-icon green">
+                <GhIcon name="activity" size={15} />
+              </span>
+              <h2>性能验证</h2>
+            </div>
+            <div class="opt-panel opt-verify">
+              <div class="opt-method-box">
+                <div class="opt-mini-label">
+                  <GhIcon name="flask" size={13} />
+                  怎么验证的
+                </div>
+                <p class="opt-method">{d.verification.method}</p>
+              </div>
+
+              {
+                metrics.length > 0 && (
+                  <div class="opt-table-wrap">
+                    <table class="opt-table">
+                      <thead>
+                        <tr>
+                          <th>指标</th>
+                          <th>优化前</th>
+                          <th>优化后</th>
+                          <th>变化</th>
+                          {hasNote && <th>备注</th>}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {metrics.map((m) => (
+                          <tr>
+                            <td>{m.name}</td>
+                            <td class="num">{m.before}</td>
+                            <td class="num after">{m.after}</td>
+                            <td class="num">
+                              {m.delta ? (
+                                <span class:list={['opt-delta', deltaTone(m.delta)]}>{m.delta}</span>
+                              ) : (
+                                '—'
+                              )}
+                            </td>
+                            {hasNote && <td class="note">{m.note || ''}</td>}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              }
+
+              {
+                d.verification.conclusion && (
+                  <div class="opt-conclusion">
+                    <GhIcon name="check" size={15} />
+                    <div>
+                      <b>结论</b>
+                      <p>{d.verification.conclusion}</p>
+                    </div>
+                  </div>
+                )
+              }
+            </div>
+          </section>
+
+          {
+            related.length > 0 && (
+              <section class="opt-section">
+                <div class="opt-section-head">
+                  <span class="opt-section-icon purple">
+                    <GhIcon name="layers" size={15} />
+                  </span>
+                  <h2>同仓库的其他优化点</h2>
+                </div>
+                <div class="opt-related">
+                  {related.map((r) => (
+                    <a class="opt-relrow" href={optHref(r)}>
+                      <span class="opt-relrow-icon">
+                        <GhIcon name="zap" size={15} />
+                      </span>
+                      <div>
+                        <b>{r.data.title}</b>
+                        {r.data.summary && <span class="sub">{r.data.summary}</span>}
+                      </div>
+                      <GhIcon name="arrow-right" size={15} />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+        </div>
+
+        <aside class="opt-side">
+          <section class="opt-side-card">
+            <h2 class="opt-side-title">
+              <span class="opt-section-icon purple">
+                <GhIcon name="branch" size={14} />
+              </span>
+              源码分支
+              <span class="count">{branches.length}</span>
+            </h2>
+            <ul class="opt-branches">
+              {branches.map((b) => (
+                <li>
+                  <div class="opt-branch-row">
+                    <GhIcon name="branch" size={14} />
+                    <code class="branch-name">{b.name}</code>
+                    {b.url && (
+                      <a class="branch-link" href={b.url} target="_blank" rel="noreferrer">
+                        分支
+                        <GhIcon name="external" size={11} />
+                      </a>
+                    )}
+                  </div>
+                  {b.note && <p class="branch-note">{b.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="opt-side-card">
+            <h2 class="opt-side-title">
+              <span class="opt-section-icon blue">
+                <GhIcon name="pr" size={14} />
+              </span>
+              PR
+            </h2>
+            <div class="opt-pr-line">
+              <span class:list={['pr-badge', pr.status]}>
+                <GhIcon name={prIcon(pr.status)} size={13} />
+                {prLabel}
+              </span>
+              {
+                pr.url ? (
+                  <a class="opt-pr-link" href={pr.url} target="_blank" rel="noreferrer">
+                    <GhIcon name="pr" size={13} />
+                    {prNum ? `PR #${prNum}` : '查看 PR'}
+                    <GhIcon name="external" size={12} />
+                  </a>
+                ) : (
+                  <span class="opt-pr-link muted">
+                    {prNum ? `PR #${prNum}` : '尚未提交 PR'}
+                  </span>
+                )
+              }
+            </div>
+            {pr.note && <p class="opt-panel-text">{pr.note}</p>}
+          </section>
+
+          <section class="opt-side-card">
+            <h2 class="opt-side-title">
+              <span class="opt-section-icon amber">
+                <GhIcon name="cpu" size={14} />
+              </span>
+              机器环境
+            </h2>
+            {
+              envList.length > 0 ? (
+                <dl class="opt-env">
+                  {envList.map((e) => (
+                    <div>
+                      <dt>
+                        <GhIcon name={environmentIcon(e.label)} size={13} />
+                        {e.label}
+                      </dt>
+                      <dd>{e.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p class="opt-panel-text">{envText || '未填写'}</p>
+              )
+            }
+          </section>
+        </aside>
+      </div>
+    </article>
+  </div>
+</Base>

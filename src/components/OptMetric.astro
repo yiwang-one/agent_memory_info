@@ -1,0 +1,47 @@
+---
+import GhIcon from './GhIcon.astro';
+import { deltaTone, metricBars, type MetricInfo } from '../lib/optimizations';
+
+interface Props {
+  metric: MetricInfo;
+  variant?: 'compact' | 'full';
+}
+
+const { metric: m, variant = 'compact' } = Astro.props;
+const bars = metricBars(m.before, m.after);
+const tone = deltaTone(m.delta);
+---
+
+<div class:list={['opt-metric', `opt-metric-${variant}`]}>
+  <div class="opt-metric-head">
+    <span class="opt-metric-name">{m.name}</span>
+    {m.delta && <span class:list={['opt-delta', tone]}>{m.delta}</span>}
+  </div>
+
+  <div class="opt-metric-values">
+    <span class="before">{m.before}</span>
+    <GhIcon name="arrow-right" size={variant === 'full' ? 15 : 13} class="opt-metric-arrow" />
+    <span class="after">{m.after}</span>
+  </div>
+
+  {
+    bars && (
+      <div class="opt-bars" aria-hidden="true">
+        <div class="opt-bar-line">
+          <span class="opt-bar-tag">前</span>
+          <span class="opt-bar-track">
+            <span class="opt-bar-fill before" style={`width:${bars.before}%`} />
+          </span>
+        </div>
+        <div class="opt-bar-line">
+          <span class="opt-bar-tag">后</span>
+          <span class="opt-bar-track">
+            <span class="opt-bar-fill after" style={`width:${bars.after}%`} />
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {m.note && variant === 'full' && <div class="opt-metric-note">{m.note}</div>}
+</div>

@@ -15,6 +15,7 @@ import {
 } from '../../lib/content';
 import { entityDescription } from '../../lib/entities';
 import { learn, readingList } from '../../lib/study';
+import { OPT_COLOR, getOptimizations, optHref, optimizationsForRepo } from '../../lib/optimizations';
 
 export async function getStaticPaths() {
   const items = await getPublished();
@@ -47,6 +48,9 @@ const related = all
 
 const backHref = withBase(`/${item.collection}`);
 const backLabel = `‹ 返回${TYPE_LABEL[d.type]}列表`;
+
+// 仓库详情页：挂上该仓库的优化点
+const repoOpts = d.type === 'repo' ? optimizationsForRepo(await getOptimizations(), d.url) : [];
 ---
 
 <Base title={`${d.title} · Agent Memory Info`} description={d.summary}>
@@ -95,6 +99,21 @@ const backLabel = `‹ 返回${TYPE_LABEL[d.type]}列表`;
 
       {/* 兼容手写长文内容：有正文时作为补充阅读渲染 */}
       {!hasBody && <div class="prose"><Content /></div>}
+
+      {
+        repoOpts.length > 0 && (
+          <>
+            <h2 class="section-title">优化点</h2>
+            {repoOpts.map((o) => (
+              <a class="relrow" href={optHref(o)}>
+                <b>{o.data.title}</b>
+                <span style={`color:${OPT_COLOR}`}>优化点</span>
+                <span>{fmtShort(o.data.date)}</span>
+              </a>
+            ))}
+          </>
+        )
+      }
 
       {
         related.length > 0 && (

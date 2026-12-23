@@ -1,8 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Briefing from '../components/Briefing.astro';
+import GhIcon from '../components/GhIcon.astro';
 import { learn } from '../lib/study';
 import { getPublished, TYPE_COLOR, TYPE_LABEL, hrefOf, fmtDate, withBase } from '../lib/content';
+import {
+  overviewStats,
+  paperRequirementHref,
+  papers,
+  radarHref,
+  radarHomeHref,
+  radars,
+  repoSlugOf,
+} from '../lib/requirements';
+import '../styles/requirements.css';
 
 import { buildGraph } from '../lib/graph';
 import { buildTimeline } from '../lib/timeline';
@@ -11,6 +22,26 @@ const items = await getPublished();
 const graph = await buildGraph();
 const timeline = await buildTimeline();
 const filters = ['paper', 'repo', 'news'] as const;
+const rStats = overviewStats();
+const topReqs = [
+  ...radars
+    .filter((d) => d.requirements.length > 0)
+    .slice(0, 2)
+    .map((d) => ({
+      href: radarHref(repoSlugOf(d), d.requirements[0].id),
+      src: d.meta.repo_name,
+      title: d.requirements[0].title,
+    })),
+  ...(papers.requirements[0]
+    ? [
+        {
+          href: paperRequirementHref(papers.requirements[0].id),
+          src: '论文',
+          title: papers.requirements[0].title,
+        },
+      ]
+    : []),
+];
 ---
 
 <Base>
@@ -24,6 +55,46 @@ const filters = ['paper', 'repo', 'news'] as const;
       <a href={learn('map')}>技术地图</a>
       <a href={learn('lab')}>交互实验 →</a>
     </nav>
+    <section class="radar-strip" aria-label="需求雷达">
+      <div class="radar-strip-main">
+        <div class="radar-strip-kicker">
+          <span class="radar-ping"></span>
+          {rStats.repos} 个记忆仓库 + 最新论文 · 需求沉淀
+          <span class="tag">每日更新</span>
+        </div>
+        <h2>
+          需求雷达：把已合并 PR 和最新论文，
+          <br />
+          读成 <b>{rStats.requirements} 个看得懂的需求</b>
+        </h2>
+        <p>
+          分栏目翻 OpenViking、MemOS、mem0、Graphiti、LangGraph 的已合并 PR，也翻每日最新的记忆论文；把成体系的改动和研究缺口写成大白话需求，其余小改动和单篇论文也一条不落。
+        </p>
+      </div>
+      <div class="radar-strip-side">
+        <div class="radar-strip-list">
+          {topReqs.map((r, i) => (
+            <a href={r.href}>
+              <span class="no">{String(i + 1).padStart(2, '0')}</span>
+              <span>
+                <em class="radar-strip-src">{r.src}</em>
+                {r.title}
+              </span>
+            </a>
+          ))}
+        </div>
+        <div class="radar-strip-actions">
+          <a class="radar-strip-btn" href={radarHomeHref()}>
+            进入需求雷达
+            <GhIcon name="arrow-right" size={14} />
+          </a>
+          <a class="radar-strip-btn ghost" href={paperRequirementHref()}>
+            论文需求雷达
+            <GhIcon name="arrow-right" size={14} />
+          </a>
+        </div>
+      </div>
+    </section>
     <div class="seg-zone">
       <h2>
         资料库 <small>{items.length}</small>

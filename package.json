@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-learning.mjs && pagefind --site dist",
+    "build": "astro build && node scripts/check-learning.mjs && node scripts/check-requirements.mjs && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "radar": "node scripts/repo-requirements.mjs && node scripts/paper-requirements.mjs",
+    "radar:repos": "node scripts/repo-requirements.mjs",
+    "radar:papers": "node scripts/paper-requirements.mjs"
   },
   "dependencies": {
     "astro": "^5.14.0",

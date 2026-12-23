@@ -1,0 +1,231 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GhIcon from '../../../components/GhIcon.astro';
+import PaperRequirementCard from '../../../components/PaperRequirementCard.astro';
+import {
+  directionLabel,
+  localPaperHref,
+  otherPaperRequirements,
+  PAPER_ROLE_LABEL,
+  paperRequirementHref,
+  paperStageLabel,
+  papers,
+  radarHomeHref,
+  type PaperRequirement,
+  type PaperRole,
+} from '../../../lib/requirements';
+import '../../../styles/requirements.css';
+
+export async function getStaticPaths() {
+  return papers.requirements.map((req, index) => ({
+    params: { id: req.id },
+    props: { req, index },
+  }));
+}
+
+interface Props {
+  req: PaperRequirement;
+  index: number;
+}
+
+const { req, index } = Astro.props;
+const meta = papers.meta;
+const others = otherPaperRequirements(req.id, 3);
+const coreCount = req.papers.filter((p) => p.role === 'core').length;
+---
+
+<Base title={`${req.title} · 论文需求雷达 · Agent Memory Info`} description={req.one_liner}>
+  <div class="wrap radar">
+    <a class="radar-back" href={paperRequirementHref()}>
+      <GhIcon name="arrow-right" size={13} />
+      返回论文需求雷达
+    </a>
+
+    <header class="req-hero">
+      <div class="req-hero-top">
+        <span class="req-hero-mod">
+          <GhIcon name={req.icon} size={13} />
+          {directionLabel(req.direction)}
+        </span>
+        <span class:list={['req-stage', req.stage]}>{paperStageLabel(req.stage)}</span>
+        <span>需求编号 {String(index + 1).padStart(2, '0')} / {papers.requirements.length}</span>
+        <span class="req-dot">·</span>
+        <span>arXiv 最新论文归纳</span>
+      </div>
+
+      <h1>{req.title}</h1>
+      <p class="req-lede">{req.one_liner}</p>
+
+      <div class="req-hero-foot">
+        <span>
+          <GhIcon name="calendar" size={13} /> {req.first_published} → {req.last_published}
+        </span>
+        <span class="req-dot">·</span>
+        <span>{req.papers.length} 篇论文（{coreCount} 篇核心）</span>
+        <span class="req-dot">·</span>
+        {req.tags.map((t) => <span class="req-tag">{t}</span>)}
+      </div>
+
+      <div class="req-verdict">
+        <span class="q"><GhIcon name="quote" size={22} /></span>
+        <div>
+          <span class="lb">一句话说清这个研究需求</span>
+          <p>{req.want}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="req-layout" style="margin-top: 8px">
+      <div class="req-main">
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">01</span>
+            <h2>研究者想要什么</h2>
+          </div>
+          <p>{req.want}</p>
+        </section>
+
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">02</span>
+            <h2>现有做法哪里不够</h2>
+          </div>
+          <p>{req.problem}</p>
+        </section>
+
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">03</span>
+            <h2>这批论文给了什么线索</h2>
+          </div>
+          <ul class="req-delivered">
+            {req.delivered.map((d) => (
+              <li>
+                <span class="tick">
+                  <GhIcon name="check" size={13} />
+                </span>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">04</span>
+            <h2>证据边界与后续</h2>
+          </div>
+          <p class="req-boundary">{req.boundary}</p>
+        </section>
+      </div>
+
+      <aside class="req-side">
+        <section class="req-side-card tint">
+          <h2 class="req-side-title">
+            <GhIcon name="target" size={16} />
+            为什么归成一个研究需求
+          </h2>
+          <ul class="req-why">
+            {req.why.map((w) => (
+              <li>{w}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="req-side-card">
+          <h2 class="req-side-title">
+            <GhIcon name="users" size={16} />
+            适合谁看
+          </h2>
+          <p class="req-side-text">{req.audience}</p>
+        </section>
+
+        <section class="req-side-card">
+          <h2 class="req-side-title">
+            <GhIcon name="tag" size={16} />
+            关键词
+          </h2>
+          <div class="req-side-tags">
+            {req.tags.map((t) => <span class="req-tag">{t}</span>)}
+          </div>
+        </section>
+
+        <section class="req-side-card">
+          <h2 class="req-side-title">
+            <GhIcon name="inbox" size={16} />
+            内容怎么来的
+          </h2>
+          <p class="req-side-note">
+            依据 {req.first_published} 至 {req.last_published} 期间 arXiv 上的 {req.papers.length}
+            篇论文整理，只转述标题、摘要与论文里给出的方法/结果，不补充论文之外的信息。原始论文都在下方时间线，可逐条核对。
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="req-timeline-sec">
+      <div class="req-timeline-head">
+        <h2>相关论文时间线</h2>
+        <span>按发表时间从新到旧 · {req.papers.length} 篇论文，每篇都能点回 arXiv 或站内摘要核对</span>
+      </div>
+      <div class="pr-tl">
+        {
+          req.papers.map((p) => {
+            const authors = p.authors.slice(0, 2).join(', ') + (p.authors.length > 2 ? ' 等' : '');
+            return (
+              <div class:list={['pr-tl-item', p.role ?? 'support']}>
+                <time class="pr-tl-date" datetime={p.published_at}>
+                  {p.published_at}
+                </time>
+                <span class="pr-tl-dot">
+                  <i />
+                </span>
+                <div class="pr-tl-card">
+                  <div class="pr-tl-top">
+                    <a class="pr-tl-num" href={p.url} target="_blank" rel="noreferrer">
+                      arXiv {p.arxiv_id}
+                    </a>
+                    {p.role && (
+                      <span class={`pr-role ${p.role}`}>{PAPER_ROLE_LABEL[p.role as PaperRole]}</span>
+                    )}
+                    <span>{authors}</span>
+                    {p.local_slug && (
+                      <a class="paper-local" href={localPaperHref(p.local_slug)}>
+                        站内摘要 →
+                      </a>
+                    )}
+                  </div>
+                  <a class="pr-tl-title" href={p.url} target="_blank" rel="noreferrer">
+                    {p.title}
+                  </a>
+                  {p.note && <p class="pr-tl-note">{p.note}</p>}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    {
+      others.length > 0 && (
+        <section class="req-more">
+          <div class="req-more-head">
+            <h2>接着看其他研究需求</h2>
+            <a href={paperRequirementHref()}>全部 {papers.requirements.length} 个研究需求 →</a>
+          </div>
+          <div class="req-list">
+            {others.map((r) => (
+              <PaperRequirementCard req={r} index={papers.requirements.indexOf(r)} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="radar-back-row">
+      <a class="radar-btn" href={paperRequirementHref()}>← 返回论文需求雷达</a>
+      <a class="radar-btn ghost" href={radarHomeHref()}>需求雷达首页</a>
+    </p>
+  </div>
+</Base>

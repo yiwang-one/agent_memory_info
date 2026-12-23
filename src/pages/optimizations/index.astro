@@ -1,0 +1,214 @@
+---
+import Base from '../../layouts/Base.astro';
+import GhIcon from '../../components/GhIcon.astro';
+import OptimizationCard from '../../components/OptimizationCard.astro';
+import { withBase } from '../../lib/content';
+import { getOptimizations, groupByRepo, repoParts } from '../../lib/optimizations';
+
+const opts = await getOptimizations();
+const groups = groupByRepo(opts);
+const repoCount = groups.length;
+const branchCount = new Set(
+  groups.flatMap((g) => g.branches.map((b) => `${g.label}@${b}`)),
+).size;
+const mergedCount = opts.filter((o) => o.data.pr.status === 'merged').length;
+
+const stats = [
+  { icon: 'sparkles', value: opts.length, label: '优化点', tone: 'green' },
+  { icon: 'repo', value: repoCount, label: '开源仓库', tone: 'blue' },
+  { icon: 'branch', value: branchCount, label: '源码分支', tone: 'purple' },
+  { icon: 'merge', value: mergedCount, label: '已合并 PR', tone: 'amber' },
+];
+
+const TEMPLATE_URL =
+  'https://github.com/yiwang-one/agent_memory_info/blob/main/src/content/optimizations/_template.md';
+
+const FIELDS = [
+  ['file', '优化点详述', 'Markdown 正文：问题定位、改动内容、风险与回退、复现'],
+  ['branch', '源码分支', 'branches：在源码的哪些分支上做的优化，可附说明与链接'],
+  ['pr', 'PR', 'pr：链接、编号与状态（open / merged / draft / closed / local）'],
+  ['cpu', '机器环境', 'environment：CPU / GPU / 内存 / 系统 / 运行时等键值'],
+  ['activity', '性能验证', 'verification：怎么验证的 + 优化前后指标 + 结论'],
+];
+---
+
+<Base
+  title="优化点 · Agent Memory Info"
+  description="本地合入 Agent 记忆开源仓库的优化记录：源码分支、PR、机器环境与性能验证"
+>
+  <div class="wrap">
+    <section class="opt-hero">
+      <div class="opt-hero-copy">
+        <div class="opt-hero-eyebrow">
+          <span class="opt-live-dot"></span>
+          Engineering Log
+          <span class="opt-hero-pill">人工维护 · 本地合入</span>
+        </div>
+        <h1>优化点 <em>Optimization Log</em></h1>
+        <p>本地合入 Agent 记忆开源仓库的优化记录：源码分支、PR、机器环境与性能验证。</p>
+      </div>
+
+      <div class="opt-stats">
+        {
+          stats.map((s) => (
+            <div class={`opt-stat ${s.tone}`}>
+              <span class="opt-stat-icon">
+                <GhIcon name={s.icon} size={18} />
+              </span>
+              <div>
+                <b>{s.value}</b>
+                <span class="opt-stat-label">{s.label}</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      groups.length === 0 ? (
+        <section class="opt-empty">
+          <div class="opt-empty-head">
+            <span class="opt-empty-icon">
+              <GhIcon name="activity" size={25} />
+            </span>
+            <div>
+              <h2>还没有发布的优化点</h2>
+              <p>
+                把本地合入记忆开源仓库的优化记录下来，按仓库和源码分支归档，方便团队回溯与对比。
+              </p>
+            </div>
+          </div>
+
+          <div class="opt-steps">
+            <div class="opt-step">
+              <span class="n">01</span>
+              <h3>复制模板</h3>
+              <p>
+                复制 <code>_template.md</code> 为 <code>&lt;仓库&gt;-&lt;主题&gt;.md</code>。
+              </p>
+            </div>
+            <div class="opt-step">
+              <span class="n">02</span>
+              <h3>填写记录</h3>
+              <p>补充源码分支、PR、机器环境、性能验证与优化点详述。</p>
+            </div>
+            <div class="opt-step">
+              <span class="n">03</span>
+              <h3>发布上线</h3>
+              <p>
+                将 <code>status</code> 改为 <code>published</code>，构建后即出现在这里。
+              </p>
+            </div>
+          </div>
+
+          <div class="opt-empty-body">
+            <div class="opt-code-card">
+              <div class="opt-code-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="file">
+                  <GhIcon name="file" size={13} />
+                  src/content/optimizations/&lt;仓库&gt;-&lt;主题&gt;.md
+                </span>
+                <span class="lang">YAML</span>
+              </div>
+              <pre class="opt-code"><code><span class="tok-k">title</span>: <span class="tok-s">"一句话说明优化了什么 + 收益"</span>
+<span class="tok-k">repo</span>: <span class="tok-v">owner/repo</span>
+<span class="tok-k">branches</span>: [<span class="tok-s">"opt/your-branch"</span>]
+<span class="tok-k">pr</span>:
+  <span class="tok-k">number</span>: <span class="tok-s">"PR 编号"</span>
+  <span class="tok-k">status</span>: <span class="tok-v">merged</span>
+<span class="tok-k">environment</span>: [<span class="tok-s">"CPU"</span>, <span class="tok-s">"GPU"</span>, <span class="tok-s">"内存"</span>, <span class="tok-s">"系统"</span>]
+<span class="tok-k">verification</span>:
+  <span class="tok-k">method</span>: <span class="tok-s">"怎么验证的"</span>
+  <span class="tok-k">metrics</span>:
+    - <span class="tok-k">name</span>: <span class="tok-s">"指标名"</span>
+      <span class="tok-k">before</span>: <span class="tok-s">"优化前"</span>
+      <span class="tok-k">after</span>: <span class="tok-s">"优化后"</span>
+      <span class="tok-k">delta</span>: <span class="tok-s">"变化"</span>
+<span class="tok-k">status</span>: <span class="tok-v">published</span></code></pre>
+            </div>
+
+            <div class="opt-fields-card">
+              <h3>一条记录包含</h3>
+              <div class="opt-fields">
+                {FIELDS.map(([icon, title, desc]) => (
+                  <div class="row">
+                    <span class="ico">
+                      <GhIcon name={icon} size={14} />
+                    </span>
+                    <div>
+                      <b>{title}</b>
+                      <p>{desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div class="opt-empty-actions">
+                <a class="opt-btn primary" href={TEMPLATE_URL} target="_blank" rel="noreferrer">
+                  <GhIcon name="external" size={14} />
+                  查看模板
+                </a>
+                <a class="opt-btn" href={withBase('/repos')}>
+                  <GhIcon name="repo" size={14} />
+                  浏览记忆仓库
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        groups.map((g) => {
+          const { owner, name } = repoParts(g.repo);
+          return (
+            <section class="opt-repo">
+              <div class="opt-repo-head">
+                <span class="opt-repo-mark">
+                  <GhIcon name="repo" size={19} />
+                </span>
+                <h2 class="opt-repo-name">
+                  <a href={g.url} target="_blank" rel="noreferrer">
+                    {owner && <span class="owner">{owner}/</span>}
+                    {name}
+                    <GhIcon name="external" size={14} />
+                  </a>
+                </h2>
+                <span class="opt-repo-count">
+                  <GhIcon name="sparkles" size={12} />
+                  {g.items.length} 条优化
+                </span>
+                <span class="opt-repo-branch-count">
+                  <GhIcon name="branch" size={13} />
+                  {g.branches.length} 个分支
+                </span>
+              </div>
+
+              <div class="opt-branch-bar">
+                <span class="opt-branch-label">
+                  <GhIcon name="branch" size={13} />
+                  源码分支
+                </span>
+                {g.branches.map((b) => (
+                  <code class="branch-chip">
+                    <GhIcon name="branch" size={11} />
+                    {b}
+                  </code>
+                ))}
+              </div>
+
+              <div class="opt-card-grid">
+                {g.items.map((o) => (
+                  <OptimizationCard opt={o} />
+                ))}
+              </div>
+            </section>
+          );
+        })
+      )
+    }
+
+    <p style="margin-top:30px">
+      <a class="btn" href={withBase('/')}>← 返回首页</a>
+    </p>
+  </div>
+</Base>

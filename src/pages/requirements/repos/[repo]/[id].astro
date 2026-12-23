@@ -1,0 +1,231 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import GhIcon from '../../../../components/GhIcon.astro';
+import RequirementCard from '../../../../components/RequirementCard.astro';
+import {
+  moduleLabel,
+  otherRequirements,
+  radarHomeHref,
+  radarHref,
+  ROLE_LABEL,
+  STAGE_LABEL,
+  radars,
+  repoSlugOf,
+  type PrRole,
+  type Requirement,
+  type RequirementsData,
+} from '../../../../lib/requirements';
+import '../../../../styles/requirements.css';
+
+export async function getStaticPaths() {
+  return radars.flatMap((radar) => {
+    const slug = repoSlugOf(radar);
+    return radar.requirements.map((req, index) => ({
+      params: { repo: slug, id: req.id },
+      props: { radar, slug, req, index },
+    }));
+  });
+}
+
+interface Props {
+  radar: RequirementsData;
+  slug: string;
+  req: Requirement;
+  index: number;
+}
+
+const { radar, slug, req, index } = Astro.props;
+const meta = radar.meta;
+const others = otherRequirements(slug, req.id, 3);
+const coreCount = req.prs.filter((p) => p.role === 'core').length;
+---
+
+<Base title={`${req.title} · ${meta.repo_name} 需求雷达 · Agent Memory Info`} description={req.one_liner}>
+  <div class="wrap radar">
+    <a class="radar-back" href={radarHref(slug)}>
+      <GhIcon name="arrow-right" size={13} />
+      返回 {meta.repo_name} 需求雷达
+    </a>
+
+    <header class="req-hero">
+      <div class="req-hero-top">
+        <span class="req-hero-mod">
+          <GhIcon name={req.icon} size={13} />
+          {moduleLabel(slug, req.module)}
+        </span>
+        <span class:list={['req-stage', req.stage]}>{STAGE_LABEL[req.stage]}</span>
+        <span>需求编号 {String(index + 1).padStart(2, '0')} / {radar.requirements.length}</span>
+        <span class="req-dot">·</span>
+        <span>{meta.repo_name} 已合并 PR 沉淀</span>
+      </div>
+
+      <h1>{req.title}</h1>
+      <p class="req-lede">{req.one_liner}</p>
+
+      <div class="req-hero-foot">
+        <span>
+          <GhIcon name="calendar" size={13} /> {req.first_merged} → {req.last_merged}
+        </span>
+        <span class="req-dot">·</span>
+        <span>{req.prs.length} 个已合并 PR（{coreCount} 个核心）</span>
+        <span class="req-dot">·</span>
+        {req.tags.map((t) => <span class="req-tag">{t}</span>)}
+      </div>
+
+      <div class="req-verdict">
+        <span class="q"><GhIcon name="quote" size={22} /></span>
+        <div>
+          <span class="lb">一句话说清这个需求</span>
+          <p>{req.want}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="req-layout" style="margin-top: 8px">
+      <div class="req-main">
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">01</span>
+            <h2>用户想要什么</h2>
+          </div>
+          <p>{req.want}</p>
+        </section>
+
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">02</span>
+            <h2>原来哪里不方便</h2>
+          </div>
+          <p>{req.problem}</p>
+        </section>
+
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">03</span>
+            <h2>这次交付了什么</h2>
+          </div>
+          <ul class="req-delivered">
+            {req.delivered.map((d) => (
+              <li>
+                <span class="tick">
+                  <GhIcon name="check" size={13} />
+                </span>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="req-sec">
+          <div class="req-sec-head">
+            <span class="req-sec-no">04</span>
+            <h2>边界与后续</h2>
+          </div>
+          <p class="req-boundary">{req.boundary}</p>
+        </section>
+      </div>
+
+      <aside class="req-side">
+        <section class="req-side-card tint">
+          <h2 class="req-side-title">
+            <GhIcon name="target" size={16} />
+            为什么算一个需求
+          </h2>
+          <ul class="req-why">
+            {req.why.map((w) => (
+              <li>{w}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="req-side-card">
+          <h2 class="req-side-title">
+            <GhIcon name="users" size={16} />
+            适合谁看
+          </h2>
+          <p class="req-side-text">{req.audience}</p>
+        </section>
+
+        <section class="req-side-card">
+          <h2 class="req-side-title">
+            <GhIcon name="tag" size={16} />
+            关键词
+          </h2>
+          <div class="req-side-tags">
+            {req.tags.map((t) => <span class="req-tag">{t}</span>)}
+          </div>
+        </section>
+
+        <section class="req-side-card">
+          <h2 class="req-side-title">
+            <GhIcon name="inbox" size={16} />
+            内容怎么来的
+          </h2>
+          <p class="req-side-note">
+            依据 {meta.repo_name} 在 {req.first_merged} 至 {req.last_merged} 期间合入的
+            {req.prs.length} 个 PR 整理，只转述 PR 标题、描述与改动规模，不补充仓库之外的信息。原始 PR 都在下方时间线，可逐条核对。
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="req-timeline-sec">
+      <div class="req-timeline-head">
+        <h2>相关 PR 时间线</h2>
+        <span>按合并时间从新到旧 · {req.prs.length} 个 PR，每个都能点回 GitHub 核对</span>
+      </div>
+      <div class="pr-tl">
+        {
+          req.prs.map((p) => (
+            <div class:list={['pr-tl-item', p.role ?? 'support']}>
+              <time class="pr-tl-date" datetime={p.merged_at}>
+                {p.merged_at}
+              </time>
+              <span class="pr-tl-dot">
+                <i />
+              </span>
+              <div class="pr-tl-card">
+                <div class="pr-tl-top">
+                  <a class="pr-tl-num" href={p.url} target="_blank" rel="noreferrer">
+                    PR #{p.number}
+                  </a>
+                  {p.role && <span class={`pr-role ${p.role}`}>{ROLE_LABEL[p.role as PrRole]}</span>}
+                  <span>@{p.author}</span>
+                  <span class="pr-tl-stat">
+                    <span class="add">+{p.additions}</span> <span class="del">−{p.deletions}</span> ·{' '}
+                    {p.changed_files} 文件
+                  </span>
+                </div>
+                <a class="pr-tl-title" href={p.url} target="_blank" rel="noreferrer">
+                  {p.title}
+                </a>
+                {p.note && <p class="pr-tl-note">{p.note}</p>}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      others.length > 0 && (
+        <section class="req-more">
+          <div class="req-more-head">
+            <h2>接着看 {meta.repo_name} 的其他需求</h2>
+            <a href={radarHref(slug)}>全部 {radar.requirements.length} 个需求 →</a>
+          </div>
+          <div class="req-list">
+            {others.map((r) => (
+              <RequirementCard req={r} index={radar.requirements.indexOf(r)} repo={slug} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="radar-back-row">
+      <a class="radar-btn" href={radarHref(slug)}>← 返回 {meta.repo_name} 需求雷达</a>
+      <a class="radar-btn ghost" href={radarHomeHref()}>需求雷达首页</a>
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "repo": "mem0ai/mem0",
+    "repo_name": "mem0",
+    "repo_url": "https://github.com/mem0ai/mem0",
+    "repo_slug": "mem0",
+    "description": "面向 Agent 的通用记忆层，主打自动抽取、更新与跨会话检索记忆。",
+    "order": 3,
+    "updated_at": "2026-12-23",
+    "last_merged_at": "2026-12-16",
+    "last_run_at": "2026-12-23T12:00:00.000Z",
+    "window": {
+      "since": "2026-12-08",
+      "until": "2026-12-16"
+    },
+    "total_merged": 3,
+    "mode": "manual-backfill",
+    "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
+    "criteria": [
+      {
+        "title": "看规模与影响",
+        "text": "改动跨多个文件、几百行以上，或属于新功能 / 关键修复，不是改个文案或补个单测。"
+      },
+      {
+        "title": "看是不是用户问题",
+        "text": "PR 描述里能说清谁遇到了什么不方便、这次交付后哪里变好了。"
+      },
+      {
+        "title": "看能不能成体系",
+        "text": "多个相关 PR 围绕同一个目标，有核心改动、有配套修复，能写清边界和后续。"
+      }
+    ],
+    "module_labels": {
+      "docs": "文档",
+      "models": "模型默认值",
+      "sdk": "SDK 与资源管理"
+    },
+    "type_labels": {
+      "feat": "新功能",
+      "fix": "修复",
+      "perf": "性能",
+      "refactor": "重构",
+      "docs": "文档",
+      "test": "测试",
+      "chore": "杂项",
+      "style": "样式",
+      "revert": "回滚",
+      "other": "改动"
+    },
+    "runs": []
+  },
+  "requirements": [],
+  "small_prs": [
+    {
+      "number": 8333,
+      "title": "fix(ts): release owned vector stores on reset and Memory.close()",
+      "url": "https://github.com/mem0ai/mem0/pull/8333",
+      "merged_at": "2026-12-16",
+      "author": "jayburnt",
+      "additions": 180,
+      "deletions": 4,
+      "changed_files": 6,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "sdk",
+      "plain": "TypeScript 版在 reset 和 Memory.close() 时释放自己创建的向量库资源。"
+    },
+    {
+      "number": 8306,
+      "title": "fix(llms): replace EOL gpt-5-mini default with gpt-6-luna (OpenAI retires it Dec 11)",
+      "url": "https://github.com/mem0ai/mem0/pull/8306",
+      "merged_at": "2026-12-16",
+      "author": "karthik-indla",
+      "additions": 34,
+      "deletions": 34,
+      "changed_files": 26,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "models",
+      "plain": "gpt-5-mini 退役后，把默认模型换成 gpt-6-luna（26 个文件）。"
+    },
+    {
+      "number": 8215,
+      "title": "docs(platform): document search hiding superseded memories by default",
+      "url": "https://github.com/mem0ai/mem0/pull/8215",
+      "merged_at": "2026-12-08",
+      "author": "karthik-indla",
+      "additions": 37,
+      "deletions": 13,
+      "changed_files": 4,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档说明平台搜索默认隐藏被新版本取代的旧记忆。"
+    }
+  ]
+}

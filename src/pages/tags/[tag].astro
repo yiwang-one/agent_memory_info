@@ -1,10 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import OptimizationCard from '../../components/OptimizationCard.astro';
 import { getPublished, withBase, type Item } from '../../lib/content';
+import { getOptimizations, type Optimization } from '../../lib/optimizations';
 
 export async function getStaticPaths() {
   const items = await getPublished();
+  const opts = await getOptimizations();
   const map = new Map<string, Item[]>();
   for (const it of items) {
     for (const t of it.data.tags ?? []) {
@@ -13,18 +16,30 @@ export async function getStaticPaths() {
       map.set(t, list);
     }
   }
+  // 优化点独有的标签也生成页面，避免详情页标签链接 404
+  for (const o of opts) {
+    for (const t of o.data.tags ?? []) {
+      if (!map.has(t)) map.set(t, []);
+    }
+  }
   return [...map.entries()].map(([tag, list]) => ({
     params: { tag },
-    props: { tag, list: list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+    props: {
+      tag,
+      list: list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
+      opts: opts.filter((o) => (o.data.tags ?? []).includes(tag)),
+    },
   }));
 }
 
 interface Props {
   tag: string;
   list: Item[];
+  opts: Optimization[];
 }
 
-const { tag, list } = Astro.props;
+const { tag, list, opts } = Astro.props;
+const total = list.length + opts.length;
 ---
 
 <Base title={`#${tag} · Agent Memory Info`} description={`标签 ${tag} 下的全部条目`}>
@@ -32,14 +47,29 @@ const { tag, list } = Astro.props;
     <div class="page-head">
       <h1>
         <span style="color:var(--accent)">#</span>{tag}
-        <span class="count">{list.length} 条</span>
+        <span class="count">{total} 条</span>
       </h1>
-      <p>带此标签的论文、资讯与仓库。</p>
+      <p>带此标签的论文、资讯、仓库与优化点。</p>
     </div>
 
-    <div class="grid">
-      {list.map((item) => <ItemCard item={item} />)}
-    </div>
+    {
+      list.length > 0 && (
+        <div class="grid">
+          {list.map((item) => <ItemCard item={item} />)}
+        </div>
+      )
+    }
+
+    {
+      opts.length > 0 && (
+        <>
+          <h2 class="section-title">相关优化点</h2>
+          <div class="grid">
+            {opts.map((opt) => <OptimizationCard opt={opt} />)}
+          </div>
+        </>
+      )
+    }
 
     <p style="margin-top:34px">
       <a class="btn" href={withBase('/')}>← 返回首页</a>

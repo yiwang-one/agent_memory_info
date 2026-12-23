@@ -1,0 +1,73 @@
+---
+import GhIcon from './GhIcon.astro';
+import OptMetric from './OptMetric.astro';
+import { fmtShort } from '../lib/content';
+import {
+  branchesOf,
+  optHref,
+  prIcon,
+  prNumberText,
+  prStatusLabel,
+  type Optimization,
+} from '../lib/optimizations';
+
+interface Props {
+  opt: Optimization;
+}
+
+const { opt } = Astro.props;
+const d = opt.data;
+const branches = branchesOf(opt);
+const metrics = d.verification.metrics ?? [];
+const pr = d.pr;
+const prNum = prNumberText(pr.number);
+const shownBranches = branches.slice(0, 2);
+const extraBranches = branches.length - shownBranches.length;
+---
+
+<article class="opt-card reveal">
+  <div class="opt-card-top">
+    <span class:list={['pr-badge', pr.status]}>
+      <GhIcon name={prIcon(pr.status)} size={13} />
+      {prStatusLabel(pr.status)}
+      {prNum && <span class="pr-num">#{prNum}</span>}
+    </span>
+    <span class="date">{fmtShort(d.date)}</span>
+  </div>
+
+  <h3>
+    <a href={optHref(opt)}>{d.title}</a>
+  </h3>
+
+  <p class="summary">{d.summary}</p>
+
+  {
+    metrics.length > 0 && (
+      <div class="opt-card-metrics">
+        {metrics.slice(0, 3).map((m) => (
+          <OptMetric metric={m} variant="compact" />
+        ))}
+        {metrics.length > 3 && (
+          <div class="opt-more-metrics">另有 {metrics.length - 3} 项指标，查看详情 →</div>
+        )}
+      </div>
+    )
+  }
+
+  <div class="opt-card-foot">
+    <div class="opt-card-branches">
+      {
+        shownBranches.map((b) => (
+          <code class="branch-chip" title={`源码分支：${b.name}`}>
+            <GhIcon name="branch" size={11} />
+            {b.name}
+          </code>
+        ))
+      }
+      {extraBranches > 0 && <span class="branch-more">+{extraBranches}</span>}
+    </div>
+    <a class="opt-more" href={optHref(opt)}>
+      查看详情 <GhIcon name="arrow-right" size={13} />
+    </a>
+  </div>
+</article>

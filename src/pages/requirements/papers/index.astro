@@ -1,0 +1,216 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GhIcon from '../../../components/GhIcon.astro';
+import PaperRequirementCard from '../../../components/PaperRequirementCard.astro';
+import { withBase } from '../../../lib/content';
+import {
+  directionLabel,
+  localPaperHref,
+  paperStats,
+  papers,
+  radarHomeHref,
+  smallPaperDirections,
+} from '../../../lib/requirements';
+import '../../../styles/requirements.css';
+
+const meta = papers.meta;
+const stats = paperStats();
+const directions = smallPaperDirections();
+const reqs = papers.requirements;
+const smalls = papers.small_papers;
+
+const statCells = [
+  { value: stats.requirements, label: '沉淀出的研究需求' },
+  { value: stats.total, label: '收录论文（时间窗内）' },
+  { value: stats.inReq, label: '论文入选研究需求' },
+  { value: stats.small, label: '其余单篇论文' },
+];
+---
+
+<Base
+  title="论文需求雷达 · Agent Memory Info"
+  description={`每天从最新 Agent 记忆论文里归纳研究需求：把围绕同一研究缺口的论文归成一组，用大白话写清研究者想要什么、现有做法哪里不够、这批论文给了什么；单篇论文也一条不落。`}
+>
+  <div class="wrap radar">
+    <a class="radar-back" href={radarHomeHref()}>
+      <GhIcon name="arrow-right" size={13} />
+      返回需求雷达首页
+    </a>
+
+    <section class="radar-hero">
+      <div>
+        <div class="radar-eyebrow">
+          <span class="radar-ping"></span>
+          arXiv · 最新论文需求沉淀
+          <span class="sep">/</span>
+          <span class="tag">每日更新</span>
+        </div>
+        <h1>论文需求雷达 <em>Paper Radar</em></h1>
+        <p class="radar-hero-lede">
+          每天翻一遍最新的 Agent 记忆论文：把围绕同一个研究缺口的论文归成一个研究需求，用大白话写清研究者和工程团队想要什么、现有做法哪里不够、这批论文给出了什么；没被归进研究需求的单篇论文也一条不落，放在下面配一句说明。
+        </p>
+        <div class="radar-hero-meta">
+          <span>
+            数据来源
+            <a href="https://arxiv.org/" target="_blank" rel="noreferrer">arXiv ↗</a>
+          </span>
+          <span>统计窗口 {meta.window.since} → {meta.window.until}</span>
+          <span>更新于 {meta.updated_at}</span>
+        </div>
+      </div>
+
+      <div class="radar-stats" aria-label="论文需求雷达统计">
+        {statCells.map((s) => (
+          <div class="radar-stat">
+            <b>{s.value}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="radar-criteria" aria-label="怎么挑出来的">
+      <div class="radar-criteria-grid">
+        {meta.criteria.map((c, i) => (
+          <div class="radar-crit">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="radar-criteria-note">
+        <b>怎么读</b>
+        内容依据 arXiv 论文的标题与摘要整理，不补充论文之外的信息；每篇论文只出现一次，没进研究需求的 {stats.small} 篇论文全部列在下面的「其余新论文」里。
+      </p>
+    </section>
+
+    <div class="radar-sec-head">
+      <h2><span class="no">01</span>本期研究需求</h2>
+      <span class="sub">
+        {stats.requirements} 个研究需求 · 覆盖 {stats.inReq} 篇论文 · 点卡片看详情
+      </span>
+    </div>
+
+    {
+      reqs.length > 0 ? (
+        <div class="req-list">
+          {reqs.map((req, i) => <PaperRequirementCard req={req} index={i} />)}
+        </div>
+      ) : (
+        <div class="radar-empty">
+          <h3>这一期暂时还没有归类出研究需求</h3>
+          <p>时间窗内收录的论文都先列在下面的「其余新论文」里，后续有新的论文会继续归类、合并成研究需求。</p>
+        </div>
+      )
+    }
+
+    <div class="radar-sec-head" id="small">
+      <h2><span class="no">02</span>其余新论文</h2>
+      <span class="sub">{smalls.length} 篇 · 按方向筛选，或直接搜 arXiv 编号、标题、大白话</span>
+    </div>
+
+    <div class="radar-tools" data-pagefind-ignore>
+      <div class="radar-chips" role="group" aria-label="按方向筛选">
+        <button type="button" class="radar-chip" data-dir="all" aria-pressed="true">
+          全部 <i>{smalls.length}</i>
+        </button>
+        {
+          directions.map((d) => (
+            <button type="button" class="radar-chip" data-dir={d.key} aria-pressed="false">
+              {d.label} <i>{d.count}</i>
+            </button>
+          ))
+        }
+      </div>
+      <div class="radar-tools-row">
+        <label class="radar-search">
+          <GhIcon name="search" size={15} />
+          <input
+            id="paper-search"
+            type="search"
+            placeholder="搜 arXiv 编号、标题或大白话…"
+            autocomplete="off"
+            aria-label="搜索单篇论文"
+          />
+        </label>
+        <span class="radar-count" id="paper-count" aria-live="polite">
+          显示 {smalls.length} / {smalls.length} 篇
+        </span>
+      </div>
+    </div>
+
+    <div class="small-list paper-small-list" id="paper-list">
+      {
+        smalls.map((p) => {
+          const authors = p.authors.slice(0, 2).join(', ') + (p.authors.length > 2 ? ' 等' : '');
+          const text = `${p.arxiv_id} ${p.title} ${p.plain} ${p.authors.join(' ')} ${directionLabel(p.direction)}`.toLowerCase();
+          return (
+            <article class="small-row" data-dir={p.direction} data-text={text}>
+              <a class="small-num" href={p.url} target="_blank" rel="noreferrer">
+                {p.arxiv_id}
+                <GhIcon name="external" size={11} />
+              </a>
+              <span class="dir-badge">{directionLabel(p.direction)}</span>
+              <div class="small-body">
+                <p class="small-plain">{p.plain}</p>
+                <p class="small-sub">
+                  {p.title} · {authors}
+                </p>
+              </div>
+              <div class="small-meta">
+                <time datetime={p.published_at}>{p.published_at}</time>
+                {p.local_slug && (
+                  <a class="paper-local" href={localPaperHref(p.local_slug)}>
+                    站内摘要 →
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+    <p class="small-empty" id="paper-empty" hidden>
+      没有符合条件的论文，换个方向或关键词试试。
+    </p>
+
+    <p class="radar-back-row">
+      <a class="radar-btn" href={radarHomeHref()}>← 返回需求雷达首页</a>
+      <a class="radar-btn ghost" href={withBase('/')}>返回首页</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('#paper-list .small-row'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.radar-chips .radar-chip'));
+  const search = document.getElementById('paper-search') as HTMLInputElement | null;
+  const countEl = document.getElementById('paper-count');
+  const emptyEl = document.getElementById('paper-empty');
+
+  let activeDir = 'all';
+
+  function apply() {
+    const q = (search?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      const ok =
+        (activeDir === 'all' || row.dataset.dir === activeDir) &&
+        (!q || (row.dataset.text ?? '').includes(q));
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    if (countEl) countEl.textContent = `显示 ${shown} / ${rows.length} 篇`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      activeDir = chip.dataset.dir ?? 'all';
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      apply();
+    });
+  }
+  search?.addEventListener('input', apply);
+</script>

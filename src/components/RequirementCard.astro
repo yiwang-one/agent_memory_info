@@ -1,0 +1,49 @@
+---
+import GhIcon from './GhIcon.astro';
+import { moduleLabel, radarHref, shortDate, STAGE_LABEL, type Requirement } from '../lib/requirements';
+
+interface Props {
+  req: Requirement;
+  index: number;
+  repo: string;
+}
+
+const { req, index, repo } = Astro.props;
+const chips = req.prs.slice(0, 6);
+const more = req.prs.length - chips.length;
+---
+
+<article class="req-card">
+  <a class="req-card-link" href={radarHref(repo, req.id)}>
+    <span class="req-no">{String(index + 1).padStart(2, '0')}</span>
+    <div class="req-card-body">
+      <div class="req-card-meta">
+        <span class="req-mod">
+          <GhIcon name={req.icon} size={12} />
+          {moduleLabel(repo, req.module)}
+        </span>
+        <span class:list={['req-stage', req.stage]}>{STAGE_LABEL[req.stage]}</span>
+        <span class="req-dot">·</span>
+        <span>{req.prs.length} 个已合并 PR</span>
+        <span class="req-dot">·</span>
+        <span class="req-dates">{shortDate(req.first_merged)} → {shortDate(req.last_merged)}</span>
+      </div>
+      <h3>{req.title}</h3>
+      <p class="req-oneliner">{req.one_liner}</p>
+      <p class="req-want">
+        <span>用户想要</span>
+        {req.want}
+      </p>
+      <div class="req-card-foot">
+        <div class="req-chips" aria-label="包含的 PR">
+          {chips.map((p) => <span class="req-chip">#{p.number}</span>)}
+          {more > 0 && <span class="req-chip more">+{more}</span>}
+        </div>
+        <span class="req-go">
+          看详情
+          <GhIcon name="arrow-right" size={14} />
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

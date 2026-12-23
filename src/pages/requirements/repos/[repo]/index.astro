@@ -1,0 +1,251 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import GhIcon from '../../../../components/GhIcon.astro';
+import RequirementCard from '../../../../components/RequirementCard.astro';
+import { withBase } from '../../../../lib/content';
+import {
+  moduleLabel,
+  radarHomeHref,
+  radarHref,
+  radarStats,
+  radars,
+  repoSlugOf,
+  smallPrModules,
+  smallPrTypes,
+  type RequirementsData,
+} from '../../../../lib/requirements';
+import '../../../../styles/requirements.css';
+
+export function getStaticPaths() {
+  return radars.map((radar) => {
+    const slug = repoSlugOf(radar);
+    return { params: { repo: slug }, props: { radar, slug } };
+  });
+}
+
+interface Props {
+  radar: RequirementsData;
+  slug: string;
+}
+
+const { radar, slug } = Astro.props;
+const meta = radar.meta;
+const stats = radarStats(radar);
+const modules = smallPrModules(radar);
+const types = smallPrTypes(radar);
+const reqs = radar.requirements;
+const smalls = radar.small_prs;
+
+const statCells = [
+  { value: stats.requirements, label: '沉淀出的需求' },
+  { value: stats.total, label: '已合并 PR（时间窗内）' },
+  { value: stats.prCount, label: 'PR 入选需求' },
+  { value: stats.small, label: '其余小改动' },
+];
+---
+
+<Base
+  title={`${meta.repo_name} 需求雷达 · Agent Memory Info`}
+  description={`每天从 ${meta.repo} 的已合并 PR 里挑选值得做的需求，用大白话写清用户想要什么、交付了什么、边界在哪；其余小改动也一条不落。`}
+>
+  <div class="wrap radar">
+    <a class="radar-back" href={radarHomeHref()}>
+      <GhIcon name="arrow-right" size={13} />
+      返回需求雷达首页
+    </a>
+
+    <section class="radar-hero">
+      <div>
+        <div class="radar-eyebrow">
+          <span class="radar-ping"></span>
+          {meta.repo_name} · 已合并 PR 需求沉淀
+          <span class="sep">/</span>
+          <span class="tag">每日更新</span>
+        </div>
+        <h1>需求雷达 <em>Requirement Radar</em></h1>
+        <p class="radar-hero-lede">
+          {meta.description} 每天翻一遍 {meta.repo_name} 的已合并 PR：把成体系、能说清用户价值的 PR 归成需求，写成大白话；没被选进需求的 PR 也一条不落，放在下面配一句说明。
+        </p>
+        <div class="radar-hero-meta">
+          <span>
+            数据来源
+            <a href={meta.repo_url} target="_blank" rel="noreferrer">{meta.repo} ↗</a>
+          </span>
+          <span>统计窗口 {meta.window.since} → {meta.window.until}</span>
+          <span>更新于 {meta.updated_at}</span>
+        </div>
+      </div>
+
+      <div class="radar-stats" aria-label={`${meta.repo_name} 需求雷达统计`}>
+        {statCells.map((s) => (
+          <div class="radar-stat">
+            <b>{s.value}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="radar-criteria" aria-label="怎么挑出来的">
+      <div class="radar-criteria-grid">
+        {meta.criteria.map((c, i) => (
+          <div class="radar-crit">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="radar-criteria-note">
+        <b>怎么读</b>
+        内容依据 GitHub 已合并 PR 的标题、描述与改动规模整理，不补充 PR 之外的信息；没进需求的 {stats.small} 条 PR 全部列在下面的「其余小改动」里。
+      </p>
+    </section>
+
+    <div class="radar-sec-head">
+      <h2><span class="no">01</span>本期需求</h2>
+      <span class="sub">
+        {reqs.length > 0
+          ? `${stats.requirements} 个需求 · 覆盖 ${stats.prCount} 个已合并 PR · 点卡片看详情`
+          : `本期没有成体系的需求 · ${stats.total} 个已合并 PR 都在下方小改动里`}
+      </span>
+    </div>
+
+    {
+      reqs.length > 0 ? (
+        <div class="req-list">
+          {reqs.map((req, i) => <RequirementCard req={req} index={i} repo={slug} />)}
+        </div>
+      ) : (
+        <div class="radar-empty">
+          <h3>这一期暂时没有成体系的需求</h3>
+          <p>
+            {meta.repo_name} 在 {meta.window.since} 到 {meta.window.until} 之间合入的 {stats.total} 个 PR
+            以零散改动为主，还没有围绕同一个用户问题成体系的改动线；它们都列在下面的「其余小改动」里，后续有新的合并会继续归类和补充。
+          </p>
+        </div>
+      )
+    }
+
+    <div class="radar-sec-head" id="small">
+      <h2><span class="no">02</span>其余小改动</h2>
+      <span class="sub">{smalls.length} 条 · 按模块 / 类型筛选，或直接搜编号、标题、大白话</span>
+    </div>
+
+    <div class="radar-tools" data-pagefind-ignore>
+      <div class="radar-chips" role="group" aria-label="按模块筛选">
+        <button type="button" class="radar-chip" data-mod="all" aria-pressed="true">
+          全部 <i>{smalls.length}</i>
+        </button>
+        {
+          modules.map((m) => (
+            <button type="button" class="radar-chip" data-mod={m.key} aria-pressed="false">
+              {m.label} <i>{m.count}</i>
+            </button>
+          ))
+        }
+      </div>
+      <div class="radar-tools-row">
+        <label class="radar-search">
+          <GhIcon name="search" size={15} />
+          <input
+            id="small-search"
+            type="search"
+            placeholder="搜编号、标题或大白话…"
+            autocomplete="off"
+            aria-label="搜索小改动"
+          />
+        </label>
+        <select id="small-type" class="radar-select" aria-label="按类型筛选">
+          <option value="all">全部类型（{smalls.length}）</option>
+          {types.map((t) => <option value={t.key}>{t.label}（{t.count}）</option>)}
+        </select>
+        <span class="radar-count" id="small-count" aria-live="polite">
+          显示 {smalls.length} / {smalls.length} 条
+        </span>
+      </div>
+    </div>
+
+    <div class="small-list" id="small-list">
+      {
+        smalls.map((p) => {
+          const text = `#${p.number} ${p.title} ${p.plain} ${p.author} ${moduleLabel(slug, p.module)} ${p.type_label}`.toLowerCase();
+          return (
+            <article class="small-row" data-mod={p.module} data-type={p.type} data-text={text}>
+              <a class="small-num" href={p.url} target="_blank" rel="noreferrer">
+                #{p.number}
+                <GhIcon name="external" size={11} />
+              </a>
+              <span class={`small-type t-${p.type}`}>{p.type_label}</span>
+              <div class="small-body">
+                <p class="small-plain">{p.plain}</p>
+                <p class="small-sub">
+                  {p.title} · {moduleLabel(slug, p.module)}
+                </p>
+              </div>
+              <div class="small-meta">
+                <span>@{p.author}</span>
+                <time datetime={p.merged_at}>{p.merged_at}</time>
+                <span class="small-stat">
+                  +{p.additions} −{p.deletions} · {p.changed_files} 文件
+                </span>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+    <p class="small-empty" id="small-empty" hidden>
+      没有符合条件的改动，换个模块、类型或关键词试试。
+    </p>
+
+    <p class="radar-back-row">
+      <a class="radar-btn" href={radarHomeHref()}>← 返回需求雷达首页</a>
+      <a class="radar-btn ghost" href={withBase('/')}>返回首页</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('#small-list .small-row'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.radar-chips .radar-chip'));
+  const search = document.getElementById('small-search') as HTMLInputElement | null;
+  const typeSel = document.getElementById('small-type') as HTMLSelectElement | null;
+  const countEl = document.getElementById('small-count');
+  const emptyEl = document.getElementById('small-empty');
+
+  let activeMod = 'all';
+
+  function apply() {
+    const q = (search?.value ?? '').trim().toLowerCase();
+    const type = typeSel?.value ?? 'all';
+    let shown = 0;
+    for (const row of rows) {
+      const ok =
+        (activeMod === 'all' || row.dataset.mod === activeMod) &&
+        (type === 'all' || row.dataset.type === type) &&
+        (!q || (row.dataset.text ?? '').includes(q));
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    if (countEl) countEl.textContent = `显示 ${shown} / ${rows.length} 条`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      activeMod = chip.dataset.mod ?? 'all';
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      apply();
+    });
+  }
+  search?.addEventListener('input', apply);
+  typeSel?.addEventListener('change', apply);
+
+  // 支持带模块筛选进入，如 #small-mod-project-memory
+  const m = location.hash.match(/^#small-mod-([a-z0-9-]+)$/);
+  if (m) {
+    const target = chips.find((c) => c.dataset.mod === m[1]);
+    if (target) target.click();
+  }
+</script>

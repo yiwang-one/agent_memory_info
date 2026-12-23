@@ -48,6 +48,7 @@ github:
     - letta-ai/letta
     - langchain-ai/langgraph
     - getzep/graphiti
+    - volcengine/OpenViking
   # 可选：设置 GITHUB_TOKEN 环境变量提升限流（60/h → 5000/h）
   token_env: GITHUB_TOKEN
 
@@ -75,3 +76,94 @@ llm:
 pipeline:
   days_window: 7    # digest 统计范围
   commit_message: "chore: 自动采集更新"
+
+requirements:
+  # 需求雷达：每天从多个记忆开源仓库的已合并 PR、以及最新论文里沉淀需求。
+  # 仓库列表：脚本 scripts/repo-requirements.mjs 按这里逐个增量抓取；
+  # 数据文件：data/requirements/repos/<slug>.json（人工补录时也按同样格式编辑）。
+  lookback_days: 14   # 增量抓取最多往前看多少天（防止长时间没跑漏单）
+  repos:
+    - slug: openviking
+      repo: volcengine/OpenViking
+      name: OpenViking
+      order: 1
+      description: "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。"
+      modules:
+        memory: 记忆
+        compile: 记忆编译
+        storage: 存储
+        ovpack: 备份恢复
+        retrieval: 检索
+        perf: 性能与 I/O
+        parse: 导入解析
+        console: 控制台
+        channel: 渠道机器人
+        runtime: 运行时与运维
+        privacy: 权限与隔离
+        models: 模型与向量库
+        api: 接口与工具
+        ecosystem: Agent 接入
+        sdk: SDK 与 CLI
+        docs: 文档与社区
+        core: 工程整理
+    - slug: memos
+      repo: MemTensor/MemOS
+      name: MemOS
+      order: 2
+      description: "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。"
+      modules:
+        project-memory: 项目记忆
+        decision: 决策一致性
+        topic: 主题概览
+        retrieval: 检索
+        plugin: 本地插件
+        ci: 工程与 CI
+    - slug: mem0
+      repo: mem0ai/mem0
+      name: mem0
+      order: 3
+      description: "面向 Agent 的通用记忆层，主打自动抽取、更新与跨会话检索记忆。"
+      modules:
+        models: 模型默认值
+        sdk: SDK 与资源管理
+        docs: 文档
+    - slug: graphiti
+      repo: getzep/graphiti
+      name: Graphiti
+      order: 4
+      description: "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。"
+      modules:
+        release: 1.0 发布与迁移
+        stability: 写入与稳定性
+        tests: 测试与工程
+    - slug: langgraph
+      repo: langchain-ai/langgraph
+      name: LangGraph
+      order: 5
+      description: "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。"
+      modules:
+        checkpoint: 检查点与持久化
+        streaming: 流式与消息
+        api: 接口废弃
+        security: 安全与依赖
+        release: 版本发布
+        cli: CLI 与部署
+        deps: 依赖升级
+        ci: CI 与工程
+        docs: 文档
+  papers:
+    # 论文需求雷达：scripts/paper-requirements.mjs 与「论文」栏目（scripts/fetch_arxiv.py）同源，
+    # 抓取来源、时间窗与条数直接复用上方的 arxiv 和 anchors 配置，
+    # 由本地 LLM 归类成研究需求；数据文件 data/requirements/papers.json。
+    directions:
+      reliability: 记忆可靠与遗忘
+      governance: 写入与治理
+      context: 上下文与缓存
+      retrieval: 检索与利用
+      architecture: 架构与表示
+      multimodal: 多模态与具身
+      learning: 经验与自改进
+      evaluation: 评测与测量
+      application: 垂直场景
+      efficiency: 端侧与低成本
+      other: 其他方向

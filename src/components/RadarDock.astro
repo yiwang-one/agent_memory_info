@@ -1,0 +1,104 @@
+---
+import GhIcon from './GhIcon.astro';
+
+interface Props {
+  repoCount: number;
+  repoReqCount: number;
+  paperReqCount: number;
+  paperCount: number;
+}
+
+const { repoCount, repoReqCount, paperReqCount, paperCount } = Astro.props;
+---
+
+<nav class="radar-dock" data-radar-dock aria-label="需求雷达快捷跳转">
+  <div class="radar-dock-panel">
+    <div class="radar-dock-head">
+      <span class="radar-dock-title">
+        <span class="radar-ping" aria-hidden="true"></span>
+        雷达直达
+      </span>
+      <button
+        class="radar-dock-toggle"
+        type="button"
+        aria-expanded="true"
+        aria-controls="radar-dock-list"
+        data-radar-dock-toggle
+      >
+        收起
+      </button>
+    </div>
+    <div class="radar-dock-list" id="radar-dock-list">
+      <a class="radar-dock-item" href="#repo-radar" data-radar-dock-link="repo-radar">
+        <span class="no">01</span>
+        <span class="txt">
+          <b>开源仓库需求雷达</b>
+          <small>{repoCount} 个仓库 · {repoReqCount} 个需求</small>
+        </span>
+        <GhIcon name="arrow-right" size={14} />
+      </a>
+      <a class="radar-dock-item" href="#paper-radar" data-radar-dock-link="paper-radar">
+        <span class="no">02</span>
+        <span class="txt">
+          <b>论文需求雷达</b>
+          <small>{paperReqCount} 个研究需求 · {paperCount} 篇论文</small>
+        </span>
+        <GhIcon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('[data-radar-dock]');
+  if (dock) {
+    const toggle = dock.querySelector<HTMLButtonElement>('[data-radar-dock-toggle]');
+    const links = Array.from(dock.querySelectorAll<HTMLAnchorElement>('[data-radar-dock-link]'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const setCollapsed = (collapsed: boolean) => {
+      dock.classList.toggle('is-collapsed', collapsed);
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        toggle.textContent = collapsed ? '展开' : '收起';
+      }
+    };
+
+    const docTop = (el: HTMLElement) => {
+      let y = 0;
+      let node: HTMLElement | null = el;
+      while (node) {
+        y += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      return y;
+    };
+
+    const highlight = (id: string) => {
+      for (const link of links) {
+        link.classList.toggle('is-active', link.dataset.radarDockLink === id);
+      }
+    };
+
+    toggle?.addEventListener('click', () => {
+      setCollapsed(!dock.classList.contains('is-collapsed'));
+    });
+
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        const id = link.dataset.radarDockLink;
+        const target = id ? document.getElementById(id) : null;
+        if (!id || !target) return;
+        event.preventDefault();
+        window.scrollTo({
+          top: Math.max(docTop(target) - 22, 0),
+          behavior: reduceMotion.matches ? 'auto' : 'smooth',
+        });
+        history.replaceState(null, '', `#${id}`);
+        highlight(id);
+      });
+    }
+
+    if (location.hash) highlight(location.hash.slice(1));
+  }
+</script>

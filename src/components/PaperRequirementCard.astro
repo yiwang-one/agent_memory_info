@@ -1,0 +1,54 @@
+---
+import GhIcon from './GhIcon.astro';
+import {
+  directionLabel,
+  paperRequirementHref,
+  paperStageLabel,
+  shortDate,
+  type PaperRequirement,
+} from '../lib/requirements';
+
+interface Props {
+  req: PaperRequirement;
+  index: number;
+}
+
+const { req, index } = Astro.props;
+const chips = req.papers.slice(0, 4);
+const more = req.papers.length - chips.length;
+---
+
+<article class="req-card">
+  <a class="req-card-link" href={paperRequirementHref(req.id)}>
+    <span class="req-no">{String(index + 1).padStart(2, '0')}</span>
+    <div class="req-card-body">
+      <div class="req-card-meta">
+        <span class="req-mod">
+          <GhIcon name={req.icon} size={12} />
+          {directionLabel(req.direction)}
+        </span>
+        <span class:list={['req-stage', req.stage]}>{paperStageLabel(req.stage)}</span>
+        <span class="req-dot">·</span>
+        <span>{req.papers.length} 篇论文</span>
+        <span class="req-dot">·</span>
+        <span class="req-dates">{shortDate(req.first_published)} → {shortDate(req.last_published)}</span>
+      </div>
+      <h3>{req.title}</h3>
+      <p class="req-oneliner">{req.one_liner}</p>
+      <p class="req-want">
+        <span>研究缺口</span>
+        {req.want}
+      </p>
+      <div class="req-card-foot">
+        <div class="req-chips" aria-label="包含的论文">
+          {chips.map((p) => <span class="req-chip">{p.arxiv_id}</span>)}
+          {more > 0 && <span class="req-chip more">+{more}</span>}
+        </div>
+        <span class="req-go">
+          看详情
+          <GhIcon name="arrow-right" size={14} />
+        </span>
+      </div>
+    </div>
+  </a>
+</article>
