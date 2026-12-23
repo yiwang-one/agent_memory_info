@@ -1,5 +1,39 @@
 [
   {
+    "issue": 23,
+    "date": "2026-12-23 12:13",
+    "lead": "本期新增 16 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates",
+        "text": "该文提出 MemDelta，一种基于选择性 delta 规则的参数化长期记忆框架，将交互压缩为固定 352 KiB 状态并解码为可复用低秩适配器，避免提示膨胀与逐查询检索。核心创新是把'改什么'与'写多强'解耦，缓解新会话对旧知识的覆写干扰，为固定容量的 Agent 记忆管理提供新范式。",
+        "url": "https://arxiv.org/abs/2612.32931"
+      },
+      {
+        "label": "SOLM: Self-Organizing Lattice Memory for LLM Agents",
+        "text": "SOLM提出一种几乎无需LLM调用的Agent长期记忆架构：通过自底向上放置、量化误差驱动的分裂和跨分支弱链接，仅凭嵌入向量自组织构建记忆格，规避A-Mem、MemTree、Zep等架构每次插入需多次LLM调用导致的成本随记忆量增长问题；弱链接还缓解质心失配造成的\"聚合稀释\"误剪枝，是低开销记忆结构化方向的代表性工作。",
+        "url": "https://arxiv.org/abs/2612.34169"
+      },
+      {
+        "label": "Which Memories Are Worth Consolidating? Selective Memory Consolidation for Language Model Agents",
+        "text": "提出 CoMP（Consolidation of Memory into Parameters）框架，直接回答\"哪些记忆值得固化\"：不再依赖外部记忆检索，而是筛选其参数更新能持续改进无记忆策略的经验，通过 RL 将其内化为模型能力。这为 Agent 记忆从\"存储-检索\"范式转向\"选择性固化\"提供了明确判据与方法。",
+        "url": "https://arxiv.org/abs/2612.33999"
+      }
+    ],
+    "points": [
+      "**MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates** 该文提出 MemDelta，一种基于选择性 delta 规则的参数化长期记忆框架，将交互压缩为固定 352 KiB 状态并解码为可复用低秩适配器，避免提示膨胀与逐查询检索。核心创新是把'改什么'与'写多强'解耦，缓解新会话对旧知识的覆写干扰，为固定容量的 Agent 记忆管理提供新范式。",
+      "**SOLM: Self-Organizing Lattice Memory for LLM Agents** SOLM提出一种几乎无需LLM调用的Agent长期记忆架构：通过自底向上放置、量化误差驱动的分裂和跨分支弱链接，仅凭嵌入向量自组织构建记忆格，规避A-Mem、MemTree、Zep等架构每次插入需多次LLM调用导致的成本随记忆量增长问题；弱链接还缓解质心失配造成的\"聚合稀释\"误剪枝，是低开销记忆结构化方向的代表性工作。",
+      "**Which Memories Are Worth Consolidating? Selective Memory Consolidation for Language Model Agents** 提出 CoMP（Consolidation of Memory into Parameters）框架，直接回答\"哪些记忆值得固化\"：不再依赖外部记忆检索，而是筛选其参数更新能持续改进无记忆策略的经验，通过 RL 将其内化为模型能力。这为 Agent 记忆从\"存储-检索\"范式转向\"选择性固化\"提供了明确判据与方法。"
+    ],
+    "counts": {
+      "total": 16,
+      "papers": 16,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 22,
     "date": "2026-12-22 11:00",
     "lead": "本期新增 5 条记录。",
