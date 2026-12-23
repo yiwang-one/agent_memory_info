@@ -1,5 +1,39 @@
 [
   {
+    "issue": 24,
+    "date": "2026-12-24 00:12",
+    "lead": "本期新增 10 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+        "text": "该工作指出记忆写入是长期记忆系统的关键瓶颈：通用 LLM 仅靠提示词难以兼顾信息完整性、结构一致性与输出成本。作者基于 Qwen3.5-9B 训练专用记忆写入模型 MemoraX W1，经 SFT 加两阶段 RL 得到侧重答案质量的 Quality Writer 与侧重长度控制的 Efficient Writer，并配套评估框架与基准，为记忆写入环节提供了可复用的训练与评测范式。",
+        "url": "https://arxiv.org/abs/2612.37536"
+      },
+      {
+        "label": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+        "text": "该论文提出 BeliefGraph 记忆层，针对长期 Agent 共享记忆中被忽视的跨主题事实冲突问题，在写入时即查询无关地检测冲突，并按团队自定义契约规则裁决：单人场景最新陈述优先，多人场景双方并存或由主题负责人定夺。其将检测、修复、服务、回答分离评测的方法，可防止正确答案掩盖未修复的记忆缺陷。",
+        "url": "https://arxiv.org/abs/2612.36217"
+      },
+      {
+        "label": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+        "text": "该论文聚焦长程 Agent 记忆检索中的『范围完备查询』问题：查询划定范围内的证据漏掉任何一条都可能改变正确答案。论文指出全量扫描与级联检索在覆盖率与成本之间的两难，并提出 RepeatMem 通过感知查询范围实现低成本、不漏证据的完备检索，为 Agent 记忆系统提供了新的检索机制设计思路。",
+        "url": "https://huggingface.co/papers/2612.34253"
+      }
+    ],
+    "points": [
+      "**Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents** 该工作指出记忆写入是长期记忆系统的关键瓶颈：通用 LLM 仅靠提示词难以兼顾信息完整性、结构一致性与输出成本。作者基于 Qwen3.5-9B 训练专用记忆写入模型 MemoraX W1，经 SFT 加两阶段 RL 得到侧重答案质量的 Quality Writer 与侧重长度控制的 Efficient Writer，并配套评估框架与基准，为记忆写入环节提供了可复用的训练与评测范式。",
+      "**BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory** 该论文提出 BeliefGraph 记忆层，针对长期 Agent 共享记忆中被忽视的跨主题事实冲突问题，在写入时即查询无关地检测冲突，并按团队自定义契约规则裁决：单人场景最新陈述优先，多人场景双方并存或由主题负责人定夺。其将检测、修复、服务、回答分离评测的方法，可防止正确答案掩盖未修复的记忆缺陷。",
+      "**RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory** 该论文聚焦长程 Agent 记忆检索中的『范围完备查询』问题：查询划定范围内的证据漏掉任何一条都可能改变正确答案。论文指出全量扫描与级联检索在覆盖率与成本之间的两难，并提出 RepeatMem 通过感知查询范围实现低成本、不漏证据的完备检索，为 Agent 记忆系统提供了新的检索机制设计思路。"
+    ],
+    "counts": {
+      "total": 10,
+      "papers": 7,
+      "repos": 1,
+      "news": 2
+    }
+  },
+  {
     "issue": 23,
     "date": "2026-12-23 12:13",
     "lead": "本期新增 16 条记录。",
