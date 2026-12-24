@@ -8,6 +8,8 @@
 
 import datetime as dt
 import json
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -235,6 +237,35 @@ def gen_digest(published: list[dict]) -> None:
     print(f"[digest] issue #{entry['issue']} updated: {entry['date']}", file=sys.stderr)
 
 
+def _node_bin() -> str:
+    """定位 node：优先 PATH，找不到时回退常见安装位置（定时任务 PATH 可能不含 node）。"""
+    exe = shutil.which("node")
+    if exe:
+        return exe
+    for cand in (r"D:\software\node\node.exe", r"C:\Program Files\nodejs\node.exe"):
+        if Path(cand).exists():
+            return cand
+    return "node"
+
+
+def _system_proxy() -> str:
+    """读取 Windows 系统代理（radar 的 node/curl 不读注册表，需要显式注入 HTTPS_PROXY）。"""
+    try:
+        import winreg
+
+        key = winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Internet Settings",
+        )
+        server, _ = winreg.QueryValueEx(key, "ProxyServer")
+        enabled, _ = winreg.QueryValueEx(key, "ProxyEnable")
+        if enabled and server:
+            return server if server.startswith("http") else f"http://{server}"
+    except Exception:
+        pass
+    return ""
+
+
 def run_radar(no_llm: bool) -> None:
     """需求雷达：调用 Node 脚本增量抓取各记忆仓库已合并 PR 与最新论文并判断需求；失败不阻断主流程。"""
     if no_llm:
@@ -244,11 +275,19 @@ def run_radar(no_llm: bool) -> None:
         ROOT / "scripts" / "repo-requirements.mjs",
         ROOT / "scripts" / "paper-requirements.mjs",
     ]
+    node = _node_bin()
+    env = dict(os.environ)
+    proxy = _system_proxy()
+    if proxy and not env.get("HTTPS_PROXY"):
+        env["HTTPS_PROXY"] = proxy
     for script in scripts:
         if not script.exists():
             continue
         try:
-            res = subprocess.run(["node", str(script)], cwd=str(ROOT), check=False)
+            # 推理型 LLM 大批量思考易超 180s，统一小批次（可用 --batch 覆盖的行为保持不变，见各脚本参数）
+            res = subprocess.run(
+                [node, str(script), "--batch", "2"], cwd=str(ROOT), check=False, env=env
+            )
             if res.returncode != 0:
                 print(f"[radar] {script.name} exit {res.returncode}, skip this round", file=sys.stderr)
         except Exception as e:

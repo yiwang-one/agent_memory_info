@@ -149,6 +149,8 @@ async function fetchRequest(url, { method, headers, body, timeoutMs }) {
 
 function curlRequest(url, { method, headers, body, timeoutMs }) {
   const args = ['-sS', '--max-time', String(Math.max(5, Math.ceil(timeoutMs / 1000))), '--proxy', PROXY, '-X', method, '-w', '\n%{http_code}'];
+  // Windows 自带 curl 走 schannel，企业 MITM 代理下吊销检查必失败（CRYPT_E_NO_REVOCATION_CHECK）
+  if (process.platform === 'win32') args.push('--ssl-no-revoke');
   for (const [k, v] of Object.entries({ 'User-Agent': 'agent-memory-info-radar', ...headers })) {
     args.push('-H', `${k}: ${v}`);
   }
