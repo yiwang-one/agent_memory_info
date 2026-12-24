@@ -6,15 +6,15 @@
     "repo_slug": "memos",
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
-    "updated_at": "2026-12-23",
-    "last_merged_at": "2026-12-22",
-    "last_run_at": "2026-12-23T12:00:00.000Z",
+    "updated_at": "2026-12-24",
+    "last_merged_at": "2026-12-24",
+    "last_run_at": "2026-12-24T04:14:40.190Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-22"
+      "until": "2026-12-24"
     },
-    "total_merged": 58,
-    "mode": "manual-backfill",
+    "total_merged": 68,
+    "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
       {
@@ -31,8 +31,8 @@
       }
     ],
     "module_labels": {
-      "decision": "决策一致性",
       "project-memory": "项目记忆",
+      "decision": "决策一致性",
       "plugin": "本地插件",
       "ci": "工程与 CI"
     },
@@ -48,7 +48,33 @@
       "revert": "回滚",
       "other": "改动"
     },
-    "runs": []
+    "runs": [
+      {
+        "at": "2026-12-24T04:14:40.190Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-22",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-23T17:08:21.006Z",
+        "mode": "incremental-mixed",
+        "since": "2026-12-21",
+        "fetched": 9,
+        "attached": 5,
+        "created": [
+          "hot-entry-retry-ordering",
+          "multimodal-attachment-ingest"
+        ],
+        "small": 2,
+        "fallback": 2,
+        "failed": []
+      }
+    ]
   },
   "requirements": [
     {
@@ -81,8 +107,22 @@
         "确认合并"
       ],
       "first_merged": "2026-12-16",
-      "last_merged": "2026-12-22",
+      "last_merged": "2026-12-23",
       "prs": [
+        {
+          "number": 2770,
+          "title": "fix(project-memory): require practical impact for Decision extraction",
+          "url": "https://github.com/MemTensor/MemOS/pull/2770",
+          "merged_at": "2026-12-23",
+          "author": "wanghai673",
+          "additions": 30,
+          "deletions": 14,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "给 Decision 抽取提示词加了\"实际影响\"门槛：必须有人做出、确认或改变承诺、或对共同需求明确表态，且这句话能告诉后续协作者该做什么、别什么、核实什么，才会存成决策；明确的支持和反对会保留，代理的提案必须有成员采纳才算数。这样普通提问不再被记成决策，同一消息里带提问时承诺也不会被漏掉，配套契约测试从 15/18 提到 18/18 全对齐。"
+        },
         {
           "number": 2769,
           "title": "fix: preserve contextual project identifiers in memory drafts",
@@ -270,8 +310,78 @@
         "后台任务"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-22",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 2781,
+          "title": "fix(project-memory): index pending Formation plans",
+          "url": "https://github.com/MemTensor/MemOS/pull/2781",
+          "merged_at": "2026-12-24",
+          "author": "aHuaXu",
+          "additions": 12,
+          "deletions": 4,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "给 Add 链路里 Formation 待处理计划的查找加了部分索引，任务历史越积越多时恢复扫描也不会越来越慢；已有部署需要手动执行一条建索引的 SQL。"
+        },
+        {
+          "number": 2780,
+          "title": "fix: prevent stale Add replays after Space and topic clears",
+          "url": "https://github.com/MemTensor/MemOS/pull/2780",
+          "merged_at": "2026-12-23",
+          "author": "JunfengRan",
+          "additions": 87,
+          "deletions": 9,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "修复 Space 或 Topic 清空后，之前失败的 Add 还能被重放、把清掉的内容又写回来的问题：现在验收和清空都改用同一个数据库时钟排序，机器时钟快慢偏差（测试覆盖 ±60 秒）都不会让清空前的旧失败记录复活。这属于 Add 链路重试机制的收尾加固，和已收录的 #2779 同一条线。"
+        },
+        {
+          "number": 2779,
+          "title": "fix: report Formation failures and preserve published Topic IDs on Add tasks",
+          "url": "https://github.com/MemTensor/MemOS/pull/2779",
+          "merged_at": "2026-12-23",
+          "author": "JunfengRan",
+          "additions": 346,
+          "deletions": 46,
+          "changed_files": 12,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "Add 任务在等后台 Formation 时，原任务状态如实报 running，重试预算耗尽才报 failed 并带原因；恢复期间保留已发布的 Topic ID，不再出现任务显示 completed 却查不到 ID 的情况。"
+        },
+        {
+          "number": 2777,
+          "title": "fix: summarize current Topic progress from incoming Episodes",
+          "url": "https://github.com/MemTensor/MemOS/pull/2777",
+          "merged_at": "2026-12-23",
+          "author": "JunfengRan",
+          "additions": 213,
+          "deletions": 58,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Topic 概览改为优先吸收本次新进 Episode 的摘要，最多参考 5 条历史事件清掉过期内容；草稿太啰嗦时在两次调用预算内做压缩，新结论不会被旧时间线盖住。"
+        },
+        {
+          "number": 2776,
+          "title": "Codex/project memory experience s2 s4",
+          "url": "https://github.com/MemTensor/MemOS/pull/2776",
+          "merged_at": "2026-12-23",
+          "author": "Wang-Daoji",
+          "additions": 2651,
+          "deletions": 691,
+          "changed_files": 40,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "围绕项目记忆里经历卡的第 2、第 4 阶段（S2/S4）处理做了一轮大改动（约 2600 行新增、40 个文件），把经历处理对齐到 Add 链路的分步、按完成度发布那套流程里。"
+        },
         {
           "number": 2768,
           "title": "fix(project-memory): read legacy experience card fields",
@@ -924,9 +1034,135 @@
           "note": "增加对 Codex 和 DSH 的兼容支持，涉及 agent 接入、安装与服务编排等大量文件（281 个文件）。"
         }
       ]
+    },
+    {
+      "id": "hot-entry-retry-ordering",
+      "module": "decision",
+      "icon": "zap",
+      "stage": "iterating",
+      "title": "热门条目重试不打架：串行排队、预算限额与按聊天时间定序",
+      "one_liner": "同一个决策卡或经历卡被多份草稿同时争抢时，重试改为串行执行并设预算上限，完整的决策替换按聊天时间先后落库，普通等待不再被当成错误上报。",
+      "want": "我们团队消息很密，经常好几份草稿同时盯着同一个决策卡或经历卡改。我希望系统把这些争抢排好队，重试别拿着过期内容乱写，正常排队等待别触发报警，最后谁的消息最新就按聊天时间定谁生效。",
+      "problem": "原来 S4 会同时收到很多指向同一条目的草稿，并发重试用的是过期输入，完整替换谁后写完谁生效、顺序没保证；普通的排队等待还被上报成错误，监控里全是噪音。",
+      "delivered": [
+        "修复只重跑失败的草稿，已完成的草稿保持已提交，不再整体重来",
+        "同一个被争抢条目的重试改为串行排队，不再并发互相踩",
+        "重试有预算：每个进程按 600 秒滑动窗口统计，默认预算是首次写入量的 10%，每份草稿最多重试 10 次，前 3 次重试计入预算",
+        "冲突重试耗尽时报出 VERSION_CONFLICT_RETRY_EXHAUSTED；队列延后不再填 SQL 错误字段、也不消耗重试次数",
+        "完整的 Decision 替换改为按聊天时间先后提交，旧消息不会反过来覆盖新结论"
+      ],
+      "boundary": "本次不涉及数据库结构、迁移、公共 API 或依赖变更；重试预算与上限按默认值运行（首写量 10%、单草稿 10 次、600 秒窗口）。兼容行为：更早版本已路由到 S2 的任务会直接放行、不再重复抽取。",
+      "why": [
+        "单条 PR 改动 1522 行、39 个文件，远超常规修复规模",
+        "引入了重试预算、滑动窗口统计和专用错误码等成体系的并发管控机制，能独立讲清用户价值",
+        "解决的是\"同一热门条目并发争抢\"这一问题，已有的决策一致性和 Add 链路可靠性两条需求都没有覆盖重试排队与覆盖定序"
+      ],
+      "audience": "维护 MemOS 后台写入流水线的工程师，以及关心决策记录在多人高并发下是否可靠的团队",
+      "tags": [
+        "并发重试",
+        "S4 流水线",
+        "决策覆盖顺序",
+        "重试预算",
+        "错误上报"
+      ],
+      "first_merged": "2026-12-23",
+      "last_merged": "2026-12-23",
+      "prs": [
+        {
+          "number": 2772,
+          "title": "fix: serialize S4 hot entry retries and order Decision overwrites by chat time",
+          "url": "https://github.com/MemTensor/MemOS/pull/2772",
+          "merged_at": "2026-12-23",
+          "author": "JunfengRan",
+          "additions": 1208,
+          "deletions": 314,
+          "changed_files": 39,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把 S4 对同一热门条目的重试改成串行并加上预算、滑动窗口统计和 VERSION_CONFLICT_RETRY_EXHAUSTED 错误码，完整的 Decision 替换按聊天时间先后提交；修复只针对失败草稿，已完成的保持已提交。"
+        }
+      ]
+    },
+    {
+      "id": "multimodal-attachment-ingest",
+      "module": "project-memory",
+      "icon": "file",
+      "stage": "shipped",
+      "title": "对话支持上传多模态附件，采集、压缩与消息排序同步优化",
+      "one_liner": "能在对话里直接上传多模态附件了，会话采集、上下文压缩和消息排序管理也一起做了优化。",
+      "want": "我想在跟系统对话的过程中直接发图片、文件这类附件，让它们和文字一起被收进项目记忆，而不是只能传纯文本。",
+      "problem": "之前对话输入只能收纯文本，附件内容进不了记忆流程；同时会话采集、上下文压缩和消息顺序的处理还不够好，这次一并做了优化。",
+      "delivered": [
+        "对话里可以直接上传多模态附件，附件内容能跟着对话一起进项目记忆",
+        "优化了会话内容的采集处理",
+        "优化了上下文压缩的处理",
+        "优化了消息排序管理，消息先后顺序的处理更稳",
+        "这次改动共新增约 3692 行、删掉约 971 行，动了 95 个文件"
+      ],
+      "boundary": "PR 描述用的是空模板，没写支持哪些附件类型、依赖了什么、怎么测试；具体能力范围和用法得看代码或后续文档，关联 issue 也没给编号。",
+      "why": [
+        "改动量约 4663 行、95 个文件，规模远超独立成需求的门槛",
+        "附件上传加采集、压缩、排序优化是一条完整的对话输入改进线，已有四个需求都不覆盖这块",
+        "这是 feat 类型的新能力交付，不是对已有链路的小修小补"
+      ],
+      "audience": "想在对话里发图片、文件并让它们进记忆的用户，以及维护会话采集和压缩管线的开发者。",
+      "tags": [
+        "多模态附件",
+        "会话采集",
+        "上下文压缩",
+        "消息排序",
+        "项目记忆"
+      ],
+      "first_merged": "2026-12-23",
+      "last_merged": "2026-12-23",
+      "prs": [
+        {
+          "number": 2778,
+          "title": "feat: Support for uploading multimodal attachments, with optimizations for conversation collection, context compression, and message ordering management",
+          "url": "https://github.com/MemTensor/MemOS/pull/2778",
+          "merged_at": "2026-12-23",
+          "author": "whipser030",
+          "additions": 3692,
+          "deletions": 971,
+          "changed_files": 95,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "主体改动：新增多模态附件上传能力，并同步优化会话采集、上下文压缩和消息排序管理，共约 4663 行、95 个文件。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 2774,
+      "title": "fix: reuse existing Topics during Formation and clarify Topic overviews",
+      "url": "https://github.com/MemTensor/MemOS/pull/2774",
+      "merged_at": "2026-12-23",
+      "author": "JunfengRan",
+      "additions": 998,
+      "deletions": 143,
+      "changed_files": 17,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "decision",
+      "plain": "修复问题：reuse existing Topics during Formation and clarify Topic overviews"
+    },
+    {
+      "number": 2773,
+      "title": "fix(project-memory): validate experience evidence and decision writes",
+      "url": "https://github.com/MemTensor/MemOS/pull/2773",
+      "merged_at": "2026-12-23",
+      "author": "MatthewZhuang",
+      "additions": 2045,
+      "deletions": 143,
+      "changed_files": 41,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "decision",
+      "plain": "修复问题：validate experience evidence and decision writes"
+    },
     {
       "number": 2746,
       "title": "fix(ci): use macos-26 for local plugin ARM64 prebuilds",

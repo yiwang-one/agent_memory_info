@@ -1,5 +1,27 @@
 [
   {
+    "issue": 25,
+    "date": "2026-12-24 12:17",
+    "lead": "本期新增 1 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "volcengine/OpenViking 合入 25 个 commit",
+        "text": "OpenViking 是火山引擎开源的 Agent 上下文数据库，本批 25 个 commit 的关键改动集中在记忆存储与检索工程化：新增在用户记忆桶中存多模态记忆图像，厘清 MCP 的 list/context 两种检索模式，并下线已弃用的 /api/v1/search/recall 接口。另夹杂网关按请求路由模型、健康检查超时等基础设施工 Fix，整体对 Agent 记忆系统开发者有工程落地参考价值。",
+        "url": "https://github.com/volcengine/OpenViking/commit/5f6f1df51633bf3fc7ac28da8b35a2228548a7aa"
+      }
+    ],
+    "points": [
+      "**volcengine/OpenViking 合入 25 个 commit** OpenViking 是火山引擎开源的 Agent 上下文数据库，本批 25 个 commit 的关键改动集中在记忆存储与检索工程化：新增在用户记忆桶中存多模态记忆图像，厘清 MCP 的 list/context 两种检索模式，并下线已弃用的 /api/v1/search/recall 接口。另夹杂网关按请求路由模型、健康检查超时等基础设施工 Fix，整体对 Agent 记忆系统开发者有工程落地参考价值。"
+    ],
+    "counts": {
+      "total": 1,
+      "papers": 0,
+      "repos": 0,
+      "news": 1
+    }
+  },
+  {
     "issue": 24,
     "date": "2026-12-24 00:12",
     "lead": "本期新增 10 条记录。",

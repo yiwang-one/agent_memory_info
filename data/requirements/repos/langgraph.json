@@ -6,9 +6,9 @@
     "repo_slug": "langgraph",
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
-    "updated_at": "2026-12-23",
+    "updated_at": "2026-12-24",
     "last_merged_at": "2026-12-22",
-    "last_run_at": "2026-12-23T12:00:00.000Z",
+    "last_run_at": "2026-12-24T04:14:43.577Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-22"
@@ -33,8 +33,8 @@
     "module_labels": {
       "checkpoint": "检查点与持久化",
       "streaming": "流式与消息",
-      "security": "安全与依赖",
       "api": "接口废弃",
+      "security": "安全与依赖",
       "release": "版本发布",
       "cli": "CLI 与部署",
       "deps": "依赖升级",
@@ -53,7 +53,30 @@
       "revert": "回滚",
       "other": "改动"
     },
-    "runs": []
+    "runs": [
+      {
+        "at": "2026-12-24T04:14:43.577Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-21",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-23T17:08:24.919Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-21",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      }
+    ]
   },
   "requirements": [
     {

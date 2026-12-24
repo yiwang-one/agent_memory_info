@@ -6,9 +6,9 @@
     "repo_slug": "mem0",
     "description": "面向 Agent 的通用记忆层，主打自动抽取、更新与跨会话检索记忆。",
     "order": 3,
-    "updated_at": "2026-12-23",
+    "updated_at": "2026-12-24",
     "last_merged_at": "2026-12-16",
-    "last_run_at": "2026-12-23T12:00:00.000Z",
+    "last_run_at": "2026-12-24T04:14:41.253Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-16"
@@ -31,9 +31,9 @@
       }
     ],
     "module_labels": {
-      "docs": "文档",
       "models": "模型默认值",
-      "sdk": "SDK 与资源管理"
+      "sdk": "SDK 与资源管理",
+      "docs": "文档"
     },
     "type_labels": {
       "feat": "新功能",
@@ -47,7 +47,30 @@
       "revert": "回滚",
       "other": "改动"
     },
-    "runs": []
+    "runs": [
+      {
+        "at": "2026-12-24T04:14:41.253Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-15",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-23T17:08:22.103Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-15",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      }
+    ]
   },
   "requirements": [],
   "small_prs": [
