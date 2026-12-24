@@ -5,12 +5,12 @@
     "repo_url": "https://github.com/volcengine/OpenViking",
     "updated_at": "2026-12-24",
     "last_merged_at": "2026-12-24",
-    "last_run_at": "2026-12-24T04:14:16.745Z",
+    "last_run_at": "2026-12-24T16:17:43.527Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-24"
     },
-    "total_merged": 208,
+    "total_merged": 223,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,23 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-24T16:17:43.527Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 15,
+        "attached": 8,
+        "created": [
+          "feishu-import-flowcontrol",
+          "grep-glob-search",
+          "superagent-mainline",
+          "group-report-disclosure",
+          "installer-uninstall"
+        ],
+        "small": 2,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T04:14:16.745Z",
         "mode": "incremental-llm",
@@ -234,8 +251,22 @@
         "状态一致性"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 9812,
+          "title": "Fix/compile stable reduce groups",
+          "url": "https://github.com/volcengine/OpenViking/pull/9812",
+          "merged_at": "2026-12-24",
+          "author": "lihaozheCharlie1",
+          "additions": 451,
+          "deletions": 209,
+          "changed_files": 15,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "大批量 Markdown 草稿编译提速：同输出路径的草稿先合并、组级汇总只跑一次，reduce 一轮压不下去就接受稳定结果不再空转；断点续跑保留结构化清单，worker 模型轮次耗尽时允许一次定向重试。"
+        },
         {
           "number": 9802,
           "title": "fix(compile): accept stable reduce groups",
@@ -1079,8 +1110,22 @@
         "Understanding"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-21",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 9844,
+          "title": "fix(parse): restore CJK text and align font headings in local PDFs",
+          "url": "https://github.com/volcengine/OpenViking/pull/9844",
+          "merged_at": "2026-12-24",
+          "author": "ShaoZegangByte",
+          "additions": 218,
+          "deletions": 58,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "本地 PDF 解析两处硬伤一起修：在 pdfplumber 之前先读内联 UTF-16BE /ActualText，把部首码点还原成常用汉字（比如 U+2F3E 单独会出成「戶」，现在正确恢复成「户」）；字体标题按真实页码对齐，不再跑到下一页。顺带修了共享 Markdown 解析器里重名标题互相覆盖的问题——第 2 页和第 7 页都有「结论」时，后者会悄悄顶掉前者，现在自动落成 结论.md 和 结论_1.md。"
+        },
         {
           "number": 9662,
           "title": "fix(parse): 折叠本地 PDF 解析中的 CJK 部首码点为常用汉字",
@@ -1281,8 +1326,22 @@
         "任务历程"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 9677,
+          "title": "feat(console): clarify Router mentions and track compact and legacy tool actions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9677",
+          "merged_at": "2026-12-24",
+          "author": "PapriKey",
+          "additions": 472,
+          "deletions": 72,
+          "changed_files": 22,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "控制台活动轨迹更能讲清因果：区分群提及后没决策、被拦回、明确沉默等情况，标出定时器校验失败、被撤回的飞书回复和消息查询错误；工具记录同时兼容合并后 4 个工具和旧 12 个工具的格式，跨升级的历史档案也能读。"
+        },
         {
           "number": 9796,
           "title": "fix(superagent): preserve Router inputs and show message memory in task history",
@@ -1539,8 +1598,36 @@
         "任务进展播报"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-22",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 9854,
+          "title": "perf(superagent): avoid double-encoding OV history pages in MCP output",
+          "url": "https://github.com/volcengine/OpenViking/pull/9854",
+          "merged_at": "2026-12-24",
+          "author": "PapriKey",
+          "additions": 69,
+          "deletions": 3,
+          "changed_files": 5,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "support",
+          "note": "OV 历史分页在 MCP 输出里不再整页二次 JSON 序列化：分页元数据挪到首行，原文片段原样跟在后面，模型读历史不用再啃一层转义引号，拼接片段仍能还原完整搜索结果。"
+        },
+        {
+          "number": 9800,
+          "title": "fix(superagent): bound concurrent inline image preparation",
+          "url": "https://github.com/volcengine/OpenViking/pull/9800",
+          "merged_at": "2026-12-24",
+          "author": "nexw",
+          "additions": 283,
+          "deletions": 19,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "工具响应里的行内图片（比如 get_message_media 拿回来的媒体）并发准备改成共享两个槽位、支持取消传播，一波媒体消息不会再每个响应起一个 WASM worker 把内存吃爆。"
+        },
         {
           "number": 9622,
           "title": "feat(superagent): give the OneBot agent the facts QQ shows everyone",
@@ -1713,8 +1800,36 @@
         "Owner 引导"
       ],
       "first_merged": "2026-12-13",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 9832,
+          "title": "feat(superagent): let the Soul decide whether the agent may send mail",
+          "url": "https://github.com/volcengine/OpenViking/pull/9832",
+          "merged_at": "2026-12-24",
+          "author": "krsish",
+          "additions": 6,
+          "deletions": 6,
+          "changed_files": 6,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "support",
+          "note": "把「Agent 能不能发邮件」从系统提示里改不了的硬规则，挪进默认 Soul 变成一条可改的规则，Owner 想调整自己去 Soul 里改就行；改动很小（6 处文件共 12 行）。"
+        },
+        {
+          "number": 9251,
+          "title": "feat(superagent): enable release upgrades on native Termux arm64",
+          "url": "https://github.com/volcengine/OpenViking/pull/9251",
+          "merged_at": "2026-12-24",
+          "author": "nexw",
+          "additions": 147,
+          "deletions": 44,
+          "changed_files": 11,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "support",
+          "note": "让 Termux（Android）上的原生 arm64 安装也能走正式升级流程：复用 Linux arm64 发布包和校验，升级前先验证暂存运行时，失败保留当前版本可回滚，不用再重跑安装器。"
+        },
         {
           "number": 9781,
           "title": "fix(superagent): list TraeX's custom models and run each model on its provider",
@@ -2395,8 +2510,22 @@
         "QwenPaw"
       ],
       "first_merged": "2026-12-13",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 9833,
+          "title": "fix(hermes-plugin): show the user when automatic context is off",
+          "url": "https://github.com/volcengine/OpenViking/pull/9833",
+          "merged_at": "2026-12-24",
+          "author": "t0saki",
+          "additions": 49,
+          "deletions": 4,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Hermes 插件包或 Node.js 没装上时自动上下文会悄悄失效（比如从 2.x 升到 3.x 后插件未装），以前只有日志里一行提示；现在第一条消息就通过 notice_callback 直接警告用户，并给出 `hermes memory setup openviking` 的修复命令。"
+        },
         {
           "number": 9813,
           "title": "fix(installer): list only the OpenViking marketplace when validating Codex",
@@ -3143,9 +3272,267 @@
           "note": "实现 host_routing 按请求传服务商与 Key 的能力：X-OpenViking-Upstreams 指定本次请求的服务商和 Key（网关不存储），X-OpenViking-Profile 按请求覆盖记忆设置，默认关闭需显式开启"
         }
       ]
+    },
+    {
+      "id": "feishu-import-flowcontrol",
+      "module": "parse",
+      "icon": "zap",
+      "stage": "shipped",
+      "title": "飞书导入扛得住限流：后台任务自适应流控加有限重试",
+      "one_liner": "后台导入飞书文档时内置 AIMD 令牌桶和有限重试，默认跳过入队前预检，配额竞争下任务能自己降速重试跑完，不再一碰限流就报废。",
+      "want": "我想把飞书 Wiki、文档批量导入 OpenViking 当知识库，就算飞书接口限流、配额紧张，也希望任务能自己等一等、重试一下，最后跑完，而不是碰到限流就失败重来。",
+      "problem": "以前飞书导入在前台预检或后台读取时一遇限流就直接失败，配额竞争激烈时完成率很低，只能人工重跑。",
+      "delivered": [
+        "后台任务内置 AIMD 令牌桶：按域名、App ID、官方 API 共享容量为 1 的桶，初始窗口 20，同期限流只减半一次、持续成功才增长，窗口在 1 到 20 之间浮动",
+        "只有后台 GET 的限流和瞬态错误自动重试，普通退避最多追加 3 次，每个逻辑 API 固定 60 秒准入/重试预算",
+        "默认跳过入队前预检（args.feishu_preflight=false），Wiki 类型改到后台解析，wait=true 可以等后台完成再拿结果",
+        "feishu.app_id 支持字符串或列表，只有受控名单内、接口有配额的应用启用 AIMD，显式 token 和 OAuth 走普通退避",
+        "认证链路收敛：业务 SDK 不再挂 Client Assertion provider，预取失败和认证异常统一返回脱敏的 UNAUTHENTICATED，覆盖下载断连和局部 Slides 超时"
+      ],
+      "boundary": "权限错误、参数错误和非 GET 写操作不会自动重放；AIMD 只对受控名单内且有配额的应用生效；默认不做入队前预检，显式开启时也只预检一次；测试与配置矩阵做了收敛，只在已有测试里保留核心契约。",
+      "why": [
+        "单个 PR 改动 831 行、21 个文件，足够独立讲清'飞书导入扛限流'这一用户价值",
+        "和已有 import-parse（解析正确性）、superagent-channels（消息收发）都不属于同一条改进线",
+        "AIMD 流控、重试预算、预检策略、认证收敛是一套配套机制，合在一起才构成完整能力"
+      ],
+      "audience": "把飞书 Wiki / 文档当知识源、需要批量导入 OpenViking 的团队",
+      "tags": [
+        "飞书导入",
+        "AIMD",
+        "令牌桶",
+        "限流重试",
+        "后台任务"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 9729,
+          "title": "feat(feishu): 为后台导入接入自适应流控与重试",
+          "url": "https://github.com/volcengine/OpenViking/pull/9729",
+          "merged_at": "2026-12-24",
+          "author": "zhoujh01",
+          "additions": 703,
+          "deletions": 128,
+          "changed_files": 21,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "为飞书后台导入接入 AIMD 令牌桶与有限重试，默认跳过入队前预检，并收敛认证与取消路径"
+        }
+      ]
+    },
+    {
+      "id": "grep-glob-search",
+      "module": "retrieval",
+      "icon": "search",
+      "stage": "shipped",
+      "title": "Agent 精确搜 OpenViking：grep/glob 直搜加分层读列表",
+      "one_liner": "不新增 MCP 工具，openviking_search 直接支持 grep 正则搜正文、glob 按文件名搜，默认在记忆、资源、技能等子树并发扇出去重。",
+      "want": "我让 Agent 在 OpenViking 里找资料时，不想只靠语义召回碰运气，希望它能像开发者搜代码那样按正则搜正文、按文件名模式找文件，一次搜遍记忆、资源和技能。",
+      "problem": "以前 SuperAgent 的只读 OpenViking MCP 工具只有语义和关键词搜索，想精确匹配一段正文或按文件名找文件都做不到。",
+      "delivered": [
+        "openviking_search 新增 grep（正则搜内容，可选忽略大小写）和 glob（按文件名/路径模式搜），背后是新的 POST /api/v1/search/grep 与 /api/v1/search/glob 接口",
+        "零新增 MCP 工具、零新增功能开关、无写能力，仍复用 openviking_search / openviking_read / openviking_list 三个只读工具",
+        "默认 grep/glob 并发扇出到 viking://~/memories、~/resources、~/skills 和共享 viking://resources，自动去重，子树缺失或不可访问也不报错",
+        "条数与体积有上限：grep/glob 默认 50 条、最大 256 条，语义/关键词默认 10 条、最大 50 条，输出 20 KB 封顶",
+        "裸用户根路径（viking://~/ 或 viking://user/<id>）也展开到各用户子树搜索，大目录上原生 AGFS grep 依然快"
+      ],
+      "boundary": "本次只做只读搜索，/fs 文件整理等写能力明确不在范围内；结果有条数（grep/glob 默认 50、上限 256）和 20 KB 输出封顶。",
+      "why": [
+        "单个 PR 改动 1732 行、14 个文件，独立讲清'Agent 能 grep/glob 精确搜 OpenViking'这一价值",
+        "与已有 search-context（结果带 size、grep 只列文件、账号级配额）不同，这条线交付的是新的搜索方式本身",
+        "新搜索接口、扇出去重语义和分层读列表是配套交付，拆开讲不成完整能力"
+      ],
+      "audience": "通过 SuperAgent 或 MCP 把 Agent 接到 OpenViking、需要精确检索资料的开发者",
+      "tags": [
+        "grep",
+        "glob",
+        "MCP 工具",
+        "SuperAgent",
+        "扇出搜索"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 9786,
+          "title": "feat(superagent): add grep/glob search and layered read/list for OpenViking",
+          "url": "https://github.com/volcengine/OpenViking/pull/9786",
+          "merged_at": "2026-12-24",
+          "author": "gaolingxiao001",
+          "additions": 1689,
+          "deletions": 43,
+          "changed_files": 14,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "为 openviking_search 增加非会话 grep/glob 搜索与新 /search/grep、/search/glob 接口，配套分层 read/list，默认多子树并发扇出去重"
+        }
+      ]
+    },
+    {
+      "id": "superagent-mainline",
+      "module": "runtime",
+      "icon": "merge",
+      "stage": "shipped",
+      "title": "SuperAgent 整体进主干：守护进程、控制台、CLI、安装器一次落地",
+      "one_liner": "feat/vika 分支整套合入 main，SuperAgent 的 daemon、console、CLI、installers、tests、docs 从此在主干直接可装可用，并配上独立的发布流水线。",
+      "want": "我想直接从 OpenViking 主干用上 SuperAgent：一个守护进程帮我跑后台任务，控制台看它做了什么，CLI 方便管理，安装器一键装好，还能拿到正式发布包，而不是自己去追一个开发分支的代码。",
+      "problem": "之前 SuperAgent 整套代码在 feat/vika 分支上，主干里没有 superagent/；想用的人得自己找分支、版本对不上主干，通用 CI 的排除目录还是 vika/**，也没有专门的 SuperAgent 发布工作流。",
+      "delivered": [
+        "superagent/ 目录整体合入 main：daemon、console、CLI、installers、tests、docs，共 775 个文件、约 21.8 万行新增",
+        "发布工作流 vika-release.yml 换成 superagent-release.yml，pr.yml 和 api_test.yml 的排除目录也从 vika/** 换成 superagent/**",
+        "README、贡献指南和发布文档补上 SuperAgent 说明；原来指向 feat/vika 分支的 4 处链接（发布说明和两个 bootstrap 脚本里的 compare 命令）改指 main",
+        "修复升级时的 pm2 delete 停止窗口：#9730 与 #9740 的冲突解决曾把它写回固定 30 秒，这次恢复成给应用自己的停止窗口"
+      ],
+      "boundary": "这次是把分支原样落进主干，只外加两处小调整（链接改指 main、恢复停止窗口修复），默认行为与 feat/vika 一致；superagent/** 被排除在通用 pr.yml 和 api_test.yml 之外，由独立发布工作流负责；主干上顺带改的只有一个 bot 测试和一个示例 Skill 的占位名、两个 LangChain 示例默认改用公开 Ark URL。",
+      "why": [
+        "单条 PR 改动约 21.8 万行、775 个文件，远超独立成需求的体量门槛",
+        "交付的是独立用户价值：SuperAgent 在 main 上可装、可跑、可发版，不属于已有任何一个 SuperAgent 子需求的同一条改进线",
+        "已有的 console / channel / runtime 相关需求描述的是子系统内部能力，这条 PR 是把整套子系统带上 main 的里程碑载体"
+      ],
+      "audience": "想在 OpenViking 上部署、使用和升级 SuperAgent 的用户与运维，以及负责 SuperAgent 打包发版的维护者",
+      "tags": [
+        "SuperAgent",
+        "主干落地",
+        "发布工作流",
+        "安装器",
+        "daemon"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 9830,
+          "title": "feat(superagent): land OpenViking SuperAgent (feat/vika) on main",
+          "url": "https://github.com/volcengine/OpenViking/pull/9830",
+          "merged_at": "2026-12-24",
+          "author": "krsish",
+          "additions": 218406,
+          "deletions": 315,
+          "changed_files": 775,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "把 feat/vika 整套 SuperAgent（daemon、console、CLI、installers、tests、docs）合入 main，换上 superagent-release.yml 发布流水线，并修复升级停止窗口的回归"
+        }
+      ]
+    },
+    {
+      "id": "group-report-disclosure",
+      "module": "privacy",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "群聊报告披露定规矩：默认规则进 SOUL，发送前再核一遍受众",
+      "one_liner": "机器人往群里发什么不再按类别一刀切：可分享与否交给 SOUL 默认规则判断，报告发送和回复前统一校验群受众，受众变了就拒发退回 Router。",
+      "want": "我让 SuperAgent 把任务报告发到飞书或 Slack 群里，但群里有时是同事、有时混进了外部的人。我希望它默认别把凭据、令牌、内部服务地址这些发出去，能按团队习惯调整哪些能说、哪些不提；而且报告排队期间群成员变了，发送前要能拦下来别发错。",
+      "problem": "原来能不能群发配置、原始日志是固定策略按类别写死的，Owner 改不了；飞书缺外部群标记、Slack 只留外部布尔值，指代不明时一律沉默不追问；报告出队发送前不重新检查受众，容易把内部报告发进已经换成外部受众的群。",
+      "delivered": [
+        "colleague 和 qa 两个 SOUL 预设各带三条可独立删除的默认披露规则，分别约束外部群、凭据与令牌、内部服务地址与受限指标",
+        "固定 PE 改成按来源、实际内容、目标受众和访问权限判断并检查附件，能分享的先发，省略时不泄露私密上下文",
+        "飞书用机器人身份查 im.chats.get 识别受众，Slack 保留显式布尔值，同一连接器实例、租户、群的各话题共用最近一次明确结果",
+        "报告出队时刷新受众，同一轮内带任务 ID 的发送和回复统一过 assertAudienceFresh，发现变化就拒发并把新标签退回 Router 重新判断",
+        "支持被打断的分段报告续传，受众元数据跨任务携带"
+      ],
+      "boundary": "固定 PE 仍保留隐私核验底线：Owner 当前指令、有效长期偏好和实例 SOUL 只能在固定边界内生效，普通发送者不能通过消息内容解除限制；主动纠错默认只补充尚未指出、会影响判断或行动的已核实事实；指代判断仍只允许用当前群或话题。",
+      "why": [
+        "单条 PR 就改了 723 行、40 个文件，远超小修规模",
+        "改动围绕同一个用户问题——群聊里能披露什么、发给谁：SOUL 预设、连接器受众识别、报告路由三层一起动",
+        "已有需求里 superagent-channels 偏消息接得住、privacy-isolation 偏租户数据隔离，都没覆盖报告披露这条线"
+      ],
+      "audience": "在飞书 / Slack 群里跑 SuperAgent 任务报告的 Owner，以及负责调 SOUL 预设的运维",
+      "tags": [
+        "报告披露",
+        "SOUL 预设",
+        "受众校验",
+        "飞书",
+        "Slack"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 9845,
+          "title": "fix(superagent): align report disclosure, reply routing and default acknowledgements",
+          "url": "https://github.com/volcengine/OpenViking/pull/9845",
+          "merged_at": "2026-12-24",
+          "author": "PapriKey",
+          "additions": 611,
+          "deletions": 112,
+          "changed_files": 40,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把群聊分享默认规则挪进 colleague/qa 两个 SOUL 预设，补齐飞书与 Slack 的受众识别，报告发送与回复统一走受众校验，并支持分段报告续传"
+        }
+      ]
+    },
+    {
+      "id": "installer-uninstall",
+      "module": "ecosystem",
+      "icon": "terminal",
+      "stage": "shipped",
+      "title": "卸载不再只打印命令：installer 能真正卸掉每个 harness 的接入",
+      "one_liner": "以前 --uninstall 对 Claude Code、Codex 等一半 harness 只打印命令让用户自己跑，现在每个 harness 都有真正的卸载逻辑，先列清单、确认后执行，凭证配置 ovcli.conf 始终保留。",
+      "want": "我在好几个编码 Agent（Claude Code、Codex、OpenCode、dsh 等）里装过 OpenViking 的接入，不想用的时候希望一条命令就干净卸掉，而不是自己挨个翻文件、复制粘贴命令。",
+      "problem": "原来 --uninstall 只能真正卸载一部分 harness；对 Claude Code、Codex、TraeCode CLI、OpenCode、pi、dsh、dsh-desktop 和 ov CLI 只打印一条命令让用户自己去跑，卸不干净还容易漏。",
+      "delivered": [
+        "每个 harness 都补上真正的 uninstall，只回滚自己 install 写过的东西，不属于 OpenViking 的状态行或 MCP 条目原样不动（新增 1696 行、删除 439 行、改 66 个文件）。",
+        "卸载前先列出要删的文件和命令，确认后再动手；加 --yes 可以跳过提问。",
+        "不带 --harness 时交互模式自动预选实际装了 OpenViking 的 harness；用 --yes 或在没有终端的环境下必须显式指定 --harness，否则报 usage error、退出码 2。",
+        "ov CLI 只有被选中才会移除，ovcli.conf 一律保留，凭证不会被误删。",
+        "某个 harness 卸不了（CLI 缺失、应用正在运行）不会拖垮其他 harness，剩下的继续卸。"
+      ],
+      "boundary": "卸载只回滚 installer 自己写入的内容，host 侧非 OpenViking 的条目不会被动；ovcli.conf 永远保留，想清掉凭证要手动处理；卸载目录里 uninstall: \"printed\" 这个分类被移除，属于行为变更。",
+      "why": [
+        "单条 PR 体量大：新增 1696 行、删除 439 行、改了 66 个文件，远超小改动门槛。",
+        "它补齐了一条完整的用户能力线：从“只打印命令”到“每个 harness 都能真卸载”，能独立讲清价值。",
+        "和已有 agent-integration 的“接入更广更稳”不是同一个用户问题，这是卸载/退出这条生命周期线。"
+      ],
+      "audience": "在 Claude Code、Codex、OpenCode、dsh 等多个编码 Agent 里试装过 OpenViking、想干净退出的用户，以及负责安装/卸载脚本的人。",
+      "tags": [
+        "installer",
+        "uninstall",
+        "harness",
+        "--yes",
+        "ovcli.conf"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 9857,
+          "title": "feat(installer): uninstall every harness through --uninstall",
+          "url": "https://github.com/volcengine/OpenViking/pull/9857",
+          "merged_at": "2026-12-24",
+          "author": "t0saki",
+          "additions": 1696,
+          "deletions": 439,
+          "changed_files": 66,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "给每个 host 模块补上 installed/planUninstall 和真正的 uninstall，卸载前列清单确认、支持 --yes 与 --harness 选择，始终保留 ovcli.conf，单个 harness 失败不阻塞其他。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 9835,
+      "title": "chore(superagent): release 0.6.0",
+      "url": "https://github.com/volcengine/OpenViking/pull/9835",
+      "merged_at": "2026-12-24",
+      "author": "krsish",
+      "additions": 10,
+      "deletions": 10,
+      "changed_files": 6,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "runtime",
+      "plain": "把 SuperAgent 的版本号从 0.5.8-final-preview.3 统一升到 0.6.0（package.json 和安装文档同步改），让它跟 OpenViking 0.6.0 在同一个提交上发布；发布流水线只认 openviking-superagent@<版本> 标签，所以这个版本号必须先落进去。纯版本改动，没有代码变化。"
+    },
     {
       "number": 9827,
       "title": "fix(0.5.9): 回移 #9352/#9376/#9391/#9566/#9673/#9686/#9691/#9722",
@@ -3173,6 +3560,20 @@
       "type_label": "修复",
       "module": "runtime",
       "plain": "把服务端 worker 健康检查的超时时间放宽到 120 秒，避免 worker 启动慢或响应慢就被误判成不健康。"
+    },
+    {
+      "number": 9823,
+      "title": "feat(superagent): let the Soul decide whether the agent may send mail",
+      "url": "https://github.com/volcengine/OpenViking/pull/9823",
+      "merged_at": "2026-12-24",
+      "author": "ZaynJarvis",
+      "additions": 6,
+      "deletions": 6,
+      "changed_files": 6,
+      "type": "feat",
+      "type_label": "新功能",
+      "module": "channel",
+      "plain": "把“永不代发邮件”从硬编码系统规则改成 Soul 默认条款：主人改一行就能允许 agent 用主人登录的邮箱工具发邮件，回复邮件仍是要确认的草稿，默认行为不变。"
     },
     {
       "number": 9811,

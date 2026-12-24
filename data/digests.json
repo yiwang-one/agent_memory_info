@@ -1,5 +1,39 @@
 [
   {
+    "issue": 26,
+    "date": "2026-12-25 00:39",
+    "lead": "本期新增 6 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "SMASH: Structured Memory from Agent Session Hypergraphs",
+        "text": "SMASH 提出将 Agent 会话日志组织为超图式结构化记忆：无需外部嵌入，直接在原始日志上叠加会话内执行超边与跨会话依赖链接。会话内可跨压缩检查点反向追踪恢复关键观察，跨会话通过读写授权分离与失效流程屏蔽，防止过时结论被使用，核心保证用 Lean 4 机械化验证。对 Agent 记忆的构建、检索与一致性管理具有直接方法论价值。",
+        "url": "https://arxiv.org/abs/2612.38062"
+      },
+      {
+        "label": "Glass-Box Your Compaction: Explaining and Controlling AgentWorking Memory with Graph Edits",
+        "text": "该工作将 Agent 交互历史表示为图，通过图编辑实现可解释、可控的工作记忆压缩：教师标注训练的风险模型逐步决定节点删除或合并。在 38 道 BFCL 测试题上，学习策略比全历史基线少用 33%-39% 执行器 token，任务成功数持平或更高，为上下文压缩提供了信息保留层面的解释与控制手段。",
+        "url": "https://arxiv.org/abs/2612.37982"
+      },
+      {
+        "label": "volcengine/OpenViking — Self-evolving Context Database for AI Agents. Unify Agent Me",
+        "text": "火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层。它将记忆当作数据库问题而非提示词拼接来解，为构建能持续积累、整理经验的 Agent 提供基础设施，是记忆架构方向的代表性工程实践。",
+        "url": "https://github.com/volcengine/OpenViking"
+      }
+    ],
+    "points": [
+      "**SMASH: Structured Memory from Agent Session Hypergraphs** SMASH 提出将 Agent 会话日志组织为超图式结构化记忆：无需外部嵌入，直接在原始日志上叠加会话内执行超边与跨会话依赖链接。会话内可跨压缩检查点反向追踪恢复关键观察，跨会话通过读写授权分离与失效流程屏蔽，防止过时结论被使用，核心保证用 Lean 4 机械化验证。对 Agent 记忆的构建、检索与一致性管理具有直接方法论价值。",
+      "**Glass-Box Your Compaction: Explaining and Controlling AgentWorking Memory with Graph Edits** 该工作将 Agent 交互历史表示为图，通过图编辑实现可解释、可控的工作记忆压缩：教师标注训练的风险模型逐步决定节点删除或合并。在 38 道 BFCL 测试题上，学习策略比全历史基线少用 33%-39% 执行器 token，任务成功数持平或更高，为上下文压缩提供了信息保留层面的解释与控制手段。",
+      "**volcengine/OpenViking — Self-evolving Context Database for AI Agents. Unify Agent Me** 火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层。它将记忆当作数据库问题而非提示词拼接来解，为构建能持续积累、整理经验的 Agent 提供基础设施，是记忆架构方向的代表性工程实践。"
+    ],
+    "counts": {
+      "total": 6,
+      "papers": 3,
+      "repos": 1,
+      "news": 2
+    }
+  },
+  {
     "issue": 25,
     "date": "2026-12-24 12:17",
     "lead": "本期新增 1 条记录。",

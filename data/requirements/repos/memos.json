@@ -8,12 +8,12 @@
     "order": 2,
     "updated_at": "2026-12-24",
     "last_merged_at": "2026-12-24",
-    "last_run_at": "2026-12-24T04:14:40.190Z",
+    "last_run_at": "2026-12-24T16:32:07.406Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-24"
     },
-    "total_merged": 68,
+    "total_merged": 87,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -33,6 +33,8 @@
     "module_labels": {
       "project-memory": "项目记忆",
       "decision": "决策一致性",
+      "topic": "主题概览",
+      "retrieval": "检索",
       "plugin": "本地插件",
       "ci": "工程与 CI"
     },
@@ -49,6 +51,24 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-24T16:32:07.406Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 19,
+        "attached": 12,
+        "created": [
+          "topic-overview-freshness",
+          "experience-candidate-rollback",
+          "viewer-native-project-alignment",
+          "retrieval-wait-bounds",
+          "kimi-workbuddy-ingest",
+          "viewer-browsing-cloud-setup"
+        ],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T04:14:40.190Z",
         "mode": "incremental-llm",
@@ -107,8 +127,106 @@
         "确认合并"
       ],
       "first_merged": "2026-12-16",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 2803,
+          "title": "fix(project-memory): require member evidence for decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2803",
+          "merged_at": "2026-12-24",
+          "author": "MatthewZhuang",
+          "additions": 264,
+          "deletions": 81,
+          "changed_files": 9,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "要求每条决策都能追溯到成员本人明确表态、或对先前具体提案的明确采纳：S2 抽取先定位成员原话、不再把 Agent 草稿归到成员名下，S4 判定区分直接陈述和明确采纳，防止 Agent 后来给出的实现细节被记成成员决策。"
+        },
+        {
+          "number": 2797,
+          "title": "fix: return conflict decisions by their own project memory IDs",
+          "url": "https://github.com/MemTensor/MemOS/pull/2797",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 124,
+          "deletions": 28,
+          "changed_files": 15,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "项目搜索返回的冲突决策原来会顶着父决策的 ID、内容和证据，客户端按返回的 ID 去取详情反而对不上号。现在冲突按自己的 ID 读取和返回，带上自己的内容、成员、来源以及 status 为 conflict 和 parent_decision_id 指回父决策，同时校验父决策仍然有效、可见且在同一 Space，父决策的 conflicts 列表也保留每个冲突的 ID，归档决策和合并别名的查询不受影响。"
+        },
+        {
+          "number": 2794,
+          "title": "fix: retain earlier decision versions when minutes arrive out of order",
+          "url": "https://github.com/MemTensor/MemOS/pull/2794",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 239,
+          "deletions": 7,
+          "changed_files": 3,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "旧版决策晚到时不直接冲掉现行版本，改为比较消息时间和替换证据，被顶掉的旧版本直接归档在现行规则下留档可查，且仅凭时间和同作者不足以撤销异议。"
+        },
+        {
+          "number": 2793,
+          "title": "fix: keep approver lookups out of decision authors and progress",
+          "url": "https://github.com/MemTensor/MemOS/pull/2793",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 277,
+          "deletions": 0,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把“谁批准了这条规则”这类纯查询问题不再当成提问者本人的确认，礼貌请求（不带问号）也能识别成请求，同时保留旁边的独立附和与执行汇报，避免批准人被误算进决策作者和确认进度。"
+        },
+        {
+          "number": 2790,
+          "title": "fix: separate personal tool settings from team approvals",
+          "url": "https://github.com/MemTensor/MemOS/pull/2790",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 48,
+          "deletions": 0,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把个人工具设置和团队采纳的规则分开记：审查与采纳只归到实际被审查的对象，本地默认值不再被当成团队规则，episode 摘要保留每条设置的作用范围，时间线和概览只留有真实项目影响的内容。"
+        },
+        {
+          "number": 2789,
+          "title": "fix: retire objections when a final ruling keeps the original value",
+          "url": "https://github.com/MemTensor/MemOS/pull/2789",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 51,
+          "deletions": 1,
+          "changed_files": 3,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "最终裁决即使维持原值，也能把异议正式了结：结案时展示完整的状态操作，把旧父决策和已解决的异议归档到新决策下面；个人背书不算裁决，异议保持打开。补上了这个需求里争议处理\"有头有尾\"的一环。"
+        },
+        {
+          "number": 2782,
+          "title": "fix: prevent duplicate decision objections when Add retries a message",
+          "url": "https://github.com/MemTensor/MemOS/pull/2782",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 270,
+          "deletions": 21,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "Add 重试同一条消息时，按会话、原消息 ID、作者、引用、主题和陈述去同一 Space 里匹配未解决的异议并复用条目 ID，不再往同一决策卡下塞重复的冲突行；独立意见照常判定，写入前还会在锁下复查，异议已解决就拒绝过期计划。"
+        },
         {
           "number": 2770,
           "title": "fix(project-memory): require practical impact for Decision extraction",
@@ -933,8 +1051,22 @@
         "ChatGPT 登录"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-22",
+      "last_merged": "2026-12-24",
       "prs": [
+        {
+          "number": 2802,
+          "title": "fix: improve Grok Build MCP routing, agent memory retrieval, and ZCode session identity validation",
+          "url": "https://github.com/MemTensor/MemOS/pull/2802",
+          "merged_at": "2026-12-24",
+          "author": "whipser030",
+          "additions": 433,
+          "deletions": 85,
+          "changed_files": 20,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "给本地插件的宿主适配再加一轮加固：Grok Build 的 MCP 路由先验证再下线 Cursor，各宿主的启动和提示词下发按各自方式匹配，ZCode 的会话与轮次身份做校验，Grok 的采集和显式读记忆分开，并保留 Codex 项目隔离、补上 Space 绑定与项目解绑的说明。"
+        },
         {
           "number": 2765,
           "title": "fix: prevent uninstalled agents from restarting the service and simplify the user guide",
@@ -1132,9 +1264,370 @@
           "note": "主体改动：新增多模态附件上传能力，并同步优化会话采集、上下文压缩和消息排序管理，共约 4663 行、95 个文件。"
         }
       ]
+    },
+    {
+      "id": "topic-overview-freshness",
+      "module": "topic",
+      "icon": "calendar",
+      "stage": "iterating",
+      "title": "Topic 概览要跟上最新结论：规则按最近确认的算，重要时间节点别漏记",
+      "one_liner": "Topic 概览改用同范围内最新确认的规则陈述来写，报告按聊天时间分新旧，聊天里确认过的 Timeline 里程碑也会被记下来。",
+      "want": "我在聊天里和团队反复调整验收规则，希望打开 Topic 概览看到的是当前生效的那条规则和稳定目标，而不是早前的旧结论；聊天里确认过的关键时间节点也希望被记下来，翻一眼概览就知道事情推进到哪了。",
+      "problem": "原来概览写作时去比对的决策卡可能还没独立写完，新确认的规则接不上，Topic 一直挂着过时的验收规则；新预留的 Topic 拿批次结束时间当时间戳，第一批里更早的报告会被误判成补写；时间相同的报告打架时也没办法标不确定。",
+      "delivered": [
+        "概览改用同一范围内最近一条已确认的规则陈述来写，哪怕对应的决策卡或 Timeline 条目还没落库也能用上（#2783）",
+        "稳定目标放在 summary、当前生效规则放在 description；按聊天时间标出最新报告，时间相同又冲突且没有结论时如实标为不确定",
+        "只有之前已有描述时才把补写和新报告区分开，新 Topic 不再把批次结束时间误当时间戳",
+        "重试时沿用同一套判断，概览、决策、Timeline 三类写入保持各自独立",
+        "把聊天中确认过的重要时间节点（Timeline milestones）摘出来记录"
+      ],
+      "boundary": "不合成 Timeline 条目、不新增模型阶段、不改 schema，也不迁移已有概览；时间相同又冲突且没有结论时只标不确定，不会硬挑一个结论。",
+      "why": [
+        "单条 PR 改动约 310 行、涉及 6 个文件，规模够大，用户价值能独立讲清楚",
+        "它解决的是概览内容对不对、新不新，和已有 Add 链路可靠性需求（写入稳不稳、失败隔离）不是同一个用户问题",
+        "PR 自带明确边界声明，说明这轮围绕概览正确性和里程碑记录是一次完整交付"
+      ],
+      "audience": "靠 Topic 概览了解项目当前规则和进展的团队成员，尤其适合规则被反复修改、聊天周期长的场景。",
+      "tags": [
+        "Topic 概览",
+        "规则新鲜度",
+        "Timeline 里程碑",
+        "报告排序",
+        "补写区分"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 2788,
+          "title": "fix: record implemented scripts before their first execution",
+          "url": "https://github.com/MemTensor/MemOS/pull/2788",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 42,
+          "deletions": 0,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "报告里说交付物已经写好但还没跑过时，先把\"已实现、待执行\"这个里程碑记下来并保留待执行的限定，不会顺手推断成已测试或已部署；光有计划、草稿脚本或没执行不算交付节点。这延续了这个需求里\"确认过的 Timeline 里程碑要记下来\"的改进线。"
+        },
+        {
+          "number": 2786,
+          "title": "fix: verify rollout version labels without dropping progress percentages",
+          "url": "https://github.com/MemTensor/MemOS/pull/2786",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 258,
+          "deletions": 8,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "修 Timeline 抽取的核对逻辑：像 V2.0 这样的版本号要当成一个整体校验，结尾的 0 不再被当成独立数量，12% 这类进度百分比也不会因为草稿补写了项目名就被丢掉，数字和单位保持原文不翻译、不换算。"
+        },
+        {
+          "number": 2783,
+          "title": "fix: refresh Topic overviews and capture confirmed Timeline milestones",
+          "url": "https://github.com/MemTensor/MemOS/pull/2783",
+          "merged_at": "2026-12-24",
+          "author": "JunfengRan",
+          "additions": 265,
+          "deletions": 45,
+          "changed_files": 6,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "重写概览生成逻辑：改用同范围内最新确认的规则陈述、按聊天时间标最新报告并区分补写，同时摘出确认过的 Timeline 里程碑；概览、决策、Timeline 写入保持独立。"
+        }
+      ]
+    },
+    {
+      "id": "experience-candidate-rollback",
+      "module": "project-memory",
+      "icon": "flask",
+      "stage": "shipped",
+      "title": "项目记忆按实验裁剪：候选经验被证明负收益，回滚让效果更好",
+      "one_liner": "消融实验显示去掉候选经验（candidate）后 Reward 从 37.14% 涨到 39.09%、答对率到 51.67%，团队据此回滚了 #2776 的经验改动，token 也花得更少。",
+      "want": "我在项目里开着项目记忆跑任务，希望每一块记忆功能都是实打实帮我提分、省 token 的；如果某个经验特性被数据证明在拖后腿，希望它被及时回滚，而不是一直挂着白烧钱。",
+      "problem": "之前 #2776 往经验链路里加了候选经验（candidate），但没有先用消融实验验证收益，担心它让 Reward 和答对率变差，还多花 token 和成本。",
+      "delivered": [
+        "消融实验三组对比：完整项目记忆 Reward 37.14%、关闭经验 36.02%、去掉候选经验 39.09%，去掉候选经验后答对率最高到 51.67%。",
+        "确认候选经验是负收益后，回滚了 #2776 引入的经验改动，新增 691 行、删除 2651 行，共动了 40 个文件。",
+        "回滚只针对经验相关部分，恢复到 #2773 的经验行为，#2774 和到 #2781 为止合入的其他项目记忆改动都保留。"
+      ],
+      "boundary": "这次不是把整个经验功能关掉，只是裁掉候选经验、经验行为回到 #2773 的版本；经验策略后续还要继续靠实验数据来调，结论也可能再变。",
+      "why": [
+        "改动规模够大：合计 3342 行、40 个文件，远超新建需求的门槛。",
+        "用户价值能独立讲清：用消融数据证明候选经验是负收益，去掉后 Reward、答对率都涨，token 从 72.62M 降到 66.32M。",
+        "和已有需求不是一条改进线：这是按实验数据裁剪功能，不是 Add 链路稳定性或决策一致性的延续。"
+      ],
+      "audience": "用 MemOS 项目记忆跑长任务的开发者和团队，尤其是关心记忆模块效果和 token 成本的人。",
+      "tags": [
+        "项目记忆",
+        "候选经验",
+        "消融实验",
+        "回滚",
+        "成本收益"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 2792,
+          "title": "revert: undo project memory experience changes from #2776",
+          "url": "https://github.com/MemTensor/MemOS/pull/2792",
+          "merged_at": "2026-12-24",
+          "author": "Wang-Daoji",
+          "additions": 691,
+          "deletions": 2651,
+          "changed_files": 40,
+          "type": "revert",
+          "type_label": "回滚",
+          "role": "core",
+          "note": "按消融实验结果回滚 #2776 引入的候选经验改动，恢复 #2773 的经验行为，同时保留 #2774 到 #2781 的其他项目记忆改动。"
+        }
+      ]
+    },
+    {
+      "id": "viewer-native-project-alignment",
+      "module": "project-memory",
+      "icon": "layers",
+      "stage": "iterating",
+      "title": "项目记忆 Viewer 对齐各 Agent 原生项目：分组与空间绑定不再串门",
+      "one_liner": "Viewer 改用各 Agent 原生的项目 ID 来分组会话和绑定 Space，更多宿主的项目/工作区能被识别，界面叫法也统一了。",
+      "want": "我在 Codex、ChatGPT、Claude Code 这些不同 Agent 里各管各的项目，希望项目记忆的 Viewer 按每个 Agent 原生的项目来分组会话、绑定 Space，共用一个目录的项目也不要混在一起。",
+      "problem": "原来 Viewer 的分组和绑定没完全跟上宿主原生项目：共用目录的项目会被归进同一个范围，只按目录绑定的 Codex 会错把 ChatGPT 会话路由进来，好几个宿主的项目/工作区选择读不到，界面字段和叫法也不统一。",
+      "delivered": [
+        "会话分组、Space 绑定、检索、实时上传和历史回填统一改用原生 ChatGPT 项目 ID，共用目录的项目各自保留独立范围",
+        "能从 Grok Build、WorkBuddy、OpenCode、Doubao Work 这些宿主的目录里读项目和工作区选择，还能从 Qianwen Office 的原生会话元数据里发现工作文件夹",
+        "只按目录绑定的 Codex 不再把 ChatGPT 会话路由进来；共享文件夹或多文件夹工作区没法单独绑定时会给出解释",
+        "Viewer 下拉框和集成标签统一了，已有 Space 选择器会显示 Space 名字，创建 Space 时过时的 Domain 字段被移除",
+        "Claude Code 会话标题从原生元数据同步，已经采集过的会话也补上标题"
+      ],
+      "boundary": "合并后没有重跑完整插件测试套件；此前一次完整运行中，基于目录的 Codex fixtures 和部分测试存在失败，还需要后续验证。共享文件夹、多文件夹工作区目前仍不能单独绑定，只会提示说明。",
+      "why": [
+        "单个 PR 就新增 1410 行、删除 440 行、改 39 个文件，规模远超门槛",
+        "从会话分组、Space 绑定、检索范围到界面标签，改动都围绕'让 Viewer 跟各 Agent 原生项目对齐'这一个目标",
+        "已有需求里没有覆盖 Viewer 项目对齐这条线；插件宿主兼容那条线只管运行版本和登录，不是同一个用户问题"
+      ],
+      "audience": "同时用多个 Agent（Codex、ChatGPT、Claude Code、Grok Build 等）做项目、需要在项目记忆 Viewer 里查看和管理会话与 Space 的人。",
+      "tags": [
+        "项目记忆 Viewer",
+        "原生项目 ID",
+        "Space 绑定",
+        "宿主集成",
+        "会话分组"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 2801,
+          "title": "fix(project-memory): scope Get topic previews to the requested space",
+          "url": "https://github.com/MemTensor/MemOS/pull/2801",
+          "merged_at": "2026-12-24",
+          "author": "aHuaXu",
+          "additions": 47,
+          "deletions": 2,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Get topic 预览的查询改为按请求的 Space 过滤，陈旧的成员关系不会再让别的空间的条目挤掉当前空间的预览，空间之间更不串门。"
+        },
+        {
+          "number": 2795,
+          "title": "Align the project memory Viewer with native Agent projects",
+          "url": "https://github.com/MemTensor/MemOS/pull/2795",
+          "merged_at": "2026-12-24",
+          "author": "shinetata",
+          "additions": 1410,
+          "deletions": 440,
+          "changed_files": 39,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "把 Viewer 的会话分组、Space 绑定、检索和历史回填改用原生 ChatGPT 项目 ID，接入 Grok Build、WorkBuddy、OpenCode、Doubao Work、Qianwen Office 等宿主的项目/工作区目录，统一界面标签并同步 Claude Code 会话标题。"
+        }
+      ]
+    },
+    {
+      "id": "retrieval-wait-bounds",
+      "module": "retrieval",
+      "icon": "clock",
+      "stage": "shipped",
+      "title": "检索等待设上限：空空间跳过、词法结果保得住、连接预热提速",
+      "one_liner": "给向量召回和数据库等待都设了上限：空空间直接跳过，embedding 超时也能保住已完成的词法结果，写入有独立预算，连接预热情的启动更快。",
+      "want": "我在项目记忆里检索的时候，希望就算向量召回慢了、数据库连接紧张，请求也能按时回来，已经查到的结果别白查，写入也别被读取拖住。",
+      "problem": "原来空空间也要跑一遍检索，查询 embedding 一超时整个请求就失败，读写挤在同一份预算里互相拖，开新连接要抢池锁容易堵，并发下任务认领还会互相竞争。",
+      "delivered": [
+        "确认是空的 Space 直接跳过检索，不再白跑一趟",
+        "查询 embedding 没赶上门限时，已经完成的词法（lexical）结果照样返回",
+        "写请求走自己的 provider 预算，不再和读取抢额度",
+        "默认预热最多 4 个连接，新连接在池锁外面打开，读取按剩余时间设上限",
+        "给有上限的任务认领加了并发保护，checkout 竞争不会互相踩"
+      ],
+      "boundary": "连接预热默认上限 4 个；PR 描述没有列出其它限制或破坏性变更，但改动涉及连接池和并发行为，升级后需留意连接池的实际表现。",
+      "why": [
+        "单个 PR 新增 766 行、删除 96 行、改 15 个文件，规模达标",
+        "超时上限、空空间跳过、独立预算、连接预热、并发保护都指向同一个问题：检索链路不能干等卡死",
+        "现有需求列表里没有任何检索模块的条目，这条线是空白"
+      ],
+      "audience": "关心项目记忆检索速度和稳定性的使用者，以及负责检索服务稳定运行的维护者。",
+      "tags": [
+        "检索",
+        "向量召回",
+        "超时兜底",
+        "连接预热",
+        "并发保护"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 2798,
+          "title": "fix(project-memory): bound detail reads to one database snapshot",
+          "url": "https://github.com/MemTensor/MemOS/pull/2798",
+          "merged_at": "2026-12-24",
+          "author": "hijzy",
+          "additions": 364,
+          "deletions": 46,
+          "changed_files": 11,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "项目记忆详情读取也套上统一时间上限：排队、连接和 SQL 共用一个 deadline，不再各等各的；提交者解析放进同一事务，整次读取落在同一个数据库快照上，还会记录各阶段耗时方便排查慢在哪一步。"
+        },
+        {
+          "number": 2796,
+          "title": "fix(project-memory): bound vector recall and database checkout waits",
+          "url": "https://github.com/MemTensor/MemOS/pull/2796",
+          "merged_at": "2026-12-24",
+          "author": "hijzy",
+          "additions": 766,
+          "deletions": 96,
+          "changed_files": 15,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "给向量召回和数据库 checkout 等待设上限：空空间跳过检索、embedding 超时保留词法结果、写请求独立预算，并默认预热 4 个连接、修掉并发认领的竞争。"
+        }
+      ]
+    },
+    {
+      "id": "kimi-workbuddy-ingest",
+      "module": "project-memory",
+      "icon": "external",
+      "stage": "shipped",
+      "title": "接上 Kimi 与 WorkBuddy：采集保留原生轮次身份，推理内容不混进记忆",
+      "one_liner": "Kimi 和 WorkBuddy 的对接做了增强，采进项目记忆的对话保留每轮的原生身份，结构化推理内容会被过滤掉。",
+      "want": "我在 Kimi 或 WorkBuddy 里和 AI 一起干活，希望这些对话也能沉淀成项目记忆，而且每条记忆能对回当时是哪一轮对话说的，别把模型的思考过程也当记忆存进去。",
+      "problem": "原来这两类宿主的对接不够完整，采集时轮次的本源信息容易丢，结构化推理内容混在对话里一起被收进记忆，既添噪声又不好追溯。",
+      "delivered": [
+        "对 Kimi 宿主的集成做了增强，对接更完整",
+        "对 WorkBuddy 宿主的集成做了增强",
+        "采集对话时保留每轮的原生身份（native turn identity），记忆能对回具体轮次",
+        "把结构化推理内容过滤掉，不再混进项目记忆",
+        "这次改动规模不小：新增约 2531 行、删了 542 行，涉及 98 个文件"
+      ],
+      "boundary": "PR 描述只留了模板没写细节：具体支持的宿主版本、需要什么配置都不明确，要看后续文档；其他宿主是否同样保留轮次身份、过滤推理，这条 PR 里没有说明。",
+      "why": [
+        "改动合计约 3073 行、98 个文件，远超新建需求的规模门槛",
+        "一次 feat 同时交付宿主接入扩展和采集质量（轮次身份、推理过滤），用户价值能独立讲清",
+        "现有需求列表没有覆盖 Kimi/WorkBuddy 接入这条线，硬塞进已有需求会把两件事混在一起"
+      ],
+      "audience": "在 Kimi 或 WorkBuddy 里日常工作、想把会话沉淀成项目记忆的用户；在意记忆里混入模型推理噪声的团队。",
+      "tags": [
+        "宿主集成",
+        "Kimi",
+        "WorkBuddy",
+        "轮次身份",
+        "推理过滤"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 2800,
+          "title": "feat: enhance Kimi and WorkBuddy integration, preserve native turn identity, and filter structured reasoning",
+          "url": "https://github.com/MemTensor/MemOS/pull/2800",
+          "merged_at": "2026-12-24",
+          "author": "whipser030",
+          "additions": 2531,
+          "deletions": 542,
+          "changed_files": 98,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "增强 Kimi 与 WorkBuddy 集成，采集时保留原生轮次身份并过滤结构化推理内容。"
+        }
+      ]
+    },
+    {
+      "id": "viewer-browsing-cloud-setup",
+      "module": "project-memory",
+      "icon": "search",
+      "stage": "shipped",
+      "title": "项目记忆 Viewer 更好逛也更好接：卡片浏览、跨页搜索与云端接入指引",
+      "one_liner": "打开 Viewer 直接落在项目和空间页，Topic 用卡片展示、能跨页搜索翻页看，接入 MemOS 的设置有明确指引和正式端点。",
+      "want": "我想在 Viewer 里快速找到某个 Topic 看看里面记了什么，也希望第一次配置接入时能直接知道去哪拿 API key、该连哪个地址，而不是对着设置页发呆。",
+      "problem": "原来 Viewer 的入口和浏览方式不够顺：Topic 不好找，翻到后面几页的内容搜不到，详情页信息堆在一起不好读；设置部分没说 API key 从哪获取，新配置用的端点也不统一。",
+      "delivered": [
+        "Viewer 打开直接落在 Projects & Spaces 页，会解释自动 Space 绑定，输入工作目录或项目名时能实时过滤已有绑定",
+        "Spaces 和 Topics 改成卡片浏览，选中空间内可以跨页搜索 Topic 标题，普通列表和搜索结果都按每页 12 张卡片分页",
+        "Topic 详情改成抽屉打开，点抽屉外面就能关掉；结构化经验字段能正常渲染，过长的校验引用折叠成三行",
+        "设置区改叫「Connect to MemOS」，标明 API key 获取位置，新配置使用生产环境的 OpenMem 端点"
+      ],
+      "boundary": "这次改进建立在 #2795 的原生项目对齐之上；已配置的端点会被保留不覆盖，旧版导入且端点未验证的配置继续走原有设置行为。",
+      "why": [
+        "改动规模大：新增 844 行、删除 339 行，涉及 12 个文件，远超独立成需求的门槛",
+        "解决的用户问题（Viewer 难浏览、接入难配置）和已有 viewer-native-project-alignment 的「分组与绑定对齐」不是一回事，能独立讲清价值",
+        "浏览交互（卡片、跨页搜索、抽屉详情）和云端接入（Connect to MemOS、API key 指引、生产端点）合起来是一条完整的 Viewer 使用体验改进线"
+      ],
+      "audience": "使用 MemOS 项目记忆 Viewer 的开发者和团队管理员，尤其是第一次配置接入 MemOS 云端的人",
+      "tags": [
+        "项目记忆 Viewer",
+        "卡片浏览",
+        "跨页搜索",
+        "Connect to MemOS",
+        "OpenMem 端点"
+      ],
+      "first_merged": "2026-12-24",
+      "last_merged": "2026-12-24",
+      "prs": [
+        {
+          "number": 2804,
+          "title": "feat(project-memory): improve Viewer browsing and cloud setup",
+          "url": "https://github.com/MemTensor/MemOS/pull/2804",
+          "merged_at": "2026-12-24",
+          "author": "shinetata",
+          "additions": 844,
+          "deletions": 339,
+          "changed_files": 12,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "重构 Viewer 浏览体验：Projects & Spaces 首页、卡片分页与跨页搜索、Topic 抽屉详情，并把设置区改成 Connect to MemOS 加生产 OpenMem 端点"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 2785,
+      "title": "fix: clean up retrieval test schemas on setup failure",
+      "url": "https://github.com/MemTensor/MemOS/pull/2785",
+      "merged_at": "2026-12-24",
+      "author": "JunfengRan",
+      "additions": 44,
+      "deletions": 17,
+      "changed_files": 1,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "retrieval",
+      "plain": "修检索测试的一个环境小毛病：测试用的数据库 schema 在连接或造数失败时会残留在库里，现在改成先登记好清理逻辑再安装 schema，失败时也能用独立连接把生成的 schema 删干净，资源按逆序关闭。"
+    },
     {
       "number": 2774,
       "title": "fix: reuse existing Topics during Formation and clarify Topic overviews",

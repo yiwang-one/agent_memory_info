@@ -8,7 +8,7 @@
     "order": 4,
     "updated_at": "2026-12-24",
     "last_merged_at": "2026-12-17",
-    "last_run_at": "2026-12-24T04:14:42.557Z",
+    "last_run_at": "2026-12-24T16:32:09.820Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-17"
@@ -47,6 +47,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-24T16:32:09.820Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-16",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T04:14:42.557Z",
         "mode": "manual-backfill",

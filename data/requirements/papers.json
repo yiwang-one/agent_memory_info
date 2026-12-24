@@ -4,13 +4,13 @@
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
     "updated_at": "2026-12-24",
-    "last_published_at": "2026-12-22",
-    "last_run_at": "2026-12-24T04:16:36.951Z",
+    "last_published_at": "2026-12-23",
+    "last_run_at": "2026-12-24T16:38:18.431Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-22"
+      "until": "2026-12-23"
     },
-    "total_papers": 113,
+    "total_papers": 127,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,17 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-24T16:38:18.431Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-21",
+        "fetched": 14,
+        "attached": 14,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T04:16:36.951Z",
         "mode": "incremental-llm",
@@ -506,8 +517,39 @@
         "存储一致性"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-22",
       "papers": [
+        {
+          "arxiv_id": "2612.38062",
+          "title": "SMASH: Structured Memory from Agent Session Hypergraphs",
+          "url": "https://arxiv.org/abs/2612.38062",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Yi Lin",
+            "Guan-Ye Li",
+            "Han-Yuan Zhu",
+            "Kuai Fang"
+          ],
+          "local_slug": "2026/12/2612-38062",
+          "role": "core",
+          "note": "SMASH 在不改动原始会话日志的前提下叠一层会话内超边和跨会话依赖链接：读取时只披露有依据的结论，写入按任务范围授权、并拦截与已失效流程挂钩的写入（不管工具调用顺序如何），这条保证还用 Lean 4 做了机械化验证。同时它能跨压缩检查点回溯找回被压掉的决策相关观察，并把'之前的观察'和'并发的工具调用'区分开。"
+        },
+        {
+          "arxiv_id": "2612.37271",
+          "title": "ContextProv: Visual Diagnosis of Context Assembly Provenance in Multi-agent Systems",
+          "url": "https://arxiv.org/abs/2612.37271",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Xiao-Lin Wen",
+            "Feng Liang",
+            "Kai Xu",
+            "Can Liu",
+            "Shi-Wei Chen",
+            "Si-Zhe Cheng"
+          ],
+          "role": "core",
+          "note": "做了可视化诊断系统 ContextProv：先定义上下文组装溯源的统一 schema，再从多智能体执行轨迹里重建'每条信息何时、经谁进入上下文'，自动筛查漏掉必要信息或保留错误信息这类组装问题，帮开发者定位任务失败原因。这把证据链从写入时的门控延伸到了事后可视化的溯源审计。"
+        },
         {
           "arxiv_id": "2612.33760",
           "title": "ThreadAtlas: A Provenance-Preserving Knowledge Graph Framework for Retrieval-Augmented Generation",
@@ -661,8 +703,70 @@
         "长程 Agent"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-22",
       "papers": [
+        {
+          "arxiv_id": "2612.37982",
+          "title": "Glass-Box Your Compaction: Explaining and Controlling AgentWorking Memory with Graph Edits",
+          "url": "https://arxiv.org/abs/2612.37982",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Bo-Feng Cao",
+            "Ru-Qi Yang",
+            "Jia-Tong Yan",
+            "Li Lucy",
+            "Shi-Xiao Liang",
+            "Hao-Tian Ma"
+          ],
+          "local_slug": "2026/12/2612-37982",
+          "role": "core",
+          "note": "它把 Agent 交互历史表示成图，用从教师挑选的编辑样本学来的风险模型决定每一步删哪些、合并哪些节点，让压缩到底保留了、删了、合并了什么可以被追踪和控制；在 BFCL 的 38 道匹配题上，学到的图编辑策略比保留全历史的基线少用 33%–39% 的执行器 token，对象中心策略成功数与不压缩持平（25），状态中心策略拿到 27。给该需求的压缩方法补上了'可解释、可控制信息取舍'这一块。"
+        },
+        {
+          "arxiv_id": "2612.37363",
+          "title": "Info-Store: Multimodal Information Stores for Long Context Compression",
+          "url": "https://arxiv.org/abs/2612.37363",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Anastasios Tsetsilas",
+            "Soroush Seifi",
+            "Rahaf Aljundi"
+          ],
+          "role": "core",
+          "note": "提出 Info-Store：把'留住文档知识'和'回答问题'拆开，用无预设问题的自学习把长文档蒸馏成文档专属的 soft-prompt 记忆，再用每域预训练一次的轻量适配器负责答题、格式合规和多个记忆的组合；在文本和多模态（含图表、表格、图片）基准上，约 40 倍压缩率下仍胜过免训练和训练式压缩方法，超长文档上优势更大。"
+        },
+        {
+          "arxiv_id": "2612.36899",
+          "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+          "url": "https://arxiv.org/abs/2612.36899",
+          "published_at": "2026-12-22",
+          "authors": [
+            "DreamX Team Yong Wang",
+            "Xiang-Xiang Chu",
+            "Zi-Yu Ma",
+            "Bin He",
+            "Xue-Cai Hu",
+            "Ren-Da Li"
+          ],
+          "role": "support",
+          "note": "WorkX 是端云混合推理的桌面助手，它把每个模型的 working context 建在一份共享执行历史上，在不同 token 预算下做跨模型切换的增量上下文更新，并用分层状态缓存（hierarchical state caching）配合量化、投机解码和散热控制，在消费级设备算力限制里少白烧缓存和算力。"
+        },
+        {
+          "arxiv_id": "2612.35593",
+          "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+          "url": "https://arxiv.org/abs/2612.35593",
+          "published_at": "2026-12-21",
+          "authors": [
+            "Chang Nie",
+            "Xiao-Yu Liu",
+            "Yu-Hao Ji",
+            "Shao-Qi Dong",
+            "Yuxuan Du",
+            "Chaoyou Fu"
+          ],
+          "role": "support",
+          "note": "MiniSkydive 在做实时全双工电脑操作 Agent 时，用紧凑滚动上下文加按需回读原始交互历史，把上下文长度限住又不丢记忆细节，正是'压缩但可恢复'思路在实时桌面场景的落地；同时把快执行（System 1）和慢推理（System 2）统一在共享上下文上。记忆设计是它三项核心设计之一。"
+        },
         {
           "arxiv_id": "2612.34425",
           "title": "Reinforcing Memory-Based Search Agents via Retained-State Credit Assignment",
@@ -856,8 +960,34 @@
         "多模态检索"
       ],
       "first_published": "2026-12-10",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-23",
       "papers": [
+        {
+          "arxiv_id": "2612.38351",
+          "title": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.38351",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Xiao-Long Sun",
+            "Liang Chen"
+          ],
+          "role": "core",
+          "note": "查询时先召回候选记忆，再用强化学习（SV-GRPO）训练的指针策略从中挑出不重复的例子并决定摆放顺序，专门解决相似例子信息重复、顺序影响效果的问题；在 ALFWorld 上把成功率从 53.2% 提到 54.6%，BREAK 的 SARI 从 84.2 提到 87.6，并在 AIME-25、MMLU-Pro、LiveCodeBench v5 上领先。"
+        },
+        {
+          "arxiv_id": "2612.36145",
+          "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.36145",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Yu-Shu Chen",
+            "Yuxuan Liang",
+            "Peng-Tao Xie"
+          ],
+          "local_slug": "2026/12/2612-36145",
+          "role": "core",
+          "note": "TAGGRAPH v2 保留原始交互记录，用 Who/What/When/Where/Why 层级标签在查询时做候选过滤、排序和整段打包，让证据选择过程显式可检查；在 LongMemEval-S 清洗版 325 个 Qwen 摄入问题上拿到 84.62% QA 准确率，高于 BM25（76.62%）和 MiniLM 稠密检索（74.46%），对混合检索的优势还不确定。"
+        },
         {
           "arxiv_id": "2612.35420",
           "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
@@ -1048,8 +1178,36 @@
         "经验编译"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-22",
+      "last_published": "2026-12-23",
       "papers": [
+        {
+          "arxiv_id": "2612.38171",
+          "title": "Vivid Memories: Fine-Grained Trajectory Memory For On-Policy Agent Self-Distillation",
+          "url": "https://arxiv.org/abs/2612.38171",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Seongyun Lee",
+            "Min-Ju Seo"
+          ],
+          "role": "core",
+          "note": "VIVID 主张保留完整轨迹而不是把 rollout 压成技能（压缩会掩盖区分两次决策的情境）：行动前检索相似状态下成功和失败的例子做参考，rollout 后由离线裁判给单步打分来缩放组内相对优势且不翻转正负号，解决同一 rollout 里犯错和纠正拿相同分数的问题。评测时策略不再依赖检索和裁判，经验已内化进模型本身。"
+        },
+        {
+          "arxiv_id": "2612.36903",
+          "title": "Beyond Initial Skills: Contrast-Guided Skill Evolution for Robust Learning in LLM Agents",
+          "url": "https://arxiv.org/abs/2612.36903",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Yi-Zhong Zhang",
+            "Haotian Zhang",
+            "Ao Yu",
+            "Zhen-Ya Huang",
+            "Qi Liu",
+            "Shi-Jin Wang"
+          ],
+          "role": "core",
+          "note": "论文发现初始技能质量会让后续技能进化的收益不稳定甚至变负，因为初始技能同时影响采集到的经验和后续更新方向；提出 Skill-CoE，对同一份交互经验同时生成'修订现有技能'和'重建新技能'两个候选，用成对偏好目标比较它们在同一批任务上的执行效果，选出更稳的更新方向，让技能库更新不依赖好开局。"
+        },
         {
           "arxiv_id": "2612.36782",
           "title": "A Lesson Is a Hypothesis: Gated Counterfactual Memory for Co-Evolving LLM Game Agents",
@@ -1068,6 +1226,20 @@
           "note": "DCB 把每条'教训'当假设来验证：用反事实重模拟定位真正代价高的决策，把教训编译成候选代码补丁，只有比没有这条教训时的改写带来增量价值才留在记忆里复用；GuanDan 上产生的启发式 Agent 击败全部十个比赛 bot 并在 Botzone 排第七。"
         },
         {
+          "arxiv_id": "2612.36465",
+          "title": "ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation",
+          "url": "https://arxiv.org/abs/2612.36465",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Jian-Ning Zhang",
+            "Sheng-Yuan Ye",
+            "Lie-Kang Zeng",
+            "Xu Chen"
+          ],
+          "role": "core",
+          "note": "ExecDroid 把移动 GUI Agent 的交互轨迹编译成带控制流、参数和状态约束的可执行程序 AEP，端侧按状态感知闭环执行、失败反馈驱动重编译持续演进；在 AndroidWorld 上复用 AEP 把延迟降 83% 以上、token 消耗降 99% 以上，印证了'经验以可执行实例保存'这条路线。"
+        },
+        {
           "arxiv_id": "2612.35844",
           "title": "Think in Language, Act in Code: Searching Programmatic Policies via Natural Language",
           "url": "https://arxiv.org/abs/2612.35844",
@@ -1081,6 +1253,21 @@
           ],
           "role": "support",
           "note": "提出两层搜索：LLM 先提自然语言策略，再迭代合成 Python 可执行策略，用环境反馈引导搜索，在 MiniHack、Montezuma's Revenge、MicroRTS 上验证了\"语言层探索、代码层落地\"比直接搜程序更高效、找到的策略也更好。这给本需求里\"经验该存成规则还是可执行实例\"的问题提供了一个具体做法。"
+        },
+        {
+          "arxiv_id": "2612.33962",
+          "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
+          "url": "https://arxiv.org/abs/2612.33962",
+          "published_at": "2026-12-21",
+          "authors": [
+            "Si-Qing Li",
+            "Lu-Ming Yang",
+            "Yixia Li",
+            "Hong-Yu Zhou",
+            "Guan-Hua Chen"
+          ],
+          "role": "core",
+          "note": "MedDoX 把医疗文档变成可扩展的推理经验库：用多智能体系统模拟人类渐进式学习，从文档合成结构化、有证据支撑的经验，直接当上下文学习范例即插即用，不用改参数；在 RareArena 罕见病子集上 Qwen3.5-9B Top-1 准确率绝对提升 10.43 pp，GPT-4o 相对提升 16.2%。它回答了'经验该以什么形式存才能直接用'——以带证据的结构化范例存。"
         },
         {
           "arxiv_id": "2612.33053",
@@ -1526,8 +1713,21 @@
         "多模态组织"
       ],
       "first_published": "2026-12-09",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-23",
       "papers": [
+        {
+          "arxiv_id": "2612.38552",
+          "title": "When Does Symbolic Structure Help Retrieval from Meeting Archives? Comparing Evidence Gathering and Precedent Search",
+          "url": "https://arxiv.org/abs/2612.38552",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Takumi Yamaguchi",
+            "Kazuki Takasan",
+            "Daisuke Hashimoto"
+          ],
+          "role": "support",
+          "note": "提出按固定 STAR 模式（情境/任务/行动/结果）结构化会议情景的记忆方案，在 55 场 ICSI 会议、1145 个情景上对比结构化与非结构化摘要的检索效果，发现结构是否划算取决于任务和检索预算：广撒证据场景下最大预算时非结构化摘要的召回反而最高，给这个需求补上了'结构不是免费午餐'的实测证据。"
+        },
         {
           "arxiv_id": "2612.34628",
           "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
@@ -1744,8 +1944,25 @@
         "状态维护"
       ],
       "first_published": "2026-12-11",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-22",
       "papers": [
+        {
+          "arxiv_id": "2612.37863",
+          "title": "SIRA: Visibility-Coupled Memory for Grounded Reasoning in Long-Term Indoor Video",
+          "url": "https://arxiv.org/abs/2612.37863",
+          "published_at": "2026-12-22",
+          "authors": [
+            "Hong-Yi Luo",
+            "Qing Cheng",
+            "Yan-Feng Zhang",
+            "Lu Liu",
+            "D. Cremers",
+            "Li-Qiu Meng"
+          ],
+          "local_slug": "2026/12/2612-37863",
+          "role": "core",
+          "note": "SIRA 给长期固定室内摄像头的记忆配上'摄像头当时看得见吗'的覆盖记录：单遍字幕生成后用 CPU 48 秒索引出带版本的对象台账，没看到也能开出限定范围的'缺席证明'，并把遮挡和停机分开、推断画面外的位置；在 CASTLE、EgoLife 和自建 SIRA-Worlds 上比四个基线及视频原生的 M3-Agent 领先 31 个点以上，还放出 3400 条证据审计过、带四段错误归因的多日查询集 SIRA-Bench。这正是该需求里'保留证据、区分过期/失效感知、把状态维护对'在长周期视觉流上的直接落地。"
+        },
         {
           "arxiv_id": "2612.35894",
           "title": "Pace Your Tokens: Efficient Embodied Search in Open-world Indoor Scenes",
