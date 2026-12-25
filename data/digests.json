@@ -1,5 +1,39 @@
 [
   {
+    "issue": 27,
+    "date": "2026-12-25 12:13",
+    "lead": "本期新增 7 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory",
+        "text": "针对智能体跨会话经验复用难题，该文提出自编程框架 Lambda Meta Genesis，将经验以可执行技能与工作流形式沉淀为'过程性记忆'，无需更新模型参数。其 Memory Continuation 机制用分层作用域组织经验，并将'当下适用性'评估与'长期保留/跨会话晋升'决策解耦，为记忆生命周期管理提供了可直接借鉴的新范式。",
+        "url": "https://arxiv.org/abs/2612.40671"
+      },
+      {
+        "label": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+        "text": "该文聚焦 Agent 长期记忆的安全边界问题：现有系统将记忆的信息用途与工具调用权限混为一谈，被投毒、篡改或过期的记忆可驱动越权工具调用；摘要、合并、更新、重放等记忆衍生操作还会造成\"授权放大\"。作者提出 ATLAS-Scope 授权控制平面，将记忆内容与可执行权限分离，为记忆驱动的工具调用提供架构级防护，对记忆安全与记忆生命周期研究均有直接价值。",
+        "url": "https://arxiv.org/abs/2612.40629"
+      },
+      {
+        "label": "Vivid Memories: Fine-Grained Trajectory Memory For On-Policy Agent Self-Distillation",
+        "text": "VIVID 解决强化学习训练中同一 rollout 内'犯错再修复'的动作获得相同组优势的信用分配难题。方法保留 agent 自身轨迹并以细粒度 turn 为单位两次利用记忆：行动前检索相似状态下成败示例辅助决策，rollout 后由离线 judge 对各 turn 缩放组相对优势而不反转符号；推理时无需检索和 judge，记忆已内化进策略。",
+        "url": "https://arxiv.org/abs/2612.38171"
+      }
+    ],
+    "points": [
+      "**Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory** 针对智能体跨会话经验复用难题，该文提出自编程框架 Lambda Meta Genesis，将经验以可执行技能与工作流形式沉淀为'过程性记忆'，无需更新模型参数。其 Memory Continuation 机制用分层作用域组织经验，并将'当下适用性'评估与'长期保留/跨会话晋升'决策解耦，为记忆生命周期管理提供了可直接借鉴的新范式。",
+      "**Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory** 该文聚焦 Agent 长期记忆的安全边界问题：现有系统将记忆的信息用途与工具调用权限混为一谈，被投毒、篡改或过期的记忆可驱动越权工具调用；摘要、合并、更新、重放等记忆衍生操作还会造成\"授权放大\"。作者提出 ATLAS-Scope 授权控制平面，将记忆内容与可执行权限分离，为记忆驱动的工具调用提供架构级防护，对记忆安全与记忆生命周期研究均有直接价值。",
+      "**Vivid Memories: Fine-Grained Trajectory Memory For On-Policy Agent Self-Distillation** VIVID 解决强化学习训练中同一 rollout 内'犯错再修复'的动作获得相同组优势的信用分配难题。方法保留 agent 自身轨迹并以细粒度 turn 为单位两次利用记忆：行动前检索相似状态下成败示例辅助决策，rollout 后由离线 judge 对各 turn 缩放组相对优势而不反转符号；推理时无需检索和 judge，记忆已内化进策略。"
+    ],
+    "counts": {
+      "total": 7,
+      "papers": 7,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 26,
     "date": "2026-12-25 00:39",
     "lead": "本期新增 6 条记录。",

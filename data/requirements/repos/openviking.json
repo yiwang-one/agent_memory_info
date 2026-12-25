@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-24",
-    "last_merged_at": "2026-12-24",
-    "last_run_at": "2026-12-24T16:17:43.527Z",
+    "updated_at": "2026-12-25",
+    "last_merged_at": "2026-12-25",
+    "last_run_at": "2026-12-25T04:07:09.265Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-24"
+      "until": "2026-12-25"
     },
-    "total_merged": 223,
+    "total_merged": 225,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,17 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-25T04:07:09.265Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 2,
+        "attached": 1,
+        "created": [],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T16:17:43.527Z",
         "mode": "incremental-llm",
@@ -1110,8 +1121,22 @@
         "Understanding"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-25",
       "prs": [
+        {
+          "number": 9769,
+          "title": "fix(resources): align shared upload parsing with local uploads",
+          "url": "https://github.com/volcengine/OpenViking/pull/9769",
+          "merged_at": "2026-12-25",
+          "author": "runyunzhou",
+          "additions": 92,
+          "deletions": 11,
+          "changed_files": 3,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "shared 临时上传不再跳过解析：入队前按解析模式判断后端，命中 Understanding 就复用本地上传拿 file_id 并进 ExternalParse 队列，跟普通上传走同一条路；顺带用文件头字节区分 TypeScript 和 MPEG-TS，缺后缀也能认对。"
+        },
         {
           "number": 9844,
           "title": "fix(parse): restore CJK text and align font headings in local PDFs",
@@ -3519,6 +3544,20 @@
     }
   ],
   "small_prs": [
+    {
+      "number": 9735,
+      "title": "deps: require Volcengine Python SDK 5.0.65 for Ark",
+      "url": "https://github.com/volcengine/OpenViking/pull/9735",
+      "merged_at": "2026-12-25",
+      "author": "zhanglistar",
+      "additions": 2033,
+      "deletions": 16,
+      "changed_files": 3,
+      "type": "other",
+      "type_label": "改动",
+      "module": "models",
+      "plain": "把 Volcengine Python SDK 的最低版本要求提到 5.0.65，让 Ark embedding 的响应解析吃到上游修复；SDK 正式发布前锁文件先不动。"
+    },
     {
       "number": 9835,
       "title": "chore(superagent): release 0.6.0",

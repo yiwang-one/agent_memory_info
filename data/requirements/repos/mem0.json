@@ -6,9 +6,9 @@
     "repo_slug": "mem0",
     "description": "面向 Agent 的通用记忆层，主打自动抽取、更新与跨会话检索记忆。",
     "order": 3,
-    "updated_at": "2026-12-24",
+    "updated_at": "2026-12-25",
     "last_merged_at": "2026-12-16",
-    "last_run_at": "2026-12-24T16:32:08.535Z",
+    "last_run_at": "2026-12-25T04:07:11.963Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-16"
@@ -48,6 +48,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-25T04:07:11.963Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-15",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T16:32:08.535Z",
         "mode": "manual-backfill",

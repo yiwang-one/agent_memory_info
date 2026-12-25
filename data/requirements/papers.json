@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2026-12-24",
-    "last_published_at": "2026-12-23",
-    "last_run_at": "2026-12-24T16:38:18.431Z",
+    "updated_at": "2026-12-25",
+    "last_published_at": "2026-12-24",
+    "last_run_at": "2026-12-25T04:12:37.307Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-23"
+      "until": "2026-12-24"
     },
-    "total_papers": 127,
+    "total_papers": 132,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,19 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-25T04:12:37.307Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-22",
+        "fetched": 5,
+        "attached": 4,
+        "created": [
+          "memory-not-permission"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-24T16:38:18.431Z",
         "mode": "incremental-llm",
@@ -517,8 +530,23 @@
         "存储一致性"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-22",
+      "last_published": "2026-12-23",
       "papers": [
+        {
+          "arxiv_id": "2612.38711",
+          "title": "CoMATE: Consolidating Memory Across Trajectories for Long-Horizon Interactive Exploration",
+          "url": "https://arxiv.org/abs/2612.38711",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Jinsong Li",
+            "Xiao-Wen Dong",
+            "D. Chen",
+            "Da-Hua Lin"
+          ],
+          "local_slug": "2026/12/2612-38711",
+          "role": "core",
+          "note": "CoMATE 在 ARC-AGI-3 长程交互探索里，让一个全新上下文的模型审读多条并行轨迹留下的书面记忆和观察轨迹，把散落经验整理成带支持证据、认知状态（哪些说法被支持）和适用条件的集体记忆条目，供后续探索查询；对比实验在统一的并行搜索协议下做，避免 harness 差异干扰结论。"
+        },
         {
           "arxiv_id": "2612.38062",
           "title": "SMASH: Structured Memory from Agent Session Hypergraphs",
@@ -1178,8 +1206,53 @@
         "经验编译"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-23",
+      "last_published": "2026-12-24",
       "papers": [
+        {
+          "arxiv_id": "2612.40671",
+          "title": "Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory",
+          "url": "https://arxiv.org/abs/2612.40671",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Taiwu Yao",
+            "Xinjie Hou",
+            "Jingqing Liang",
+            "Haiyong Guo",
+            "Yang Liu",
+            "Longxin Lin",
+            "Lin Cui"
+          ],
+          "local_slug": "2026/12/2612-40671",
+          "role": "core",
+          "note": "提出 Lambda Meta Genesis（LMG）自编程框架，把可执行技能和工作流按层级范围组织成过程性记忆，不更新模型参数就能跨会话复用；它的 Memory Continuation（MC）机制把'当下能不能直接用'的适用性评估和'要不要长期保留、跨会话晋升共享'的决策拆开，正好回应技能库更新与何时该留/该弃的问题。在 LoCoMo 四段对话 757 题上拿到 88.5% 准确率，另一个长期记忆基准 91.2%。"
+        },
+        {
+          "arxiv_id": "2612.38570",
+          "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+          "url": "https://arxiv.org/abs/2612.38570",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Tian-Yi Tang",
+            "Yu-Yang Li",
+            "Jiejing Shao",
+            "Hai-Yan Yin"
+          ],
+          "role": "core",
+          "note": "提出 MemAP 框架：不把检索到的经验当建议塞进上下文，而是把积累的经验配置成可执行程序，用符号接口比较决策上下文、按回报计算动作价值、强制动作准入约束，反馈只更新程序状态不改程序定义；WebArena 上用 GPT-4o 拿到 61.9% 成功率。这直接回答了'经验该存成什么形式、怎么真正影响动作'这个问题。"
+        },
+        {
+          "arxiv_id": "2612.38409",
+          "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+          "url": "https://arxiv.org/abs/2612.38409",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Yun-Hao Liang",
+            "Li Meng",
+            "Shi-Wen Ni"
+          ],
+          "role": "core",
+          "note": "这篇论文专门研究'一条看似相关、曾经校准过的经验卡什么时候会坑你'：在五个局部规则漂移的面板（RuleArena-Tax、RuleArena-Airline-v2、CLBench、Δτ-Bench）里，盲复用旧记忆卡让两个 RuleArena 面板命中率掉到 0/48，还会在 Δτ-Bench 写出污染后端状态的操作；不限范围的自动改写又把没受影响的条款砍到 0/36。它给出适用边界发现和选择性更新的失败模式分析，正好补上'何时该忽略一条经验'和'技能库安全更新'这条线。"
+        },
         {
           "arxiv_id": "2612.38171",
           "title": "Vivid Memories: Fine-Grained Trajectory Memory For On-Policy Agent Self-Distillation",
@@ -2291,6 +2364,55 @@
           "local_slug": "2026/12/2612-37536",
           "role": "core",
           "note": "提出 MemoraX W1 专门记忆写入模型家族（Qwen3.5-9B 底座）：五字段协议产出结构化可溯源记忆，SFT 加两阶段 RL（奖励=下游问答质量+输出长度惩罚），Efficient Writer 把记忆 token 总量降 52.1%，并配套 EvalFramework 端到端评测框架和私有基准 MemoraX-MemBench。"
+        }
+      ]
+    },
+    {
+      "id": "memory-not-permission",
+      "direction": "governance",
+      "icon": "check",
+      "stage": "emerging",
+      "title": "记忆不是授权：派生记忆不该自动获得驱动敏感工具调用的权限",
+      "one_liner": "长期记忆被投毒、篡改或派生后可能驱动有外部影响的工具调用；这篇论文提出“授权放大”这一失败模式，把记忆内容与可执行权限拆开，用控制平面在执行前拦截敏感参数。",
+      "want": "我们想把 Agent 的长期记忆接到有真实后果的工具上（填参数、发消息、改数据），但不希望一条被总结、合并、重放过很多轮的记忆，只凭“内容里写了”就获得往敏感参数里填值的权力。我们希望权限有明确来源和边界，跟着原始委托走，派生过程不扩权，执行前有人把关。",
+      "problem": "现有系统把“记忆当信息参考”和“记忆当操作授权”混在一起：总结、合并、更新、重放这些派生操作会让信息脱离原始目的、有效期和溯源约束，派生记忆就能行使来源本身不支持的权限；被投毒、篡改或过期的记忆借这条通道诱导 Agent 用未授权值填充敏感工具参数。",
+      "delivered": [
+        "提出并命名“authorization amplification”（授权放大）失败模式：派生记忆行使了其来源不支持的权限。",
+        "构建了覆盖总结、合并、更新、重放等常见记忆变换的评测基准，专门衡量派生记忆带来的越权风险。",
+        "给出 ATLAS-Scope 授权控制平面：把记忆里记录的认证委托编译成参数级授权凭证，执行前对敏感参数做拦截。",
+        "在派生过程中阻止权限扩大，把“记忆说了什么”和“允许做什么”分开维护。",
+        "在跨 5 个模型的 10 个模型-数据集面板、2 个授权基准上，用 AgentPoison、MINJA、FragFuse 三类攻击做了验证（摘要在结果数字处截断）。"
+      ],
+      "boundary": "摘要在结果处截断，防御成功率等具体数字未知；评测覆盖两个授权基准和三类已知攻击，更长的派生链条、更多工具生态和真实部署场景还没验证；机制依赖记忆里显式记录认证委托，没有委托记录的存量记忆如何接入没有说明。",
+      "why": [
+        "已有需求要么管记忆删除、遗忘和投毒修复（revoke-forget-control），要么管记忆内容的证据链（evidence-grounded-memory），没有一个专门回答“记忆内容能不能授权工具调用”。",
+        "这篇论文单篇就给出新失败模式命名、配套基准和完整控制机制，符合“单篇开辟新问题且机制与评测完整”的建需求条件。",
+        "它的核心动作是把信息与权限分离，属于治理和授权层面的新切口，塞进检索、压缩或经验复用都不贴切。"
+      ],
+      "audience": "做 Agent 安全与权限系统的工程团队；要把 Agent 接入支付、邮件、数据库写入等有外部影响工具的平台方；研究记忆投毒与越权风险的安全评测人员。",
+      "tags": [
+        "记忆授权",
+        "授权放大",
+        "工具调用安全",
+        "投毒防御",
+        "权限控制平面"
+      ],
+      "first_published": "2026-12-24",
+      "last_published": "2026-12-24",
+      "papers": [
+        {
+          "arxiv_id": "2612.40629",
+          "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+          "url": "https://arxiv.org/abs/2612.40629",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Cheng Liu",
+            "Xingyu Li",
+            "Xiaolei Liu"
+          ],
+          "local_slug": "2026/12/2612-40629",
+          "role": "core",
+          "note": "提出“授权放大”失败模式和覆盖常见记忆变换的评测基准，并给出 ATLAS-Scope 控制平面，把记忆内容与可执行权限分离，在执行前拦截敏感工具参数。"
         }
       ]
     }
