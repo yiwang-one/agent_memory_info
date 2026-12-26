@@ -7,14 +7,14 @@
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
     "updated_at": "2026-12-26",
-    "last_merged_at": "2026-12-22",
-    "last_run_at": "2026-12-26T04:26:33.168Z",
+    "last_merged_at": "2026-12-26",
+    "last_run_at": "2026-12-26T16:17:12.077Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-22"
+      "until": "2026-12-26"
     },
-    "total_merged": 61,
-    "mode": "manual-backfill",
+    "total_merged": 62,
+    "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
       {
@@ -54,6 +54,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-26T16:17:12.077Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-21",
+        "fetched": 1,
+        "attached": 0,
+        "created": [],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-26T04:26:33.168Z",
         "mode": "manual-backfill",
@@ -686,6 +697,20 @@
     }
   ],
   "small_prs": [
+    {
+      "number": 10276,
+      "title": "fix(langgraph): apply HTTP retry policy to httpx2 errors",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10276",
+      "merged_at": "2026-12-26",
+      "author": "mdrxy",
+      "additions": 19,
+      "deletions": 0,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "cli",
+      "plain": "让 httpx2 抛出的 HTTP 状态错误也按\"只有服务器端错误才重试\"的规则处理，重定向和客户端错误不再被盲目重试。"
+    },
     {
       "number": 10290,
       "title": "release(checkpoint): 4.4.2, langgraph 1.3.6",

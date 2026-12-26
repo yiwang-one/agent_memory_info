@@ -5,12 +5,12 @@
     "repo_url": "https://github.com/volcengine/OpenViking",
     "updated_at": "2026-12-26",
     "last_merged_at": "2026-12-26",
-    "last_run_at": "2026-12-26T04:21:16.542Z",
+    "last_run_at": "2026-12-26T16:09:06.012Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-26"
     },
-    "total_merged": 244,
+    "total_merged": 251,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,20 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-26T16:09:06.012Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-25",
+        "fetched": 7,
+        "attached": 1,
+        "created": [
+          "studio-user-delete-cleanup",
+          "docs-typography"
+        ],
+        "small": 3,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-26T04:21:16.542Z",
         "mode": "incremental-llm",
@@ -3903,9 +3917,177 @@
           "note": "切换用户收到 401 时只精确清理被拒绝的本地密钥并保留其余配置，同时补齐改名、默认配置恢复和并发窗口下的写入保护"
         }
       ]
+    },
+    {
+      "id": "studio-user-delete-cleanup",
+      "module": "console",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "Studio 删除用户后清干净本地身份：切换菜单不再冒出已删用户",
+      "one_liner": "删掉用户后，本机的选择、历史身份、配置和密钥跟着清掉，切换 User ID 菜单里不会再列出已删的人。",
+      "want": "我在 Studio 里删掉一个用户后，希望本机也别再留他的身份和密钥，切换 User ID 菜单里别再看到他，更不想他能被旧数据切回来。",
+      "problem": "原来删除操作只刷新服务端用户列表，浏览器里保存的连接、历史身份和工作台选择原样保留，强制刷新也清不掉，被删用户还挂在切换菜单里。",
+      "delivered": [
+        "收到 status: deleting 和有效任务 ID 就开始清理本地身份，提示“已停用、后台清理中”；只有 deleted: true 才提示删除完成，请求失败或结果不明时保留凭据，前端不轮询后台任务。",
+        "按服务提供方、规范化 URL、Account 和 User ID 清理工作台选择、历史身份、配置和备用连接；其他账号或服务下的同名用户不受影响。",
+        "只有确认管理密钥与被删用户的密钥相同时才清掉复用的管理密钥，独立管理密钥一律保留，也不会误删当前管理员在用的控制身份。",
+        "保存失败可以在原页面重试本地清理，重试不会再次调用删除接口；重建同名 trusted 用户后，旧清理不会误伤新身份。",
+        "整个改动约 828 行新增、43 行删除、涉及 22 个文件，只动 Studio 前端。"
+      ],
+      "boundary": "两个存储位置分别更新，不保证跨窗口原子性：其他早已打开的窗口仍可能把过期配置写回，切换菜单可能再次出现失效项，但服务端权限不会因此恢复；从未在本窗口见过的密钥无法判断归属，可能保留旧项。没引入删除版本、密钥摘要、窗口监听或持久化重试队列，不改后端、存储格式和首次配置流程。",
+      "why": [
+        "单条 PR 就改了 828+/43- 行、22 个文件，围绕“删用户后本地清理”把受理判断、身份清理、密钥归属、跨窗口写入都讲完整，能独立说清用户价值。",
+        "和 #9911 同属 Studio 身份卫生这条线，但触发场景是“删除用户”而不是“切换遇 401”，清理范围也大得多（身份+连接+密钥），塞进已有标题会失真。",
+        "不依赖其他新 PR 就能闭环：删除受理、清理、失败重试、边界兜底都在这一个 PR 里交付完。"
+      ],
+      "audience": "用 Studio 管理多用户、需要增删成员的团队管理员和运维。",
+      "tags": [
+        "Studio",
+        "删除用户",
+        "本地身份清理",
+        "切换 User ID",
+        "管理密钥"
+      ],
+      "first_merged": "2026-12-26",
+      "last_merged": "2026-12-26",
+      "prs": [
+        {
+          "number": 9899,
+          "title": "fix(studio): 删除用户请求受理后清理本地身份",
+          "url": "https://github.com/volcengine/OpenViking/pull/9899",
+          "merged_at": "2026-12-26",
+          "author": "axiomoth",
+          "additions": 828,
+          "deletions": 43,
+          "changed_files": 22,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "删除用户请求受理后就清理本地身份：按服务、账号和 User ID 清掉工作台选择、历史身份、配置与备用连接，并守住管理密钥归属和跨窗口写入的边界。"
+        }
+      ]
+    },
+    {
+      "id": "docs-typography",
+      "module": "docs",
+      "icon": "quote",
+      "stage": "shipped",
+      "title": "文档站排版与字体升级：标题、正文、代码各归其位，读起来更舒服",
+      "one_liner": "全站换上 Halant / Inter / Noto Sans SC / Paper Mono 四套字体并校准字号，博客阅读排版跟着精修，中英文页面在桌面和手机上都不再溢出或乱换行。",
+      "want": "我打开 OpenViking 的文档或博客想安心读一篇文章：标题像标题、正文像正文、代码像代码，中英文混排不打架，字体还没加载完时页面别跳来跳去，手机上更不能出现文字被截断。",
+      "problem": "原来的全局字距把中文里的英文单词也拉开了；标题层级全靠超大字号硬撑；目录、图注用等宽字体经常被截断；代码里的 === 和 => 会被连字替换成别的样子；字体加载时页面还会整段重新换行。",
+      "delivered": [
+        "全站换字体：标题用 Halant、正文和界面用 Inter、中文用 Noto Sans SC（思源黑体）、代码用 Paper Mono，全部自托管、SIL OFL 1.1 许可，并删掉没用上的旧字体文件（#9944）",
+        "字号对齐：Halant 放大到 108% 让 x 高度和大写字母对齐 Inter，代码里的中文保持正好两格宽，行内代码 0.875em，代码零带斜线、无连字（#9944）",
+        "加载更稳：Arial / Georgia 占位字体按 web 字体的宽高调好，字体到位后正文更少重新换行；导航栏不再单独硬编码字体栈，统一用共享字体栈（#9944）",
+        "博客阅读精修：H2 从 40 降到 30px、H3 从 28 降到 23px、文章标题从 72 降到 56px，层级主要靠间距；正文限宽 720px（中文）/ 660px（英文），目录、图注和表头改用正文字体，图和代码仍占满整栏（#9943）",
+        "验证充分：中英文全部 19 篇博客在 1440px 和 390px 下无新溢出或截断，docs 构建、主题测试、check:docs 和 check:api 都通过"
+      ],
+      "boundary": "纯样式改动，不涉及文档内容和任何接口行为；博客侧只改 themes.css。未使用的旧字体文件已删除、许可页已同步更新，如果本地自定义过主题字体栈需要自己跟进适配。",
+      "why": [
+        "两个 PR 同一天合入、同一作者，主题都是文档站阅读排版：#9944 换字体是主体，#9943 在博客上精修字号与行宽，合起来才是完整的排版升级故事",
+        "#9944 改了 416 个文件、增删约 7400 行，规模远超门槛且能独立讲清用户价值",
+        "现有需求列表没有覆盖文档站视觉与排版的需求，不适合塞进 model-provider-catalog 这类内容型文档需求"
+      ],
+      "audience": "所有读 OpenViking 文档和博客的用户；想自定义或跟进文档主题样式的贡献者。",
+      "tags": [
+        "文档排版",
+        "字体",
+        "Halant",
+        "Inter",
+        "Noto Sans SC"
+      ],
+      "first_merged": "2026-12-26",
+      "last_merged": "2026-12-26",
+      "prs": [
+        {
+          "number": 9945,
+          "title": "docs(blog): switch to Halant, Inter and Noto Sans SC",
+          "url": "https://github.com/volcengine/OpenViking/pull/9945",
+          "merged_at": "2026-12-26",
+          "author": "ZaynJarvis",
+          "additions": 1465,
+          "deletions": 6006,
+          "changed_files": 417,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "把同一套字体方案落到博客板块：标题 Halant、正文和 UI 用 Inter、中文用 Noto Sans SC、代码用 Paper Mono，校正 Halant 108% 缩放和基线对齐，调整字体加载占位符减少重排，还修掉英文页面误下载 330 KB 中文字体文件的问题，并清理了 6000 多行旧字体代码。"
+        },
+        {
+          "number": 9944,
+          "title": "docs: switch to Halant, Inter and Noto Sans SC",
+          "url": "https://github.com/volcengine/OpenViking/pull/9944",
+          "merged_at": "2026-12-26",
+          "author": "ZaynJarvis",
+          "additions": 1459,
+          "deletions": 5999,
+          "changed_files": 416,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "全站字体切换与字号校准：标题 Halant、正文/界面 Inter、中文 Noto Sans SC、代码 Paper Mono，加载占位按 web 字体宽高对齐，删掉未用字体文件并更新许可页"
+        },
+        {
+          "number": 9943,
+          "title": "docs(blog): refine reading typography",
+          "url": "https://github.com/volcengine/OpenViking/pull/9943",
+          "merged_at": "2026-12-26",
+          "author": "ZaynJarvis",
+          "additions": 43,
+          "deletions": 18,
+          "changed_files": 1,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "support",
+          "note": "博客阅读排版精修：标题字号调小、去掉全局中文字距、正文限宽 720/660px，目录和图注改用正文字体、代码不再显示连字"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 9942,
+      "title": "docs: refine reading typography",
+      "url": "https://github.com/volcengine/OpenViking/pull/9942",
+      "merged_at": "2026-12-26",
+      "author": "ZaynJarvis",
+      "additions": 28,
+      "deletions": 9,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站纯 CSS 阅读排版微调：标题字号档位变小并收紧间距、正文限宽 680px、中英文之间自动留空隙、中文短表格标签不再两字一换行，内容本身没动。"
+    },
+    {
+      "number": 9932,
+      "title": "docs(blog): hide the VikingBot chat widget",
+      "url": "https://github.com/volcengine/OpenViking/pull/9932",
+      "merged_at": "2026-12-26",
+      "author": "ZaynJarvis",
+      "additions": 2,
+      "deletions": 2,
+      "changed_files": 2,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客站的 VikingBot 聊天挂件因为后端已下线只会报错，这次先不挂载它；组件代码和样式都保留，想恢复回滚这个 PR 就行。"
+    },
+    {
+      "number": 9931,
+      "title": "docs: hide the VikingBot chat widget",
+      "url": "https://github.com/volcengine/OpenViking/pull/9931",
+      "merged_at": "2026-12-26",
+      "author": "ZaynJarvis",
+      "additions": 2,
+      "deletions": 4,
+      "changed_files": 2,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站的 VikingBot 聊天挂件因为后端下线只会报错，先不再挂载；挂件代码和样式保留，还原这个 PR 就能重新上线。"
+    },
     {
       "number": 9919,
       "title": "fix(docs): point search and the VikingBot widget at studio.openviking.ai",

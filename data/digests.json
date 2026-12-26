@@ -1,5 +1,39 @@
 [
   {
+    "issue": 29,
+    "date": "2026-12-27 00:21",
+    "lead": "本期新增 4 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Evolving Agent Expertise from Conversational Feedback",
+        "text": "论文指出从用户反馈日志中学习面临信号弱且混杂的难题：现有记忆系统只存事实而不蒸馏为流程，技能演化方法则丢弃事实且不学技能适用条件。SkillWeave 无需成功判据和参数更新，仅凭反馈日志分批联合演化技能库、证据支撑的知识库与技能适用条件，实现事实性记忆与程序性技能的协同进化。",
+        "url": "https://arxiv.org/abs/2612.41207"
+      },
+      {
+        "label": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
+        "text": "该论文提出 AdaMem：用强化学习训练的 Transformer pointer 策略从候选记忆中挑选并排序去重后的经验示例，注入冻结 LLM 的提示；配套 SV-GRPO 算法以任务成功、多样性和低概率成功序列加权作为奖励。在 Qwen3-32B 上七个基准领先，证明记忆的选择与排序本身就是可优化环节。",
+        "url": "https://arxiv.org/abs/2612.38351"
+      },
+      {
+        "label": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+        "text": "该论文聚焦动态环境下 Agent 外部记忆卡的适用边界问题：当局部规则（政策条款、SQL 列规则、API 参数契约）发生漂移而相邻规则仍有效时，直接复用旧记忆卡会静默失效并抑制人工检查，而无范围的整体编辑又会破坏无关任务。作者证明边界发现与选择性适应缺一不可，为记忆更新策略提供了实证依据。",
+        "url": "https://arxiv.org/abs/2612.38409"
+      }
+    ],
+    "points": [
+      "**Evolving Agent Expertise from Conversational Feedback** 论文指出从用户反馈日志中学习面临信号弱且混杂的难题：现有记忆系统只存事实而不蒸馏为流程，技能演化方法则丢弃事实且不学技能适用条件。SkillWeave 无需成功判据和参数更新，仅凭反馈日志分批联合演化技能库、证据支撑的知识库与技能适用条件，实现事实性记忆与程序性技能的协同进化。",
+      "**AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning** 该论文提出 AdaMem：用强化学习训练的 Transformer pointer 策略从候选记忆中挑选并排序去重后的经验示例，注入冻结 LLM 的提示；配套 SV-GRPO 算法以任务成功、多样性和低概率成功序列加权作为奖励。在 Qwen3-32B 上七个基准领先，证明记忆的选择与排序本身就是可优化环节。",
+      "**When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments** 该论文聚焦动态环境下 Agent 外部记忆卡的适用边界问题：当局部规则（政策条款、SQL 列规则、API 参数契约）发生漂移而相邻规则仍有效时，直接复用旧记忆卡会静默失效并抑制人工检查，而无范围的整体编辑又会破坏无关任务。作者证明边界发现与选择性适应缺一不可，为记忆更新策略提供了实证依据。"
+    ],
+    "counts": {
+      "total": 4,
+      "papers": 4,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 28,
     "date": "2026-12-26 12:38",
     "lead": "本期新增 5 条记录。",

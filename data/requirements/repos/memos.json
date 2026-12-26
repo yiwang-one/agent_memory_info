@@ -8,12 +8,12 @@
     "order": 2,
     "updated_at": "2026-12-26",
     "last_merged_at": "2026-12-26",
-    "last_run_at": "2026-12-26T04:26:29.895Z",
+    "last_run_at": "2026-12-26T16:16:59.195Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-26"
     },
-    "total_merged": 94,
+    "total_merged": 99,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,20 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-26T16:16:59.195Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-25",
+        "fetched": 5,
+        "attached": 3,
+        "created": [
+          "topic-formation-activity-gating",
+          "cross-request-turn-search"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-26T04:26:29.895Z",
         "mode": "incremental-llm",
@@ -1089,8 +1103,22 @@
         "ChatGPT 登录"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-26",
       "prs": [
+        {
+          "number": 2818,
+          "title": "fix(project-memory): align Codex live capture and history backfill",
+          "url": "https://github.com/MemTensor/MemOS/pull/2818",
+          "merged_at": "2026-12-26",
+          "author": "MatthewZhuang",
+          "additions": 168,
+          "deletions": 22,
+          "changed_files": 10,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "对齐 Codex 实时采集与历史补传的口径：两边都只保留用户任务和真实子任务、跳过用量事件，修掉了一次 20 个会话共 71 轮有效对话因来源对不上被完整性校验整轮跳过漏传的问题。"
+        },
         {
           "number": 2802,
           "title": "fix: improve Grok Build MCP routing, agent memory retrieval, and ZCode session identity validation",
@@ -1577,8 +1605,36 @@
         "并发保护"
       ],
       "first_merged": "2026-12-24",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-26",
       "prs": [
+        {
+          "number": 2819,
+          "title": "perf: parallelize project search on a shared snapshot",
+          "url": "https://github.com/MemTensor/MemOS/pull/2819",
+          "merged_at": "2026-12-26",
+          "author": "hijzy",
+          "additions": 578,
+          "deletions": 90,
+          "changed_files": 13,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "项目搜索在容量允许时把文本和向量读取分两组并行跑，证据和轮次读取仍串行，压力大时回退主事务；同时减少 SQL 往返和明细读取，搜索间隙保留空闲连接，每个操作上报耗时和 SQLSTATE。"
+        },
+        {
+          "number": 2815,
+          "title": "perf: optimize project memory search and vector retrieval",
+          "url": "https://github.com/MemTensor/MemOS/pull/2815",
+          "merged_at": "2026-12-26",
+          "author": "hijzy",
+          "additions": 742,
+          "deletions": 345,
+          "changed_files": 8,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "support",
+          "note": "检索各通道保持并行、通道内读取改为串行，查询 embedding 就绪后再去借数据库连接，Timeline 重复项批量排序、重叠 Episode 区间不再重复向量打分，搜索整体更省更快。"
+        },
         {
           "number": 2798,
           "title": "fix(project-memory): bound detail reads to one database snapshot",
@@ -1751,6 +1807,102 @@
           "type_label": "新功能",
           "role": "core",
           "note": "一次合入三项能力：上传对话支持自定义用户名、Topic 可跨 Space 浏览、绑定关系集中管理。"
+        }
+      ]
+    },
+    {
+      "id": "topic-formation-activity-gating",
+      "module": "project-memory",
+      "icon": "layers",
+      "stage": "shipped",
+      "title": "Topic 建档看参与度：新手一条对话就能触发，活跃用户门槛更高",
+      "one_liner": "建档触发条件和批量门槛跟着参与者活跃度动态调整，归档前还要过和正常归属一样的召回校验，S4 写入提交后主动唤醒后台接着干。",
+      "want": "我刚加入项目、记忆还很少时，希望聊一两次就能看到第一条 Topic 建起来，而不是干等攒批；老参与者的对话别因为标题差不多就被塞进已有 Topic。",
+      "problem": "以前 Formation 触发和建 Topic 的门槛是固定的：新参与者要攒够一批 Episode 才开始建档，等得久；归档判断也松，光标题相似就可能归错；S4 写入撞锁时后台 worker 不会主动醒来处理新到的活。",
+      "delivered": [
+        "可见 Topic 少于 5 条的参与者，单条新 Episode 就能触发 Formation；批量大小和建新 Topic 的置信度阈值随参与度升高。",
+        "Formation 建档前先走和 S3 归属阶段相同的召回与归属校验，光靠标题匹配不能再直接归档。",
+        "S4 写入提交后立刻唤醒 worker，锁冲突后还会重查有没有新到的待处理条目。",
+        "整合了 #2813 的保护：按已存内容校验修复、事务内去重、显式手动编辑单独处理。"
+      ],
+      "boundary": "PR 描述在事务细节处被截断，具体事务行为以代码和新增测试为准；批次大小与置信阈值随参与度变化的具体数值未在描述中给出。",
+      "why": [
+        "改动 4384 行、删 2209 行、110 个文件，是本轮规模最大的一笔，远超普通修复。",
+        "'什么时候触发建档、门槛多高'是新的可感行为，已有需求只覆盖 Add 链路的可靠性和热门条目重试，没覆盖建档策略本身。",
+        "建档校验、参与度门槛、S4 唤醒重查合起来构成一条完整的行为改动线，单独一句小修复讲不清。"
+      ],
+      "audience": "使用项目记忆的团队：想知道自己的对话什么时候会沉淀成 Topic、为什么有时建档快有时慢的人。",
+      "tags": [
+        "Topic 建档",
+        "Formation",
+        "参与度门槛",
+        "S4 唤醒",
+        "召回校验"
+      ],
+      "first_merged": "2026-12-26",
+      "last_merged": "2026-12-26",
+      "prs": [
+        {
+          "number": 2814,
+          "title": "feat(project-memory): adapt Topic formation to user activity and protect S4 retries",
+          "url": "https://github.com/MemTensor/MemOS/pull/2814",
+          "merged_at": "2026-12-26",
+          "author": "JunfengRan",
+          "additions": 4384,
+          "deletions": 2209,
+          "changed_files": 110,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "把 Formation 的触发与建档门槛改成跟参与者活跃度走，归档前复用 S3 的召回与归属校验；同时保护 S4 重试：写入提交后唤醒 worker、锁冲突后重查待处理条目，并整合 #2813 的修复。"
+        }
+      ]
+    },
+    {
+      "id": "cross-request-turn-search",
+      "module": "project-memory",
+      "icon": "search",
+      "stage": "shipped",
+      "title": "对话轮次跨 Add 请求不断档：分段消息即到即搜",
+      "one_liner": "一个对话轮次可以横跨多次 Add 请求接续补齐，每段消息一被接收就提交全文索引、独立发布向量，轮次还没封口也能被搜到。",
+      "want": "我在 Agent 里连续干活：发请求、工具调用、拿结果、最后给答案，这些消息常常分好几次 Add 才传到 MemOS。我希望不管分几段传，系统都认得这是同一个轮次把它们拼在一起，而且每段一到就能被搜出来，不用等整轮处理完。",
+      "problem": "原来 Add 请求可能正好断在工具调用和结果之间，下一条请求才带来最终答案和新问题；轮次凑不齐就没法切 Episode，中间到的消息接不上也搜不到，多个任务往同一轮里贡献消息时，归属和大小还容易搞乱。",
+      "delivered": [
+        "Turn 跨请求续接：最近一条用户主导的轮次在最后一片消息后最多保持 60 秒开放，项目、会话、用户、Agent、Space 集合匹配且消息范围连续才能接上；最终答案、下一条用户消息、超时或 flush 都能把轮次封口。",
+        "多个任务往同一个轮次贡献消息时，各自的任务归属和输入大小都被保留；S1 按轮次顺序分组，并在轮次边界应用 Episode 上限。",
+        "消息块在接受时就提交全文索引，合格的行向量不再等轮次摘要和 embedding 工作、独立发布，轮次没写完也能被搜到。",
+        "实测把用户请求、工具调用、工具结果、最终答案分成四次 Add 传入，即使 Episode 上限只有一轮，四条消息也留在同一个 Episode 里。"
+      ],
+      "boundary": "轮次开放窗口最长 60 秒，超时或 flush 会提前封口；验证场景是一次四段式完整问答（用户请求、工具调用、结果、最终答案），更复杂的跨请求行为还有待实际使用检验。",
+      "why": [
+        "改动规模大：新增 978 行、删除 253 行、涉及 21 个文件，明显超出小修量级。",
+        "是新增能力而不是修 bug：轮次跨请求续接、消息即到即搜，能独立讲清用户价值。",
+        "和已有『Add 链路更稳』需求侧重不同：那边讲失败隔离和条目按完成度发布，这里讲轮次连续性和搜索可见性。"
+      ],
+      "audience": "把 Agent 对接 MemOS 项目记忆、对话分多次 Add 上传的开发者，尤其是带工具调用的多段交互场景。",
+      "tags": [
+        "Turn 连续性",
+        "Add 链路",
+        "即到即搜",
+        "Episode 切分",
+        "全文索引"
+      ],
+      "first_merged": "2026-12-26",
+      "last_merged": "2026-12-26",
+      "prs": [
+        {
+          "number": 2816,
+          "title": "feat: keep messages searchable while Turns span Add tasks",
+          "url": "https://github.com/MemTensor/MemOS/pull/2816",
+          "merged_at": "2026-12-26",
+          "author": "JunfengRan",
+          "additions": 978,
+          "deletions": 253,
+          "changed_files": 21,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "实现轮次跨 Add 请求续接与消息即到即搜：保留 60 秒开放窗口、按轮次分组切 Episode，消息块一到就提交全文索引并独立发布行向量。"
         }
       ]
     }

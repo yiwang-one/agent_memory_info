@@ -5,7 +5,7 @@
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
     "updated_at": "2026-12-26",
     "last_published_at": "2026-12-24",
-    "last_run_at": "2026-12-26T04:37:32.534Z",
+    "last_run_at": "2026-12-26T16:20:18.393Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-24"
@@ -50,6 +50,17 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-26T16:20:18.393Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-26T04:37:32.534Z",
         "mode": "incremental-llm",
