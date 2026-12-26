@@ -6,14 +6,14 @@
     "repo_slug": "memos",
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
-    "updated_at": "2026-12-25",
-    "last_merged_at": "2026-12-24",
-    "last_run_at": "2026-12-25T04:07:10.898Z",
+    "updated_at": "2026-12-26",
+    "last_merged_at": "2026-12-26",
+    "last_run_at": "2026-12-26T04:26:29.895Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-24"
+      "until": "2026-12-26"
     },
-    "total_merged": 87,
+    "total_merged": 94,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,19 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-26T04:26:29.895Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 7,
+        "attached": 5,
+        "created": [
+          "cross-space-topic-binding"
+        ],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-25T04:07:10.898Z",
         "mode": "incremental-llm",
@@ -439,8 +452,22 @@
         "后台任务"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-26",
       "prs": [
+        {
+          "number": 2813,
+          "title": "fix(project-memory): guard S4 vector repairs with stored content",
+          "url": "https://github.com/MemTensor/MemOS/pull/2813",
+          "merged_at": "2026-12-26",
+          "author": "MatthewZhuang",
+          "additions": 152,
+          "deletions": 35,
+          "changed_files": 9,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "S4 给已有 Topic 写新经验时，旧卡的检索文本因 #2766 规则升级变了格式，更新条件对不上就被误判成并发修改，整笔事务回滚；现在读卡时保留库里原始 content，用它加行版本做并发校验，通过后一次 SQL 同时回填检索文本、向量和投影键，业务版本、更新时间和证据保持不变，历史记录按需升级即可、不用全量重建。"
+        },
         {
           "number": 2781,
           "title": "fix(project-memory): index pending Formation plans",
@@ -1209,8 +1236,36 @@
         "错误上报"
       ],
       "first_merged": "2026-12-23",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-25",
       "prs": [
+        {
+          "number": 2812,
+          "title": "fix: serialize S4 topic fields and preserve newer Experience revisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2812",
+          "merged_at": "2026-12-25",
+          "author": "JunfengRan",
+          "additions": 1857,
+          "deletions": 316,
+          "changed_files": 33,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把 S4 里同一 Topic 的字段改写也改成排队：按空间/主题/字段分队列，同一字段先读上一次已提交的结果再调模型，不同字段可并行，队列顺序在租约恢复和重放时不丢；同时迟到的经验修改不再盖掉较新内容，过期发布单独记账，默认要卡满 2 小时且至少重试 3 次才算冲突耗尽。"
+        },
+        {
+          "number": 2809,
+          "title": "fix: scope S4 Decision and Experience retries to conflicting edits",
+          "url": "https://github.com/MemTensor/MemOS/pull/2809",
+          "merged_at": "2026-12-25",
+          "author": "JunfengRan",
+          "additions": 12236,
+          "deletions": 1239,
+          "changed_files": 125,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "S4 决策和经验的重试不再整卡重跑，只圈定到真正冲突的那条编辑：按消息时间定覆盖顺序，冲突后若证据和受影响字段还对得上就复用已准备好的编辑、只重生成失效部分。调度端也改成先确认目标有活再领任务，避免决策卡把重试预算耗光后凭空丢失（QA 第三批里 10 段独立对话产生 174 个 S4 认领、149 个提前发布的问题由此收敛）。"
+        },
         {
           "number": 2772,
           "title": "fix: serialize S4 hot entry retries and order Decision overwrites by chat time",
@@ -1307,8 +1362,36 @@
         "补写区分"
       ],
       "first_merged": "2026-12-24",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-25",
       "prs": [
+        {
+          "number": 2811,
+          "title": "fix(project-memory): separate timeline creation and message times",
+          "url": "https://github.com/MemTensor/MemOS/pull/2811",
+          "merged_at": "2026-12-25",
+          "author": "hijzy",
+          "additions": 116,
+          "deletions": 70,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "时间线条目把入库时间（create_time）和来源消息时间（chat_time）分开返回，按时间筛选已归档/未归档条目时两种时间不再混用，并补了字段说明和筛选测试。"
+        },
+        {
+          "number": 2810,
+          "title": "fix: preserve distinct outcomes and tasks in README-style Topic descriptions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2810",
+          "merged_at": "2026-12-25",
+          "author": "JunfengRan",
+          "additions": 280,
+          "deletions": 166,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "Topic 描述改成接手能读的 README 式三段：当前做法、逐条列出的最新进展（每条结果/修复/阻塞单独成条并写明适用范围）、明确的下一步待办（没有承诺就不写这段），不再被约 100 字的压缩目标挤掉独立结论；超长段落只做一次缩短重写，重写失败时有效草稿照样保留，老描述会在下次正常更新时刷新。"
+        },
         {
           "number": 2788,
           "title": "fix: record implemented scripts before their first execution",
@@ -1622,9 +1705,71 @@
           "note": "重构 Viewer 浏览体验：Projects & Spaces 首页、卡片分页与跨页搜索、Topic 抽屉详情，并把设置区改成 Connect to MemOS 加生产 OpenMem 端点"
         }
       ]
+    },
+    {
+      "id": "cross-space-topic-binding",
+      "module": "topic",
+      "icon": "layers",
+      "stage": "shipped",
+      "title": "Topic 能跨 Space 浏览，上传用户名可自定义，绑定关系集中管理",
+      "one_liner": "这次让用户能自定义上传对话时的用户名、跨 Space 浏览 Topic，并集中管理各种绑定关系。",
+      "want": "我在好几个 Space 里都有项目记忆，希望有一个地方能跨 Space 翻看所有 Topic，不用来回切换；往项目记忆里上传对话时，希望记录的用户名是我自己指定的；项目和 Space 之间的绑定关系也希望有个地方能查、能管。",
+      "problem": "原来 Topic 只能在单个 Space 里面看，想看别的 Space 要来回切换；上传对话时的用户身份不好自定义；绑定关系分散，缺少统一的管理入口。",
+      "delivered": [
+        "上传对话时支持自定义用户名，记忆里能按你指定的身份记录。",
+        "Topic 支持跨 Space 浏览，多个 Space 的主题能放在一起看。",
+        "新增绑定管理能力，绑定关系可以查看和维护。",
+        "这是一次大改动：1932 行新增、672 行删除，覆盖 26 个文件。"
+      ],
+      "boundary": "PR 描述只填了模板、没写具体说明，以上能力按 PR 标题理解；具体限制（比如哪些宿主身份能映射、跨 Space 浏览的权限规则）要看后续文档确认。",
+      "why": [
+        "单条 PR 合计改动 2604 行、26 个文件，规模远超阈值。",
+        "标题列出了三项用户可直接感知的新能力，能独立讲清用户价值。",
+        "跨 Space 浏览和绑定管理虽然跟已有 Viewer 需求相邻，但核心是 Space 维度的身份与浏览能力，自成一条改进线。"
+      ],
+      "audience": "在 MemOS Viewer 里浏览项目记忆、管理多个 Space 的用户，以及需要自定义上传身份的接入开发者。",
+      "tags": [
+        "跨 Space 浏览",
+        "自定义用户名",
+        "绑定管理",
+        "Topic",
+        "项目记忆"
+      ],
+      "first_merged": "2026-12-25",
+      "last_merged": "2026-12-25",
+      "prs": [
+        {
+          "number": 2808,
+          "title": "feat: support custom upload usernames, cross-Space topic browsing, and binding management",
+          "url": "https://github.com/MemTensor/MemOS/pull/2808",
+          "merged_at": "2026-12-25",
+          "author": "whipser030",
+          "additions": 1932,
+          "deletions": 672,
+          "changed_files": 26,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "一次合入三项能力：上传对话支持自定义用户名、Topic 可跨 Space 浏览、绑定关系集中管理。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 2807,
+      "title": "Project memory",
+      "url": "https://github.com/MemTensor/MemOS/pull/2807",
+      "merged_at": "2026-12-25",
+      "author": "hijzy",
+      "additions": 299,
+      "deletions": 122,
+      "changed_files": 5,
+      "type": "other",
+      "type_label": "改动",
+      "module": "project-memory",
+      "plain": "项目记忆模块的一次改动（299 行新增、122 行删除、5 个文件），但 PR 标题和描述都很简略，看不出具体改了什么，先按项目记忆方向的改动记录。"
+    },
     {
       "number": 2785,
       "title": "fix: clean up retrieval test schemas on setup failure",

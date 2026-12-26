@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-26",
     "last_published_at": "2026-12-24",
-    "last_run_at": "2026-12-25T04:12:37.307Z",
+    "last_run_at": "2026-12-26T04:37:32.534Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-24"
     },
-    "total_papers": 132,
+    "total_papers": 148,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,20 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-26T04:37:32.534Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 16,
+        "attached": 11,
+        "created": [
+          "semantic-handoff-checkpoints",
+          "on-device-edge-memory"
+        ],
+        "small": 3,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-25T04:12:37.307Z",
         "mode": "incremental-llm",
@@ -341,8 +355,59 @@
         "生命周期治理"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-24",
       "papers": [
+        {
+          "arxiv_id": "2612.41075",
+          "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.41075",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Zhimei Chen",
+            "Mu Chen"
+          ],
+          "local_slug": "2026/12/2612-41075",
+          "role": "core",
+          "note": "用户让删一条记忆后，摘要、实体索引和推断结论里常还能恢复被删事实，但现有审计没法区分'依赖没追干净'和'本来就该删更宽'；这篇提出 Remnant 受控审计，人为设定每个被删事实的独立支持、只用删除范围不同的政策对比，把删不干净的残留拆成 copy、lineage、inferential 三类，在 200 个虚构用户加 27B 开源模型上验证完整级联能清光 copy 残留。"
+        },
+        {
+          "arxiv_id": "2612.40465",
+          "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+          "url": "https://arxiv.org/abs/2612.40465",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Hao-Tian Chen"
+          ],
+          "role": "core",
+          "note": "Auth2State 用 60 个合成人格、491 条事实和 72 个生命周期事件做基准，审计用户的授权（停用类别、删事实、收窄同意、限时记忆到期）不断变化时，模型的决策、记忆库和后续回答是否还合规；跨 9 个模型发现模型能遵守给定的授权但难以自行推断并长期维持，而且同样正确的决定走系统默认写入路径会让 Mem0 存储的隐私合规度掉 37-57 个百分点——授权是在写入环节丢的。"
+        },
+        {
+          "arxiv_id": "2612.40302",
+          "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
+          "url": "https://arxiv.org/abs/2612.40302",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Shen-Shen Gao",
+            "Jun-Rui Wei",
+            "Zhao Zhang",
+            "Ju Zhang"
+          ],
+          "local_slug": "2026/12/2612-40302",
+          "role": "core",
+          "note": "这篇论文把\"一条记录能不能继续影响未来决策\"形式化成序贯决策问题，证明只看单一分数的二值规则在 keep/archive 上必有最坏情形遗憾；提出的 SQCAD 用 scope 和 lineage 限定的证据状态来管记忆的授权、访问与有界恢复，归档记录答查询不用重新授权。配套 LifecycleBench，scope+correction 把执行误差从 8.05 降到 7.50，lineage 把信息下限从 1.72 降到 0.063。"
+        },
+        {
+          "arxiv_id": "2612.39085",
+          "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
+          "url": "https://arxiv.org/abs/2612.39085",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Igor Santos-Grueiro"
+          ],
+          "local_slug": "2026/12/2612-39085",
+          "role": "core",
+          "note": "这篇论文发现删除记忆本身也有隐私代价：删除会重置让用户选择保持一致的随机性，在重复购买、结果列表跨会话重排的设定下，15 轮会话删一半记忆会让关联记录的服务方多看出用户 0.35（95% 区间 0.32–0.38）个可接受选项；给出的修法是删用户数据但保留一个与用户无关的秘密种子，还证明了只复制过往选择的记忆不会让删除比不存记忆更糟，主要证明用 Lean 验证。"
+        },
         {
           "arxiv_id": "2612.34389",
           "title": "What Becomes of Intent? Lifecycles and Representations in Human-AI Interaction",
@@ -731,8 +796,52 @@
         "长程 Agent"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-22",
+      "last_published": "2026-12-24",
       "papers": [
+        {
+          "arxiv_id": "2612.41020",
+          "title": "Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty",
+          "url": "https://arxiv.org/abs/2612.41020",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Guo-Quan Qi",
+            "Zhi-Lin He",
+            "Hongming Zhang",
+            "Bo Xu"
+          ],
+          "local_slug": "2026/12/2612-41020",
+          "role": "core",
+          "note": "历史超出上下文预算时'选哪些留下'，消息级打分会偏爱重复信息、逐对比较又看不出跨多条才出现的冗余；这篇提出 Certified Escalation，用'表层-逐对-联合'三级检查发证书，接受就能保证在单调次模目标下选得最优，被拒就触发定向审计，配合提示词裁判还能当实用的停止测试。"
+        },
+        {
+          "arxiv_id": "2612.39690",
+          "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+          "url": "https://arxiv.org/abs/2612.39690",
+          "published_at": "2026-12-23",
+          "authors": [
+            "L. Śliwko"
+          ],
+          "local_slug": "2026/12/2612-39690",
+          "role": "core",
+          "note": "Session Master Kit 把长跑编码 Agent 做成多会话接力：任务和问答写进 append-only 账本，交接说明过期时用 hook 暂停压缩以免丢状态。配合检索索引和模型分层控 token，主会话每请求平均上下文从约 380k 降到 185k tokens，一个开发者在 4 个项目里跑通了 1,498 个账本任务中的 1,409 个。"
+        },
+        {
+          "arxiv_id": "2612.39037",
+          "title": "Selection, Not Compression: Adaptive Context Management for Embodied Agents in Long-Horizon Manipulation",
+          "url": "https://arxiv.org/abs/2612.39037",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Jia-Ji Rao",
+            "Sheng-Bang Liu",
+            "Yi-Xian Zhang",
+            "Xin-Yu Shi",
+            "Chang Ge",
+            "Yu-Yang Yan"
+          ],
+          "local_slug": "2026/12/2612-39037",
+          "role": "core",
+          "note": "SKIM 主张对长程操作的具身 Agent『选而不是压』：不做整段轨迹摘要，而是分别给视觉观察、文本计划、动作反馈和经验记忆打分，按累计分数覆盖阈值挑出关键记录，再用轻量 RL 策略按任务和执行阶段调阈值；免训练核心即可把输入 token 降 53.0%、延迟降 24.4%，同时任务表现还变好。"
+        },
         {
           "arxiv_id": "2612.37982",
           "title": "Glass-Box Your Compaction: Explaining and Controlling AgentWorking Memory with Graph Edits",
@@ -988,8 +1097,22 @@
         "多模态检索"
       ],
       "first_published": "2026-12-10",
-      "last_published": "2026-12-23",
+      "last_published": "2026-12-24",
       "papers": [
+        {
+          "arxiv_id": "2612.40094",
+          "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.40094",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Keerthi Koneru",
+            "Sheethal Kumar",
+            "Ramesh Radhakrishnan"
+          ],
+          "local_slug": "2026/12/2612-40094",
+          "role": "core",
+          "note": "在 LongMemEval 和 LoCoMo 上按 512-8192 token 历史预算实测查询时检索三要素（候选池、重排、记忆表示）：512 token 下对混合召回 top-50 做交叉编码器重排，比直接从全量混合排序里挑，LongMemEval 准确率高 22.6 个百分点、LoCoMo 高 11.0 个百分点；LoCoMo 2048 token 下 top-50 装不满预算，扩到 top-100 后准确率从 60.0% 升到 66.0%、预算利用率从 76.7% 升到 99.8%。它给'查询来了再拼证据'这条线补上了'预算有限时候选池和重排谁更重要'的定量答案。"
+        },
         {
           "arxiv_id": "2612.38351",
           "title": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
@@ -2017,8 +2140,39 @@
         "状态维护"
       ],
       "first_published": "2026-12-11",
-      "last_published": "2026-12-22",
+      "last_published": "2026-12-24",
       "papers": [
+        {
+          "arxiv_id": "2612.41181",
+          "title": "When Should Robot-Use Agents Forget?",
+          "url": "https://arxiv.org/abs/2612.41181",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Yi Zhang",
+            "Li-Zhu Zhang",
+            "Xi-Qiao Xiong",
+            "Xiang Fan",
+            "Hong-Wei Du"
+          ],
+          "role": "core",
+          "note": "这篇用机器人抓取做干净对照：物理状态变化后旧对话和现实打架，清掉对话整体成功率只变 1.15 个百分点，但滑落后清掉能涨 44.3 分、抓稳时清掉反亏 42.0 分；并给出 Anchor Preemption，用冻结画面在动作中途叫停并清除过期对话。正好回答了具身 Agent 该在什么时候忘掉哪段记忆。"
+        },
+        {
+          "arxiv_id": "2612.38641",
+          "title": "Not Your Average Joe: Role-Guided Robot Acclimation at Deployment",
+          "url": "https://arxiv.org/abs/2612.38641",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Jadelynn Dao",
+            "Milan Ganai",
+            "Yasmina Abukhadra",
+            "Mozhgan Nasr Azadani",
+            "Clark W. Barrett",
+            "Jia-Jun Wu"
+          ],
+          "role": "core",
+          "note": "提出部署前的 acclimation 阶段：把机器人角色交给基础模型转成未来任务涉及物品类别的先验，再用信息价值目标决定去哪里查看、保留哪些经历来特化具身规划器（技能策略不动）；在约 44 万次仿真评估和 255 次真实机械臂试验里，预算越紧收益越大，最小仓库预算下任务成功率比按覆盖式探索提升近三倍。"
+        },
         {
           "arxiv_id": "2612.37863",
           "title": "SIRA: Visibility-Coupled Memory for Grounded Reasoning in Long-Term Indoor Video",
@@ -2415,9 +2569,163 @@
           "note": "提出“授权放大”失败模式和覆盖常见记忆变换的评测基准，并给出 ATLAS-Scope 控制平面，把记忆内容与可执行权限分离，在执行前拦截敏感工具参数。"
         }
       ]
+    },
+    {
+      "id": "semantic-handoff-checkpoints",
+      "direction": "architecture",
+      "icon": "clock",
+      "stage": "emerging",
+      "title": "任务交接的语义检查点：该等多久、状态要传多大",
+      "one_liner": "Agent 把没做完的任务交给下一个执行者时，一条有限消息既要认出下一步做什么、又要带上能续跑的状态；这篇论文把'多等观察让决策更准但状态更大'的权衡变成信息论问题，给出交接时机和容量的精确刻画。",
+      "want": "我们想让 Agent 在交接未完成任务时，写出的那条交接消息既能让接手方明白该做什么，又能几乎无误地恢复任务状态；希望有理论告诉我们该等到什么时候落笔、消息里该装多少状态，以及在有限预算内'决策识别 + 状态恢复'联合成功率的天花板在哪。",
+      "problem": "现有交接做法基本靠经验拍板：等得久决策更准但状态膨胀，写得早消息短但决策含糊；此前缺少对联合成功率的定量刻画，也没有任何策略都躲不开的下界，没法判断自己写的检查点离极限还有多远。",
+      "delivered": [
+        "提出 semantic checkpoint 概念：交接消息要在有限长度里同时完成'认出下一步'和'带上可续跑状态'，并用 source fibers（一份重建能服务的一组源实现）给状态定价",
+        "证明有限预算 converse：只要每次观察至多透露 C nats、最大 fiber 以指数率 h 收缩，任何几乎必然恢复状态的因果检查点策略（自适应或随机）的平均交接时间都被限制在一个明确窗口里",
+        "对与决策独立的源，在状态覆盖匹配、证据达到 C 的条件下给出精确鲁棒容量 C/(C+h)：渐近上能同时识别决策且几乎必然恢复状态的最大预算比例",
+        "对无反馈离散无记忆信道给出 Kraft-channel 界，得到同样的联合成功容量和精确联合成功指数，并证明固定时刻写检查点能同时达到两者"
+      ],
+      "boundary": "摘要里全是理论结果，没有看到在真实 Agent 基准上的实验验证；结论依赖观察信息量上界 C 和 fiber 收缩率 h 这些建模量，真实任务轨迹里怎么估计没说；摘要末尾被截断（'Lossless accumulation of task r...'），无损累积部分的结论看不到。",
+      "why": [
+        "已有需求里没有一条管'任务交接'：上下文压缩那条管的是单 Agent 自己的上下文窗口和缓存，多用户共享那条管的是记忆隐私路由，都没碰'把任务状态交给下一个执行者'这个场景",
+        "这篇论文单篇就把新问题定义（semantic checkpoint）、不可能界（finite-budget converse）、精确容量（C/(C+h)）和可达策略（固定时刻检查点）给齐了，符合单篇开辟新问题且给出完整机制的标准"
+      ],
+      "audience": "做多 Agent 编排、任务断点续跑和交接系统的工程团队，以及想给 Agent 状态传递建立理论模型的研究者",
+      "tags": [
+        "任务交接",
+        "语义检查点",
+        "交接时机",
+        "状态恢复",
+        "信息论容量"
+      ],
+      "first_published": "2026-12-23",
+      "last_published": "2026-12-24",
+      "papers": [
+        {
+          "arxiv_id": "2612.40097",
+          "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+          "url": "https://arxiv.org/abs/2612.40097",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Yi-Heng Sun",
+            "Hui-Fei Wang",
+            "Yan-Cheng Zhu",
+            "Zhen-Yu Li",
+            "Ze-Bin Zhao",
+            "Yi-Fan Yuan"
+          ],
+          "role": "support",
+          "note": "这篇论文从语言层面补上了交接问题的另一块拼图：在 360 个任务、15 种受控语言变体上实测，交接文本会把\"要求\"写淡成\"建议\"、把开放问题写成结论，单步交接里 16.8% 出现不该有的断言状态漂移；即使所有话题都能找回，Agent 也会推翻 32.7% 基于完整记录的原决策。它和已有那篇算时机/容量的论文（2612.39148）一理论一实测，共同支撑\"交接该传什么状态\"这条线。"
+        },
+        {
+          "arxiv_id": "2612.39148",
+          "title": "Wait or Sync: The Exact Success Exponent and Capacity of Semantic Checkpoints for Agent Handoffs",
+          "url": "https://arxiv.org/abs/2612.39148",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Guhan Chen",
+            "Bo-Han Li",
+            "Ye-Xin Xie",
+            "Song-Tao Tian",
+            "He-Jin Wang",
+            "Zixiong Yu"
+          ],
+          "role": "core",
+          "note": "把交接消息形式化为 semantic checkpoint，证明平均交接时间的有限预算 converse，给出精确鲁棒容量 C/(C+h) 和 Kraft-channel 联合成功指数，并证明固定时刻写检查点可达这两个界"
+        }
+      ]
+    },
+    {
+      "id": "on-device-edge-memory",
+      "direction": "efficiency",
+      "icon": "cpu",
+      "stage": "emerging",
+      "title": "端侧对话记忆：写入不叫大模型，手机上自己存自己查",
+      "one_liner": "手机助手要隐私和离线，记忆就得留在设备上；但主流写入靠 LLM，和答题模型抢同一块芯片和电池，这篇论文给出写入路径零 LLM 调用的完整方案和跨设备实测。",
+      "want": "我们做手机上的 AI 助手，想让助手记住过去的对话：记忆必须留在本机（为了隐私和离线用），写入不能又贵又慢，新话说完几秒内就要能被查到，回答质量还不能掉。",
+      "problem": "主流记忆系统边聊边用一个 LLM 当 writer 写记忆；在手机上这个 writer 和回答问题的模型共享一块芯片和一块电池，写入贵、耗电、还可能要等写完才能查，成本上根本端不动。",
+      "delivered": [
+        "HandyMem 把写入路径上的 LLM 调用全部拿掉：存原始轮次、用规则解析相对日期、用交叉编码器重排检索结果，回答只调一次 1.7B reader。",
+        "端到端跑在 Android 手机、iPhone 和 Raspberry Pi 5 上，新轮次进来片刻内就可检索，手机正在回答时也能写入。",
+        "存一个会话只花几焦耳，只是三个已发表 LLM writer 在同一部手机上成本的零头。",
+        "在 LoCoMo 和一个留出基准上，至少胜过 11 个本地配置里的 9 个已发表系统；就算给对手装上它的日期解析器这个关键组件，也还是赢下大多数。"
+      ],
+      "boundary": "准确性结论是'在小 reader 加完整证据下未显示更差'，而不是显著更好；对比对象全是本地小模型配置，LoCoMo 之外只有一个留出基准支撑泛化；目前是单篇系统论文，设备面和任务面覆盖有限，还没有社区跟进。",
+      "why": [
+        "现有需求列表没有覆盖'端侧与低成本'方向的记忆系统，这篇把隐私、离线、能耗、实时可查捆成一个问题并给出完整机制。",
+        "它与 dedicated-memory-writer 同属'别让提示词驱动的通用 LLM 当记忆 writer'这条线，但走的是彻底去掉 LLM 的路线，问题域落在设备资源约束上，单独成需更清楚。",
+        "论文自带跨三种设备的端到端实测和能耗数字，机制与评测完整，符合'单篇开辟新问题且给出完整机制/评测'的建需条件。"
+      ],
+      "audience": "做手机/边缘设备 AI 助手的工程团队、端侧推理与能耗优化研究者、关心隐私和离线可用的产品设计者。",
+      "tags": [
+        "端侧记忆",
+        "无LLM写入",
+        "隐私离线",
+        "能耗成本",
+        "实时检索"
+      ],
+      "first_published": "2026-12-23",
+      "last_published": "2026-12-23",
+      "papers": [
+        {
+          "arxiv_id": "2612.39825",
+          "title": "HandyMem: A Live Conversational Memory System for Edge Devices",
+          "url": "https://arxiv.org/abs/2612.39825",
+          "published_at": "2026-12-23",
+          "authors": [
+            "Jia-Yi Chen",
+            "Gui-Ling Wang"
+          ],
+          "local_slug": "2026/12/2612-39825",
+          "role": "core",
+          "note": "HandyMem 在设备端实现零 LLM 写入的对话记忆：原始轮次加规则日期解析加交叉编码器重排，回答只调一次 1.7B reader，端到端跑通 Android/iPhone/Raspberry Pi 5。存一个会话只花几焦耳，在 LoCoMo 上胜过 11 个本地配置里的至少 9 个。"
+        }
+      ]
     }
   ],
   "small_papers": [
+    {
+      "arxiv_id": "2612.41259",
+      "title": "SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model",
+      "url": "https://arxiv.org/abs/2612.41259",
+      "published_at": "2026-12-24",
+      "authors": [
+        "Yu-Qi Chen",
+        "Sixuan Li",
+        "Qing-Lin He",
+        "Xue-Ai Li",
+        "Henry Hengyuan Zhao",
+        "Arden Sun"
+      ],
+      "direction": "other",
+      "plain": "SocietyFold 训了一个社会世界模型：自底向上把个体动作聚合成群体和全体计数，推理时再用集体预测反挑需要细算的个体，在 2210 万账号、一万条信息级联的数据上把下一代转发份额预测的 MAE 降了 29.4%——这是社会模拟工作，不是 Agent 记忆研究。"
+    },
+    {
+      "arxiv_id": "2612.40356",
+      "title": "Deterministic by Design: Building and Evaluating a Production Conversational Travel Agent",
+      "url": "https://arxiv.org/abs/2612.40356",
+      "published_at": "2026-12-24",
+      "authors": [
+        "Anantharaman Janakiraman"
+      ],
+      "direction": "application",
+      "plain": "一个在线旅游平台生产环境里对话 Agent 的实战复盘：定下'LLM 只负责理解用户意思和写回复，价格、总额、筛选器、地图位置、存什么这些必须对的信息全由基于类型化数据的代码决定'的规则，用 308 次合并修复（80% 只改代码、仅 2% 只改指令文本）和 6,123 条离线测试、136 个门控金样本、模拟旅客、真实对话打分四层评测来验证，还老实交代了自己评测哪里测错了（judge 看到的比 Agent 少、旧日期让分数崩、新工具改变了无关轮次）。"
+    },
+    {
+      "arxiv_id": "2612.39895",
+      "title": "Living with Domestic Volumetric AI Companions: Feature and Role Expectations in Early-Adopter Communities",
+      "url": "https://arxiv.org/abs/2612.39895",
+      "published_at": "2026-12-23",
+      "authors": [
+        "Yin-Hong Shi",
+        "Si-Ying Hu",
+        "Ling-Yao Li",
+        "Sanchari Das",
+        "Zhi-Cong Lu"
+      ],
+      "direction": "application",
+      "plain": "一篇用户研究：从两款家用立体 AI 陪伴设备官方 Discord 社区的 4381 条建议帖里，归纳出'定制与成长''旁观者感知的控制与安全'等五类功能期待和六种家庭角色定位，给陪伴类产品的长期记忆与隐私控制设计提供用户侧诉求，但本身不涉及记忆技术机制。"
+    },
     {
       "arxiv_id": "2612.36815",
       "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",

@@ -6,9 +6,9 @@
     "repo_slug": "graphiti",
     "description": "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。",
     "order": 4,
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-26",
     "last_merged_at": "2026-12-17",
-    "last_run_at": "2026-12-25T04:07:13.251Z",
+    "last_run_at": "2026-12-26T04:26:32.150Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-17"
@@ -47,6 +47,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-26T04:26:32.150Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-16",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-25T04:07:13.251Z",
         "mode": "manual-backfill",
