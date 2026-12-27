@@ -5,7 +5,7 @@
     "repo_url": "https://github.com/volcengine/OpenViking",
     "updated_at": "2026-12-27",
     "last_merged_at": "2026-12-27",
-    "last_run_at": "2026-12-27T04:07:10.355Z",
+    "last_run_at": "2026-12-27T16:02:47.698Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-27"
@@ -62,6 +62,17 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-27T16:02:47.698Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-26",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-27T04:07:10.355Z",
         "mode": "incremental-llm",
