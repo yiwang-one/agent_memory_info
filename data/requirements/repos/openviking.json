@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-26",
-    "last_merged_at": "2026-12-26",
-    "last_run_at": "2026-12-26T16:09:06.012Z",
+    "updated_at": "2026-12-27",
+    "last_merged_at": "2026-12-27",
+    "last_run_at": "2026-12-27T04:07:10.355Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-26"
+      "until": "2026-12-27"
     },
-    "total_merged": 251,
+    "total_merged": 252,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,17 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-27T04:07:10.355Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-25",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-26T16:09:06.012Z",
         "mode": "incremental-llm",
@@ -1793,8 +1804,22 @@
         "任务进展播报"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-27",
       "prs": [
+        {
+          "number": 9972,
+          "title": "fix(superagent): preserve delivered Lark card text in OpenViking session history",
+          "url": "https://github.com/volcengine/OpenViking/pull/9972",
+          "merged_at": "2026-12-27",
+          "author": "nexw",
+          "additions": 224,
+          "deletions": 35,
+          "changed_files": 9,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "修复飞书卡片回复在会话历史里只剩 [interactive card] 占位符的问题：从卡片 1.0/2.0 载荷里提取标题、Markdown 链接、表格列等可读文字（限 4000 码点），在确认送达的同一事务里写进历史记录，回调值和图片引用等仍不进文本投影。"
+        },
         {
           "number": 9854,
           "title": "perf(superagent): avoid double-encoding OV history pages in MCP output",

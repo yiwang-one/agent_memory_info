@@ -6,9 +6,9 @@
     "repo_slug": "memos",
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
-    "updated_at": "2026-12-26",
+    "updated_at": "2026-12-27",
     "last_merged_at": "2026-12-26",
-    "last_run_at": "2026-12-26T16:16:59.195Z",
+    "last_run_at": "2026-12-27T04:07:11.808Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-26"
@@ -51,6 +51,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-27T04:07:11.808Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-25",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-26T16:16:59.195Z",
         "mode": "incremental-llm",
