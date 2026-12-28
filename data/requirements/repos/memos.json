@@ -8,12 +8,12 @@
     "order": 2,
     "updated_at": "2026-12-28",
     "last_merged_at": "2026-12-28",
-    "last_run_at": "2026-12-28T04:08:29.707Z",
+    "last_run_at": "2026-12-28T16:13:13.329Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-28"
     },
-    "total_merged": 100,
+    "total_merged": 105,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,20 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-28T16:13:13.329Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-27",
+        "fetched": 5,
+        "attached": 3,
+        "created": [
+          "add-pipeline-lock-contention",
+          "recall-ranking-rebalance"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-28T04:08:29.707Z",
         "mode": "incremental-llm",
@@ -198,8 +212,22 @@
         "确认合并"
       ],
       "first_merged": "2026-12-16",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 2836,
+          "title": "fix(project-memory): separate accepted decisions from one-off execution steps",
+          "url": "https://github.com/MemTensor/MemOS/pull/2836",
+          "merged_at": "2026-12-28",
+          "author": "MatthewZhuang",
+          "additions": 283,
+          "deletions": 10,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "成员在同一条消息里先同意方案再布置任务时，决策抽取把项目规则和一次性执行步骤分开：只保留真正被采纳的决策，简短\"同意\"要求引用早前提案的原文当证据，避免把执行操作误写成项目决策。"
+        },
         {
           "number": 2803,
           "title": "fix(project-memory): require member evidence for decisions",
@@ -1652,8 +1680,36 @@
         "并发保护"
       ],
       "first_merged": "2026-12-24",
-      "last_merged": "2026-12-26",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 2838,
+          "title": "perf: reduce project search database work and connection hold time",
+          "url": "https://github.com/MemTensor/MemOS/pull/2838",
+          "merged_at": "2026-12-28",
+          "author": "hijzy",
+          "additions": 648,
+          "deletions": 185,
+          "changed_files": 7,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "项目搜索继续压数据库开销：各条搜索链路复用全文匹配结果、批量拉取条目详情，事务和 savepoint 合并设置，只在有竞争的条目之间做比较，并且先归还数据库连接再渲染结果，减少数据库工作量、缩短连接占用时间。"
+        },
+        {
+          "number": 2837,
+          "title": "perf: balance project search timeouts and provider capacity",
+          "url": "https://github.com/MemTensor/MemOS/pull/2837",
+          "merged_at": "2026-12-28",
+          "author": "hijzy",
+          "additions": 336,
+          "deletions": 39,
+          "changed_files": 6,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "在 500ms 搜索时限内给后续 SQL 读取预留时间，慢的 embedding 用剩余富余时间补齐，并按通道设置向量召回条数上限、Provider 池大小改成可配置，让搜索时限和后端容量配平。"
+        },
         {
           "number": 2819,
           "title": "perf: parallelize project search on a shared snapshot",
@@ -1950,6 +2006,103 @@
           "type_label": "新功能",
           "role": "core",
           "note": "实现轮次跨 Add 请求续接与消息即到即搜：保留 60 秒开放窗口、按轮次分组切 Episode，消息块一到就提交全文索引并独立发布行向量。"
+        }
+      ]
+    },
+    {
+      "id": "add-pipeline-lock-contention",
+      "module": "project-memory",
+      "icon": "zap",
+      "stage": "shipped",
+      "title": "记忆写入不堵车：Add 与后台发布并行，锁统一排序、死锁自愈",
+      "one_liner": "往项目记忆 Add 对话时不再和后台发布抢同一行锁，S3/S4/Formation 各自按 Topic/Entry 协调拿锁，队列长了排序任务也不再背着整份草稿跑。",
+      "want": "我往项目记忆里加对话、后台正在做发布和建档时，希望两边能同时进行，别让我的一次 Add 排在无关任务后面干等；系统忙起来也别越排越慢甚至互相卡死。",
+      "problem": "空闲 Episode 关闭后，Add 受理和后台发布抢同一行 Space 锁；S3、S4 和 Formation 里的无关工作都排在一个写者后面；S4 队列一长，排序任务带着整份草稿做递归连接和排序，锁内时间被越拉越长。",
+      "delivered": [
+        "Add 受理改用 FOR KEY SHARE 共享锁，能和例行发布、Formation 时间戳更新同时进行；清空和删除仍拿独占锁",
+        "S3、S4、Formation 在受影响的 Topic 上协调认领：Formation 锁住相关批任务，热门 S4 改动锁住已解析的编辑目标",
+        "发布、手动改决策、删除按统一顺序拿共享的 Topic/Entry 锁，等完锁再重新核对血缘和拆分成员",
+        "目标集合变大或 PostgreSQL 判死锁中止事务时，回滚一次并按原独占 Space 锁重试发布，模型调用留在锁外",
+        "S4 排序任务不再拖着整份草稿做递归连接和排序，锁内时间变短，摘要保住可用版本"
+      ],
+      "boundary": "提交后的向量等待和公开 API 行为保持不变；清空（clear）和删除（delete）仍是独占锁；死锁只自动重试一次，不会无限重试。",
+      "why": [
+        "单条 PR 改了 40 个文件、约 2100+ 行，远超普通修复规模，做的是整条 Add/发布流水线的并发改造",
+        "所有改动共同指向一个用户问题：写入和后台任务互相等锁，队列越长锁内时间越久",
+        "和已有'热门条目重试串行'需求不同面：那条管单个热门卡的重试策略，这条管全链路的锁竞争与队列成本"
+      ],
+      "audience": "高频往项目记忆写入对话的团队，以及自建 MemOS、关注写入吞吐和后台任务稳定性的运维与开发者",
+      "tags": [
+        "Add 链路",
+        "锁竞争",
+        "并行发布",
+        "死锁重试",
+        "队列成本"
+      ],
+      "first_merged": "2026-12-28",
+      "last_merged": "2026-12-28",
+      "prs": [
+        {
+          "number": 2833,
+          "title": "fix: reduce Add contention and queue costs, preserve usable summaries",
+          "url": "https://github.com/MemTensor/MemOS/pull/2833",
+          "merged_at": "2026-12-28",
+          "author": "JunfengRan",
+          "additions": 2138,
+          "deletions": 244,
+          "changed_files": 40,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把 Add 受理改成共享锁以便与后台发布、Formation 更新并行，统一 Topic/Entry 锁顺序并在死锁时重试一次，同时削减 S4 排队的锁内开销、保住可用摘要"
+        }
+      ]
+    },
+    {
+      "id": "recall-ranking-rebalance",
+      "module": "retrieval",
+      "icon": "search",
+      "stage": "shipped",
+      "title": "召回结果重新配平：文本命中对齐语义匹配，多 Space 决策保位",
+      "one_liner": "检索排序把强文本命中和语义匹配放到同一把尺子上校准，多 Space 搜索给有竞争力的活跃决策留一个结果名额，候选诊断默认关闭、开启后走后台静默写。",
+      "want": "我在多 Space 里搜项目记忆时，希望排前面的是真正相关的内容，而不是被个别关键词强匹配的文本刷屏；正在生效的决策卡也不该被一堆普通结果挤出榜单。",
+      "problem": "原来各检索通道各算各的分，强文本命中容易压过语义上更贴的结果；多 Space 搜索里，活跃的决策卡可能被大量普通结果挤掉，关键结论反而搜不到。",
+      "delivered": [
+        "跨检索通道校准强文本命中和语义匹配，两类结果的权重放到一起比",
+        "多 Space 搜索时给有竞争力的活跃决策预留一个既有结果名额，不被挤掉",
+        "候选追踪默认关闭，主动开启后诊断走尽力而为的后台写入，不拖慢主流程",
+        "给排序、候选截断和被屏蔽的日志通道补齐了回归测试"
+      ],
+      "boundary": "候选追踪默认不开启；诊断写入是尽力而为，不保证必达；排序和截断的具体行为以新增回归测试覆盖的范围为准。",
+      "why": [
+        "改动约 791+ 行、集中在检索排序链路，围绕同一个问题：召回配平与决策保位",
+        "文本/语义校准、多 Space 决策保位、候选诊断三件事共同服务'搜出来的结果更靠谱'这一个目标",
+        "已有检索需求只覆盖等待上限与超时兜底，排序质量这条线之前没有着落"
+      ],
+      "audience": "依赖项目记忆搜索的开发者，尤其是多 Space 环境下要靠决策卡命中关键结论的团队",
+      "tags": [
+        "召回排序",
+        "语义匹配",
+        "多 Space",
+        "活跃决策",
+        "候选诊断"
+      ],
+      "first_merged": "2026-12-28",
+      "last_merged": "2026-12-28",
+      "prs": [
+        {
+          "number": 2834,
+          "title": "fix: rebalance project recall and protect multi-space decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2834",
+          "merged_at": "2026-12-28",
+          "author": "hijzy",
+          "additions": 791,
+          "deletions": 58,
+          "changed_files": 5,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "校准强文本命中与语义匹配的排序关系，多 Space 搜索为有竞争力的活跃决策保留结果名额，候选诊断默认关闭并改为后台尽力写入，补齐回归测试"
         }
       ]
     }

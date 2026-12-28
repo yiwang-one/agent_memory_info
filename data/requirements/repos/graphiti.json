@@ -7,13 +7,13 @@
     "description": "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。",
     "order": 4,
     "updated_at": "2026-12-28",
-    "last_merged_at": "2026-12-27",
-    "last_run_at": "2026-12-28T04:09:31.098Z",
+    "last_merged_at": "2026-12-28",
+    "last_run_at": "2026-12-28T16:13:50.873Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-27"
+      "until": "2026-12-28"
     },
-    "total_merged": 13,
+    "total_merged": 15,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -48,6 +48,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-28T16:13:50.873Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-26",
+        "fetched": 2,
+        "attached": 2,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-28T04:09:31.098Z",
         "mode": "incremental-llm",
@@ -311,8 +322,36 @@
         "瞬时错误重试"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-08",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 2395,
+          "title": "fix(gemini): raise RECITATION, BLOCKLIST, PROHIBITED_CONTENT and SPII blocks like SAFETY",
+          "url": "https://github.com/getzep/graphiti/pull/2395",
+          "merged_at": "2026-12-28",
+          "author": "harish-nair-ai",
+          "additions": 34,
+          "deletions": 3,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Gemini 除了 SAFETY 之外的其他拦截原因（RECITATION、BLOCKLIST、PROHIBITED_CONTENT、SPII）现在会像 SAFETY 一样直接抛出'被拦截'的明确错误，不再伪装成结构化解析失败或悄悄返回空内容，报错和日志里还会带上具体的拦截原因。"
+        },
+        {
+          "number": 2381,
+          "title": "fix(core): keep the saga summary and watermarks on a blank LLM summary",
+          "url": "https://github.com/getzep/graphiti/pull/2381",
+          "merged_at": "2026-12-28",
+          "author": "Bensonluo",
+          "additions": 65,
+          "deletions": 1,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "saga 汇总时如果 LLM 返回的是空摘要（空字符串、纯空白或 None），就保留原来的摘要和水位不动，不保存，下一轮会重新汇总同一批 episode，避免那批内容被永久跳过；摘要为 None 也不会再报 TypeError。"
+        },
         {
           "number": 2311,
           "title": "Retry transient provider errors in the LLM client and the MCP queue",

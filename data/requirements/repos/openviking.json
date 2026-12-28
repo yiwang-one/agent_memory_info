@@ -5,12 +5,12 @@
     "repo_url": "https://github.com/volcengine/OpenViking",
     "updated_at": "2026-12-28",
     "last_merged_at": "2026-12-28",
-    "last_run_at": "2026-12-28T04:07:09.766Z",
+    "last_run_at": "2026-12-28T16:09:45.831Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-28"
     },
-    "total_merged": 256,
+    "total_merged": 270,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,20 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-28T16:09:45.831Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-27",
+        "fetched": 14,
+        "attached": 7,
+        "created": [
+          "vector-metadata",
+          "windows-compatibility"
+        ],
+        "small": 5,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-28T04:07:09.766Z",
         "mode": "incremental-llm",
@@ -224,8 +238,22 @@
         "导入去噪"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-22",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 10022,
+          "title": "fix(zcode): keep user prompts before trailing system messages",
+          "url": "https://github.com/volcengine/OpenViking/pull/10022",
+          "merged_at": "2026-12-28",
+          "author": "Kiko0301",
+          "additions": 14,
+          "deletions": 13,
+          "changed_files": 14,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "ZCode 的 agent hook 在定位最近一条用户消息时，会被请求末尾追加的系统消息挡住，导致用户原话丢失、一轮对话只记下助手回复；现在跳过系统消息继续往前找用户提示，hook 版本随发布检查升到 1.0.11。"
+        },
         {
           "number": 9444,
           "title": "fix(memory): distinguish user facts from assistant statements and one-off requests",
@@ -502,8 +530,22 @@
         "元数据迁移"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-18",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 9898,
+          "title": "feat(init): 仅新建配置时默认启用 SQLite 元存储",
+          "url": "https://github.com/volcengine/OpenViking/pull/9898",
+          "merged_at": "2026-12-28",
+          "author": "hezhang-1216",
+          "additions": 137,
+          "deletions": 23,
+          "changed_files": 2,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "support",
+          "note": "openviking-server init 新建 ov.conf 时，Account、Task、Watch、Compile 四套元数据默认设成 SQLite，并自动生成 Watch 私密字段的 32 字节加密密钥，新用户不用手填存储配置；已有配置重跑向导会沿用原存储、不覆盖手工配置，也不做数据迁移。"
+        },
         {
           "number": 9515,
           "title": "feat(storage): 补齐统一元数据后端并提供 File → SQLite 迁移",
@@ -2073,8 +2115,22 @@
         "Owner 引导"
       ],
       "first_merged": "2026-12-13",
-      "last_merged": "2026-12-26",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 10051,
+          "title": "fix(superagent): support legacy OV timer writes with opt-in timestamp CAS",
+          "url": "https://github.com/volcengine/OpenViking/pull/10051",
+          "merged_at": "2026-12-28",
+          "author": "nocvalight",
+          "additions": 345,
+          "deletions": 194,
+          "changed_files": 13,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "接着 #9903 修定时任务状态保存：默认改用单文件无条件写入（结果不明先回读确认，不乱重发），让只支持单文件写入的旧版 OpenViking 也能新建、取消、触发定时任务；另提供默认关闭的 OV_SUPERAGENT_OV_TIMER_CAS 时间戳 CAS 防多写方互相覆盖。"
+        },
         {
           "number": 9903,
           "title": "fix(superagent): prevent OV timer state loss on reload",
@@ -2678,8 +2734,22 @@
         "tags 语义"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 10064,
+          "title": "refactor(vectordb): 删除已废弃的数据面 update/update_data 写入链路",
+          "url": "https://github.com/volcengine/OpenViking/pull/10064",
+          "merged_at": "2026-12-28",
+          "author": "qin-ptr",
+          "additions": 64,
+          "deletions": 975,
+          "changed_files": 20,
+          "type": "refactor",
+          "type_label": "重构",
+          "role": "support",
+          "note": "删掉已经没人调用的向量库数据面 update/update_data 写入链路和 /api/vikingdb/data/update 端点（20 个文件，-975 行），部分更新统一走 get + upsert，是接口做减法的收尾清理。"
+        },
         {
           "number": 9810,
           "title": "refactor(search,plugins): 下线已弃用的 /api/v1/search/recall 接口及插件调用",
@@ -3248,8 +3318,22 @@
         "PR 演进"
       ],
       "first_merged": "2026-12-23",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 10029,
+          "title": "fix(ingest): decode git identity as UTF-8",
+          "url": "https://github.com/volcengine/OpenViking/pull/10029",
+          "merged_at": "2026-12-28",
+          "author": "laoyyu",
+          "additions": 18,
+          "deletions": 2,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Windows 非 UTF-8 代码页下，非 ASCII 的 git 用户名/邮箱会让 git config 输出解码失败、读取线程报错并绕过兜底；现在强制按 UTF-8 解码并兜住空输出，保证开发者身份能正常归属。"
+        },
         {
           "number": 9710,
           "title": "feat: 添加codewiki的SKill",
@@ -4203,6 +4287,20 @@
       "last_merged": "2026-12-28",
       "prs": [
         {
+          "number": 9890,
+          "title": "fix(storage): upsert cp target vectors in place",
+          "url": "https://github.com/volcengine/OpenViking/pull/9890",
+          "merged_at": "2026-12-28",
+          "author": "zhoujh01",
+          "additions": 114,
+          "deletions": 118,
+          "changed_files": 7,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "修复对已有目标目录执行 cp 覆盖时必报 500 的问题：向量层同名记录改成原地 upsert，不再先删完旧向量再立即校验（BytedViking 删除是异步的）；cp 失败时也不再 rm -r 整个目标目录，只清理本次不会写入的残留旧记录，目标原有内容保得住。"
+        },
+        {
           "number": 9882,
           "title": "feat(fs): allow non-ROOT copy of shared resources root to own resources",
           "url": "https://github.com/volcengine/OpenViking/pull/9882",
@@ -4217,9 +4315,191 @@
           "note": "放开 cp 对共享 resources 根的 ROOT 限制，允许复制到本人 user resources 子树，并跳过 watch 控制文件、失败保留已拷文件、同步中英文档。"
         }
       ]
+    },
+    {
+      "id": "vector-metadata",
+      "module": "storage",
+      "icon": "tag",
+      "stage": "shipped",
+      "title": "资源自带 metadata：大小、创建人、导入来源可查，还能挂自定义业务元数据",
+      "one_liner": "向量索引的 description 字段升级为对外的 metadata：内部信息（file_info、__source）用保留键只读隔离，外部业务元数据 ≤32KB，检索过滤仍走 tags。",
+      "want": "我把 GitHub 仓库、飞书文档导入 OpenViking 之后，想直接查到这份资源从哪来、多大、谁建的、最后谁改的；还想给自己的资源挂一段业务元数据，让 Agent 读资源时顺手就能拿到，不用自己再维护一张映射表。",
+      "problem": "原来 description 字段里系统内部信息和用户想写的业务信息混在一起、没有约定：想挂自定义元数据没地方放，也分不清哪些键是保留的；来源 URI 里可能带着密钥等敏感信息，直接记下来有泄露风险。",
+      "delivered": [
+        "description 对外统一叫 metadata，用顶层保留键（file_info 和 __ 开头）把内部只读信息与外部业务元数据隔离开。",
+        "file_info 记录文件字节大小、创建人（首次写入锁定、cp 时重置）和最后修改人（写内容或 mv 时刷新）。",
+        "新增 __source 来源档案：git / feishu / http / upload / local 五类，URI 自动去掉 userinfo、query 和 fragment，upload/local 不落宿主机本地路径。",
+        "外部元数据配额 ≤32KB，整串硬顶 60KB，超限写不进去。",
+        "明确 metadata 不参与检索过滤，要过滤继续用 tags。"
+      ],
+      "boundary": "metadata 不能当检索过滤条件用；外部元数据最多 32KB、整串硬顶 60KB；来源 URI 做了脱敏，upload/local 来源不记录宿主机本地路径。",
+      "why": [
+        "单条 PR 改动 1505+226 行、涉及 36 个文件，远超普通修复的规模门槛。",
+        "内部/外部元数据隔离、来源脱敏、配额约束构成一个完整、用户可见的 feature，自成一条线。",
+        "与已有 search-context（检索输出增强）、models-vectordb（向量库性能与稳定）解决的不是同一个问题，塞不进现有需求。"
+      ],
+      "audience": "往 OpenViking 导入仓库和文档、想给资源挂业务元数据或做来源审计的用户，以及要基于资源元数据写 Agent 的开发者。",
+      "tags": [
+        "metadata",
+        "向量索引",
+        "来源溯源",
+        "file_info",
+        "脱敏"
+      ],
+      "first_merged": "2026-12-28",
+      "last_merged": "2026-12-28",
+      "prs": [
+        {
+          "number": 10062,
+          "title": "Revert \"feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息 (#9794)\"",
+          "url": "https://github.com/volcengine/OpenViking/pull/10062",
+          "merged_at": "2026-12-28",
+          "author": "qin-ctx",
+          "additions": 226,
+          "deletions": 1505,
+          "changed_files": 36,
+          "type": "other",
+          "type_label": "改动",
+          "role": "history",
+          "note": "把 #9794 的向量索引 metadata 功能整体回滚（36 个文件，+226/-1505 行），这个特性先下线，官方说后续会换别的方案重新实现。"
+        },
+        {
+          "number": 9794,
+          "title": "feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息",
+          "url": "https://github.com/volcengine/OpenViking/pull/9794",
+          "merged_at": "2026-12-28",
+          "author": "qin-ctx",
+          "additions": 1505,
+          "deletions": 226,
+          "changed_files": 36,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "扩展向量索引 description 字段：顶层用保留键（file_info 与 __*）隔离内部只读元信息与外部业务元数据，新增 file_info（大小/创建人/修改人）与 __source 来源档案，外部配额 32KB、整串 60KB。"
+        }
+      ]
+    },
+    {
+      "id": "windows-compatibility",
+      "module": "runtime",
+      "icon": "monitor",
+      "stage": "shipped",
+      "title": "Windows 平台兼容大修：编码、换行、文件句柄一次收干净",
+      "one_liner": "一次收敛全仓 5 类系统性 Windows 兼容问题：文本读写强制 UTF-8、兼容 CRLF 换行、删文件先关句柄、路径分隔符归一、DirectBackend 执行超时修复。",
+      "want": "我想在自己的 Windows 机器上直接跑 OpenViking、CLI 和 gateway，中文系统也不用手动改区域设置或绕开编码报错。",
+      "problem": "原来在 Windows 上会踩一串平台相关的坑：中文系统默认 GBK/CP936 导致读写和子进程乱码报错，CRLF 换行让 Markdown 分段出错、导出的 manifest.json 里 SHA-256 对不上，删临时文件时句柄没关报 WinError 32 还留下半截文件，反斜杠路径分隔符混进产物，DirectBackend 执行和超时也不正常。",
+      "delivered": [
+        "全仓剩余文本读写和 subprocess 调用补齐显式 encoding=\"utf-8\"，覆盖 openviking、CLI、gateway、vikingbot、Python SDK 和 hermes-plugin 示例",
+        "openviking-server 与 openviking-gateway 入口在 Windows 上统一强制 UTF-8 stdio，和 vikingbot 保持一致",
+        "MarkdownParser 同时识别 LF/CRLF 空行分段落；session-history-export 直接以 LF UTF-8 字节落盘并校验，SHA-256 不再不一致",
+        "TempUploadStore 统一收敛为 _write_upload_to_file，超限或异常先关文件句柄再 unlink，避免 WinError 32 和半截文件；本地 VectorDB 只在 FileNotFoundError 时返回 None，不再吞 PermissionError，防止元数据被覆写成空",
+        "SkillProcessor 把路径里的反斜杠归一成斜杠，并修好 DirectBackend 在 Windows 下的执行与超时"
+      ],
+      "boundary": "这是修复性收敛，不新增 Windows 专属功能；改动覆盖的是 PR 点名的模块与场景，其他没列出的平台特殊问题仍需另行处理。",
+      "why": [
+        "5 类问题都指向同一个用户痛点——在 Windows 上跑不正常，PR 也是一次性系统收敛而非零散修补",
+        "规模足够独立成篇：39 个文件、新增 271 行删除 236 行，横跨 server/CLI/gateway/bot/SDK",
+        "现有需求列表里没有平台兼容主题，和任何已有需求都不重叠"
+      ],
+      "audience": "在 Windows 上自部署或做二次开发 OpenViking 的用户和贡献者",
+      "tags": [
+        "Windows 兼容",
+        "UTF-8 编码",
+        "CRLF",
+        "文件句柄",
+        "GBK"
+      ],
+      "first_merged": "2026-12-28",
+      "last_merged": "2026-12-28",
+      "prs": [
+        {
+          "number": 10045,
+          "title": "fix(windows): 统一修复编码、CRLF、文件句柄与 DirectBackend 兼容问题",
+          "url": "https://github.com/volcengine/OpenViking/pull/10045",
+          "merged_at": "2026-12-28",
+          "author": "qin-ptr",
+          "additions": 271,
+          "deletions": 236,
+          "changed_files": 39,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "一次性修复编码、CRLF、文件句柄占用、路径分隔符和 DirectBackend 五类 Windows 兼容问题，覆盖主仓、CLI、gateway、bot、SDK 和示例。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10058,
+      "title": "fix(content): ov write的 create mode 在写锁内刷新 stat，拒绝重复创建",
+      "url": "https://github.com/volcengine/OpenViking/pull/10058",
+      "merged_at": "2026-12-28",
+      "author": "hezhang-1216",
+      "additions": 38,
+      "deletions": 30,
+      "changed_files": 7,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "api",
+      "plain": "单文件 ov write 的 create 模式不再被当成 replace 悄悄覆盖旧内容：写锁内刷新 stat，文件已存在直接返回 409 ALREADY_EXISTS，想覆盖得显式用 replace。"
+    },
+    {
+      "number": 10044,
+      "title": "refactor(bot): 删除未接入主线的 openviking_mount 挂载与 FUSE 演示代码",
+      "url": "https://github.com/volcengine/OpenViking/pull/10044",
+      "merged_at": "2026-12-28",
+      "author": "qin-ptr",
+      "additions": 1,
+      "deletions": 3482,
+      "changed_files": 14,
+      "type": "refactor",
+      "type_label": "重构",
+      "module": "core",
+      "plain": "删掉 bot 里从未接入主线的 openviking_mount 本地挂载与 FUSE 演示代码（9 个无引用文件）和独有依赖 fusepy，生产在用的 ov_server、session_state、session_budget 入口不变，无运行时行为变化。"
+    },
+    {
+      "number": 9990,
+      "title": "fix(snapshot): match file history for shortened UTF-8 paths",
+      "url": "https://github.com/volcengine/OpenViking/pull/9990",
+      "merged_at": "2026-12-28",
+      "author": "Quan-030",
+      "additions": 41,
+      "deletions": 8,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "storage",
+      "plain": "修复超长多字节文件名在快照里查不到历史的问题：VikingFS 写盘时会把超过 255 UTF-8 字节的路径段缩短，快照现在和文件系统共用同一套缩短规则去找文件历史。"
+    },
+    {
+      "number": 9580,
+      "title": "fix(bot): use portable session IDs for explicit memory commits",
+      "url": "https://github.com/volcengine/OpenViking/pull/9580",
+      "merged_at": "2026-12-28",
+      "author": "Kiko0301",
+      "additions": 21,
+      "deletions": 7,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "memory",
+      "plain": "修 VikingBot 手动提交记忆在 Windows 上报错的问题：显式记忆提交直接拿会话名拼存储 session ID，里面带冒号在 Windows 锁目录里不合法，现在复用已有的可移植映射把不安全前缀转成合法 ID，返回给调用方的 source_session_id 保持不变。"
+    },
+    {
+      "number": 9509,
+      "title": "fix(studio): keep usage details aligned as metric cards resize",
+      "url": "https://github.com/volcengine/OpenViking/pull/9509",
+      "merged_at": "2026-12-28",
+      "author": "hoobnn",
+      "additions": 8,
+      "deletions": 12,
+      "changed_files": 4,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "console",
+      "plain": "修 Studio 仪表盘的排版毛病：用量卡片稍微变宽，里面的上下文、token、检索明细就被挤得各自换行错位，现在改成明细竖着排、计数右对齐，窄卡片仍保留原来的换行方式。"
+    },
     {
       "number": 9942,
       "title": "docs: refine reading typography",

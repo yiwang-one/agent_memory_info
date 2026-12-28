@@ -1,5 +1,27 @@
 [
   {
+    "issue": 32,
+    "date": "2026-12-29 00:16",
+    "lead": "本期新增 1 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "getzep/graphiti 合入 9 个 commit",
+        "text": "本批 9 条 commit 以维护为主：发布 MCP Server 2.0.0（搭配 Graphiti Core 1.0.1），并修复记忆摄取可靠性——LLM 返回空摘要时保留 saga 摘要与水位线，避免增量构图丢状态；另修复按名读取 saga 字段不全，以及 Gemini RECITATION/BLOCKLIST 等安全拦截被静默吞掉的问题。对以 Graphiti 作 Agent 记忆层的开发者是稳定性升级，但无新记忆架构特性。",
+        "url": "https://github.com/getzep/graphiti/commit/dddb835bc26cfe84eec5d9e83816bf904bf06f68"
+      }
+    ],
+    "points": [
+      "**getzep/graphiti 合入 9 个 commit** 本批 9 条 commit 以维护为主：发布 MCP Server 2.0.0（搭配 Graphiti Core 1.0.1），并修复记忆摄取可靠性——LLM 返回空摘要时保留 saga 摘要与水位线，避免增量构图丢状态；另修复按名读取 saga 字段不全，以及 Gemini RECITATION/BLOCKLIST 等安全拦截被静默吞掉的问题。对以 Graphiti 作 Agent 记忆层的开发者是稳定性升级，但无新记忆架构特性。"
+    ],
+    "counts": {
+      "total": 1,
+      "papers": 0,
+      "repos": 0,
+      "news": 1
+    }
+  },
+  {
     "issue": 31,
     "date": "2026-12-28 12:11",
     "lead": "本期新增 2 条记录。",
@@ -653,16 +675,5 @@
       "news": 0
     },
     "issue": 3
-  },
-  {
-    "date": "2026-12-08 20:55",
-    "summary": "本周期最重要的动态是记忆安全与可信问题集中凸显：异步 Agent 毒化研究揭示记忆自演化机制可被用作延迟攻击通道，静默标记随记忆写入留存、日后检索时触发后门；与此同时 **LongMemOS** 与 **Plasmod** 分别以零 LLM 写入的确定性“记忆操作系统”和事件溯源的 Agent 原生数据库推动记忆基础设施化，**CORE-MAS** 则为多智能体集体记忆提供可恢复保障。趋势上，图式与图结构驱动的结构化记忆组织成为主线，**MemMESC**、**Schema-Mem**、**GAPMem** 纷纷以 schema 单元和类型化图关系显式建模记忆内容及其适用边界，**Nomi-Mem** 更引入类脑稀疏-稠密自组织统一关联检索与证据召回。另一明显趋势是从“如何存”转向“何时用、如何保持正确”：**MemRx** 为每个查询动态路由最优记忆变换，**DUNE** 则提出派生记忆一致性维护这一新问题。",
-    "counts": {
-      "total": 30,
-      "papers": 29,
-      "repos": 1,
-      "news": 0
-    },
-    "issue": 2
   }
 ]
