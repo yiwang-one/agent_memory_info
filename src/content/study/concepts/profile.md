@@ -3,7 +3,7 @@ title: "用户画像：围绕同一主体的偏好与约束集合"
 summary: "用户画像不是「更高级的事实」，而是组织维度：把同一主体的偏好、约束、事实聚在一起，带可信度与生效范围。MemoryBank 的性格洞察、LongMemEval 的 164 属性本体、MemGPT 的工作上下文块是最常见的三种实现。最大风险是把推断当明示、把画像当指令。"
 status: published
 url: https://arxiv.org/abs/2305.10250
-concepts: [profile, semantic, personalization]
+concepts: [profile, semantic, conflict]
 minutes: 10
 level: 入门
 question: "画像里存着「偏好靠窗」，这次系统直接选了靠窗——用户发火：『我这次就是想靠过道！』。哪里错了？"
