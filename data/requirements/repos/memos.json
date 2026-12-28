@@ -6,14 +6,14 @@
     "repo_slug": "memos",
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
-    "updated_at": "2026-12-27",
-    "last_merged_at": "2026-12-26",
-    "last_run_at": "2026-12-27T16:02:49.029Z",
+    "updated_at": "2026-12-28",
+    "last_merged_at": "2026-12-28",
+    "last_run_at": "2026-12-28T04:08:29.707Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-26"
+      "until": "2026-12-28"
     },
-    "total_merged": 99,
+    "total_merged": 100,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-28T04:08:29.707Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-25",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-27T16:02:49.029Z",
         "mode": "incremental-llm",
@@ -488,8 +499,22 @@
         "后台任务"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-26",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 2817,
+          "title": "fix: preserve Add drafts and publish Topics after invalid model output",
+          "url": "https://github.com/MemTensor/MemOS/pull/2817",
+          "merged_at": "2026-12-28",
+          "author": "JunfengRan",
+          "additions": 1808,
+          "deletions": 1258,
+          "changed_files": 62,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把"
+        },
         {
           "number": 2813,
           "title": "fix(project-memory): guard S4 vector repairs with stored content",

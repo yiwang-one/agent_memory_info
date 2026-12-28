@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-27",
-    "last_merged_at": "2026-12-27",
-    "last_run_at": "2026-12-27T16:02:47.698Z",
+    "updated_at": "2026-12-28",
+    "last_merged_at": "2026-12-28",
+    "last_run_at": "2026-12-28T04:07:09.766Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-27"
+      "until": "2026-12-28"
     },
-    "total_merged": 252,
+    "total_merged": 256,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,20 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-28T04:07:09.766Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-26",
+        "fetched": 4,
+        "attached": 2,
+        "created": [
+          "compile-hourly-schedule",
+          "shared-resources-copy"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-27T16:02:47.698Z",
         "mode": "incremental-llm",
@@ -1070,8 +1084,36 @@
         "VikingFS 缓存"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-25",
+      "last_merged": "2026-12-28",
       "prs": [
+        {
+          "number": 10037,
+          "title": "Backport/v0.5.9 shared upload queuefs indexed grep",
+          "url": "https://github.com/volcengine/OpenViking/pull/10037",
+          "merged_at": "2026-12-28",
+          "author": "runyunzhou",
+          "additions": 1211,
+          "deletions": 221,
+          "changed_files": 31,
+          "type": "other",
+          "type_label": "改动",
+          "role": "support",
+          "note": "按标题是把共享上传、queuefs 和索引 grep 相关改动回移到 v0.5.9 分支，让 0.5.9 版本的用户也能拿到这批修复和优化；PR 描述为空，细节以标题归纳为准。"
+        },
+        {
+          "number": 9775,
+          "title": "perf: scan indexed grep candidates concurrently",
+          "url": "https://github.com/volcengine/OpenViking/pull/9775",
+          "merged_at": "2026-12-28",
+          "author": "runyunzhou",
+          "additions": 974,
+          "deletions": 157,
+          "changed_files": 16,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "BM25 召回后的 grep 候选扫描从 Python 逐个读文件下沉到 RAGFS 的 Rust grep_files，并让开 parallel_grep 的 LocalFS 挂载并发扫描候选文件，权限过滤和 node_limit=0 语义都保留，grep 检索少绕一层 Python 开销。"
+        },
         {
           "number": 9865,
           "title": "perf(queuefs): make idle polling configurable and pace retries",
@@ -4077,6 +4119,102 @@
           "type_label": "文档",
           "role": "support",
           "note": "博客阅读排版精修：标题字号调小、去掉全局中文字距、正文限宽 720/660px，目录和图注改用正文字体、代码不再显示连字"
+        }
+      ]
+    },
+    {
+      "id": "compile-hourly-schedule",
+      "module": "compile",
+      "icon": "calendar",
+      "stage": "shipped",
+      "title": "Compile 定时任务支持按小时跑：最近一次运行状态在配置里直接看",
+      "one_liner": "保存下来的 Compile 任务在每天、每周之外新增 hourly 档，配置详情和列表直接带最近一次运行的时间和状态，不用再翻运行历史。",
+      "want": "我想让编译任务自动更新得更勤，比如每 5 小时跑一次而不是一天一次；而且打开任务配置就能看到最近一次跑没跑成，不用再单独去查任务历史。",
+      "problem": "原来定时自动更新只有每天和每周两档，想更频繁地自动跑做不到；要确认最近一次运行情况，还得另外去拉任务历史再对状态。",
+      "delivered": [
+        "任务调度新增 hourly 频率，可配 interval_hours 和 minute，比如每 5 小时的第 15 分钟跑一次",
+        "API 和 CLI 都能用：ov compile update --auto-update true --update-schedule '{\"frequency\":\"hourly\",\"interval_hours\":5,\"minute\":15}'",
+        "配置详情和列表返回 last_run_time、last_task_id、last_task_status，最近一次运行状态一眼可见",
+        "运行详情补上模型、token 用量和失败码"
+      ],
+      "boundary": "调度器醒来晚了只按最近一次到期时间补跑，保持原定间隔；状态只由匹配 last_task_id 的那次运行更新，新运行排队时旧运行结束配置仍显示 queued。",
+      "why": [
+        "改动 1023+ / 687- 行、36 个文件，远超小 PR 规模",
+        "交付的是用户能直接用的新调度档位和状态可见性，能独立讲清价值",
+        "和已有 compile-pipeline 的『统一流水线』主题不同，属于定时任务的调度能力扩展"
+      ],
+      "audience": "用 Compile 自动更新记忆和规则的运维与开发者，尤其是想让任务按小时自动跑的人",
+      "tags": [
+        "Compile",
+        "定时调度",
+        "hourly",
+        "last_task_status",
+        "CLI"
+      ],
+      "first_merged": "2026-12-28",
+      "last_merged": "2026-12-28",
+      "prs": [
+        {
+          "number": 9853,
+          "title": "feat(compile): support hourly schedules",
+          "url": "https://github.com/volcengine/OpenViking/pull/9853",
+          "merged_at": "2026-12-28",
+          "author": "fujiajie666",
+          "additions": 1023,
+          "deletions": 687,
+          "changed_files": 36,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "为保存的 Compile 任务新增按小时调度，并在配置详情、列表和运行详情里带出最近一次运行时间、任务 ID、状态和 token 用量。"
+        }
+      ]
+    },
+    {
+      "id": "shared-resources-copy",
+      "module": "storage",
+      "icon": "file",
+      "stage": "shipped",
+      "title": "共享资源能整份搬回家：非 ROOT 用户也能复制到自己名下",
+      "one_liner": "以前普通用户 cp 共享资源根直接 403 要 ROOT，现在能把 viking://resources/ 整份复制到自己名下的 resources 子树，watch 控制文件自动跳过，中途失败也不误删已拷文件。",
+      "want": "我是普通账号的使用者，看到共享给我的资源库，想整份复制一份到自己名下做个人副本或二次加工，最好一条 cp 就搞定，不用每次都去麻烦管理员。",
+      "problem": "原来 cp 对所有受保护容器根统一要求 ROOT 权限，把 viking://resources/ 复制到自己的空间会直接报 403 PERMISSION_DENIED，普通用户根本搬不动。",
+      "delivered": [
+        "cp 只放开一个场景：共享 resources 根复制到调用者本人的 user resources 子树，其他受保护根、mv/rm、非本人目标照旧拒绝，拒绝时会明确提示允许的目标路径",
+        "复制共享资源根时自动跳过 .watch_tasks.json* 等 watch 控制文件和存储内部元数据，mv 不做此跳过",
+        "复制到已有目录时向量写入失败不清理已拷文件，目标原有内容和目录摘要、向量都保留，可以直接重试",
+        "只强制刷新最上层目标目录摘要，不再额外刷新嵌套目录和父目录，中英文档同步说明 cp 的失败保留行为"
+      ],
+      "boundary": "只放开 cp 且仅允许复制到调用者本人名下，mv/rm 和其他受保护容器根的 ROOT 要求不变；向量写入失败虽保留文件，但需要调用方自行重试补齐向量。",
+      "why": [
+        "解决一类明确诉求：普通用户想把共享资源库整份搬到自己名下，原来这条路径直接 403",
+        "改动 483 行加 80 行删、覆盖 11 个文件，放行逻辑、遍历过滤、失败语义、文档都齐了，能独立讲清用户价值",
+        "与现有多租户隔离需求方向相反（这里是放宽权限而非收紧），不属于同一条改进线"
+      ],
+      "audience": "使用共享资源库的普通账号使用者、维护多租户部署的管理员",
+      "tags": [
+        "cp",
+        "共享资源",
+        "非 ROOT",
+        "user resources",
+        "权限放行"
+      ],
+      "first_merged": "2026-12-28",
+      "last_merged": "2026-12-28",
+      "prs": [
+        {
+          "number": 9882,
+          "title": "feat(fs): allow non-ROOT copy of shared resources root to own resources",
+          "url": "https://github.com/volcengine/OpenViking/pull/9882",
+          "merged_at": "2026-12-28",
+          "author": "zhoujh01",
+          "additions": 483,
+          "deletions": 80,
+          "changed_files": 11,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "放开 cp 对共享 resources 根的 ROOT 限制，允许复制到本人 user resources 子树，并跳过 watch 控制文件、失败保留已拷文件、同步中英文档。"
         }
       ]
     }

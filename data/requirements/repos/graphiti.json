@@ -6,15 +6,15 @@
     "repo_slug": "graphiti",
     "description": "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。",
     "order": 4,
-    "updated_at": "2026-12-27",
-    "last_merged_at": "2026-12-17",
-    "last_run_at": "2026-12-27T16:02:51.777Z",
+    "updated_at": "2026-12-28",
+    "last_merged_at": "2026-12-27",
+    "last_run_at": "2026-12-28T04:09:31.098Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-17"
+      "until": "2026-12-27"
     },
-    "total_merged": 10,
-    "mode": "manual-backfill",
+    "total_merged": 13,
+    "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
       {
@@ -32,7 +32,8 @@
     ],
     "module_labels": {
       "release": "1.0 发布与迁移",
-      "stability": "写入与稳定性"
+      "stability": "写入与稳定性",
+      "tests": "测试与工程"
     },
     "type_labels": {
       "feat": "新功能",
@@ -47,6 +48,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-28T04:09:31.098Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-16",
+        "fetched": 3,
+        "attached": 1,
+        "created": [],
+        "small": 2,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-27T16:02:51.777Z",
         "mode": "manual-backfill",
@@ -168,8 +180,22 @@
         "稳定发布"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-17",
+      "last_merged": "2026-12-27",
       "prs": [
+        {
+          "number": 2399,
+          "title": "Prepare MCP Server 2.0.0 with Graphiti Core 1.0.1",
+          "url": "https://github.com/getzep/graphiti/pull/2399",
+          "merged_at": "2026-12-27",
+          "author": "danielchalef",
+          "additions": 147,
+          "deletions": 39,
+          "changed_files": 7,
+          "type": "other",
+          "type_label": "改动",
+          "role": "support",
+          "note": "MCP Server 2.0.0 发布准备：固定搭配 graphiti-core 1.0.1，Docker 发布构建改成从 MCP 锁定文件读取 Core 版本，防止后续 PyPI 发版偷偷换版本，并同步更新了 Docker 和 Compose 的默认配置。"
+        },
         {
           "number": 2350,
           "title": "chore: set graphiti-core version to 1.0.1 for the stable release",
@@ -346,5 +372,34 @@
       ]
     }
   ],
-  "small_prs": []
+  "small_prs": [
+    {
+      "number": 2403,
+      "title": "Upgrade Ruff to 0.17.8 and CLA Assistant to the September 28 revision",
+      "url": "https://github.com/getzep/graphiti/pull/2403",
+      "merged_at": "2026-12-27",
+      "author": "danielchalef",
+      "additions": 128,
+      "deletions": 75,
+      "changed_files": 11,
+      "type": "other",
+      "type_label": "改动",
+      "module": "tests",
+      "plain": "把代码格式检查工具 Ruff 升级到 0.17.8 并同步三个 Python lockfile，同时把 CLA Assistant 等 GitHub Actions 钉死到指定 commit，保证贡献者签名记录不再因相同提交而混淆。"
+    },
+    {
+      "number": 2338,
+      "title": "fix(driver): read every saga field in saga_node_ops.get_by_name",
+      "url": "https://github.com/getzep/graphiti/pull/2338",
+      "merged_at": "2026-12-27",
+      "author": "gauravch-code",
+      "additions": 35,
+      "deletions": 15,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "stability",
+      "plain": "修复 saga 按名字查询时漏读字段的 bug：以前每次 add_episode 带上 saga，都会把已存的摘要和总结进度标记覆盖成空值，导致下次总结从第一个 episode 重头再来，现在查询会把所有字段都读出来。"
+    }
+  ]
 }

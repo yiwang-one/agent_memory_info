@@ -1,5 +1,33 @@
 [
   {
+    "issue": 31,
+    "date": "2026-12-28 12:11",
+    "lead": "本期新增 2 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "getzep/graphiti — Build Real-Time Knowledge Graphs for AI Agents",
+        "text": "Zep 开源的 Graphiti 发布 MCP Server v2.0.0，把其实时时序知识图谱封装为标准化 MCP 工具，供 Claude、Cursor 等客户端直接调用，使 Agent 拥有可增量更新、可追踪事实失效的长期记忆。该发布验证了『动态知识图谱 + 混合检索』作为 Agent 记忆后端的工程可行性，是时序记忆架构的重要开源参考实现。",
+        "url": "https://github.com/getzep/graphiti"
+      },
+      {
+        "label": "getzep/graphiti 合入 5 个 commit",
+        "text": "Graphiti 合入 5 条 commit：核心是修复驱动层 saga_node_ops.get_by_name 漏读 saga 字段的问题，并为 MCP Server 2.0.0 搭配 Graphiti Core 1.0.1 做版本准备，其余为 CLA 签署与 Ruff 工具升级。对 Agent 记忆开发者，saga 修复保证按名检索节点时字段完整，MCP 新版本降低 Agent 接入该记忆框架的成本。",
+        "url": "https://github.com/getzep/graphiti/commit/226a2b6433ee7298da68b90695259d43e8473e6e"
+      }
+    ],
+    "points": [
+      "**getzep/graphiti — Build Real-Time Knowledge Graphs for AI Agents** Zep 开源的 Graphiti 发布 MCP Server v2.0.0，把其实时时序知识图谱封装为标准化 MCP 工具，供 Claude、Cursor 等客户端直接调用，使 Agent 拥有可增量更新、可追踪事实失效的长期记忆。该发布验证了『动态知识图谱 + 混合检索』作为 Agent 记忆后端的工程可行性，是时序记忆架构的重要开源参考实现。",
+      "**getzep/graphiti 合入 5 个 commit** Graphiti 合入 5 条 commit：核心是修复驱动层 saga_node_ops.get_by_name 漏读 saga 字段的问题，并为 MCP Server 2.0.0 搭配 Graphiti Core 1.0.1 做版本准备，其余为 CLA 签署与 Ruff 工具升级。对 Agent 记忆开发者，saga 修复保证按名检索节点时字段完整，MCP 新版本降低 Agent 接入该记忆框架的成本。"
+    ],
+    "counts": {
+      "total": 2,
+      "papers": 0,
+      "repos": 1,
+      "news": 1
+    }
+  },
+  {
     "issue": 30,
     "date": "2026-12-27 12:10",
     "lead": "本期新增 2 条记录。",
@@ -636,16 +664,5 @@
       "news": 0
     },
     "issue": 2
-  },
-  {
-    "date": "2026-12-08 09:00",
-    "summary": "本期收录 **MemOS 发布 1.0**，首次把记忆调度的命中率与成本暴露成可观测指标；同期 Mem0 新增多租户与图索引支持，两个头部项目都在从「能存」转向「可运营」。另有一批记忆写入策略的新论文值得关注。",
-    "counts": {
-      "total": 12,
-      "papers": 5,
-      "repos": 4,
-      "news": 3
-    },
-    "issue": 1
   }
 ]
