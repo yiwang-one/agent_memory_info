@@ -14,7 +14,7 @@ from common import CONFIG, http_get
 
 NS = {"atom": "http://www.w3.org/2005/Atom"}
 
-ARXIV_API = "http://export.arxiv.org/api/query"
+ARXIV_API = "https://export.arxiv.org/api/query"
 S2_API = "https://api.semanticscholar.org/graph/v1"
 
 
@@ -45,7 +45,7 @@ def fetch_arxiv_search(cutoff: dt.datetime) -> list[dict]:
         arxiv_id = url.split("/abs/")[-1] if "/abs/" in url else url
         published = entry.find("atom:published", NS).text
         pub_date = dt.datetime.strptime(published[:10], "%Y-%m-%d").replace(tzinfo=dt.UTC)
-        if pub_date < cutoff:
+        if pub_date.date() < cutoff.date():
             continue
 
         summary = (entry.find("atom:summary", NS).text or "").strip().replace("\n", " ")
@@ -109,7 +109,9 @@ def fetch_anchor_citations(cutoff: dt.datetime) -> list[dict]:
 
 
 def collect() -> list[dict]:
-    cutoff = dt.datetime.now(dt.UTC) - dt.timedelta(days=CONFIG["arxiv"]["days"])
+    now = dt.datetime.now(dt.UTC)
+    cutoff = now - dt.timedelta(days=CONFIG["arxiv"]["days"])
+    anchor_cutoff = now - dt.timedelta(days=CONFIG["anchors"].get("days", 30))
     candidates: dict[str, dict] = {}
 
     try:
@@ -119,7 +121,7 @@ def collect() -> list[dict]:
         print(f"[arxiv] search failed: {e}", file=sys.stderr)
 
     try:
-        for p in fetch_anchor_citations(cutoff):
+        for p in fetch_anchor_citations(anchor_cutoff):
             candidates.setdefault(p["arxiv_id"], p)
     except Exception as e:
         print(f"[s2] citations failed: {e}", file=sys.stderr)

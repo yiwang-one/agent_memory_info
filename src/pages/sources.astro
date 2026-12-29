@@ -1,0 +1,365 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/content';
+import { monitor, displayDate } from '../lib/intel';
+
+const labels = {
+  ok: '正常',
+  partial: '部分成功',
+  error: '失败',
+  pending: '未巡检',
+};
+const categories = [...new Set(monitor.sources.map((source) => source.category))];
+const attention = monitor.sources.filter((source) => source.status !== 'ok').length;
+---
+
+<Base
+  title="信源巡检 · Agent Memory Info"
+  description="查看各公开信源的覆盖范围、最近尝试、上次成功和巡检异常。"
+>
+  <div class="wrap sources">
+    <nav aria-label="返回动态">
+      <a href={withBase('/')}>首页</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase('/feed/')}>全部动态</a>
+    </nav>
+    <header>
+      <h1>信源巡检</h1>
+      <p>
+        最近巡检
+        <time datetime={monitor.checkedAt || undefined}>{displayDate(monitor.checkedAt, true)}</time>
+      </p>
+    </header>
+    <p class="stale" hidden>
+      这份巡检记录已超过 24 小时。下表反映上次检查时的状态。
+    </p>
+    <p class="legend">
+      命中数按各信源的巡检范围统计，同一事件可能出现在多个来源。破折号表示缺少记录，巡检失败或未巡检时无法判断有无更新。
+    </p>
+    {monitor.sources.length > 0 ? (
+      <>
+        <form hidden data-pagefind-ignore>
+          <label>
+            类别
+            <select name="category">
+              <option value="">全部类别</option>
+              {categories.map((category) => (
+                <option value={category}>{category}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            状态
+            <select name="status">
+              <option value="">全部状态</option>
+              <option value="attention">待核查（{attention}）</option>
+              {Object.entries(labels).map(([key, label]) => (
+                <option value={key}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <button type="reset">清除筛选</button>
+          <span role="status" id="source-count"></span>
+        </form>
+        <table aria-label="各信源巡检结果">
+          <thead>
+            <tr>
+              <th scope="col">信源 / 类别</th>
+              <th scope="col">状态</th>
+              <th scope="col">命中</th>
+              <th scope="col">最近尝试</th>
+              <th scope="col">上次成功</th>
+              <th scope="col">范围与说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monitor.sources.map((source) => (
+              <tr id={'source-' + source.id} data-status={source.status} data-category={source.category}>
+                <th scope="row">
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.name} ↗
+                  </a>
+                  <small>{source.category}</small>
+                </th>
+                <td class="state">{labels[source.status as keyof typeof labels]}</td>
+                <td data-label="命中">
+                  {source.status === 'error' || source.status === 'pending' ? '—' : (source.count ?? '—')}
+                </td>
+                <td data-label="最近尝试">
+                  <time datetime={source.checkedAt || undefined}>{displayDate(source.checkedAt, true)}</time>
+                </td>
+                <td data-label="上次成功">
+                  <time datetime={source.lastSuccess || undefined}>
+                    {displayDate(source.lastSuccess, true)}
+                  </time>
+                </td>
+                <td>
+                  {source.window}
+                  {source.note && <small>{source.note}</small>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="empty" hidden>
+          没有符合当前筛选条件的信源。
+        </p>
+      </>
+    ) : (
+      <p class="empty">尚无信源巡检记录。</p>
+    )}
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.sources')!;
+  const last = root.querySelector('header time')?.getAttribute('datetime');
+  const stale = root.querySelector<HTMLElement>('.stale')!;
+  const form = root.querySelector('form');
+
+  function checkAge() {
+    stale.hidden = !last || Date.now() - Date.parse(last) <= 86_400_000;
+  }
+  checkAge();
+  window.addEventListener('pageshow', checkAge);
+
+  if (form) {
+    const category = form.querySelector<HTMLSelectElement>('[name=category]')!;
+    const status = form.querySelector<HTMLSelectElement>('[name=status]')!;
+    const rows = root.querySelectorAll<HTMLTableRowElement>('tbody tr');
+    const count = root.querySelector<HTMLElement>('#source-count')!;
+    const empty = root.querySelector<HTMLElement>('.empty')!;
+
+    function filter() {
+      let visible = 0;
+      rows.forEach((row) => {
+        const matches =
+          status.value === 'attention'
+            ? row.dataset.status !== 'ok'
+            : !status.value || row.dataset.status === status.value;
+        row.hidden = !matches || (!!category.value && row.dataset.category !== category.value);
+        if (!row.hidden) visible++;
+      });
+      count.textContent = '显示 ' + visible + ' / ' + rows.length + ' 个信源';
+      empty.hidden = visible > 0;
+    }
+
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      for (const select of [category, status]) {
+        select.value = params.get(select.name) ?? '';
+        if (select.selectedIndex < 0) select.selectedIndex = 0;
+      }
+      filter();
+    }
+
+    function update() {
+      const url = new URL(location.href);
+      for (const select of [category, status]) {
+        if (select.value) url.searchParams.set(select.name, select.value);
+        else url.searchParams.delete(select.name);
+      }
+      url.hash = '';
+      history.replaceState(null, '', url);
+      filter();
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', update);
+    form.addEventListener('reset', (event) => {
+      event.preventDefault();
+      category.value = status.value = '';
+      update();
+    });
+    restore();
+    form.hidden = false;
+    window.addEventListener('pageshow', restore);
+  }
+</script>
+
+<style>
+  .sources {
+    --ink: #235747;
+    --subtle: #636258;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  [hidden] {
+    display: none;
+  }
+  nav,
+  header,
+  form,
+  label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  nav {
+    padding: 16px 0 23px;
+  }
+  header {
+    justify-content: space-between;
+  }
+  h1 {
+    font: 700 clamp(24px, 3.5vw, 29px)/1.35 var(--serif);
+  }
+  nav,
+  header p,
+  .legend,
+  small,
+  [role='status'] {
+    color: var(--subtle);
+  }
+  .legend {
+    margin: 10px 0 24px;
+  }
+  .stale {
+    margin-top: 12px;
+  }
+  .stale,
+  [data-status='error'] .state {
+    color: var(--accent);
+  }
+  [data-status='partial'] .state {
+    color: #885512;
+  }
+  [data-status='pending'] .state {
+    color: var(--subtle);
+  }
+  [data-status='ok'] .state,
+  a,
+  button {
+    color: var(--ink);
+  }
+  a:hover,
+  button:hover,
+  button:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  form {
+    align-items: center;
+    gap: 10px 24px;
+    border-top: 1px solid var(--rule);
+    padding: 15px 0;
+  }
+  label {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select {
+    max-width: min(220px, 65vw);
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font: inherit;
+    padding: 6px 8px;
+  }
+  button {
+    padding: 6px 0;
+  }
+  [role='status'] {
+    margin-left: auto;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-top: 2px solid var(--text);
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 13px 14px 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    font-size: 13px;
+  }
+  thead th:nth-child(1) {
+    width: 22%;
+  }
+  thead th:nth-child(2) {
+    width: 88px;
+  }
+  thead th:nth-child(3) {
+    width: 58px;
+  }
+  thead th:nth-child(4),
+  thead th:nth-child(5) {
+    width: 156px;
+  }
+  tr > :last-child {
+    padding-right: 0;
+  }
+  tbody th {
+    font-size: 15px;
+  }
+  small {
+    display: block;
+    margin-top: 3px;
+    font-weight: 400;
+    font-size: 13px;
+  }
+  .state {
+    font-weight: 600;
+  }
+  .empty {
+    padding: 24px 0;
+  }
+  tr:target {
+    background: #f3f1e6;
+  }
+  @media (max-width: 850px) {
+    thead {
+      display: none;
+    }
+    tbody tr:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 5px 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    tbody td,
+    tbody th {
+      border: 0;
+      padding: 0;
+    }
+    tbody td:not(.state) {
+      grid-column: 1/-1;
+    }
+    td[data-label] {
+      display: flex;
+      justify-content: space-between;
+    }
+    td[data-label]::before {
+      content: attr(data-label);
+      color: var(--subtle);
+    }
+    tbody td:last-child {
+      margin-top: 5px;
+    }
+    small {
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    label {
+      width: 100%;
+    }
+    select {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      min-height: 40px;
+    }
+  }
+</style>

@@ -5,19 +5,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const links = [
-  { href: '/', label: '首页' },
-  { href: '/learn', label: '学习' },
+  { href: '/', label: '近期重点' },
+  { href: '/feed', label: '全部动态' },
   { href: '/papers', label: '论文' },
-  { href: '/news', label: '资讯' },
-  { href: '/repos', label: '仓库' },
-  { href: '/optimizations', label: '优化点' },
+  { href: '/repos', label: '项目库' },
   { href: '/requirements', label: '需求雷达' },
+  { href: '/learn', label: '学习' },
+  { href: '/sources', label: '信源' },
   { href: '/search', label: '搜索' },
 ];
 
 const isActive = (href: string) => {
   const full = `${base}${href === '/' ? '' : href}`;
-  return href === '/' ? path === full || path === base : path.startsWith(full);
+  if (href === '/feed' && path.startsWith(base + '/events/')) return true;
+  return href === '/' ? path === full || path === base : path === full || path.startsWith(full + '/');
 };
 ---
 
@@ -30,7 +31,13 @@ const isActive = (href: string) => {
 
     <nav class="nav" aria-label="主导航">
       {links.map((l) => (
-        <a href={withBase(l.href)} class:list={[{ active: isActive(l.href) }]}>{l.label}</a>
+        <a
+          href={withBase(l.href)}
+          aria-current={isActive(l.href) ? 'page' : undefined}
+          class:list={[{ active: isActive(l.href) }]}
+        >
+          {l.label}
+        </a>
       ))}
       <a class="gh" href="https://github.com/yiwang-one/agent_memory_info" target="_blank" rel="noreferrer">
         GitHub
@@ -38,3 +45,42 @@ const isActive = (href: string) => {
     </nav>
   </div>
 </header>
+<style>
+  .nav {
+    gap: clamp(14px, 1.9vw, 24px);
+  }
+  .nav a {
+    white-space: nowrap;
+  }
+  @media (max-width: 1020px) {
+    .site-header .wrap {
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 18px 0 12px;
+    }
+    .nav {
+      width: 100%;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding-bottom: 5px;
+    }
+    .nav .gh {
+      display: none;
+    }
+    .nav a.active {
+      text-underline-offset: 4px;
+    }
+  }
+  @media (max-width: 630px) {
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px 6px;
+      overflow: visible;
+    }
+    .nav a {
+      line-height: 1.8;
+    }
+  }
+</style>

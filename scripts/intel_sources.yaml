@@ -1,0 +1,265 @@
+# B · 信源扩展与健康巡检配置（scripts/intel_sources.py 读取）
+# 只产出 data/intel/sources.json 与 data/intel/extra.json；私有状态写在 .state/intel-sources-state.json。
+# 所有请求均为匿名公开访问，不读取任何密钥；网络错误只记类别，不记原始异常。
+
+defaults:
+  days: 14              # 默认巡检时间窗（天），来源可单独覆盖
+  timeout: 30           # 连接与读取超时（秒），对 socket 建连和每次读取生效
+  retries: 2            # 单个请求最大尝试次数（含首次）
+  retry_after_max: 10   # 遵守 Retry-After / 退避的最长等待（秒）
+  min_interval: 1.0     # 同一主机两次请求的最小间隔（秒）
+  max_items: 40         # 单个来源本轮最多入库条数
+  max_records: 2000     # extra.json 最多保留条数，超出按日期淘汰最旧
+  time_budget: 900      # 本轮最长运行秒数，超出后剩余来源标 pending
+  github_reserve: 6     # GitHub 匿名配额剩余低于此值时不再发起 API 请求
+  user_agent: agent-memory-info/0.2
+  ca_bundle: D:/software/python/cert-bundle.pem   # 项目现有受信 CA 包（企业代理证书）；不存在时退回 certifi
+
+# 主题相关性：中英文同义词。memory_terms 与 domain_terms 需同现；strong_terms 命中即相关；
+# exclude_terms 命中且没有 strong_terms 时判为无关（显存、内存泄漏等工程噪音）。
+keywords:
+  memory_terms:
+    - "agent memory"
+    - "agentic memory"
+    - "memory agent"
+    - "memory agents"
+    - "memory layer"
+    - "memory system"
+    - "memory systems"
+    - "memory module"
+    - "memory mechanism"
+    - "memory architecture"
+    - "memory bank"
+    - "long-term memory"
+    - "long term memory"
+    - "lifelong memory"
+    - "persistent memory"
+    - "episodic memory"
+    - "experience replay"
+    - "memory management"
+    - "memory retrieval"
+    - "memory consolidation"
+    - "conversational memory"
+    - "dialogue memory"
+    - "memory-augmented"
+    - "parametric memory"
+    - "shared memory"
+    - "cross-session"
+    - "memory updates"
+    - "记忆"
+    - "跨会话"
+    - "经验回放"
+  domain_terms:
+    - "llm"
+    - "large language model"
+    - "language model"
+    - "language agent"
+    - "ai agent"
+    - "agent"
+    - "chatbot"
+    - "assistant"
+    - "robot"
+    - "大模型"
+    - "语言模型"
+    - "智能体"
+    - "对话"
+  strong_terms:
+    - "agent memory"
+    - "agentic memory"
+    - "memory agent"
+    - "memory layer"
+    - "memory system"
+    - "memory architecture"
+    - "long-term memory"
+    - "long term memory"
+    - "lifelong memory"
+    - "persistent memory"
+    - "memory operating system"
+    - "记忆"
+  exclude_terms:
+    - "gpu memory"
+    - "memory leak"
+    - "memory allocation"
+    - "memory usage"
+    - "memory footprint"
+    - "memory bandwidth"
+    - "memory-efficient"
+    - "memory efficient"
+    - "in-memory"
+    - "out of memory"
+    - "out-of-memory"
+    - "memory pressure"
+    - "memory profiler"
+    - "cuda"
+    - "vram"
+    - "内存"
+    - "显存"
+
+# 项目专名：命中即判为相关，并用于归一 project 字段。case_sensitive 用于 memos / zep 等易误伤的短名。
+projects:
+  - {name: Mem0, aliases: ["mem0"]}
+  - {name: MemOS, aliases: ["MemOS", "MemTensor"], case_sensitive: true}
+  - {name: Letta, aliases: ["letta", "memgpt"]}
+  - {name: LangGraph, aliases: ["langgraph"]}
+  - {name: LangMem, aliases: ["langmem"]}
+  - {name: Graphiti, aliases: ["graphiti"]}
+  - {name: Zep, aliases: ["Zep", "getzep"], case_sensitive: true}
+  - {name: OpenViking, aliases: ["openviking", "open viking"]}
+  - {name: Cognee, aliases: ["cognee"]}
+  - {name: memU, aliases: ["memu", "mem-u"]}
+  - {name: Supermemory, aliases: ["supermemory"]}
+  - {name: Memobase, aliases: ["memobase"]}
+  - {name: MIRIX, aliases: ["mirix"]}
+  - {name: MemoryOS, aliases: ["memoryos", "memory os"]}
+  - {name: LightMem, aliases: ["lightmem"]}
+  - {name: HippoRAG, aliases: ["hipporag"]}
+  - {name: A-Mem, aliases: ["a-mem", "amem", "a mem"]}
+  - {name: LoCoMo, aliases: ["locomo"]}
+  - {name: LongMemEval, aliases: ["longmemeval"]}
+  - {name: MemoryAgentBench, aliases: ["memoryagentbench"]}
+  - {name: MemBench, aliases: ["membench"]}
+  - {name: Generative Agents, aliases: ["generative agents"]}
+  - {name: MemoryBank, aliases: ["memorybank"]}
+
+# 主题标签（中文，按顺序最多取 4 个）
+topics:
+  - {label: 记忆评测与基准, patterns: ["benchmark", "evaluat", "dataset", "locomo", "longmemeval", "membench", "memoryagentbench", "leaderboard", "评测", "基准", "数据集"]}
+  - {label: 记忆遗忘与撤销, patterns: ["forget", "unlearn", "revok", "deprecat", "遗忘", "撤销"]}
+  - {label: 知识图谱记忆, patterns: ["knowledge graph", "temporal knowledge", "graph memory", "hypergraph", "graphiti", "图谱"]}
+  - {label: 参数与潜层记忆, patterns: ["parametric memory", "fast weight", "lora", "latent memory", "memory token", "参数记忆"]}
+  - {label: 多智能体与共享记忆, patterns: ["multi-agent", "multiagent", "multi agent", "shared memory", "多智能体"]}
+  - {label: 多模态记忆, patterns: ["multimodal", "multi-modal", "image", "video", "audio", "多模态", "图像", "视频"]}
+  - {label: 经验复用与自我改进, patterns: ["experience", "skill", "self-improv", "reflexion", "经验", "技能", "自改进"]}
+  - {label: 记忆写入与更新, patterns: ["memory update", "memory write", "consolidat", "ingest", "extraction", "写入", "更新", "抽取"]}
+  - {label: 记忆检索, patterns: ["retriev", "recall", "rerank", "检索", "召回"]}
+  - {label: 上下文管理与压缩, patterns: ["context management", "compaction", "context window", "summariz", "kv cache", "上下文", "压缩"]}
+  - {label: 记忆治理与安全, patterns: ["privacy", "poison", "attack", "injection", "permission", "access control", "audit", "隐私", "安全", "权限"]}
+  - {label: 工程与性能, patterns: ["performance", "latency", "throughput", "storage", "vector store", "vector db", "性能", "存储"]}
+  - {label: 长期记忆, patterns: ["long-term memory", "long term memory", "lifelong", "persistent memory", "长期记忆", "终身"]}
+  - {label: 记忆架构, patterns: ["architecture", "memory system", "memory operating", "memcube", "hierarchical", "架构", "分层"]}
+
+# —— 论文与学术索引 ——
+academic:
+  - id: arxiv-keyword
+    name: arXiv 关键词检索
+    url: https://arxiv.org/search/?query=agent+memory&searchtype=all
+    kind: arxiv_search
+    existing: true
+    desc: 原有采集来源，按采集配置的记忆词、领域词与分类组合检索
+    days: 14
+    max_items: 60
+  - id: openalex-works
+    name: OpenAlex 学术索引
+    url: https://openalex.org/works?search=agent%20memory
+    kind: openalex
+    desc: 新增公开学术索引，按发表日期过滤，匿名访问可能被限流
+    query: '"agent memory" OR "agentic memory" OR "memory agent" OR "memory layer" OR "long-term memory" OR "memory system"'
+    max_items: 50
+  - id: s2-search
+    name: Semantic Scholar 检索
+    url: https://www.semanticscholar.org/search?q=agent%20memory&sort=pub_date
+    kind: s2_search
+    desc: 新增 Semantic Scholar 关键词检索，匿名访问共享限流，接口按相关度返回不按时间排序，窗口内常为 0 条
+    query: agent memory
+    max_items: 50
+  - id: s2-anchor-citations
+    name: Semantic Scholar 锚点引用链（抽检）
+    url: https://www.semanticscholar.org/
+    kind: s2_anchors
+    existing: true
+    desc: 原有采集来源，本轮只抽检首个锚点论文的最近引用以确认引用链可达
+    sample: 1
+    max_items: 50
+  - id: dblp-search
+    name: DBLP 会议论文索引
+    url: https://dblp.org/search?q=agent%20memory%20year%3A2026
+    kind: dblp
+    desc: 新增会议论文索引，接口只支持按年份过滤，不能按天筛选
+    query: agent memory
+    max_items: 40
+  - id: openreview-search
+    name: OpenReview 评审稿
+    url: https://openreview.net/search?term=agent%20memory
+    kind: openreview
+    desc: 新增公开评审稿检索，接口按相关度返回且不支持按时间排序，窗口内常为 0 条
+    query: agent memory
+    max_items: 40
+  - id: hf-daily-papers
+    name: Hugging Face 每日论文
+    url: https://huggingface.co/papers
+    kind: hf_daily
+    existing: true
+    desc: 原有采集来源，官方接口不可达时改用 hf-mirror 镜像并放宽窗口
+    days: 10
+    max_items: 50
+
+# —— GitHub：版本发布、问题讨论、新项目发现 ——
+github:
+  search:
+    id: gh-search-new-repos
+    name: GitHub 新建记忆项目检索
+    url: https://github.com/search?q=agent+memory&type=repositories
+    desc: 新增仓库检索，只保留窗口内新建、描述涉及记忆且星数达标的仓库
+    query: agent memory in:name,description,topics
+    min_stars: 30
+    max_items: 30
+  repos:
+    - {repo: mem0ai/mem0, project: Mem0, releases: true, issues: true, radar: true}
+    - {repo: MemTensor/MemOS, project: MemOS, releases: true, issues: true, radar: true}
+    - {repo: letta-ai/letta, project: Letta, releases: true, issues: true}
+    - {repo: langchain-ai/langgraph, project: LangGraph, releases: true, issues: false, radar: true}
+    - {repo: getzep/graphiti, project: Graphiti, releases: true, issues: true, radar: true}
+    - {repo: volcengine/OpenViking, project: OpenViking, releases: true, issues: true, radar: true}
+    - {repo: topoteretes/cognee, project: Cognee, releases: true, issues: true}
+    - {repo: NevaMind-AI/memU, project: memU, releases: true, issues: true}
+    - {repo: supermemoryai/supermemory, project: Supermemory, releases: true, issues: true}
+    - {repo: memodb-io/memobase, project: Memobase, releases: true, issues: false}
+    - {repo: Mirix-AI/MIRIX, project: MIRIX, releases: true, issues: false}
+    - {repo: BAI-LAB/MemoryOS, project: MemoryOS, releases: false, issues: true}
+    - {repo: zjunlp/LightMem, project: LightMem, releases: false, issues: true}
+    - {repo: langchain-ai/langmem, project: LangMem, releases: false, issues: true}
+    - {repo: OSU-NLP-Group/HippoRAG, project: HippoRAG, releases: false, issues: true}
+    - {repo: agiresearch/A-mem, project: A-Mem, releases: false, issues: true}
+    - {repo: snap-research/locomo, project: LoCoMo, releases: false, issues: true}
+    - {repo: xiaowu0162/LongMemEval, project: LongMemEval, releases: false, issues: true}
+
+# —— 官方博客、产品日志、媒体 ——
+feeds:
+  - {id: rss-qbitai, name: 量子位 RSS, url: https://www.qbitai.com/feed, type: news, project: "", existing: true,
+     desc: 原有采集来源，中文 AI 媒体，只保留记忆词与领域词同现的条目}
+  - {id: rss-zep, name: Zep 官方博客 RSS, url: https://www.getzep.com/blog/rss.xml, type: blog, project: Zep, existing: true,
+     desc: 原有采集来源，Zep 与 Graphiti 官方技术文章}
+  - {id: rss-cognee, name: Cognee 官方博客 RSS, url: https://www.cognee.ai/blog/rss.xml, type: blog, project: Cognee,
+     desc: 新增开源记忆项目 Cognee 的官方博客}
+  - {id: rss-supermemory, name: Supermemory 官方博客 RSS, url: https://supermemory.ai/blog/rss.xml, type: blog, project: Supermemory,
+     desc: 新增记忆产品 Supermemory 的官方博客}
+  - {id: rss-hf-blog, name: Hugging Face 博客 RSS, url: https://huggingface.co/blog/feed.xml, mirror_url: https://hf-mirror.com/blog/feed.xml,
+     type: blog, project: Hugging Face, desc: 新增 Hugging Face 官方博客，官方源不可达时改用 hf-mirror 镜像}
+  - {id: rss-openai-news, name: OpenAI 新闻与产品日志 RSS, url: https://openai.com/news/rss.xml, type: product, project: OpenAI,
+     desc: 新增产品日志来源，只保留涉及记忆的条目}
+  - {id: rss-letta, name: Letta 官方博客 RSS, url: https://www.letta.com/blog/rss.xml, type: blog, project: Letta,
+     desc: 新增 Letta 官方博客订阅，博客页面未提供订阅链接}
+  - {id: rss-mem0, name: Mem0 官方博客 RSS, url: https://mem0.ai/blog/rss.xml, type: blog, project: Mem0,
+     desc: 新增 Mem0 官方博客订阅，博客页面未提供订阅链接}
+  - {id: rss-langchain, name: LangChain 博客 RSS, url: https://blog.langchain.com/rss/, type: blog, project: LangChain,
+     desc: 新增 LangChain 官方博客订阅，目前返回的不是订阅内容}
+
+# —— 记忆评测与数据集 ——
+datasets:
+  id: hf-datasets-memory
+  name: Hugging Face 记忆数据集检索
+  url: https://huggingface.co/datasets?search=agent%20memory
+  kind: hf_datasets
+  desc: 新增数据集检索，按多个记忆基准关键词查询，官方接口不可达时改用 hf-mirror 镜像
+  queries: ["agent memory", "longmemeval", "locomo", "memory benchmark", "long-term memory", "membench"]
+  max_items: 60
+
+# —— 社区讨论 ——
+community:
+  - id: hn-stories
+    name: Hacker News 讨论（Algolia 检索）
+    url: https://hn.algolia.com/?q=agent%20memory
+    kind: hn
+    desc: 新增公开社区讨论检索，按发帖时间过滤，只保留标题涉及记忆的帖子
+    query: agent memory
+    max_items: 40

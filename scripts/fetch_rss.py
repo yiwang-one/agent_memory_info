@@ -9,7 +9,9 @@
 
 import datetime as dt
 import json
+import re
 import sys
+from email.utils import parsedate_to_datetime
 
 import feedparser
 import requests
@@ -21,18 +23,45 @@ HF_APIS = [
     "https://hf-mirror.com/api/daily_papers",    # 镜像兜底，同一 API 数据
 ]
 
+MEMORY_TERMS = ("记忆", "跨会话", "经验回放", "持续上下文", "memory", "memories", "cross-session")
+DOMAIN_TERMS = ("智能体", "大模型", "语言模型", "多轮对话", "聊天机器人", "agent", "chatbot")
+# 专名本身足够通过粗筛。精筛仍要求涉及 Agent 记忆的直接证据。
+MEMORY_PROJECT = re.compile(
+    r"(?<![a-z0-9])(?:mem0|memgpt|hipporag|openviking|longmemeval|locomo|graphiti)(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
 
 def matches(text: str) -> bool:
-    """记忆词 + 领域词同现粗筛。"""
+    """中英混合的记忆词与领域词，或明确的记忆项目名。"""
     cfg = CONFIG["arxiv"]
-    low = (text or "").lower()
-    has_mem = any(t.lower() in low for t in cfg["memory_terms"])
-    has_dom = any(t.lower() in low for t in cfg["domain_terms"])
+    low = (text or "").lower().replace("-", " ")
+    if MEMORY_PROJECT.search(low) or "MemOS" in (text or ""):
+        return True
+    has_mem = any(t.lower().replace("-", " ") in low for t in (*cfg["memory_terms"], *MEMORY_TERMS))
+    has_dom = any(t.lower().replace("-", " ") in low for t in (*cfg["domain_terms"], *DOMAIN_TERMS))
     return has_mem and has_dom
 
 
+def source_date(value: str) -> str | None:
+    """解析来源给出的 ISO 或 RSS 日期。无法确认的日期不能用抓取时间代替。"""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        date = dt.datetime.fromisoformat(value.strip())
+    except ValueError:
+        try:
+            date = parsedate_to_datetime(value.strip())
+        except (TypeError, ValueError, OverflowError):
+            return None
+    if date.tzinfo:
+        date = date.astimezone(dt.UTC)
+    return date.date().isoformat()
+
+
 def fetch_feed(name: str, url: str, days: int) -> list[dict]:
-    cutoff = (dt.datetime.now(dt.UTC) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    today = dt.datetime.now(dt.UTC).date()
+    cutoff = (today - dt.timedelta(days=days)).isoformat()
     out: list[dict] = []
     try:
         # 用 requests 抓文本（带 certifi，避开 feedparser 底层 urllib 的 SSL 验证问题）
@@ -42,15 +71,8 @@ def fetch_feed(name: str, url: str, days: int) -> list[dict]:
         if fp.bozo and not fp.entries:
             raise RuntimeError(f"feed error: {fp.bozo_exception}")
         for e in fp.entries[: CONFIG["rss"]["max_per_feed"]]:
-            published = ""
-            for key in ("published", "updated", "created"):
-                v = getattr(e, key, None)
-                if v:
-                    published = v
-                    break
-            # 解析常见日期格式，失败则视为过期跳过不了——用今天兜底
-            date = today_or(published)
-            if date < cutoff:
+            date = source_date(e.get("published") or e.get("created") or e.get("updated"))
+            if not date or not cutoff <= date <= today.isoformat():
                 continue
             summary = (getattr(e, "summary", "") or "")[:600]
             text = f"{e.get('title', '')} {summary}"
@@ -66,18 +88,6 @@ def fetch_feed(name: str, url: str, days: int) -> list[dict]:
         print(f"[rss] {name}: {e}", file=sys.stderr)
     print(f"[rss] {name}: {len(out)} items within {days}d", file=sys.stderr)
     return out
-
-
-def today_or(published: str) -> str:
-    if not published:
-        return dt.datetime.utcnow().strftime("%Y-%m-%d")
-    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ", "%a, %d %b %Y %H:%M:%S %Z", "%Y-%m-%d"):
-        try:
-            import datetime as _dt
-            return _dt.datetime.strptime(published.strip(), fmt).strftime("%Y-%m-%d")
-        except ValueError:
-            continue
-    return dt.datetime.utcnow().strftime("%Y-%m-%d")
 
 
 def fetch_hf_papers(days: int) -> list[dict]:
@@ -100,15 +110,18 @@ def fetch_hf_papers(days: int) -> list[dict]:
         if data is None:
             raise RuntimeError("all HF sources unreachable")
         window = max(days, 10) if used_mirror else days
-        cutoff = (dt.datetime.now(dt.UTC) - dt.timedelta(days=window)).strftime("%Y-%m-%d")
+        today = dt.datetime.now(dt.UTC).date()
+        cutoff = (today - dt.timedelta(days=window)).isoformat()
         for p in data:
             paper = p.get("paper") or {}
             title = paper.get("title", "")
             summary = (paper.get("summary") or "")[:600]
-            published = (p.get("publishedAt") or "")[:10]
-            if published < cutoff:
+            published = source_date(paper.get("publishedAt") or p.get("publishedAt"))
+            if not published or not cutoff <= published <= today.isoformat():
                 continue
             arxiv_id = paper.get("id", "")
+            if not arxiv_id:
+                continue
             out.append({
                 "title": title,
                 "url": f"https://huggingface.co/papers/{arxiv_id}",
@@ -119,6 +132,7 @@ def fetch_hf_papers(days: int) -> list[dict]:
             })
     except Exception as e:
         print(f"[hf] {e}", file=sys.stderr)
+        return out
     print(f"[hf] daily papers: {len(out)} within {window}d"
           + (" (mirror)" if used_mirror else ""), file=sys.stderr)
     return out

@@ -1,0 +1,181 @@
+---
+import Base from '../../layouts/Base.astro';
+import Evidence from '../../components/Evidence.astro';
+import { withBase } from '../../lib/content';
+import { feed, displayDate, eventStage, feedHref, type IntelEvent } from '../../lib/intel';
+
+export function getStaticPaths() {
+  return feed.events.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+interface Props {
+  item: IntelEvent;
+}
+const { item } = Astro.props;
+const notes = [
+  ['为什么值得看', item.reason === item.summary ? '' : item.reason],
+  ['适合谁看', item.audience],
+  ['可以怎么验证', item.action],
+].filter(([, v]) => v);
+---
+
+<Base title={item.title + ' · Agent Memory Info'} description={item.summary.slice(0, 155)}>
+  <div class="wrap detail">
+    <nav aria-label="面包屑" data-pagefind-ignore>
+      <a href={withBase('/')}>近期重点</a> <span>/</span>{' '}
+      <a class="back" href={withBase('/feed/')}>
+        全部动态
+      </a>
+    </nav>
+    <article>
+      <header>
+        <div class="kicker">
+          <a href={feedHref('project', item.project)}>{item.project}</a>
+          <span>{eventStage(item)}</span>
+          <time datetime={item.date}>{displayDate(item.date, true)}</time>
+        </div>
+        <h1 data-pagefind-meta="title">{item.title}</h1>
+        <p>{item.summary}</p>
+      </header>
+      {notes.length > 0 && (
+        <dl>
+          {notes.map(([label, note]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{note}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <section aria-labelledby="evidence">
+        <h2 id="evidence">
+          原始依据 <span>{item.evidence.length}</span>
+        </h2>
+        <Evidence event={item} />
+      </section>
+      <footer data-pagefind-ignore>
+        <span>继续查看</span>
+        <a href={feedHref('project', item.project)}>{item.project} 全部动态 →</a>
+        {item.topics.map((topic) => (
+          <a href={feedHref('topic', topic)}>#{topic}</a>
+        ))}
+      </footer>
+    </article>
+  </div>
+</Base>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('.back')!;
+  if (document.referrer) {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && ref.pathname === back.pathname && ref.search) {
+      back.search = ref.search;
+      back.textContent = '返回筛选结果';
+    }
+  }
+</script>
+<style>
+  .detail {
+    max-width: 790px;
+    overflow-wrap: anywhere;
+    --dim: #68675e;
+  }
+  nav,
+  .kicker,
+  footer {
+    display: flex;
+    align-items: baseline;
+    gap: 6px 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--dim);
+  }
+  nav {
+    padding: 20px 0 32px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  nav span {
+    color: #a4a095;
+  }
+  a {
+    color: #205644;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .kicker a {
+    font-weight: 600;
+  }
+  time {
+    font-size: 13px;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  h1 {
+    font: 700 clamp(25px, 3.1vw, 36px)/1.4 var(--serif);
+    margin: 12px 0 16px;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.85;
+    color: #36362e;
+  }
+  dl {
+    margin: 26px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  dt {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  dd {
+    line-height: 1.85;
+    margin: 0;
+  }
+  h2 {
+    font-size: 17px;
+    padding: 0 0 12px;
+    border-bottom: 1.5px solid var(--text);
+    margin-top: 36px;
+  }
+  h2 span {
+    font-size: 14px;
+    color: var(--dim);
+    margin-left: 4px;
+    font-weight: 400;
+  }
+  footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--text);
+    margin-top: 22px;
+  }
+  @media (max-width: 600px) {
+    dl div {
+      display: block;
+    }
+    dt {
+      margin-bottom: 4px;
+    }
+    p {
+      font-size: 16px;
+    }
+    dd {
+      font-size: 15px;
+    }
+    .kicker,
+    nav {
+      font-size: 13px;
+    }
+    nav {
+      padding-bottom: 22px;
+    }
+  }
+</style>

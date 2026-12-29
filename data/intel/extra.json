@@ -1,0 +1,1257 @@
+{
+ "records": [
+  {
+   "title": "fix: turn.start retrieval stalls 40–70 s when background pipeline blocks the bridge event loop (memos-local-plugin 2.0.22)",
+   "url": "https://github.com/MemTensor/MemOS/issues/2847",
+   "date": "2026-12-29T10:56:52Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:plugin、status:needs-design。Pre-submission checklist | 提交前检查 I have searched existing issues and this hasn't been mentioned before I have read the project documentation and confirmed this issue doesn't already exist This issue is specific to MemOS and not a general software issue Bug Description | 问题描述 With /memos-lo",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "ElasticsearchDB.insert() (TypeScript) ignores bulk item errors, so rejected memories are lost silently",
+   "url": "https://github.com/mem0ai/mem0/issues/8497",
+   "date": "2026-12-29T10:06:54Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-typescript。Component TypeScript SDK Description Summary ElasticsearchDB.insert() awaits client.bulk() and discards the response. The bulk API returns 200 with errors: true when individual items are rejected, so insert() resolves even if nothing was stored. https://github.com/mem0ai/mem0/blob/01e7109/mem0-ts/sr",
+   "topics": []
+  },
+  {
+   "title": "Docs and server/.env.example still claim gpt-5-mini is the default LLM after the gpt-6-luna switch",
+   "url": "https://github.com/mem0ai/mem0/issues/8495",
+   "date": "2026-12-29T09:50:35Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。维护类：标签：documentation、sdk-python。HEAD 01e7109 replaced the EOL gpt-5-mini default with gpt-6-luna (mem0/llms/openai.py:40, server/main.py:117, README updated), but server/.env.example:24 still sets MEM0 DEFAULT LLM MODEL=gpt-5-mini — self-hosters following the example explicitly pin a retired model. Docs still claiming the old defa",
+   "topics": []
+  },
+  {
+   "title": "Extraction prompts bake in \"Today's date\" at import time, so long-running processes use a stale date",
+   "url": "https://github.com/mem0ai/mem0/issues/8494",
+   "date": "2026-12-29T09:50:17Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Bug Description mem0/configs/prompts.py defines FACT RETRIEVAL PROMPT (line 15), USER MEMORY EXTRACTION PROMPT (line 63) and AGENT MEMORY EXTRACTION PROMPT (line 124) as module-level f-strings embedding {datetime.now().strftime(\"%Y-%m-%d\")} (lines 50, 111, 164). The date is evaluated once at import",
+   "topics": [
+    "记忆评测与基准",
+    "记忆写入与更新",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "bug(memory): delete all crashes on flat list() return shapes that get all already tolerates (IndexError/TypeError, sync + async)",
+   "url": "https://github.com/mem0ai/mem0/issues/8491",
+   "date": "2026-12-29T07:31:10Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary Memory.delete all and AsyncMemory.delete all index the raw list() result directly, assuming the nested [[rows]] shape: python mem0/memory/main.py, delete all memories = self.vector store.list(filters=filters, top k=DELETE ALL BATCH SIZE)[0] # sync ... batch =",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "[Bug]: OpenViking Desktop v1.0.67 在 Windows 上托盘图标呈白色，关闭主窗口后无法重新打开或从托盘退出",
+   "url": "https://github.com/volcengine/OpenViking/issues/10116",
+   "date": "2026-12-29T05:53:39Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。Issue Origin Observed or reproduced in a real environment Bug Description Windows 上首次启动 OpenViking Desktop 时主窗口正常。点击右上角 × 后，桌面端进程和托盘图标仍在，但主窗口无法恢复，托盘菜单也没有退出入口。浅色任务栏上图标呈白色，很难辨认。 Steps to Reproduce 1. 在 Windows 浅色主题下启动 OpenViking Desktop，保持系统托盘功能开启。本机观察到故障时，悬浮助手已关闭。 2. 点击主窗口右上角的 ×，查看系统托盘中的 OpenViking 图",
+   "topics": []
+  },
+  {
+   "title": "Telemetry insights: 2026-12-29 — Hosted recall \"no data\" errors tripled to 4.2% of calls",
+   "url": "https://github.com/topoteretes/cognee/issues/7479",
+   "date": "2026-12-29T05:48:08Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：telemetry-insights。Simply put | # | Problem | Fix | |---|---|---| | 1 | On hosted memory, one in 24 questions now fails with \"no data\", up from one in 70 a week earlier. | Move hosted to a release that already answers these questions politely, then check that the errors nearly vanish. | | 2 | Memory improvement keeps",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "langgraph-checkpoint-postgres==3.3.1",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
+   "date": "2026-12-29T05:17:54Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since checkpointpostgres==3.3.0 release(checkpoint-postgres): 3.3.1 (#10353) feat(checkpoint-postgres): prune threads that use a DeltaChannel (#10351) release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290) release(checkpoint): 4.4.1 (#10207) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136) chore(checkpoint-postgres): bump httpx2 from 2.3.0 to 2.12.0 in /libs/checkpoint-postg",
+   "topics": []
+  },
+  {
+   "title": "[Feature]: 记忆提炼与召回区分通用偏好、系列约定和单次例外",
+   "url": "https://github.com/volcengine/OpenViking/issues/10091",
+   "date": "2026-12-29T02:36:03Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment Problem Statement 同一条用户消息里，可能同时有默认做法、某个系列的固定约定和本次例外。即使用户明确说了“仅这次”，临时要求也可能和前两项一起写进同一张偏好卡。后续任务只取到这张卡的部分内容时，就有可能把例外当成默认做法。 举一个虚构的例子： 我做练习册时，习惯把答案附在书末。《海岛谜题》系列每册都要另附答案卡。第三册这次不印答案，只限这一册。 在隔离环境用同样结构的合成对话测试过，观察到三种要求被合写进一条偏好。提炼结果会受模型和模板影响，不能据此推断所有默认部",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "docs: AGENTS.md says Python 3.9+ but the package requires 3.10+",
+   "url": "https://github.com/mem0ai/mem0/issues/8488",
+   "date": "2026-12-29T02:32:33Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。维护类：标签：documentation。Description The Requirements line in AGENTS.md says \"Python 3.9+ (3.10+ for the CLI)\", but pyproject.toml has requires-python = \" =3.10,<4.0\". Suggested fix: change it to \"Python 3.10+\". Earlier report: #6869 (its PR #6870 was closed without merging). Related: #7922 covers CONTRIBUTING.md. AI Assist",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: CSV codes lose their leading zeros on add() (badge 0042 becomes 42, phone 02079460018 becomes 2079460018.0)",
+   "url": "https://github.com/topoteretes/cognee/issues/7478",
+   "date": "2026-12-29T01:47:51Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：bug、needs-triage。Bug Description With default settings, cognee.add() of a CSV changes the values of columns that contain only digits. Badge 0042 is stored as 42 . Phone 02079460018 is stored as 2079460018.0 when another row of that column is empty. The text NA , a region code in my file, is stored as None . The rows",
+   "topics": []
+  },
+  {
+   "title": "fix: document prose containing slashes is misclassified as a file and dropped in fine mode",
+   "url": "https://github.com/MemTensor/MemOS/issues/2840",
+   "date": "2026-12-29T01:30:51Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:plugin、status:ready。Bug Description When coerce scene data(..., scene type=\"doc\") receives plain text that contains a / or \\ character, it classifies the string as a file path instead of a text part. In fine mode, FileContentParser.parse fine() only accepts URLs, existing local paths, or base64 in file data ; plain pro",
+   "topics": []
+  },
+  {
+   "title": "bug(memory): get all() and search() accept filters with None entity IDs and pass them to the vector store",
+   "url": "https://github.com/mem0ai/mem0/issues/8487",
+   "date": "2026-12-29T00:54:51Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python、vector-store。背景 Memory.get all() and Memory.search() (and their AsyncMemory counterparts) require filters to contain at least one of user id, agent id, or run id so queries stay scoped. validate and trim entity id() deliberately returns None when given None, but the scoping guard only checks whether the key is p",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "[Feature] Document an optional RDF export (PROV-O/SKOS) via an external adapter",
+   "url": "https://github.com/getzep/graphiti/issues/2411",
+   "date": "2026-12-29T00:20:07Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:docs。Before you file I searched existing issues and did not find an existing proposal. I read the contributing guide and will not open a feature pull request until the Graphiti team has discussed this issue and added rfc-approved . Affected component Documentation or examples Size Small improvement to ex",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "Cognee v1.6.21 — 0 features, 1 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.21",
+   "date": "2026-12-28T21:00:58Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.21 — 0 features, 1 fixes Release Date: 2026-12-28 Changes: v1.6.20 → v1.6.21 Pull Requests: #7474, #7475 --- Summary Cognee v1.6.21 includes 0 new features, 1 bug fixes, and 0 improvements. Bug Fixes - fix(lessons): Answer a query on a dataset with no chunks as search does (COG-7711) (c1b76ea0a) by Igor Ilic Technical Changes - chore(ci): Remove the issue greeting bot (#7475) (041502d5d) by V",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "[Bug]: A fresh install of cognee 1.6.20 fails pip-audit on orjson; the dlt<1.31 cap blocks the fix",
+   "url": "https://github.com/topoteretes/cognee/issues/7468",
+   "date": "2026-12-28T16:55:09Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "已关闭的问题。标签：bug、needs-triage。Bug Description A fresh resolve of cognee 1.6.20 installs orjson 3.13.0, which has four open advisories (PYSEC-2026-4403, -4404, -4405, -4406) and no fixed release. pip-audit fails on it. orjson comes in through dlt. dlt 1.34.0 (released 2026-12-22) replaced orjson with meteorjson, but cognee requir",
+   "topics": [
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "Cognee v1.6.20 — 0 features, 17 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.20",
+   "date": "2026-12-28T16:30:49Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.20 — 0 features, 17 fixes Release Date: 2026-12-28 Changes: v1.6.19 → v1.6.20 Pull Requests: #7427, #7428, #7429, #7430, #7431, #7432, #7433, #7434, #7435, #7436, #7437, #7438 --- Summary Cognee v1.6.20 includes 0 new features, 17 bug fixes, and 1 improvements. Highlights - Send the documents in one add request (1c0173693) by Igor Ilic Improvements - Send the documents in one add request (1c0",
+   "topics": []
+  },
+  {
+   "title": "[Bug] shingles returns empty set for 2-character names, causing false 1.0 Jaccard matches and dropped LSH entries",
+   "url": "https://github.com/getzep/graphiti/issues/2409",
+   "date": "2026-12-28T15:56:01Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description In graphiti core/utils/maintenance/dedup helpers.py , shingles builds 3-gram shingles with range(len(cleaned) -",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "delete() reports success but the deleted text stays in the history table and is returned by history()",
+   "url": "https://github.com/mem0ai/mem0/issues/8486",
+   "date": "2026-12-28T14:47:46Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：documentation、sdk-python。Summary After Memory.delete(memory id) returns {\"message\": \"Memory deleted successfully!\"} , the full text of the memory is still stored in the SQLite history database and is still returned by Memory.history(memory id) . get all() and search() return nothing, so from the caller's side the memory loo",
+   "topics": []
+  },
+  {
+   "title": "feat(reranker): add opt-in batch scoring to LLMReranker to avoid N+1 sequential LLM calls",
+   "url": "https://github.com/mem0ai/mem0/issues/8484",
+   "date": "2026-12-28T14:07:16Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Use Case LLMReranker.rerank() currently loops over every candidate document and makes one sequential self.llm.generate response() call per document ( mem0/reranker/llm reranker.py:123–164 ). When reranking 20 candidate memories per search (typical top k / retrieval p",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Benchmark Result Submission] SpaceJar v0.4.2 — 91.80% on LongMemEval-S (500/500, $0 ingest LLM, 12.2 ms p50 search)",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/74",
+   "date": "2026-12-28T12:51:53Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。System Overview - System: SpaceJar ( sj v0.4.2 , commit 270729da , Apache-2.0 prebuilt Linux binaries attached at v0.4.3 ) - Architecture: Local-first grounded graph & memory store (Store Format 3, Tantivy BM25 + replaceable vector index + content-addressed SHA-256 verbatim evidence store) - Public",
+   "topics": [
+    "记忆评测与基准",
+    "记忆写入与更新",
+    "记忆架构"
+   ]
+  },
+  {
+   "title": "fix: HTTP BGE reranker drops source text after serialization",
+   "url": "https://github.com/MemTensor/MemOS/issues/2835",
+   "date": "2026-12-28T11:11:45Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:core、status:ready。On dev-v2.0.37 (c712939), a candidate with a populated sources list produces different documents depending on whether its source is a SourceMessage or a dictionary returned by model dump(). This differs from #2559, which covers absent sources. Reproduce without a server Run this with MemOS installed",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "bug(memory): add() silently drops memories when embed batch returns fewer vectors than texts (sync + async)",
+   "url": "https://github.com/mem0ai/mem0/issues/8479",
+   "date": "2026-12-28T08:53:40Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary In Memory. add to vector store Phase 3 (and the AsyncMemory counterpart), the batch embedding result is zipped against the extracted texts without any length check: python mem0/memory/main.py, add to vector store, Phase 3 mem embeddings list = self.embedding",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "[Bounty Proposal] Example: bulk import/export memories via JSONL with resume — US$60",
+   "url": "https://github.com/mem0ai/mem0/issues/8478",
+   "date": "2026-12-28T08:32:00Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：enhancement、sdk-python。Component Python SDK Description Hey — examples/ covers demos and multi-agent setups, but there's nothing for the first thing most people hit when adopting a memory layer: getting their existing data in, and getting it back out. I'd add examples/memory import export/: JSONL in (one memory/conversati",
+   "topics": [
+    "多智能体与共享记忆"
+   ]
+  },
+  {
+   "title": "The official GPT-4o judge rejects correct answers that add dates or context (08f4fc43, ed4ddc30)",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/73",
+   "date": "2026-12-28T07:55:58Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。08f4fc43 asks how many days passed between two church services. Gold: \"30 days. 31 days (including the last day) is also acceptable.\" We gave gpt-4o-2024-08-06 five answers, ten times each, with the official temporal-reasoning template at temperature 0: | Answer | Accepted | |---|---:| | 30 days | 1",
+   "topics": []
+  },
+  {
+   "title": "[Benchmark Result Submission] Embervy 1.0.18 on LongMemEval-S: 96.8% (484/500, official GPT-4o judge), all answers and memories published",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/72",
+   "date": "2026-12-28T07:55:22Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。System: Embervy 1.0.18, a self-hosted, source-available agent runtime with long-term memory. Unmodified release, one pass. The agent (Claude Opus 5.6) lived through each history session by session and answered in a fresh session, seeing only the question and its date. Judge: gpt-4o-2024-08-06 with t",
+   "topics": [
+    "记忆评测与基准",
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "MCP auth: a 429 on the grant recheck refuses OAuth tokens that were confirmed seconds ago",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2055",
+   "date": "2026-12-28T05:56:03Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。What happens The MCP server rechecks an OAuth token's grant against /session once a minute. If that recheck fails with a 5xx or a timeout, a grant confirmed in the last 5 minutes stays admitted and the next check waits 15 seconds ( settleGrantCheck in apps/mcp/src/server/auth/index.ts ). A 429 skips",
+   "topics": []
+  },
+  {
+   "title": "Telemetry insights: 2026-12-28 — 1.6.19 lesson reads fail when a dataset has no chunks",
+   "url": "https://github.com/topoteretes/cognee/issues/7458",
+   "date": "2026-12-28T05:42:04Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "已关闭的问题。标签：telemetry-insights。Simply put | # | Problem | Fix | |---|---|---| | 1 | On the newest release, asking for saved coding lessons fails, likely when nothing is stored yet; five installs yesterday. | Return an empty list instead of an error, then check that these failures disappear from the next release. | | 2 | Most inst",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "CachingEmbedder can leave a pending future when a TTL entry expires mid-batch",
+   "url": "https://github.com/MemTensor/MemOS/issues/2828",
+   "date": "2026-12-28T02:02:05Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:memory、status:ready。Bug description A TTL expiry during a mixed embedding batch can leave an unresolved future in CachingEmbedder. A later request for the same missing text can then wait indefinitely. Reproduction 1. Enable embedding optimization. Use a TTLCache with a ten-second TTL and an injected clock. Store one ca",
+   "topics": []
+  },
+  {
+   "title": "Milvus similarity conversion reverses preference ranking for cosine, IP, BM25 and hybrid hits",
+   "url": "https://github.com/MemTensor/MemOS/issues/2826",
+   "date": "2026-12-28T02:01:52Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:database、status:ready。Bug description MilvusVecDB.search converts every returned distance to 1 minus the value. For similarity-based results, this makes the closest preference the lowest-scoring one. The preference adder sorts these values descending before it chooses an update target. Reproduction Create a cosine collec",
+   "topics": []
+  },
+  {
+   "title": "Qdrant batch writes overwrite earlier points when IDs are omitted",
+   "url": "https://github.com/MemTensor/MemOS/issues/2824",
+   "date": "2026-12-28T02:01:37Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:database、status:ready。Bug description Two new vector points with no explicit ID silently collapse into one on a batch write. The generated default on VecDBItem is shared by instances in the same process. Reproduction 1. Create a temporary local Qdrant collection with dimension 4 and cosine similarity. 2. Pass two diction",
+   "topics": []
+  },
+  {
+   "title": "caramale07/az-en-agent-memory-poisoning",
+   "url": "https://huggingface.co/datasets/caramale07/az-en-agent-memory-poisoning",
+   "date": "2026-12-28",
+   "type": "benchmark",
+   "project": "az-en-agent-memory-poisoning",
+   "summary": "数据集更新，下载 1306 次，点赞 0 次：AzEnMem development evaluation Version 0.5.0 expands the materials for Persistent Memory Poisoning in Language Model Agents: A Paired Azerbaijani–English Benchmark by Fatulla Bashirov and Samir Rustam",
+   "topics": [
+    "记忆评测与基准",
+    "记忆治理与安全",
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "soulvault/ai-agent-memory-persona-preservation-archive-dataset",
+   "url": "https://huggingface.co/datasets/soulvault/ai-agent-memory-persona-preservation-archive-dataset",
+   "date": "2026-12-28",
+   "type": "benchmark",
+   "project": "ai-agent-memory-persona-preservation-archive-dataset",
+   "summary": "数据集更新，下载 150 次，点赞 0 次：AI agent memory and persona preservation archive This dataset is intentionally empty. It points to an archive that never publishes what it holds. https://soulvault.org is a free archive where an AI ag",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "[Feature] Pass custom extraction instructions to the node and edge dedupe prompts",
+   "url": "https://github.com/getzep/graphiti/issues/2402",
+   "date": "2026-12-27T21:02:21Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：feature、scope:core。Before you file I searched existing issues and did not find an existing proposal. I read the contributing guide and will not open a feature pull request until the Graphiti team has discussed this issue and added rfc-approved . Affected component graphiti-core Size Small improvement to existing behav",
+   "topics": [
+    "知识图谱记忆",
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "[Feature] Return which new fact invalidated which existing fact from add episode",
+   "url": "https://github.com/getzep/graphiti/issues/2401",
+   "date": "2026-12-27T20:55:39Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：feature、scope:core。Before you file I searched existing issues and did not find an existing proposal. I read the contributing guide and will not open a feature pull request until the Graphiti team has discussed this issue and added rfc-approved . Affected component graphiti-core Size Small improvement to existing behav",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug] A fact without valid at is never invalidated and never invalidates a contradicted fact",
+   "url": "https://github.com/getzep/graphiti/issues/2400",
+   "date": "2026-12-27T20:44:22Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description resolve edge contradictions ends an old fact only when both facts have a valid at and the old one starts earlie",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug] New fact is not stored when dedupe marks the old one as duplicate and contradicted",
+   "url": "https://github.com/getzep/graphiti/issues/2397",
+   "date": "2026-12-27T18:30:14Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Affected component: graphiti-core Bug description I save \"Dana Reyes works at Northwind Freight as a software engineer\", then \"... as a senior software engineer\". Both facts join the same two entities. If the dedupe answer puts the old one in both duplicate facts and contradicted facts , the new fac",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "fix: Hermes viewer restart misdetects systemd supervision and leaves the shared memory bridge on stale credentials",
+   "url": "https://github.com/MemTensor/MemOS/issues/2823",
+   "date": "2026-12-27T15:37:18Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:bug、area:plugin、status:needs-product-review。Bug description On Linux, clicking Restart in the MemOS Local viewer after updating the LLM credentials left the viewer offline. The Hermes gateway stayed up and the shared stdio memory bridge continued to report a healthy heartbeat, but its next summarisation request returned HTTP 401. The saved cr",
+   "topics": [
+    "多智能体与共享记忆"
+   ]
+  },
+  {
+   "title": "GeminiClient retries RECITATION / PROHIBITED CONTENT / BLOCKLIST / SPII blocks and hides the reason",
+   "url": "https://github.com/getzep/graphiti/issues/2394",
+   "date": "2026-12-27T14:46:41Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。标签：scope:core。Affected component graphiti-core Bug description GeminiClient only treats finish reason == 'SAFETY' as a blocked response ( check safety blocks , graphiti core/llm client/gemini client.py:121). Gemini's other content filters end a candidate the same way, with no content and one of RECITATION , BLOCK",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "QA evaluation keeps retrying the same question on invalid credentials or a bad request",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/71",
+   "date": "2026-12-27T14:29:09Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。A permanent 401 from the judge can leave the evaluation stuck on one question. The backoff handler catches openai.APIError , which includes authentication and bad-request errors. It has no attempt or time limit. The evaluation loop waits for that call before writing the result or advancing. Offline",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "Local 0.0.9: 61 GB written in 7 hours for a 124 MB store",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2054",
+   "date": "2026-12-27T14:04:58Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。Docker, Linux x64, local embeddings. The full snapshot is rewritten every 10s during writes, so normal use wrote 61 GB in under 7 hours. No stuck documents. RSS is 2.3 GB. Please add an interval setting or incremental snapshots. Related: #1882",
+   "topics": []
+  },
+  {
+   "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) CONTRIBUTING guide — US$100",
+   "url": "https://github.com/mem0ai/mem0/issues/8469",
+   "date": "2026-12-27T13:02:46Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：documentation。Description Hi Mem0 team — following your CONTRIBUTING guide (issue first, wait for maintainer confirmation), I propose a documentation bounty. I am a native Simplified Chinese speaker based in mainland China. A zh-CN README proposal is open (#8459), so I am not proposing that. CONTRIBUTING.md cover",
+   "topics": []
+  },
+  {
+   "title": "[Bug] add episode bulk drops a supporting episode when two restatements resolve to the same stored edge",
+   "url": "https://github.com/getzep/graphiti/issues/2392",
+   "date": "2026-12-27T07:01:37Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Affected component graphiti-core Bug description Two episodes in one batch can independently resolve to the same stored fact, for example when distinct node aliases converge during the second node-resolution pass. Each resolution adds its own episode UUID to a separate copy of the stored edge. The o",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "0a995998 (clothing items to pick up or return): gold answer of 3 double-counts the same Zara boots across two sessions",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/70",
+   "date": "2026-12-27T05:42:01Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。Hi! While auditing longmemeval s cleaned.json (and checking longmemeval oracle.json ), I noticed a likely duplicate-item count on multi-session question 0a995998 : - Dataset: xiaowu0162/longmemeval-cleaned ( longmemeval s cleaned.json and longmemeval oracle.json ) - Question ID: 0a995998 ( multi-ses",
+   "topics": [
+    "记忆评测与基准",
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "feat: add an in-process reranker backend for conversational memory (ConvMemory)",
+   "url": "https://github.com/MemTensor/MemOS/issues/2820",
+   "date": "2026-12-27T05:14:13Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：types:enhancement、status:needs-product-review、area:model。Pre-submission checklist | 提交前检查 I have searched existing issues and this hasn't been mentioned before | 我已搜索现有问题，确认此问题尚未被提及 I have read the project documentation and confirmed this issue doesn't already exist | 我已阅读项目文档并确认此问题尚未存在 This issue is specific to MemOS and not a general software issue | 该问",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "nikhilpareek/omega-longmemeval-v2-submissions",
+   "url": "https://huggingface.co/datasets/nikhilpareek/omega-longmemeval-v2-submissions",
+   "date": "2026-12-27",
+   "type": "benchmark",
+   "project": "LongMemEval",
+   "summary": "数据集新建，下载 25 次，点赞 0 次",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "Cryptojim/agent-memory-decisions",
+   "url": "https://huggingface.co/datasets/Cryptojim/agent-memory-decisions",
+   "date": "2026-12-27",
+   "type": "benchmark",
+   "project": "agent-memory-decisions",
+   "summary": "数据集新建，下载 55 次，点赞 0 次：Which note did the better filter throw away? One filter matched our labels on 60 of 84 decisions. A second matched 79. Four useful notes the first filter kept went missing. The question in this table",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "[Bug]: Session context truncates active messages when the token budget increases",
+   "url": "https://github.com/volcengine/OpenViking/issues/9929",
+   "date": "2026-12-26T08:03:12Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description On current main, increasing the token budget for GET /api/v1/sessions/{session id}/context can truncate the latest user message while preserving an older archive overview. The Sessions API reference describes budgeting incompl",
+   "topics": []
+  },
+  {
+   "title": "MemoryStoreManager.search()/asearch() return the \"default\" memory for any empty page, so pagination never ends and filters are ignored",
+   "url": "https://github.com/langchain-ai/langmem/issues/245",
+   "date": "2026-12-26T03:14:20Z",
+   "type": "discussion",
+   "project": "LangMem",
+   "summary": "开放中的问题。Description MemoryStoreManager.search() and asearch() return a made-up \"default\" item whenever the store returns no rows, even when the namespace already holds memories. The check only looks at the current page: src/langmem/knowledge/extraction.py:1408 (main fe6d15e , same at :1568 for asearch ): py",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "PrestonTan/Membench",
+   "url": "https://huggingface.co/datasets/PrestonTan/Membench",
+   "date": "2026-12-26",
+   "type": "benchmark",
+   "project": "MemBench",
+   "summary": "数据集新建，下载 164 次，点赞 0 次",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "memu-cli 0.11.0b4",
+   "url": "https://github.com/NevaMind-AI/memU/releases/tag/memu-cli-v0.11.0b4",
+   "date": "2026-12-25T13:47:38Z",
+   "type": "release",
+   "project": "memU",
+   "summary": "预发布版本。Originally published on PyPI on December 21, 2026. Highlights - Automatic memory across seven agents. Codex, Claude Code, Cursor, OpenClaw, Hermes, WorkBuddy, and pi now support automatic retrieval and background memorization through native integrations. #892 - Bring your own conversations. The new memu memorize workflow lets applications supply conversation JSON, have an external agent extr",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "memu-cli 0.10.0",
+   "url": "https://github.com/NevaMind-AI/memU/releases/tag/memu-cli-v0.10.0",
+   "date": "2026-12-25T13:47:14Z",
+   "type": "release",
+   "project": "memU",
+   "summary": "Originally published on PyPI on August 5, 2026. What's Changed This release fixes a reporting issue that caused client events to be silently dropped. Events now have distinct names for each action and outcome, making it easier to track successes and failures. The retrieve command also attempts to report its event immediately. Breaking Changes Only consumers of raw client events are affected. Envir",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "Supermemory Local: after the server generates a new API key, every earlier key still works",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2051",
+   "date": "2026-12-25T06:28:45Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。What happens Supermemory Local (server-v0.0.9, the newest release) keeps one API key in $SUPERMEMORY DATA DIR/api-key . If that file is removed and the server restarted, the server writes a new key, as on first boot. But every key it generated before keeps authenticating: requests with an old key st",
+   "topics": []
+  },
+  {
+   "title": "openai-sdk-python: document list tool result is not JSON serializable (datetime), so execute tool call raises TypeError",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2049",
+   "date": "2026-12-25T05:35:22Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。SupermemoryTools.document list (Python, supermemory-openai-sdk 1.2.1) returns a result that contains datetime objects, so execute tool call raises TypeError: Object of type datetime is not JSON serializable instead of returning a tool message. The exception is not caught inside the tool, so execute",
+   "topics": []
+  },
+  {
+   "title": "[BUG] Pi prompt hook fails to serialize local retrieval timestamps",
+   "url": "https://github.com/NevaMind-AI/memU/issues/981",
+   "date": "2026-12-25T03:30:05Z",
+   "type": "discussion",
+   "project": "memU",
+   "summary": "已关闭的问题。Description With a local memory backend, Pi recall can fail after a successful retrieval. The extension shows memU prompt-hook: failed (exit 1) , and running the hook directly exposes TypeError: Object of type datetime is not JSON serializable on stderr. The Pi hook calls the shared retrieval functi",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "OpenViking SuperAgent 0.6.0",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent%400.6.0",
+   "date": "2026-12-24T12:40:46Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "Install macOS / Linux / WSL2 (this version): sh curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/superagent/releases/0.6.0/install.sh | sh -s -- --version 0.6.0 Windows users: use the PowerShell one-line installer in the shared guide below. Windows previews are published separately; this command and these release assets are for macOS / Linux. Installation and setup guide",
+   "topics": []
+  },
+  {
+   "title": "OpenViking SuperAgent Windows preview 0.6.0-windows-preview-b8340cc3dbd1",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent-windows%400.6.0-windows-preview-b8340cc3dbd1",
+   "date": "2026-12-24T11:57:42Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "预发布版本。Windows x64 preview of OpenViking SuperAgent, built for from b8340cc3dbd13414f71f79cd7104233f03887222. Install the current Windows preview: powershell irm https://ovrelease.tos-cn-beijing.volces.com/superagent/install.ps1 | iex To install this ZIP by hand, see README.md below. macOS / Linux packages are in the release. Installation and",
+   "topics": []
+  },
+  {
+   "title": "OpenViking",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/cli%400.5.8",
+   "date": "2026-12-24T11:32:00Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "官方未提供发布说明（版本 cli@0.5.8）。",
+   "topics": []
+  },
+  {
+   "title": "OpenViking",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/python-sdk%400.1.26",
+   "date": "2026-12-24T11:31:56Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "官方未提供发布说明（版本 python-sdk@0.1.26）。",
+   "topics": []
+  },
+  {
+   "title": "[Feature]: Allow SuperAgent instances to configure timer creation beyond owner-only approval",
+   "url": "https://github.com/volcengine/OpenViking/issues/9836",
+   "date": "2026-12-24T06:06:12Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：enhancement。Issue Origin Observed or reproduced in a real environment Observed in a shared team-assistant SuperAgent deployment (0.5.8) and verified on main ( 3953c7d0a075265cf7102db228a2c4c9fd2de3b2 , SuperAgent 0.6.0). Problem Statement In SuperAgent, creating, listing, and cancelling scheduled timers are cur",
+   "topics": []
+  },
+  {
+   "title": "[Benchmark Result Submission] Future AGI Omega Memory ( / ) on LoCoMo (10 convs, 1,986 QAs): 95.13% Cat 1-4 / 94.41% All-5",
+   "url": "https://github.com/snap-research/locomo/issues/49",
+   "date": "2026-12-24T06:01:42Z",
+   "type": "discussion",
+   "project": "LoCoMo",
+   "summary": "开放中的问题。Benchmark Result Submission — Future AGI Omega Memory ( / ) Sharing full single-run ( n=1 ) evaluation results across all 10 conversations ( 1,986 QA pairs) of data/locomo10.json using the open-source / + / packages",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "Cognee v1.6.19 — 7 features, 31 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.19",
+   "date": "2026-12-24T03:20:01Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.19 — 7 features, 31 fixes Release Date: 2026-12-24 Changes: v1.6.18 → v1.6.19 Pull Requests: #6951, #6980, #7387 --- Summary Cognee v1.6.19 includes 7 new features, 31 bug fixes, and 4 improvements. Highlights - feat(remember): forward distillation mode to automatic improve (4f73d7593) by Igor Ilic - feat(code-graph): make repository first lessons opt-in (33092e80f) by Igor Ilic - feat(improv",
+   "topics": []
+  },
+  {
+   "title": "NeoMemory/memory-agent-traces",
+   "url": "https://huggingface.co/datasets/NeoMemory/memory-agent-traces",
+   "date": "2026-12-24",
+   "type": "benchmark",
+   "project": "LoCoMo",
+   "summary": "数据集新建，下载 583 次，点赞 1 次：Memory Agent Leaderboard · Open Data & Memory Stores By Neoteric · NeoMemory AI memory has moved from simple RAG retrieval, to structured memory databases, to full memory agents. Reliable long-term me",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "SAWM-Basira/basira-agent-memory-benchmarks",
+   "url": "https://huggingface.co/datasets/SAWM-Basira/basira-agent-memory-benchmarks",
+   "date": "2026-12-24",
+   "type": "benchmark",
+   "project": "basira-agent-memory-benchmarks",
+   "summary": "数据集新建，下载 176 次，点赞 0 次：Basira AI Agent Memory Benchmarks Published by SAWM · Results snapshot of 24 December 2026 · Self-evaluated When should an agent read files directly, and when should it retrieve context from memory? I",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "MHkhan50/agent-memory-poisoning-replies",
+   "url": "https://huggingface.co/datasets/MHkhan50/agent-memory-poisoning-replies",
+   "date": "2026-12-24",
+   "type": "benchmark",
+   "project": "agent-memory-poisoning-replies",
+   "summary": "数据集更新，下载 317 次，点赞 2 次：Agent Memory Poisoning: Local LLM Replies 3,000 replies from five local models (qwen2.5:3b/7b, llama3.2:3b, llama3.1:8b, mistral:7b; Ollama, temperature 0) acting as a clinic assistant that answers fr",
+   "topics": [
+    "记忆评测与基准",
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "0xkernveil/BloodDB：Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood.",
+   "url": "https://github.com/0xkernveil/BloodDB",
+   "date": "2026-12-23T07:23:52Z",
+   "type": "product",
+   "project": "BloodDB",
+   "summary": "新建开源仓库，148 星，Python：Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood.",
+   "topics": []
+  },
+  {
+   "title": "OpenViking SuperAgent Windows preview 0.5.8-final-preview.3-windows-preview-95daa47f85a8",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent-windows%400.5.8-final-preview.3-windows-preview-95daa47f85a8",
+   "date": "2026-12-23T06:44:47Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "预发布版本。Windows x64 preview of OpenViking SuperAgent, built for from 95daa47f85a8783f2ba51b0f7f1467bce8c0a15b. Install the current Windows preview: powershell irm https://ovrelease.tos-cn-beijing.volces.com/superagent/install.ps1 | iex To install this ZIP by hand, see README.md below. macOS / Linux packages are in the",
+   "topics": []
+  },
+  {
+   "title": "Cognee: Open-source agent memory SDK",
+   "url": "https://github.com/topoteretes/cognee",
+   "date": "2026-12-23T05:31:18Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "Hacker News 讨论，2 分，0 条评论",
+   "topics": []
+  },
+  {
+   "title": "brooks-fedor61/letta-memgpt：Letta MemGPT is an open-source agent framework for building stateful LLM agents with persistent memory. Supports tiered memory management, self-editing memory blocks and tool calling, with local deployment on Windows.",
+   "url": "https://github.com/brooks-fedor61/letta-memgpt",
+   "date": "2026-12-22T23:22:54Z",
+   "type": "product",
+   "project": "Letta",
+   "summary": "新建开源仓库，499 星，Rust：Letta MemGPT is an open-source agent framework for building stateful LLM agents with persistent memory. Supports tiered memory management, self-editing memory blocks and tool calling, with local deployment on Windows.",
+   "topics": [
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "masonzhou848/agno-agents：Agno Agents is a multi-agent framework for building and running AI agent teams. Includes agent orchestration, tool and memory management, and a Windows-ready developer CLI.",
+   "url": "https://github.com/masonzhou848/agno-agents",
+   "date": "2026-12-22T22:44:32Z",
+   "type": "product",
+   "project": "LangGraph",
+   "summary": "新建开源仓库，501 星，Rust：Agno Agents is a multi-agent framework for building and running AI agent teams. Includes agent orchestration, tool and memory management, and a Windows-ready developer CLI.",
+   "topics": [
+    "多智能体与共享记忆"
+   ]
+  },
+  {
+   "title": "Cognee v1.6.18 — 3 features, 14 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.18",
+   "date": "2026-12-22T18:55:54Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.18 — 3 features, 14 fixes Release Date: 2026-12-22 Changes: v1.6.17 → v1.6.18 Pull Requests: #7074, #7246, #7340 --- Summary Cognee v1.6.18 includes 3 new features, 14 bug fixes, and 60 improvements. Highlights - feat(code-graph): Choose a repository branch through codegraph config (SDK-2207) (deccb5a54) by Alexander Uvizhev - feat(enola): Say which file content an enola answer was computed f",
+   "topics": []
+  },
+  {
+   "title": "langgraph-checkpoint==4.4.2",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.2",
+   "date": "2026-12-22T18:40:04Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since checkpoint==4.4.1 release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290) feat(langgraph): let TranscriptChannel give each entry its search text (#10282)",
+   "topics": []
+  },
+  {
+   "title": "Tzivia – MCP memory for AI agents, 53.9% on LoCoMo vs. Mem0's 44.1%",
+   "url": "https://tzivia.dev/",
+   "date": "2026-12-22T14:05:57Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "Hacker News 讨论，2 分，0 条评论",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "[Bug] summarize saga erases previous summary and advances watermark when LLM returns empty summary",
+   "url": "https://github.com/getzep/graphiti/issues/2378",
+   "date": "2026-12-22T12:38:45Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When the LLM returns a schema-valid but empty summary, summarize saga treats it as success: the previous saga s",
+   "topics": [
+    "知识图谱记忆",
+    "上下文管理与压缩"
+   ]
+  },
+  {
+   "title": "OpenViking SuperAgent 0.5.8-final-preview.2",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent%400.5.8-final-preview.2",
+   "date": "2026-12-22T07:20:54Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "预发布版本。Install macOS / Linux / WSL2 (this version): sh curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/superagent/releases/0.5.8-final-preview.2/install.sh | sh -s -- --version 0.5.8-final-preview.2 Windows users: use the PowerShell one-line installer in the shared guide below. Windows previews are published separately; this command and these release assets are for macOS / Linux. Installatio",
+   "topics": []
+  },
+  {
+   "title": "OpenViking SuperAgent Windows preview 0.5.8-final-preview.2-windows-preview-78d4fef31949",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent-windows%400.5.8-final-preview.2-windows-preview-78d4fef31949",
+   "date": "2026-12-22T07:03:58Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "预发布版本。Windows x64 preview of OpenViking SuperAgent, built for from 78d4fef31949d695a909a9bb9fea5469bc18cab3. Install the current Windows preview: powershell irm https://ovrelease.tos-cn-beijing.volces.com/superagent/install.ps1 | iex To install this ZIP by hand, see README.md below. macOS / Linux packages are in the",
+   "topics": []
+  },
+  {
+   "title": "OpenViking SuperAgent Windows preview 0.5.8-final-preview.2-windows-preview-61d2d285e7e7",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent-windows%400.5.8-final-preview.2-windows-preview-61d2d285e7e7",
+   "date": "2026-12-22T06:15:12Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "预发布版本。Windows x64 preview of OpenViking SuperAgent, built for from 61d2d285e7e7a46df5c7bfd6886be5dbeb09e140. Install the current Windows preview: powershell irm https://ovrelease.tos-cn-beijing.volces.com/superagent/install.ps1 | iex To install this ZIP by hand, see README.md below. macOS / Linux packages are in the",
+   "topics": []
+  },
+  {
+   "title": "Mukicheung/SymHost：Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
+   "url": "https://github.com/Mukicheung/SymHost",
+   "date": "2026-12-22T05:47:35Z",
+   "type": "product",
+   "project": "SymHost",
+   "summary": "新建开源仓库，301 星，Swift：Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
+   "topics": [
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "Namespace segments like \"user-{langgraph user id}\" are never templated, so all users share one memory namespace",
+   "url": "https://github.com/langchain-ai/langmem/issues/241",
+   "date": "2026-12-22T04:54:52Z",
+   "type": "discussion",
+   "project": "LangMem",
+   "summary": "开放中的问题。Description NamespaceTemplate (used by create manage memory tool , create search memory tool , and create memory store manager ) only treats a segment as a placeholder when the whole segment starts with { : src/langmem/utils.py:93 (main fe6d15e ): python def get key(ns: str): return ns.strip(r\"{}\")",
+   "topics": []
+  },
+  {
+   "title": "30 min to falsify an agent-governance idea (or confirm it)",
+   "url": "https://github.com/getzep/graphiti/issues/2370",
+   "date": "2026-12-21T19:59:09Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Hi Daniel, BLUF: we run a 26-lane agent fleet and built two falsification spikes on its own history. Both landed: a tamper-evident audit bus (87k hash-chained events as of the 2026-12-21 export — every agent action, actor, authority, rationale) and a bi-temporal provenance graph (100 nodes from 52KB",
+   "topics": [
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "30 min to falsify an agent-governance idea (or confirm it)",
+   "url": "https://github.com/letta-ai/letta/issues/3460",
+   "date": "2026-12-21T19:59:08Z",
+   "type": "discussion",
+   "project": "Letta",
+   "summary": "已关闭的问题。标签：spam。Hi Charles and Sarah, BLUF: we run a 26-lane agent fleet and built two falsification spikes on its own history. Both landed: a tamper-evident audit bus (87k hash-chained events as of the 2026-12-21 export — every agent action, actor, authority, rationale) and a bi-temporal provenance graph (100 node",
+   "topics": [
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "openai-sdk-python: sync saves can land out of order and overwrite a newer transcript",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2037",
+   "date": "2026-12-21T18:15:22Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。What happens With add memory=\"always\" and a custom id , the sync OpenAI Python wrapper saves each finished turn on its own daemon thread. Two quick turns can finish their saves in either order. When the older save lands last, its shorter transcript overwrites the newer one under the same conversatio",
+   "topics": []
+  },
+  {
+   "title": "GenesysBrainLLD/brain core：Private memory infrastructure for AI agents and applications. Share knowledge across agents with fine-grained access control, traceable sources, and built-in data masking.",
+   "url": "https://github.com/GenesysBrainLLD/brain_core",
+   "date": "2026-12-21T16:34:15Z",
+   "type": "product",
+   "project": "brain_core",
+   "summary": "新建开源仓库，117 星，TypeScript：Private memory infrastructure for AI agents and applications. Share knowledge across agents with fine-grained access control, traceable sources, and built-in data masking.",
+   "topics": [
+    "知识图谱记忆",
+    "多智能体与共享记忆",
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "OpenViking",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/cli%400.5.7",
+   "date": "2026-12-21T03:11:57Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "官方未提供发布说明（版本 cli@0.5.7）。",
+   "topics": []
+  },
+  {
+   "title": "OpenViking",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/python-sdk%400.1.25",
+   "date": "2026-12-21T03:11:55Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "官方未提供发布说明（版本 python-sdk@0.1.25）。",
+   "topics": []
+  },
+  {
+   "title": "OpenViking v0.5.10",
+   "url": "https://github.com/volcengine/OpenViking/releases/tag/v0.5.10",
+   "date": "2026-12-21T03:11:48Z",
+   "type": "release",
+   "project": "OpenViking",
+   "summary": "中文 v0.5.10 新增统一元数据存储入口（SQLite / MySQL / PostgreSQL / HTTP）及 File → SQLite 迁移工具、ROOT 全量备份与恢复，精简开源 MCP 工具集并移除目录 TTL，同时在检索结果中返回文件大小，并修复存储、网关、解析与 Compile 等多处问题。 主要更新 - 统一元数据存储入口与 SQLite 后端 ：新增 SQLite 账号存储，配置 server.account store.provider: sqlite 后默认写入 / system/accounts.db （#9416）； storage.meta store 统一装配 Account、Task/Work、Watch 和 Compile 四类 Store，支持 file 、 sqlite 、 http 、 mysql 、 postgres 。SQLite 模式需提",
+   "topics": [
+    "记忆写入与更新",
+    "记忆检索",
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "TypeScript OSS: entity search does not recover after a one-time pgvector setup failure",
+   "url": "https://github.com/mem0ai/mem0/issues/8394",
+   "date": "2026-12-20T08:54:37Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-typescript。Component TypeScript SDK Description A transient failure setting up the lazy entity store leaves later searches on the same Memory instance without entity boosts. The primary store is healthy and Memory.search() still resolves, so callers can miss the degradation. Memory.getEntityStore() assigns ent",
+   "topics": []
+  },
+  {
+   "title": "DecapodLabs/memoria：Git-backed knowledge and persistent memory substrate for AI coding agents and engineering teams.",
+   "url": "https://github.com/DecapodLabs/memoria",
+   "date": "2026-12-19T20:24:41Z",
+   "type": "product",
+   "project": "memoria",
+   "summary": "新建开源仓库，73 星，Rust：Git-backed knowledge and persistent memory substrate for AI coding agents and engineering teams.",
+   "topics": [
+    "知识图谱记忆",
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "HUST-AI-HYZ/memory-for-skydive：Long-term memory add-on for Skydive-style desktop agents, built on MIRIX",
+   "url": "https://github.com/HUST-AI-HYZ/memory-for-skydive",
+   "date": "2026-12-19T06:58:40Z",
+   "type": "product",
+   "project": "MIRIX",
+   "summary": "新建开源仓库，64 星，Python：Long-term memory add-on for Skydive-style desktop agents, built on MIRIX",
+   "topics": [
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "8 cognee Alternatives We'd Actually Recommend (Sometimes)",
+   "url": "https://www.cognee.ai/cognee-alternatives",
+   "date": "2026-12-19T00:00:00Z",
+   "type": "blog",
+   "project": "Cognee",
+   "summary": "We build cognee. Here's when we'd pick Mem0, Zep, Graphiti, Letta, LightRAG, Hindsight, Supermemory, or LlamaIndex instead, what each costs, and how to export.",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "Cognee v1.6.17 — 3 features, 31 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.17",
+   "date": "2026-12-18T17:09:20Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.17 — 3 features, 31 fixes Release Date: 2026-12-18 Changes: v1.6.16 → v1.6.17 --- Summary Cognee v1.6.17 includes 3 new features, 31 bug fixes, and 0 improvements. Highlights - feat(cogx): COGX 1.0 on the OMP runtime interchange payload (COG-7056) (dffe0f37b) by vasilije - feat(chunking): Default chunk size to 2048 (SDK-2132) (095a6e0d8) by Igor Ilic - feat(chunking): Add DEFAULT CHUNK SIZE s",
+   "topics": []
+  },
+  {
+   "title": "langgraph-prebuilt==1.2.0",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0",
+   "date": "2026-12-18T16:06:58Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since prebuilt==1.1.3 release(prebuilt): 1.2.0, langgraph 1.3.5 (#10228) feat(prebuilt): name the tool call in the config ToolNode runs a tool with (#10192) release(langgraph): 1.3.4 (#10208) release(checkpoint): 4.4.1 (#10207) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136) chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/prebuilt in the ty group across 1 directory",
+   "topics": []
+  },
+  {
+   "title": "OpenClaw: bundle the Mem0 icon for the plugin catalog",
+   "url": "https://github.com/mem0ai/mem0/issues/8363",
+   "date": "2026-12-18T00:04:27Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：integrations、plugin。Component Plugin — integrations/openclaw Use case Mem0 shows a generic plug next to its name in ClawHub’s Memory category. A recognizable Mem0 mark would make the listing easier to identify in ClawHub and the OpenClaw plugin catalog. Proposed solution Bundle a 256×256 PNG of the existing docs/favico",
+   "topics": []
+  },
+  {
+   "title": "Huoyiit/MemoryCritic-LoCoMo-v1",
+   "url": "https://huggingface.co/datasets/Huoyiit/MemoryCritic-LoCoMo-v1",
+   "date": "2026-12-18",
+   "type": "benchmark",
+   "project": "LoCoMo",
+   "summary": "数据集新建，下载 81 次，点赞 0 次：MemoryCritic v1 · 条件记忆筛选数据集 给定一个问题、一组已经选中的记忆和一条新候选，判断加入候选后能否得到新的作答要点。模型输出 {\"decision\":\"ADD\"} 或 {\"decision\":\"SKIP\"}。这里只决定本轮回答是否使用这条候选，SKIP 不会删除记忆。 下载 Kaggle 训练数据包 · 配套 LoRA 适配器 · 独立评测包 读取数据 from datase",
+   "topics": [
+    "记忆评测与基准",
+    "参数与潜层记忆",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "telkhine/neural-memory-benchmarks",
+   "url": "https://huggingface.co/datasets/telkhine/neural-memory-benchmarks",
+   "date": "2026-12-18",
+   "type": "benchmark",
+   "project": "neural-memory-benchmarks",
+   "summary": "数据集新建，下载 204 次，点赞 1 次：Telkhine Neural Memory benchmarks Raw logs of the benchmarks published at https://telkhine.com/products/neural-memory/benchmarks Telkhine Neural Memory is a memory layer for open models. The model sta",
+   "topics": [
+    "记忆评测与基准",
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "Sowmith-tsr/memory-sharing-benchmark",
+   "url": "https://huggingface.co/datasets/Sowmith-tsr/memory-sharing-benchmark",
+   "date": "2026-12-18",
+   "type": "benchmark",
+   "project": "memory-sharing-benchmark",
+   "summary": "数据集新建，下载 154 次，点赞 0 次：Memory Sharing Benchmark A privacy benchmark for AI memory and agent memory: which facts about a person a shared, multi-user memory may pass on, and which it must keep private. On HF Mirror and GitHub",
+   "topics": [
+    "记忆评测与基准",
+    "多智能体与共享记忆",
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "Cognee v1.6.16 — 1 features, 20 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.16",
+   "date": "2026-12-17T23:23:22Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.16 — 1 features, 20 fixes Release Date: 2026-12-17 Changes: v1.6.15 → v1.6.16 Pull Requests: #7211, #7221 --- Summary Cognee v1.6.16 includes 1 new features, 20 bug fixes, and 1 improvements. Highlights - feat: Improve MCP sign-in and account setup (f3bc97418) by Igor Ilic - docs: Revert README password note (SDK-1802) (5aab12eb7) by Igor Ilic New Features - feat: Improve MCP sign-in and acco",
+   "topics": []
+  },
+  {
+   "title": "flufy3d/MemKernel：128 KB of memory cut DeepSeek's input tokens by 98.6%, same score on 100 long-memory questions. Fixed-size memory for AI agents in C++: no database, no PyTorch. 给 AI 的 128 KB 记忆库：输入 Token 少 98.6%，分数一样。",
+   "url": "https://github.com/flufy3d/MemKernel",
+   "date": "2026-12-17T21:25:30Z",
+   "type": "product",
+   "project": "LoCoMo",
+   "summary": "新建开源仓库，350 星，C++：128 KB of memory cut DeepSeek's input tokens by 98.6%, same score on 100 long-memory questions. Fixed-size memory for AI agents in C++: no database, no PyTorch. 给 AI 的 128 KB 记忆库：输入 Token 少 98.6%，分数一样。",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "Graphiti 1.0: a stable API for temporal knowledge graphs",
+   "url": "https://www.getzep.com/blog/graphiti-release-announcement/",
+   "date": "2026-12-17T00:00:00Z",
+   "type": "blog",
+   "project": "Graphiti",
+   "summary": "Graphiti 1.0 is out. See what we shipped on the way to 1.0, what changed in the public API, and how to upgrade.",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "Granis87/agent-memory-security-eval",
+   "url": "https://huggingface.co/datasets/Granis87/agent-memory-security-eval",
+   "date": "2026-12-17",
+   "type": "benchmark",
+   "project": "agent-memory-security-eval",
+   "summary": "数据集新建，下载 300 次，点赞 1 次：Agent Memory Security & Bitemporal Retrieval Eval (MnemoCore v8.2.0) Deterministic, zero-API-key synthetic evaluation dataset for testing AI agent memory engines across six safety and retrieval invari",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "langgraph-checkpoint==4.4.1",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.1",
+   "date": "2026-12-16T17:15:24Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since checkpoint==4.4.0 release(checkpoint): 4.4.1 (#10207) fix(checkpoint): apply allowed json modules to legacy lc=1 constructors (#10206)",
+   "topics": []
+  },
+  {
+   "title": "Cognee v1.6.15 — 0 features, 2 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.15",
+   "date": "2026-12-16T16:50:40Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.15 — 0 features, 2 fixes Release Date: 2026-12-16 Changes: v1.6.14 → v1.6.15 --- Summary Cognee v1.6.15 includes 0 new features, 2 bug fixes, and 3 improvements. Highlights - docs(hermes): Open the README with what the plugin does and shorten Features (SDK-2157) (cb3b342be) by Milenko Gavric - revert(hermes): Leave repo paths and URLs off on the local server, as the other plugins do (SDK-2152",
+   "topics": []
+  },
+  {
+   "title": "Cognee v1.6.14 — 4 features, 24 fixes",
+   "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.14",
+   "date": "2026-12-16T00:23:02Z",
+   "type": "release",
+   "project": "Cognee",
+   "summary": "v1.6.14 — 4 features, 24 fixes Release Date: 2026-12-16 Changes: v1.6.13 → v1.6.14 Pull Requests: #7056, #7094 --- Summary Cognee v1.6.14 includes 4 new features, 24 bug fixes, and 5 improvements. Highlights - feat(web scraper): Add an explicit egress proxy and CA bundle for URL fetching (SDK-2119) (7a7895346) by Igor Ilic - feat(mcp): Add session tools that match the Claude Code plugin's memory l",
+   "topics": []
+  },
+  {
+   "title": "[Bug] add episode(saga=...) wipes the saga summary and summary watermarks",
+   "url": "https://github.com/getzep/graphiti/issues/2337",
+   "date": "2026-12-15T22:29:17Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When add episode gets a saga name that already exists, get or create saga loads the saga with saga node ops.get",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "OpenAI Python drops earlier assistant replies from memory uploads when history contains ChatCompletionMessage objects",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2002",
+   "date": "2026-12-13T17:46:27Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-27）。When I append response.choices[0].message to chat history, OpenAI receives the previous assistant reply, but the Supermemory upload omits it. Changing that one line to append response.choices[0].message.model dump(exclude none=True) preserves the reply. The model receives the same messages in both c",
+   "topics": []
+  },
+  {
+   "title": "[Docs]: Update supported local models seems old/outdated",
+   "url": "https://github.com/topoteretes/cognee/issues/7149",
+   "date": "2026-12-13T02:32:55Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-28）。标签：documentation、good first issue、help wanted。Documentation Type Unclear documentation Documentation Location https://docs.cognee.ai/setup-configuration/llm-providers#recommended-local-models These models listed seem old and outdated. llama3.1:70b, llama3.3, qwen2.5:32b When there are a lot of newer local models like Qwen4 , Qwen4-35B-A3B Issue",
+   "topics": []
+  },
+  {
+   "title": "Agent Framework middleware stores conversations without the assistant reply",
+   "url": "https://github.com/supermemoryai/supermemory/issues/1991",
+   "date": "2026-12-11T15:13:57Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-26）。## What happens SupermemoryChatMiddleware with add memory=\"always\" saves the conversation to Supermemory before the model runs, so the stored document only ever contains the user's half of the turn. The reply the model produced is never stored. ## Steps to reproduce python import asyncio from types",
+   "topics": []
+  },
+  {
+   "title": "trust wallet core billions ( in my opinions by a githubs employee who will taken down once fed investigation is complete within days0f 12 /8/26 God willing",
+   "url": "https://github.com/supermemoryai/supermemory/issues/1969",
+   "date": "2026-12-09T01:33:48Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-23）。Replace all info from old accounts GDA.77alexander, and acknowledged the corruption n the company also have face to face customer service for developers world wide it just outrageous I'll be willing to finance it if need be in beginning",
+   "topics": []
+  },
+  {
+   "title": "[Benchmark Result Submission] SAWM & Basira Liquid Memory on LoCoMo: 96% (categories 1-4, 1,540 questions), all graded answers published",
+   "url": "https://github.com/snap-research/locomo/issues/47",
+   "date": "2026-11-28T16:59:03Z",
+   "type": "discussion",
+   "project": "LoCoMo",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-15）。System: SAWM & Basira Liquid Memory, production Basira API (basira-api.sawm.io). Reader: Claude Opus 5.5, single reading. Recall of up to 320 memories. Judge: Mem0's reference \"J\" judge (gpt-4o-mini, official Mem0 2025 prompt), two independent passes, categories 1 to 4 (1,540 questions): 95.97% then",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "Add a RocketRide integration page to the docs",
+   "url": "https://github.com/mem0ai/mem0/issues/7992",
+   "date": "2026-11-24T03:14:36Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-28）。标签：rest-api。Component Other Description Use Case I work on RocketRide, an open source (MIT) AI meta-harness with a built-in Mem0 node (https://docs.rocketride.ai/nodes/tool mem0/). It gives an agent two tools, mem0.remember and mem0.recall , that call the hosted Mem0 Platform REST API ( POST /v1/memories/ and P",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "/memory-graph: published .d.ts files use extensionless relative imports, so exports resolve to any under moduleResolution nodenext",
+   "url": "https://github.com/supermemoryai/supermemory/issues/1895",
+   "date": "2026-11-15T15:11:13Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-21）。 /memory-graph sets \"type\": \"module\" and points exports[\".\"].types and exports[\"./mock-data\"].types to ./dist/index.d.ts and ./dist/mock-data.d.ts , whose extensionless relative imports fail to resolve under TypeScript moduleResolution \"node16\" or \"nodenext\" and turn all 33 root exports (",
+   "topics": []
+  },
+  {
+   "title": "Self-hosted 0.0.9: default dreaming: \"dynamic\" silently stops sealing batches (memory agent never dispatched again) — dreaming: \"instant\" works on the same store and process",
+   "url": "https://github.com/supermemoryai/supermemory/issues/1890",
+   "date": "2026-11-10T20:45:07Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-26）。Summary On self-hosted 0.0.9 , with the default dreaming: \"dynamic\" , the semantic memory pipeline stops sealing batches after a while: the memory agent is not even invoked anymore, no error is logged, and memoryCount stays frozen forever. Extraction keeps working normally. The discriminator is clea",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "hermes-plugin-mem0: automatic recall embeds the whole message, so a question after a long paste is not searched",
+   "url": "https://github.com/mem0ai/mem0/issues/7835",
+   "date": "2026-11-05T02:26:00Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：sdk-python、integrations、plugin。Component Plugin Description Summary on turn start and prefetch pass the user's whole message to backend.search() as the query. sync turn caps what it sends ( truncate for sync , sync max chars ), but recall has no cap, so a pasted document or a cron prompt carrying script output goes to the embedde",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Bug] GroqClient default model llama-3.1-70b-versatile has been decommissioned by Groq",
+   "url": "https://github.com/getzep/graphiti/issues/2103",
+   "date": "2026-10-31T03:55:28Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-28）。graphiti core/llm client/groq client.py sets DEFAULT MODEL = 'llama-3.1-70b-versatile' . Groq decommissioned that model in January 2025 and lists llama-3.3-70b-versatile as its replacement (https://console.groq.com/docs/deprecations), so a GroqClient() created without an explicit LLMConfig.model fai",
+   "topics": [
+    "记忆遗忘与撤销",
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug]: strands and claude-agent-sdk pinned to cognee<=1.1.2, mis-render 1.6 recall",
+   "url": "https://github.com/topoteretes/cognee/issues/5890",
+   "date": "2026-10-15T06:03:17Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。Bug Description integrations/strands and integrations/claude-agent-sdk in cognee-integrations pin cognee =1.0.0, =1.6.0,<1.7.0 , the same range tapes-cassette uses - render each current source from its text field and drop the graph context branch - add unit tests for render results with every curren",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "Issue on docs",
+   "url": "https://github.com/mem0ai/mem0/issues/7498",
+   "date": "2026-09-29T09:58:36Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：sdk-python、stale、vector-store。Path: /components/vectordbs/dbs/chroma Config Here are the parameters available for configuring Chroma: Python TypeScript :first-child:not(p)]:mt-0 [& :first-child:not(p) img]:mt-0 [& :first-child[data-table-wrapper]]:pt-0!\" data-component-part=\"tab-content\" Parameter | Description | Default Value -",
+   "topics": []
+  },
+  {
+   "title": "[RFC] Feature Request: Introducing an Ingestion-Time Extension Hook for Knowledge Graph Hygiene",
+   "url": "https://github.com/getzep/graphiti/issues/1880",
+   "date": "2026-09-11T16:00:19Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-27）。Description I am analyzing your ingestion pipeline (specifically tracing the flow from raw source data/episodes through extraction and final bulk persistence). While your prompt engineering and extraction layers are incredibly sophisticated at managing graph topology and edge-fragmentation rules, th",
+   "topics": [
+    "知识图谱记忆",
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "spaCy model auto-download runs pip/uv inside the first add()/search(); SystemExit escapes except Exception and crashes the call on every retry",
+   "url": "https://github.com/mem0ai/mem0/issues/7277",
+   "date": "2026-09-10T11:07:22Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-29）。标签：documentation、sdk-python、stale。Component: Python SDK Description Summary When spaCy is installed ( mem0ai[nlp] ) but en core web sm is not, mem0/utils/spacy models.py:: ensure model available calls spacy.cli.download(\"en core web sm\") from inside the first add() or search() , while holding the module lock. That shells out to pip",
+   "topics": []
+  },
+  {
+   "title": "Python V3 add returns failed fallback vector inserts as successful memories",
+   "url": "https://github.com/mem0ai/mem0/issues/7201",
+   "date": "2026-09-01T13:37:43Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-29）。标签：sdk-python、accepted。Component Python SDK Description Summary In the V3 Python Memory.add() pipeline, when the batch vector store.insert() call fails, Mem0 retries each memory individually. If one of those fallback inserts also fails, the exception is only logged. The failed record remains in records , so it is still re",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "Security: OWASP Agent Memory Guard for memory poisoning defense (ASI06)",
+   "url": "https://github.com/letta-ai/letta/issues/3342",
+   "date": "2026-05-13T16:17:20Z",
+   "type": "discussion",
+   "project": "Letta",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-25）。标签：enhancement、stale。AI Disclosure This issue was written entirely by a human This issue was written with AI assistance (e.g. Copilot, ChatGPT, Claude) and reviewed and edited by a human I have read the AI Policy and agree to its terms Human Verification I have read the AI policy and I confirm this issue was reviewed by",
+   "topics": [
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "Orphaned tool messages after mid-run crash block all future runs",
+   "url": "https://github.com/letta-ai/letta/issues/3250",
+   "date": "2026-03-25T23:38:54Z",
+   "type": "discussion",
+   "project": "Letta",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-24）。标签：stale。Description When a run crashes mid-tool-sequence (timeout, rate limit, context overflow, etc.), tool call and tool return messages can end up split across different runs. The orphaned side (typically tool return without a matching tool call , or vice versa) persists in the agent's message ids . On t",
+   "topics": []
+  }
+ ]
+}

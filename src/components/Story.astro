@@ -1,0 +1,172 @@
+---
+import { type IntelEvent, displayDate, eventStage, eventHref, feedHref } from '../lib/intel';
+import Evidence from './Evidence.astro';
+interface Props {
+  item: IntelEvent;
+  rank: number;
+}
+const { item, rank } = Astro.props;
+---
+
+<article>
+  <span class="rank" aria-hidden="true">
+    {String(rank).padStart(2, '0')}
+  </span>
+  <div class="body">
+    <div class="line">
+      <a href={feedHref('project', item.project)}>{item.project}</a>
+      <span>{eventStage(item)}</span>
+      <time datetime={item.date}>{displayDate(item.date)}</time>
+    </div>
+    <h3>
+      <a href={eventHref(item.id)}>{item.title}</a>
+    </h3>
+    <p>{item.reason || item.summary}</p>
+    {item.audience && (
+      <div class="audience">
+        <strong>适合谁看</strong>
+        {item.audience}
+      </div>
+    )}
+    <details>
+      <summary>
+        <span class="expand">{item.evidence.length} 条依据</span>
+        <span class="fold">收起依据</span>
+      </summary>
+      <Evidence event={item} limit={3} />
+      {item.evidence.length > 3 && (
+        <a class="all" href={eventHref(item.id) + '#evidence'}>
+          查看全部 {item.evidence.length} 条依据 →
+        </a>
+      )}
+    </details>
+    <a href={eventHref(item.id)} class="read">
+      详情与建议 →
+    </a>
+  </div>
+</article>
+<style>
+  article {
+    padding: 23px 0 20px;
+    display: grid;
+    grid-template-columns: 43px minmax(0, 1fr);
+    gap: 8px;
+  }
+  article + article {
+    border-top: 1px solid var(--rule);
+  }
+  .rank {
+    font: italic 25px/1 var(--serif);
+    color: var(--accent);
+  }
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #626157;
+    line-height: 1.6;
+  }
+  .line a {
+    font-weight: 600;
+    color: #205644;
+  }
+  .line time {
+    margin-left: auto;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font: 700 23px/1.48 var(--serif);
+    margin: 7px 0;
+    letter-spacing: 0;
+  }
+  article:first-child h3 {
+    font-size: 27px;
+  }
+  .body {
+    overflow-wrap: anywhere;
+    position: relative;
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #404038;
+  }
+  .audience {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--dim);
+    line-height: 1.7;
+  }
+  .audience strong {
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .all {
+    color: #205644;
+    display: block;
+    margin: 5px 0;
+  }
+  details {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  summary {
+    color: #205644;
+    cursor: pointer;
+    width: fit-content;
+    line-height: 26px;
+  }
+  [open] .expand,
+  details:not([open]) .fold {
+    display: none;
+  }
+  .read {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    line-height: 26px;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  details[open] + .read {
+    position: static;
+    display: inline-block;
+    margin-top: 5px;
+  }
+  a:hover,
+  summary:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 650px) {
+    article {
+      grid-template-columns: 25px minmax(0, 1fr);
+      gap: 7px;
+      padding: 17px 0;
+    }
+    .rank {
+      font-size: 19px;
+    }
+    .line {
+      gap: 2px 9px;
+      font-size: 12px;
+    }
+    h3,
+    article:first-child h3 {
+      font-size: 21px;
+      line-height: 1.45;
+    }
+    p {
+      font-size: 14px;
+    }
+    summary,
+    .read {
+      line-height: 36px;
+    }
+  }
+</style>

@@ -1,0 +1,403 @@
+---
+import Base from '../layouts/Base.astro';
+import Briefing from '../components/Briefing.astro';
+import { getPublished, TYPE_COLOR, TYPE_LABEL, hrefOf, fmtDate, withBase } from '../lib/content';
+import { buildGraph } from '../lib/graph';
+import { buildTimeline } from '../lib/timeline';
+
+const items = await getPublished();
+const graph = await buildGraph();
+const timeline = await buildTimeline();
+const filters = ['paper', 'repo', 'news'] as const;
+const safeGraph = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<Base title="资料归档 · Agent Memory Info" description="回顾历期研究简报，按分类、知识图谱或时间线查阅 Agent 记忆论文、仓库和资讯。">
+  <div class="wrap">
+    <h1>资料归档</h1>
+    <Briefing items={items} />
+    <div class="seg-zone" id="archive-views">
+      <h2>资料库 <small>{items.length}</small></h2>
+      <div class="seg" role="tablist" aria-label="资料视图">
+        <button class="tab" role="tab" id="tab-latest" aria-controls="view-latest" data-view="latest" aria-selected="true">最新发布</button>
+        <button class="tab" role="tab" id="tab-graph" aria-controls="view-graph" data-view="graph" aria-selected="false" tabindex="-1">知识图谱</button>
+        <button class="tab" role="tab" id="tab-timeline" aria-controls="view-timeline" data-view="timeline" aria-selected="false" tabindex="-1">时间线</button>
+      </div>
+    </div>
+
+    <!-- 视图一：最新发布 -->
+    <section class="view-panel active" id="view-latest" role="tabpanel" aria-labelledby="tab-latest" data-panel="latest">
+      <div class="filters">
+        <button data-kind="all" aria-pressed="true">
+          全部
+        </button>
+        {filters.map((kind) => (
+          <button data-kind={kind} aria-pressed="false">
+            {TYPE_LABEL[kind]} {items.filter((it) => it.data.type === kind).length}
+          </button>
+        ))}
+        <a href={withBase('/search')}>搜索资料</a>
+      </div>
+      <div class="feed">
+        {items.map((item, i) => (
+          <a class="entry" href={hrefOf(item)} data-type={item.data.type} hidden={i >= 8}>
+            <span>{TYPE_LABEL[item.data.type]}</span>
+            <div>
+              <h3>{item.data.title}</h3>
+              <p>{item.data.summary}</p>
+            </div>
+            <time>{fmtDate(item.data.date)}</time>
+          </a>
+        ))}
+      </div>
+      <button id="more" hidden={items.length <= 8}>
+        加载更多 ↓
+      </button>
+    </section>
+
+    <!-- 视图二：知识图谱 -->
+    <section class="view-panel" id="view-graph" role="tabpanel" aria-labelledby="tab-graph" data-panel="graph">
+      <div class="graph-shell">
+        <div class="graph-toolbar">
+          <span>点击节点打开资料、实体或标签，拖动节点调整位置。</span>
+          <span class="spacer"></span>
+          <button class="btn" id="graph-fit" type="button">
+            适应画布
+          </button>
+        </div>
+        <div id="graph" aria-label="资料关联图谱"></div>
+      </div>
+    </section>
+
+    <!-- 视图三：时间线 -->
+    <section class="view-panel" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline" data-panel="timeline">
+      <div class="timeline">
+        {timeline.map((group) => (
+          <div class="tl-group">
+            <h3>{group.label}</h3>
+            {group.items.map((it) => (
+              <a
+                class="tl-item"
+                href={it.href}
+                style={`--c:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}
+              >
+                <span class="t">{it.title}</span>
+                <span class="m">
+                  <span class="ty">{it.typeLabel}</span>
+                  <span>{it.dateShort}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <script type="application/json" id="graph-data" set:html={safeGraph} is:inline />
+  </div>
+</Base>
+
+<script>
+  import * as echarts from 'echarts/core';
+  import { GraphChart } from 'echarts/charts';
+  import { LegendComponent, TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([GraphChart, LegendComponent, TooltipComponent, CanvasRenderer]);
+
+  type GraphPayload = {
+    categories: { name: string; itemStyle: { color: string } }[];
+    nodes: { id: string; name: string; category: number; symbolSize: number; value: number; href?: string }[];
+    links: { source: string; target: string }[];
+  };
+
+  const raw = document.getElementById('graph-data')?.textContent ?? '{}';
+  const data = JSON.parse(raw) as GraphPayload;
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.seg .tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.view-panel'));
+
+  let chart: echarts.ECharts | null = null;
+
+  function mountGraph() {
+    const el = document.getElementById('graph');
+    if (!el || chart) return;
+
+    chart = echarts.init(el, undefined, { renderer: 'canvas' });
+
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'item',
+        renderMode: 'richText',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: 'rgba(0,0,0,.08)',
+        padding: [8, 12],
+        textStyle: { color: '#1d1d1f', fontSize: 12 },
+        formatter: (p: { dataType?: string; data?: { name: string; category: number; value: number } }) => {
+          if (p.dataType === 'edge') return '';
+          const d = p.data!;
+          const cat = data.categories[d.category]?.name ?? '';
+          const extra = d.category === 3 ? ` · 关联 ${d.value} 条` : '';
+          return `${d.name}\n${cat}${extra}`;
+        },
+      },
+      legend: {
+        bottom: 10,
+        icon: 'circle',
+        itemWidth: 8,
+        itemHeight: 8,
+        textStyle: { color: '#6e6e73', fontSize: 12 },
+        data: data.categories.map((c) => c.name),
+      },
+      series: [
+        {
+          type: 'graph',
+          layout: 'force',
+          roam: true,
+          draggable: true,
+          zoom: 1,
+          categories: data.categories,
+          data: data.nodes,
+          links: data.links,
+          force: {
+            repulsion: 380,
+            edgeLength: [55, 145],
+            gravity: 0.1,
+            friction: 0.6,
+            layoutAnimation: true,
+          },
+          label: {
+            show: true,
+            position: 'right',
+            color: '#424245',
+            fontSize: 11,
+            formatter: (p: { data: { category: number; name: string } }) =>
+              p.data.category === 4 ? '' : p.data.name,
+          },
+          lineStyle: { color: 'rgba(0,0,0,0.1)', width: 1, curveness: 0.15 },
+          emphasis: {
+            focus: 'adjacency',
+            lineStyle: { width: 2, color: 'rgba(0,113,227,0.5)' },
+            label: { color: '#0071e3' },
+          },
+        },
+      ],
+    });
+
+    chart.on('click', (p) => {
+      const href = (p.data as { href?: string } | undefined)?.href;
+      if (href?.startsWith('/') && !href.startsWith('//')) window.location.href = href;
+    });
+  }
+
+  function activate(tab: HTMLButtonElement) {
+    const name = tab.dataset.view!;
+    for (const t of tabs) {
+      t.setAttribute('aria-selected', String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+    }
+    panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === name));
+    if (name === 'graph') {
+      requestAnimationFrame(() => {
+        mountGraph();
+        chart?.resize();
+      });
+    }
+    history.replaceState(null, '', '#' + name);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next: number;
+      switch (event.key) {
+        case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      tabs[next].focus();
+      activate(tabs[next]);
+    });
+  });
+
+  function openLinkedView() {
+    const tab = tabs.find((t) => t.dataset.view === location.hash.slice(1));
+    if (!tab) return;
+    activate(tab);
+    document.getElementById('archive-views')?.scrollIntoView({behavior:'instant'});
+  }
+  openLinkedView();
+  window.addEventListener('hashchange', openLinkedView);
+
+  document.getElementById('graph-fit')?.addEventListener('click', () => {
+    chart?.dispose();
+    chart = null;
+    mountGraph();
+  });
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('view-graph')?.classList.contains('active')) chart?.resize();
+  });
+</script>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-kind]');
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('.entry'));
+  const more = document.querySelector<HTMLButtonElement>('#more')!;
+  let limit = 8;
+  let kind = 'all';
+  function refresh() {
+    let count = 0;
+    for (const row of entries) {
+      const match = kind === 'all' || row.dataset.type === kind;
+      row.hidden = !match || ++count > limit;
+    }
+    more.hidden = count <= limit;
+  }
+  buttons.forEach(
+    (button) =>
+      (button.onclick = () => {
+        kind = button.dataset.kind!;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        limit = 8;
+        refresh();
+      }),
+  );
+  more.onclick = () => {
+    limit += 8;
+    refresh();
+  };
+</script>
+
+<style>
+  h1 {
+    font: bold clamp(28px, 4vw, 40px) var(--serif);
+    padding: 24px 0 12px;
+  }
+  .graph-toolbar {
+    color: var(--muted);
+  }
+  .graph-toolbar button {
+    white-space: nowrap;
+  }
+  .timeline .tl-item .t {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tl-group h3 {
+    font: 13px var(--mono);
+    margin-bottom: 10px;
+    color: var(--muted);
+  }
+  .seg-zone {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0 8px;
+  }
+  h2 {
+    font: bold 25px var(--serif);
+  }
+  small {
+    font: 15px var(--mono);
+    color: #68655b;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .filters button,
+  .filters a,
+  #more {
+    font-size: 14px;
+    padding: 10px 0;
+    color: #57564d;
+  }
+  .filters button[aria-pressed='true'] {
+    font-weight: bold;
+    color: var(--accent);
+    box-shadow: 0 2px var(--accent);
+  }
+  .filters a {
+    margin-left: auto;
+  }
+  .entry:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .entry span {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--accent);
+  }
+  .entry h3 {
+    font: bold 19px var(--serif);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .entry:hover h3,
+  .filters a:hover,
+  #more {
+    color: var(--accent);
+  }
+  time {
+    font: 13px/2 var(--mono);
+    color: #68655b;
+  }
+  .entry p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #535149;
+    margin-top: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #more:not([hidden]) {
+    display: block;
+    margin: 20px auto;
+  }
+  @media (max-width: 620px) {
+    .seg-zone {
+      gap: 8px;
+    }
+    .seg {
+      gap: 12px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    small {
+      font-size: 12px;
+    }
+    .filters {
+      gap: 10px;
+    }
+    .filters button,
+    .filters a {
+      font-size: 12px;
+    }
+    .entry:not([hidden]) {
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+    time {
+      grid-area: 1/2;
+    }
+    .entry div {
+      grid-column: 1/-1;
+    }
+  }
+</style>

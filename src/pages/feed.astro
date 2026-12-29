@@ -1,0 +1,465 @@
+---
+import Base from '../layouts/Base.astro';
+import { feed, displayDate, kinds, periods, eventHref, sourceName } from '../lib/intel';
+import { withBase } from '../lib/content';
+
+const options = (values: string[]) => Array.from(new Set(values)).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+const projects = options(feed.events.map((e) => e.project));
+const topics = options(feed.events.flatMap((e) => e.topics));
+const stages = options(feed.events.map((e) => e.stage));
+const sources = options(feed.events.flatMap((e) => e.evidence.map((v) => sourceName(v.url))));
+---
+
+<Base
+  title="全部动态 · Agent Memory Info"
+  description="按项目、主题、时间、类型或进展查阅 Agent 记忆领域的公开事件，追溯原始依据。"
+>
+  <div class="wrap stream" data-pagefind-ignore>
+    <header>
+      <h1>全部动态</h1>
+      <div>
+        更新于 <time datetime={feed.generatedAt}>{displayDate(feed.generatedAt, true)}</time> 北京时间
+      </div>
+    </header>
+    <form id="filters" role="search" aria-label="筛选动态" hidden>
+      <label class="query">
+        关键词
+        <input name="q" type="search" placeholder="搜索事件、项目或主题" maxlength="100" />
+      </label>
+      <label>
+        时间
+        <select name="range">
+          <option value="">全部时间</option>
+          {Object.entries(periods).map(([k, v]) => (
+            <option value={k}>{v}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        资料类型
+        <select name="type">
+          <option value="">全部类型</option>
+          {Object.entries(kinds).map(([k, v]) => (
+            <option value={k}>{v}</option>
+          ))}
+        </select>
+      </label>
+      <button type="button" id="toggle" aria-expanded="false" aria-controls="additional">
+        更多筛选 ↓
+      </button>
+      <div id="additional" hidden>
+        <label>
+          项目或机构
+          <select name="project">
+            <option value="">全部项目</option>
+            {projects.map((p) => (
+              <option>{p}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          主题
+          <select name="topic">
+            <option value="">全部主题</option>
+            {topics.map((p) => (
+              <option>{p}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          进展
+          <select name="stage">
+            <option value="">全部进展</option>
+            {stages.map((p) => (
+              <option>{p}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          原始来源
+          <select name="source">
+            <option value="">全部来源</option>
+            {sources.map((s) => (
+              <option>{s}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </form>
+    <div class="meta">
+      <span role="status" id="count">
+        共 {feed.events.length} 个事件
+      </span>
+      <span>按时间倒序 · 同一事件合并展示</span>
+      <button type="reset" form="filters" hidden>
+        清除筛选
+      </button>
+    </div>
+    <div id="results">
+      {feed.events.map((e) => (
+        <article
+          data-project={e.project}
+          data-types={[...new Set([e.type, ...e.evidence.map((v) => v.type)])].join(' ')}
+          data-sources={[...new Set(e.evidence.map((v) => sourceName(v.url)))].join(' ')}
+          data-stage={e.stage}
+          data-topics={JSON.stringify(e.topics)}
+        >
+          <div class="date">
+            <time datetime={e.date}>{displayDate(e.date)}</time>
+            <span>{kinds[e.type]}</span>
+          </div>
+          <div class="body">
+            <div class="by">
+              <b>{e.project}</b>
+              {e.stage !== kinds[e.type] && <span>{e.stage}</span>}
+            </div>
+            <h2>
+              <a href={eventHref(e.id)}>{e.title}</a>
+            </h2>
+            {e.summary !== e.title && <p>{e.summary}</p>}
+          </div>
+          <a class="ref" href={eventHref(e.id) + '#evidence'}>
+            {e.evidence.length} 条依据 →
+          </a>
+        </article>
+      ))}
+    </div>
+    <div id="empty" hidden>
+      <h2>没有符合条件的动态</h2>
+      <p>试试其他关键词，或放宽时间和类型限制。</p>
+      <button type="reset" form="filters">
+        查看所有事件 →
+      </button>
+    </div>
+    <button id="more" type="button" hidden>
+      显示更多
+    </button>
+    <footer>
+      <a href={withBase('/')}>近期重点</a>
+      <a href={withBase('/sources/')}>信源覆盖与巡检 →</a>
+    </footer>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select'));
+  const count = document.querySelector<HTMLElement>('#count')!;
+  const clear = document.querySelector<HTMLButtonElement>('.meta button')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  const more = document.querySelector<HTMLButtonElement>('#more')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
+  const extra = document.querySelector<HTMLElement>('#additional')!;
+  function expand(open: boolean) {
+    extra.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    const used = fields.filter((f) => extra.contains(f) && f.value !== '').length;
+    toggle.textContent =
+      (open ? '收起筛选' : '更多筛选') + (used ? ' (' + used + ')' : '') + (open ? ' ↑' : ' ↓');
+  }
+  toggle.addEventListener('click', () => expand(extra.hidden));
+  const end = Date.parse(document.querySelector<HTMLTimeElement>('.stream header time')!.dateTime);
+  const intervals: Record<string, number> = { '24h': 1, '7d': 7, '30d': 30 };
+  const pageSize = 25;
+  let limit = pageSize;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('#results article'), (el) => {
+    const date = el.querySelector('time')!.dateTime;
+    const topics: string[] = JSON.parse(el.dataset.topics!);
+    return {
+      el,
+      topics,
+      types: el.dataset.types!.split(' '),
+      sources: el.dataset.sources!.split(' '),
+      project: el.dataset.project,
+      stage: el.dataset.stage,
+      search: [el.textContent, el.dataset.sources, ...topics].join(' ').toLowerCase(),
+      date: Date.parse(date.length === 10 ? date + 'T00:00:00+08:00' : date),
+      resolution: date.length === 10 ? 86400000 : 1,
+    };
+  });
+  function render() {
+    const params = new URLSearchParams();
+    for (const f of fields) if (f.value.trim()) params.set(f.name, f.value.trim());
+    const { q = '', type, topic, stage, project, range, source } = Object.fromEntries(params);
+    expand(!extra.hidden);
+    const words = q.toLowerCase().split(/\s+/);
+    const start = end - intervals[range] * 86400000;
+    let n = 0;
+    for (const row of rows) {
+      const hit =
+        (!project || project === row.project) &&
+        (!topic || row.topics.includes(topic)) &&
+        (!type || row.types.includes(type)) &&
+        (!source || row.sources.includes(source)) &&
+        (!stage || stage === row.stage) &&
+        (!range || (row.date + row.resolution > start && row.date <= end)) &&
+        words.every((w) => row.search.includes(w));
+      if (hit) n++;
+      row.el.hidden = !hit || n > limit;
+    }
+    count.textContent = n > limit ? '已显示 ' + limit + ' / ' + n + ' 个事件' : '共 ' + n + ' 个事件';
+    more.hidden = n <= limit;
+    if (n > limit) more.textContent = '再看 ' + Math.min(n - limit, pageSize) + ' 个事件 ↓';
+    empty.hidden = n !== 0;
+    clear.hidden = !params.size;
+    if (limit > pageSize) params.set('page', String(limit / pageSize));
+    const url = new URL(location.href);
+    url.search = params.toString();
+    history.replaceState(null, '', url);
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const f of fields) {
+      f.value = params.get(f.name) || '';
+      if (f instanceof HTMLSelectElement && f.selectedIndex < 0) f.selectedIndex = 0;
+    }
+    const page = Number(params.get('page'));
+    expand(fields.some((f) => extra.contains(f) && f.value !== ''));
+    limit =
+      pageSize * (Number.isInteger(page) && page > 0 ? Math.min(page, Math.ceil(rows.length / pageSize)) : 1);
+    render();
+  }
+  form.addEventListener('input', () => {
+    limit = pageSize;
+    render();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', (e) => {
+    e.preventDefault();
+    for (const f of fields) f.value = '';
+    limit = pageSize;
+    render();
+    fields[0].focus();
+  });
+  more.addEventListener('click', () => {
+    const previous = limit;
+    limit += pageSize;
+    render();
+    document
+      .querySelectorAll<HTMLAnchorElement>('#results article:not([hidden]) h2 a')
+      [previous]?.focus({ preventScroll: true });
+  });
+  window.addEventListener('popstate', restore);
+  restore();
+  form.hidden = false;
+</script>
+<style>
+  .stream {
+    --dim: #65645c;
+    --pine: #205644;
+  }
+  header,
+  .meta,
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: baseline;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  header {
+    justify-content: space-between;
+    padding: 24px 0 18px;
+  }
+  h1 {
+    font: 700 29px/1.35 var(--serif);
+    color: var(--text);
+  }
+  form:not([hidden]) {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+  #additional:not([hidden]) {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: inherit;
+  }
+  #toggle {
+    align-self: end;
+    min-height: 38px;
+    font-size: 14px;
+    color: var(--pine);
+    padding: 0;
+  }
+  label {
+    min-width: 0;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  select,
+  input {
+    display: block;
+    width: 100%;
+    height: 38px;
+    padding: 4px 8px;
+    font: 14px var(--sans);
+    background: var(--bg);
+    border: 1px solid #bbb9b1;
+    border-radius: 3px;
+    margin-top: 5px;
+    color: var(--text);
+    text-overflow: ellipsis;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+  .meta {
+    padding: 18px 0 10px;
+    border-bottom: 1.5px solid var(--text);
+    align-items: center;
+  }
+  #count {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .meta button {
+    margin-left: auto;
+    color: var(--accent);
+    padding: 0;
+  }
+  article:not([hidden]) {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr) 100px;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+  }
+  .date,
+  .by,
+  .ref {
+    font-size: 13px;
+    color: var(--dim);
+  }
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+  .date {
+    margin-left: 0;
+  }
+  .date span {
+    display: block;
+    margin-top: 5px;
+  }
+  .by {
+    display: flex;
+    gap: 6px 14px;
+    flex-wrap: wrap;
+  }
+  .by b,
+  .ref,
+  footer a,
+  #empty button {
+    color: var(--pine);
+  }
+  .body {
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font: 700 19px/1.55 var(--serif);
+    margin-top: 4px;
+  }
+  .body p {
+    font-size: 14px;
+    color: #4e4e46;
+    line-height: 1.7;
+    margin-top: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ref {
+    justify-self: end;
+  }
+  a:hover,
+  button:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #more:not([hidden]) {
+    display: block;
+    padding: 20px 0;
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+    color: var(--pine);
+    font-size: 15px;
+  }
+  #empty {
+    padding: 32px 0;
+    line-height: 2.2;
+  }
+  #empty p {
+    color: var(--dim);
+    font-size: 15px;
+  }
+  #empty button {
+    padding: 0;
+  }
+  footer {
+    padding: 20px 0;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  @media (max-width: 950px) {
+    form:not([hidden]) {
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    }
+    article:not([hidden]) {
+      grid-template-columns: 102px minmax(0, 1fr) 80px;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 650px) {
+    form:not([hidden]),
+    #additional:not([hidden]) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px 10px;
+      padding-top: 10px;
+    }
+    header {
+      padding: 16px 0 10px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    header,
+    .meta {
+      font-size: 12px;
+    }
+    .meta span:nth-child(2) {
+      display: none;
+    }
+    article:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: baseline;
+    }
+    .date,
+    .by,
+    .ref {
+      font-size: 12px;
+    }
+    .date span {
+      display: inline;
+      margin-left: 10px;
+    }
+    .ref {
+      margin-left: auto;
+    }
+    .body {
+      order: 1;
+      width: 100%;
+    }
+    h2 {
+      font-size: 18px;
+    }
+  }
+</style>

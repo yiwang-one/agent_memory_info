@@ -1,0 +1,71 @@
+---
+import { type IntelEvent, displayDate, kinds, sourceName, feedHref } from '../lib/intel';
+import { withBase } from '../lib/content';
+
+interface Props {
+  event: IntelEvent;
+  limit?: number;
+}
+const { event, limit } = Astro.props;
+---
+
+<ol class="citations">
+  {event.evidence.slice(0, limit).map((e) => (
+    <li>
+      <div class="source-line">
+        {kinds[e.type]}　·　
+        <a href={feedHref('source', sourceName(e.url))} title="查看该来源的全部事件">
+          {sourceName(e.url)}
+        </a>
+        {e.date && <time datetime={e.date}>{displayDate(e.date)}</time>}
+      </div>
+      <a class="original" href={e.url} target="_blank" rel="noopener noreferrer">
+        {e.title} ↗
+      </a>
+      {e.local && (
+        <a class="local" href={withBase(e.local)}>
+          站内详情
+        </a>
+      )}
+    </li>
+  ))}
+</ol>
+<style>
+  .citations {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  li {
+    padding: 12px 0;
+  }
+  li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .source-line {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #67675e;
+    margin-bottom: 3px;
+  }
+  time {
+    margin-left: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .original {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #205644;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .local {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    margin-left: 10px;
+  }
+</style>

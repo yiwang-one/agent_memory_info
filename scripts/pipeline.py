@@ -1,4 +1,4 @@
-"""全流程串联：三路抓取 → LLM 精筛 → 写条目 → 需求雷达（多仓库 PR + 论文） → 生成 digest → git push。
+"""Trae 定时入口：收录 → 需求雷达 → 简报 → 信源巡检 → 事件与重点 → 构建校验 → 上传。
 
 用法：
   python3 pipeline.py            # 完整流程
@@ -9,6 +9,7 @@
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,10 @@ CONTENT = ROOT / "src" / "content"
 DIGEST_FILE = ROOT / "data" / "digest.json"
 DIGESTS_FILE = ROOT / "data" / "digests.json"   # 历期速览（新的在前）
 DIGEST_HISTORY = 30                              # 最多保留期数
+INTEL = ROOT / "data" / "intel"
+SOURCES = INTEL / "sources.json"
+EXTRA = INTEL / "extra.json"
+FEED = INTEL / "feed.json"
 
 
 def run_fetch(module_name: str) -> list[dict]:
@@ -40,11 +45,9 @@ def frontmatter(data: dict) -> str:
         if value is None or value == "" or value == []:
             continue
         if isinstance(value, str):
-            if any(c in value for c in ":\"'{}[]#\n") or value.startswith(("\"", "'")):
-                escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
-                lines.append(f'{key}: "{escaped}"')
-            else:
-                lines.append(f"{key}: {value}")
+            # 雷达校验按行读取 status。自由文本统一转义，以免数字和标点被 YAML 误读。
+            plain = key in {"status", "type", "source", "date", "selection"}
+            lines.append(f"{key}: {value if plain else json.dumps(value, ensure_ascii=False)}")
         elif isinstance(value, (int, float)):
             lines.append(f"{key}: {value}")
         elif isinstance(value, list):
@@ -61,12 +64,14 @@ def frontmatter(data: dict) -> str:
 
 def write_paper(item: dict) -> Path:
     arxiv_id = item.get("arxiv_id") or slugify(item["url"])
-    slug = arxiv_id.replace(".", "-")
+    # 文件名只使用现代 arXiv 编号，其他标识（包括旧式分区/编号）统一用 URL 短码。
+    slug = arxiv_id.replace(".", "-") if re.fullmatch(r"\d{4}\.\d{4,5}", arxiv_id) else slugify(item["url"])
     date = item["date"]
     path = CONTENT / "papers" / f"{date[:4]}/{date[5:7]}/{slug}.md"
     data = {
         "title": item["title"],
         "type": "paper",
+        **item.get("editorial", {}),
         "source": "arxiv",
         "url": item["url"],
         "date": date,
@@ -75,6 +80,8 @@ def write_paper(item: dict) -> Path:
         "summary": item["summary"],
         "bullets": item.get("bullets", []),
         "authors": item.get("authors", []),
+        "relevance": item["score"],
+        "selection": item["decision"],
         "status": "published",
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -89,6 +96,7 @@ def write_news(item: dict) -> Path:
     data = {
         "title": item["title"],
         "type": "news",
+        **item.get("editorial", {}),
         "source": item.get("source", "rss"),
         "url": item["url"],
         "date": date,
@@ -97,6 +105,8 @@ def write_news(item: dict) -> Path:
         "entities": normalize_entities(item.get("entities", [])),
         "summary": item["summary"],
         "bullets": item.get("bullets", []),
+        "relevance": item["score"],
+        "selection": item["decision"],
         "status": "published",
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -111,8 +121,10 @@ def write_repo(item: dict) -> Path:
     data = {
         "title": item["title"],
         "type": "repo",
+        **item.get("editorial", {}),
         "source": "github",
         "url": f"https://github.com/{item['repo']}",
+        "release_url": item.get("release_url"),
         "date": item["date"],
         "tags": item.get("tags", []),
         "entities": normalize_entities(item.get("entities", [])),
@@ -121,6 +133,8 @@ def write_repo(item: dict) -> Path:
         "stars": item.get("stars"),
         "lang": item.get("lang", ""),
         "version": item.get("version", ""),
+        "relevance": item["score"],
+        "selection": item["decision"],
         "status": "published",
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -294,21 +308,105 @@ def run_radar(no_llm: bool) -> None:
             print(f"[radar] {script.name} failed: {e}", file=sys.stderr)
 
 
-def git_push(message: str) -> None:
-    def git(*args: str) -> None:
-        subprocess.run(["git", "-C", str(ROOT), *args], check=True)
-    # Trae 的内容推送只包含资料、简报和需求雷达数据，不夹带工作区中的页面或配置改动。
-    paths = ["src/content", "data/digests.json", "data/requirements"]
-    git("add", "-A", "--", *paths)
-    result = subprocess.run(
-        ["git", "-C", str(ROOT), "status", "--porcelain", "--", *paths],
-        capture_output=True, text=True,
+def run_intel_script(name: str) -> None:
+    # 沿用 Trae 启动本流水线的 Python 和依赖，避免 Windows 定时环境选到其他解释器。
+    env = dict(os.environ, PYTHONUTF8="1")
+    proxy = _system_proxy()
+    if proxy:
+        env.setdefault("HTTPS_PROXY", proxy)
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / name)], cwd=ROOT, env=env,
+        check=True, timeout=1200,
     )
-    if not result.stdout.strip():
+
+
+def check_snapshot(path: Path, key: str) -> None:
+    """先验证交付文件可读，站点构建再做字段、关联和页面校验。"""
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    rows = obj.get(key) if isinstance(obj, dict) else None
+    if not isinstance(rows, list) or (not rows and key != "records"):
+        raise ValueError(f"{path.name}: {key} 缺失或无效")
+
+
+def build_site() -> None:
+    env = dict(os.environ)
+    node = Path(_node_bin())
+    if node.is_absolute():
+        env["PATH"] = str(node.parent) + os.pathsep + env.get("PATH", "")
+    npm = shutil.which("npm.cmd" if os.name == "nt" else "npm", path=env["PATH"])
+    if not npm:
+        raise FileNotFoundError("找不到 npm，停止上传")
+    subprocess.run([npm, "run", "build"], env=env, cwd=ROOT, check=True, timeout=900)
+
+
+def update_intel(publish: bool) -> None:
+    """信源采集可回退，事件编辑和发布校验失败时必须阻止上传。"""
+    INTEL.mkdir(parents=True, exist_ok=True)
+    previous = {p: p.read_bytes() if p.exists() else None for p in (SOURCES, EXTRA, FEED)}
+
+    def restore(*paths: Path) -> None:
+        for path in paths:
+            if previous[path] is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_bytes(previous[path])
+
+    try:
+        run_intel_script("intel_sources.py")
+        check_snapshot(SOURCES, "sources")
+        check_snapshot(EXTRA, "records")
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        restore(SOURCES, EXTRA)
+        print(f"[intel] 信源巡检失败，沿用上次快照：{exc}", file=sys.stderr)
+
+    try:
+        old_mtime = FEED.stat().st_mtime_ns if FEED.exists() else None
+        run_intel_script("intel.py")
+        if FEED.stat().st_mtime_ns == old_mtime:
+            raise ValueError("intel.py 未更新 feed.json")
+        check_snapshot(FEED, "events")
+        if publish:
+            build_site()
+    except Exception:
+        restore(SOURCES, EXTRA, FEED)
+        print("[intel] 事件更新或构建校验失败，停止上传", file=sys.stderr)
+        raise
+
+
+def git_push(message: str) -> None:
+    # 只接受公开交付文件，排除私有状态、凭据、手工维护的优化稿和非本任务的已暂存文件。
+    git = shutil.which("git") or r"D:\software\git\cmd\git.exe"
+    cmd = [git, "-C", str(ROOT)]
+    allowed = {p.relative_to(ROOT).as_posix() for p in (DIGESTS_FILE, FEED, SOURCES, EXTRA)}
+    allowed.add("data/requirements/papers.json")
+    allowed.update(f"data/requirements/repos/{r['slug']}.json" for r in CONFIG["requirements"]["repos"])
+    allowed.update(f"src/content/repos/{r.replace('/', '-').lower()}.md" for r in CONFIG["github"]["repos"])
+    changed = subprocess.check_output([
+        *cmd, "ls-files", "-z", "--modified", "--others", "--exclude-standard",
+        "--", "src/content", "data",
+    ]).decode("utf-8").split("\0")
+    paths = []
+    secrets = [os.environ.get(key, "") for key in (
+        CONFIG["llm"].get("api_key_env", "LLM_API_KEY"), "DEEPSEEK_API_KEY",
+        CONFIG["github"].get("token_env", "GITHUB_TOKEN"),
+    )]
+    for name in changed:
+        if (name in allowed
+                or re.fullmatch(r"src/content/papers/\d{4}/\d{2}/(\d{4}-\d{4,5}|[a-f0-9]{10})\.md", name)
+                or re.fullmatch(r"src/content/news/\d{4}/\d{2}/[a-f0-9]{10}\.md", name)
+                or re.fullmatch(r"src/content/study/(guides|concepts|topics)/(?!template\.md)[a-z0-9-]+\.md", name)):
+            path = ROOT / name
+            if path.is_file() and path.resolve() == path:
+                body = path.read_text(encoding="utf-8")
+                if any(secret and secret in body for secret in secrets):
+                    raise ValueError(f"{name} 包含本机凭据，停止上传")
+                paths.append(name)
+    if not paths:
         print("[pipeline] nothing to commit", file=sys.stderr)
         return
-    git("-c", "commit.gpgsign=false", "commit", "--only", "-m", message, "--", *paths)
-    git("push")
+    subprocess.run([*cmd, "add", "--", *paths], check=True)
+    subprocess.run([*cmd, "-c", "commit.gpgsign=false", "commit", "--only", "-m", message, "--", *paths], check=True)
+    subprocess.run([*cmd, "push"], check=True)
     print("[pipeline] pushed", file=sys.stderr)
 
 
@@ -317,12 +415,16 @@ def main() -> None:
     no_llm = "--no-llm" in sys.argv
     print("[Trae] 学习中心交付规范：.trae/rules/learning.md 和 docs/trae-learning.md", file=sys.stderr)
     print("[Trae] 需求雷达维护规范：.trae/rules/openviking-requirements.md 和 TRAE.md", file=sys.stderr)
+    print("[Trae] 信源与事件交付规范：docs/trae-intel.md", file=sys.stderr)
 
     # 1) 三路抓取
     papers = run_fetch("fetch_arxiv")
     repos = run_fetch("fetch_github")
     news = run_fetch("fetch_rss")
     print(f"[pipeline] fetched: {len(papers)} papers, {len(repos)} repos, {len(news)} news", file=sys.stderr)
+    if no_llm:
+        print("[pipeline] --no-llm 仅验证抓取，跳过写入、雷达、事件更新和上传", file=sys.stderr)
+        return
 
     # 2) 去重：已在 seen.json 的直接跳过
     def fresh(items: list[dict], key_url: str = "url") -> list[dict]:
@@ -349,40 +451,35 @@ def main() -> None:
     print(f"[pipeline] fresh: {len(papers)} papers, {len(repos)} repos, {len(news)} news", file=sys.stderr)
 
     # 3) LLM 精筛
+    from summarize import summarize_one
+
     published: list[dict] = []
-    if no_llm:
-        print("[pipeline] --no-llm, skipping summarize", file=sys.stderr)
-    else:
-        for kind, items in (("paper", papers), ("repo", repos), ("news", news)):
-            from summarize import summarize_one
-
-            for it in items:
-                if not it.get("pre_filtered", True) and kind == "news":
-                    mark_seen([it["_seen_key"]], "pre-filtered")
-                    continue
-                try:
-                    result = summarize_one(it)
-                except Exception as e:
-                    print(f"[sum] failed {it['title'][:40]}: {e}", file=sys.stderr)
-                    continue
-                if result["decision"] == "published":
-                    it.update(result)
-                    it["kind"] = kind
+    for kind, items, write in (("paper", papers, write_paper), ("repo", repos, write_repo), ("news", news, write_news)):
+        for it in items:
+            if not it.get("pre_filtered", True) and kind == "news":
+                mark_seen([it["_seen_key"]], "pre-filtered")
+                continue
+            try:
+                result = summarize_one(it)
+            except Exception as e:
+                print(f"[sum] failed {it['title'][:40]}: {e}", file=sys.stderr)
+                continue
+            decision = result["decision"]
+            if decision in ("published", "candidate"):
+                # 相关但优先级较低的材料只归档，供检索和事件流使用，不进简报。
+                it.update(result, kind=kind)
+                path = write(it)
+                if decision == "published":
                     published.append(it)
-                    print(f"[sum] ✓ {result['score']}分 {it['title'][:60]}", file=sys.stderr)
-                else:
-                    print(f"[sum] ✗ {result['score']}分 丢弃 {it['title'][:60]}", file=sys.stderr)
-                mark_seen([it["_seen_key"]], result["decision"])
+                print(f"[write] {decision} {result['score']}分 {path.relative_to(ROOT)}", file=sys.stderr)
+            else:
+                print(f"[sum] {result['score']}分 丢弃 {it['title'][:60]}", file=sys.stderr)
+            mark_seen([it["_seen_key"]], decision)
 
-    # 4) 写条目
-    for it in published:
-        kind = it["kind"]
-        path = write_paper(it) if kind == "paper" else write_repo(it) if kind == "repo" else write_news(it)
-        print(f"[write] {path.relative_to(ROOT)}", file=sys.stderr)
-
-    # 5) 需求雷达（多仓库已合并 PR + 最新论文每日沉淀）+ digest + push
+    # 4) 即使没有新文章，也要更新信源健康状态和各时间窗的重点。
     run_radar(no_llm)
     gen_digest(published)
+    update_intel(publish=not no_push)
     if no_push:
         print("[pipeline] --no-push, done", file=sys.stderr)
     else:

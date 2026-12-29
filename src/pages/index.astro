@@ -1,450 +1,367 @@
 ---
 import Base from '../layouts/Base.astro';
-import Briefing from '../components/Briefing.astro';
-import GhIcon from '../components/GhIcon.astro';
-import { learn } from '../lib/study';
-import { getPublished, TYPE_COLOR, TYPE_LABEL, hrefOf, fmtDate, withBase } from '../lib/content';
+import Story from '../components/Story.astro';
 import {
-  overviewStats,
-  paperRequirementHref,
-  papers,
-  radarHref,
-  radarHomeHref,
-  radars,
-  repoSlugOf,
-} from '../lib/requirements';
-import '../styles/requirements.css';
-
-import { buildGraph } from '../lib/graph';
-import { buildTimeline } from '../lib/timeline';
-
-const items = await getPublished();
-const graph = await buildGraph();
-const timeline = await buildTimeline();
-const filters = ['paper', 'repo', 'news'] as const;
-const rStats = overviewStats();
-const topReqs = [
-  ...radars
-    .filter((d) => d.requirements.length > 0)
-    .slice(0, 2)
-    .map((d) => ({
-      href: radarHref(repoSlugOf(d), d.requirements[0].id),
-      src: d.meta.repo_name,
-      title: d.requirements[0].title,
-    })),
-  ...(papers.requirements[0]
-    ? [
-        {
-          href: paperRequirementHref(papers.requirements[0].id),
-          src: '论文',
-          title: papers.requirements[0].title,
-        },
-      ]
-    : []),
-];
+  feed,
+  monitor,
+  periods,
+  kinds,
+  byId,
+  displayDate,
+  eventHref,
+  feedHref,
+  type Period,
+} from '../lib/intel';
+import { withBase } from '../lib/content';
+const ranges = Object.keys(periods) as Period[];
+const issues = monitor.sources.filter((s) => s.status !== 'ok').length;
+const archive = withBase('/archive/');
+// 每个栏目只展示 Trae 时间流中的第一条，避免同一类动态占满侧栏。
+const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'discussion'] as const;
 ---
 
-<Base>
-  <div class="wrap">
-    <Briefing items={items} />
-    <nav class="study-links" aria-label="学习入口" data-pagefind-ignore>
-      <a href={learn()}><b>学习中心</b></a>
-      <a href={learn('routes')}>学习路线</a>
-      <a href={learn('concepts')}>概念百科</a>
-      <a href={learn('guides')}>论文研读</a>
-      <a href={learn('map')}>技术地图</a>
-      <a href={learn('lab')}>交互实验 →</a>
-    </nav>
-    <section class="radar-strip" aria-label="需求雷达">
-      <div class="radar-strip-main">
-        <div class="radar-strip-kicker">
-          <span class="radar-ping"></span>
-          {rStats.repos} 个记忆仓库 + 最新论文 · 需求沉淀
-          <span class="tag">每日更新</span>
-        </div>
-        <h2>
-          需求雷达：把已合并 PR 和最新论文，
-          <br />
-          读成 <b>{rStats.requirements} 个看得懂的需求</b>
-        </h2>
-        <p>
-          分栏目翻 OpenViking、MemOS、mem0、Graphiti、LangGraph 的已合并 PR，也翻每日最新的记忆论文；把成体系的改动和研究缺口写成大白话需求，其余小改动和单篇论文也一条不落。
-        </p>
+<Base
+  title="Agent Memory Info · 近期重点"
+  description="近期值得关注的 Agent 记忆研究、开源发布与工程变化。可按 24 小时、7 天、30 天回看事件及原始依据。"
+>
+  <div class="wrap front" data-pagefind-ignore>
+    <header class="edition">
+      <h1>Agent 记忆动态</h1>
+      <div>
+        更新于 <time datetime={feed.generatedAt}>{displayDate(feed.generatedAt, true)}</time> 北京时间
+        <span id="old" hidden>
+          {' '}
+          · 已超过 24 小时
+        </span>
       </div>
-      <div class="radar-strip-side">
-        <div class="radar-strip-list">
-          {topReqs.map((r, i) => (
-            <a href={r.href}>
-              <span class="no">{String(i + 1).padStart(2, '0')}</span>
-              <span>
-                <em class="radar-strip-src">{r.src}</em>
-                {r.title}
-              </span>
-            </a>
-          ))}
-        </div>
-        <div class="radar-strip-actions">
-          <a class="radar-strip-btn" href={radarHomeHref()}>
-            进入需求雷达
-            <GhIcon name="arrow-right" size={14} />
-          </a>
-          <a class="radar-strip-btn ghost" href={paperRequirementHref()}>
-            论文需求雷达
-            <GhIcon name="arrow-right" size={14} />
-          </a>
-        </div>
-      </div>
-    </section>
-    <div class="seg-zone">
-      <h2>
-        资料库 <small>{items.length}</small>
-      </h2>
-      <div class="seg" role="tablist">
-        <button class="tab" role="tab" data-view="latest" aria-selected="true">
-          最新发布
-        </button>
-        <button class="tab" role="tab" data-view="graph" aria-selected="false">
-          知识图谱
-        </button>
-        <button class="tab" role="tab" data-view="timeline" aria-selected="false">
-          时间线
-        </button>
-      </div>
-    </div>
-
-    <!-- 视图一：最新发布 -->
-    <section class="view-panel active" id="view-latest" data-panel="latest">
-      <div class="filters">
-        <button data-kind="all" aria-pressed="true">
-          全部
-        </button>
-        {filters.map((kind) => (
-          <button data-kind={kind} aria-pressed="false">
-            {TYPE_LABEL[kind]} {items.filter((it) => it.data.type === kind).length}
-          </button>
-        ))}
-        <a href={withBase('/search')}>搜索资料</a>
-      </div>
-      <div class="feed">
-        {items.map(({ data }, i) => (
-          <a class="entry" href={hrefOf(items[i])} data-type={data.type} hidden={i >= 8}>
-            <span>{TYPE_LABEL[data.type]}</span>
-            <div>
-              <h3>{data.title}</h3>
-              <p>{data.summary}</p>
-            </div>
-            <time>{fmtDate(data.date)}</time>
-          </a>
-        ))}
-      </div>
-      <button id="more" hidden={items.length <= 8}>
-        加载更多 ↓
-      </button>
-    </section>
-
-    <!-- 视图二：知识图谱 -->
-    <section class="view-panel" id="view-graph" data-panel="graph">
-      <div class="graph-shell">
-        <div class="graph-toolbar">
-          <span>蓝 = 条目 · 黑 = 实体 · 灰 = 标签，点击节点跳转</span>
-          <span class="spacer"></span>
-          <button class="btn" id="graph-fit" type="button">
-            适应画布
-          </button>
-        </div>
-        <div id="graph"></div>
-      </div>
-    </section>
-
-    <!-- 视图三：时间线 -->
-    <section class="view-panel" id="view-timeline" data-panel="timeline">
-      <div class="timeline">
-        {timeline.map((group) => (
-          <div class="tl-group">
-            <h4>{group.label}</h4>
-            {group.items.map((it) => (
-              <a
-                class="tl-item"
-                href={it.href}
-                style={`--c:${TYPE_COLOR[it.type as keyof typeof TYPE_COLOR]}`}
-              >
-                <span class="t">{it.title}</span>
-                <span class="m">
-                  <span class="ty">{it.typeLabel}</span>
-                  <span>{it.dateShort}</span>
-                </span>
-              </a>
+    </header>
+    <div class="columns">
+      <section id="focus">
+        <div class="sectionbar">
+          <h2>近期重点</h2>
+          <div role="group" aria-label="查看时间范围">
+            {ranges.map((k) => (
+              <button data-window={k} type="button" aria-pressed={k === '7d'} aria-controls={'view-' + k}>
+                {periods[k]}
+              </button>
             ))}
           </div>
+        </div>
+        {ranges.map((k) => (
+          <div id={'view-' + k} data-panel={k} hidden={k !== '7d'}>
+            {feed.windows[k].map((id, i) => (
+              <Story item={byId.get(id)!} rank={i + 1} />
+            ))}
+            {!feed.windows[k].length && (
+              <div class="empty">
+                <h3>这段时间暂无入选事件</h3>
+                <p>所有已收录的更新仍可在动态流中查看。</p>
+                <a href={withBase('/feed/?range=' + k)}>查看{periods[k]}动态 →</a>
+              </div>
+            )}
+          </div>
         ))}
-      </div>
-    </section>
-
-    <script type="application/json" id="graph-data" set:html={JSON.stringify(graph)} is:inline />
+        <div class="end">
+          <a href={withBase('/feed/')}>浏览全部动态 →</a>
+          <details>
+            <summary>如何选出重点</summary>
+            <p>
+              三个时间段都从页面更新时间往前算。来源只标日期时，按北京时间的日历日判断。每段最多选五条，同一事件的相关材料合并展示。
+            </p>
+            <p>
+              Trae 先判断资料与 Agent 记忆的相关性，再评估事件的重要性。技术创新和工程价值各占 25
+              分，影响范围和证据可靠性各占 15 分，可复现性和时效各占 10
+              分。普通候选和日常维护可在全部动态中查阅。
+            </p>
+          </details>
+        </div>
+      </section>
+      <aside>
+        <div class="sectionbar">
+          <h2>各类最新动态</h2>
+          <a href={withBase('/feed/')}>查看全部 →</a>
+        </div>
+        {channels.map((type) => {
+          const e = feed.events.find((item) => item.type === type);
+          return (
+            e && (
+              <div class="channel">
+                <div class="source">
+                  <a href={feedHref('type', type)} aria-label={'查看全部' + kinds[type]}>
+                    {kinds[type]} ›
+                  </a>
+                  <span>{e.project}</span>
+                  <time datetime={e.date}>{displayDate(e.date).slice(5)}</time>
+                </div>
+                <a class="latest" href={eventHref(e.id)}>
+                  {e.title}
+                </a>
+              </div>
+            )
+          );
+        })}
+        <div class="status">
+          <a href={withBase('/sources/')}>
+            信源巡检 <span>{monitor.sources.length} 个信源 →</span>
+          </a>
+          {issues > 0 ? (
+            <a class="warn" href={withBase('/sources/?status=attention')}>
+              {issues} 个信源需核查
+            </a>
+          ) : (
+            <small>本轮已全部检查</small>
+          )}
+          <small>{displayDate(monitor.checkedAt, true)}</small>
+        </div>
+        <div class="related">
+          <a href={withBase('/requirements/')}>需求雷达</a>
+          <a href={withBase('/optimizations/')}>优化实测</a>
+          <a href={archive}>历期简报</a>
+          <a href={archive + '#graph'}>知识图谱</a>
+          <a href={archive + '#timeline'}>时间线</a>
+        </div>
+      </aside>
+    </div>
   </div>
 </Base>
-
 <script>
-  import * as echarts from 'echarts/core';
-  import { GraphChart } from 'echarts/charts';
-  import { LegendComponent, TooltipComponent } from 'echarts/components';
-  import { CanvasRenderer } from 'echarts/renderers';
-
-  echarts.use([GraphChart, LegendComponent, TooltipComponent, CanvasRenderer]);
-
-  type GraphPayload = {
-    categories: { name: string; itemStyle: { color: string } }[];
-    nodes: { id: string; name: string; category: number; symbolSize: number; value: number; href?: string }[];
-    links: { source: string; target: string }[];
-  };
-
-  const raw = document.getElementById('graph-data')?.textContent ?? '{}';
-  const data = JSON.parse(raw) as GraphPayload;
-
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.seg .tab'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('.view-panel'));
-
-  let chart: echarts.ECharts | null = null;
-
-  function mountGraph() {
-    const el = document.getElementById('graph');
-    if (!el || chart) return;
-
-    chart = echarts.init(el, undefined, { renderer: 'canvas' });
-
-    chart.setOption({
-      backgroundColor: 'transparent',
-      tooltip: {
-        trigger: 'item',
-        backgroundColor: '#ffffff',
-        borderColor: 'rgba(0,0,0,.08)',
-        padding: [8, 12],
-        textStyle: { color: '#1d1d1f', fontSize: 12 },
-        extraCssText: 'box-shadow:0 8px 24px rgba(0,0,0,.1);border-radius:12px;',
-        formatter: (p: { dataType?: string; data?: { name: string; category: number; value: number } }) => {
-          if (p.dataType === 'edge') return '';
-          const d = p.data!;
-          const cat = data.categories[d.category]?.name ?? '';
-          const extra = d.category === 3 ? ` · 关联 ${d.value} 条` : '';
-          return `<b>${d.name}</b><br/><span style="color:#6e6e73">${cat}${extra}</span>`;
-        },
-      },
-      legend: {
-        bottom: 10,
-        icon: 'circle',
-        itemWidth: 8,
-        itemHeight: 8,
-        textStyle: { color: '#6e6e73', fontSize: 12 },
-        data: data.categories.map((c) => c.name),
-      },
-      series: [
-        {
-          type: 'graph',
-          layout: 'force',
-          roam: true,
-          draggable: true,
-          zoom: 1,
-          categories: data.categories,
-          data: data.nodes,
-          links: data.links,
-          force: {
-            repulsion: 380,
-            edgeLength: [55, 145],
-            gravity: 0.1,
-            friction: 0.6,
-            layoutAnimation: true,
-          },
-          label: {
-            show: true,
-            position: 'right',
-            color: '#424245',
-            fontSize: 11,
-            formatter: (p: { data: { category: number; name: string } }) =>
-              p.data.category === 4 ? '' : p.data.name,
-          },
-          lineStyle: { color: 'rgba(0,0,0,0.1)', width: 1, curveness: 0.15 },
-          emphasis: {
-            focus: 'adjacency',
-            lineStyle: { width: 2, color: 'rgba(0,113,227,0.5)' },
-            label: { color: '#0071e3' },
-          },
-        },
-      ],
-    });
-
-    chart.on('click', (p: { data?: { href?: string } }) => {
-      if (p.data?.href) window.location.href = p.data.href;
-    });
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-window]'));
+  const views = document.querySelectorAll<HTMLElement>('[data-panel]');
+  const date = document.querySelector<HTMLTimeElement>('.edition time')!;
+  document.querySelector<HTMLElement>('#old')!.hidden = Date.now() - Date.parse(date.dateTime) < 86400000;
+  function show(k: string) {
+    const range = buttons.some((b) => b.dataset.window === k) ? k : '7d';
+    for (const b of buttons) b.setAttribute('aria-pressed', String(range === b.dataset.window));
+    for (const panel of views) panel.hidden = range !== panel.dataset.panel;
   }
-
-  function activate(name: string) {
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === name)));
-    panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === name));
-    if (name === 'graph') {
-      // 等面板真正可见后再初始化，否则容器宽高为 0
-      requestAnimationFrame(() => {
-        mountGraph();
-        chart?.resize();
-      });
+  function load() {
+    const url = new URL(location.href);
+    if (['#graph', '#timeline', '#latest'].includes(url.hash) || url.searchParams.has('issue')) {
+      location.replace(
+        document.querySelector<HTMLAnchorElement>('.related a[href$="/archive/"]')!.href +
+          url.search +
+          url.hash,
+      );
+      return;
     }
-    if (history.replaceState) history.replaceState(null, '', `#${name}`);
+    show(url.searchParams.get('range') || '7d');
   }
-
-  tabs.forEach((t) => t.addEventListener('click', () => activate(t.dataset.view ?? 'latest')));
-
-  const initial = location.hash.replace('#', '');
-  if (['latest', 'graph', 'timeline'].includes(initial)) activate(initial);
-
-  document.getElementById('graph-fit')?.addEventListener('click', () => {
-    chart?.dispatchAction({ type: 'restore' });
-  });
-
-  window.addEventListener('resize', () => chart?.resize());
-</script>
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-kind]');
-  const entries = Array.from(document.querySelectorAll<HTMLElement>('.entry'));
-  const more = document.querySelector<HTMLButtonElement>('#more')!;
-  let limit = 8;
-  let kind = 'all';
-  function refresh() {
-    let count = 0;
-    for (const row of entries) {
-      const match = kind === 'all' || row.dataset.type === kind;
-      row.hidden = !match || ++count > limit;
-    }
-    more.hidden = count <= limit;
-  }
-  buttons.forEach(
-    (button) =>
-      (button.onclick = () => {
-        kind = button.dataset.kind!;
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        limit = 8;
-        refresh();
-      }),
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const key = b.dataset.window!,
+        url = new URL(location.href);
+      if (key === '7d') url.searchParams.delete('range');
+      else url.searchParams.set('range', key);
+      history.replaceState(null, '', url);
+      show(key);
+    }),
   );
-  more.onclick = () => {
-    limit += 8;
-    refresh();
-  };
+  load();
+  window.addEventListener('popstate', load);
 </script>
-
 <style>
-  .study-links {
-    display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap;
-    border-bottom:1px solid var(--rule);padding:18px 0;font-size:14px;
+  .front {
+    --dim: #68675e;
+    --pine: #205644;
   }
-  .study-links b {font:bold 21px var(--serif)}
-  .study-links a:hover {text-decoration:underline}
-  .study-links a:last-child {color:#235747;margin-left:auto}
-  @media(max-width:850px){
-    .study-links {gap:10px 14px;font-size:13px}
-    .study-links a:first-child,.study-links a:last-child{width:100%}
-  }
-  .seg-zone {
+  .edition,
+  .sectionbar,
+  .end {
+    display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
-    padding: 24px 0 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .edition {
+    padding: 23px 0 21px;
+  }
+  h1 {
+    font: 700 29px/1.35 var(--serif);
+  }
+  .edition div,
+  small {
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .edition time {
+    font-variant-numeric: tabular-nums;
+  }
+  #old,
+  .warn {
+    color: var(--accent);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(285px, 32%);
+    gap: 3.5%;
+  }
+  aside {
+    border-left: 1px solid var(--rule);
+    padding-left: 9%;
   }
   h2 {
-    font: bold 25px var(--serif);
+    font-size: 16px;
+    letter-spacing: 0.02em;
   }
-  small {
-    font: 15px var(--mono);
-    color: #68655b;
+  #focus h2 {
+    color: var(--accent);
   }
-  .filters {
-    display: flex;
+  .sectionbar {
+    border-bottom: 1.5px solid var(--text);
     align-items: center;
-    gap: 18px;
-    border-bottom: 1px solid var(--rule);
+    min-height: 46px;
   }
-  .filters button,
-  .filters a,
-  #more {
+  [role='group'] {
+    display: flex;
+    gap: 20px;
+  }
+  button,
+  .sectionbar a,
+  .end,
+  .related {
     font-size: 14px;
+  }
+  button {
     padding: 10px 0;
-    color: #57564d;
+    color: var(--dim);
   }
-  .filters button[aria-pressed='true'] {
-    font-weight: bold;
+  button[aria-pressed='true'] {
+    font-weight: 600;
+    box-shadow: inset 0 -2px var(--accent);
     color: var(--accent);
-    box-shadow: 0 2px var(--accent);
   }
-  .filters a {
-    margin-left: auto;
+  .sectionbar a,
+  .end a,
+  .empty a,
+  .related a {
+    color: var(--pine);
   }
-  .entry:not([hidden]) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 18px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: start;
-  }
-  .entry span {
+  .sectionbar a {
     font-size: 13px;
-    line-height: 2;
-    color: var(--accent);
   }
-  h3 {
-    font: bold 19px var(--serif);
-    line-height: 1.5;
+  a:hover,
+  button:hover,
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .channel {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
     overflow-wrap: anywhere;
   }
-  .entry:hover h3,
-  .filters a:hover,
-  #more {
-    color: var(--accent);
+  .source {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--dim);
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
   }
-  time {
-    font: 13px/2 var(--mono);
-    color: #68655b;
+  .source a {
+    font-weight: 600;
+    color: var(--pine);
+    white-space: nowrap;
   }
-  .entry p {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #535149;
-    margin-top: 6px;
+  .source time {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .source span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .latest {
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 600;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  #more:not([hidden]) {
-    display: block;
-    margin: 20px auto;
+  .latest:hover {
+    color: var(--accent);
+    text-decoration: none;
   }
-  @media (max-width: 620px) {
-    .seg-zone {
-      gap: 8px;
+  .status {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .status a:first-child {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .status span {
+    color: var(--pine);
+    font-weight: 400;
+    font-size: 13px;
+  }
+  .status small:last-child {
+    margin-left: 10px;
+  }
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 17px 0;
+  }
+  .empty {
+    padding: 40px 0;
+    line-height: 2;
+  }
+  .empty p {
+    margin: 10px 0;
+  }
+  .end {
+    border-top: 1px solid var(--text);
+    padding: 16px 0;
+  }
+  .end summary {
+    cursor: pointer;
+    color: var(--dim);
+    width: max-content;
+    margin-left: auto;
+  }
+  .end details p {
+    max-width: 32em;
+    margin-top: 12px;
+    color: var(--dim);
+    line-height: 1.8;
+  }
+  @media (max-width: 800px) {
+    .columns {
+      grid-template-columns: 100%;
+      gap: 18px;
     }
-    .seg {
-      gap: 12px;
+    aside {
+      border: 0;
+      padding: 0;
     }
-    h2 {
-      font-size: 20px;
+    .edition {
+      padding: 16px 0 10px;
     }
-    small {
+    h1 {
+      font-size: 24px;
+    }
+    .edition div {
       font-size: 12px;
     }
-    .filters {
-      gap: 10px;
+    [role='group'] {
+      gap: 16px;
     }
-    .filters button,
-    .filters a {
-      font-size: 12px;
+    button {
+      font-size: 13px;
     }
-    .entry:not([hidden]) {
-      grid-template-columns: auto 1fr;
-      gap: 10px;
-    }
-    time {
-      grid-area: 1/2;
-    }
-    .entry div {
-      grid-column: 1/-1;
+    .sectionbar {
+      min-height: 44px;
     }
   }
 </style>

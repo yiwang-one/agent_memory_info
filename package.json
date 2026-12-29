@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-learning.mjs && node scripts/check-requirements.mjs && pagefind --site dist",
+    "build": "astro build && node scripts/check-intel.mjs && node scripts/check-learning.mjs && node scripts/check-requirements.mjs && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "radar": "node scripts/repo-requirements.mjs && node scripts/paper-requirements.mjs",
@@ -20,6 +20,7 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "pagefind": "^1.4.0",
+    "parse5": "^8.1.1",
     "typescript": "^5.9.2"
   }
 }

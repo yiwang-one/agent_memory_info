@@ -1,4 +1,11 @@
-﻿# Trae 定时任务与首页简报
+﻿# Trae 定时任务与近期重点
+
+## 事件与信源
+
+仅在 Trae CN 现有「agent_memory_info 每日采集」中执行搜集、分析和编辑。原有时刻、工作目录、凭据与上传方式保持不变。请遵循 [.trae/rules/intel.md](.trae/rules/intel.md) 及 [交付约定](docs/trae-intel.md)。`scripts/pipeline.py` 已接入信源巡检和事件汇总，每轮只运行一次。GitHub Pages 构建只检验本地交付物、渲染页面和建立搜索索引。
+
+- 首页按 `data/intel/feed.json` 中的三个独立滚动窗口展示 Trae 选出的重点。全部动态保留有据可查的普通事件。信源巡检展示 `data/intel/sources.json`，新增信源条目保存在 `data/intel/extra.json`。即使没有新的主库文章，仍更新窗口与巡检记录。
+- 正式推送前必须通过 `npm run build`，其中包括事件、精选时间、证据和站内链接校验。使用 `--no-push` 时不会自动构建或上传。失败保留上次可用版本，报告原因和影响范围。
 
 ## 学习中心
 
@@ -6,7 +13,7 @@
 
 ## 研究简报
 
-首页构建时读取 data/digests.json，数组第一项为最新一期。第 17 期是完整示例。
+资料归档页 `/archive/` 读取 data/digests.json，数组第一项为最新一期。第 17 期是完整示例。
 
 如果定时任务调用 scripts/pipeline.py，继续使用原命令。脚本按初筛得分取前 30 条供模型选材，根据返回的编号从原始记录填入链接。模型不可用时按得分展示最多三条原始摘要。没有新增时保留上一期。
 

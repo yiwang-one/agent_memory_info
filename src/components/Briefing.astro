@@ -1,48 +1,49 @@
 ﻿---
 import { getDigests, digestParts, boldify } from '../lib/digest';
-import { hrefOf, withBase, type Item } from '../lib/content';
+import { hrefOf, type Item } from '../lib/content';
 interface Props {
   items: Item[];
 }
 const links = new Map(Astro.props.items.map((it) => [it.data.url, hrefOf(it)]));
 const issues = getDigests().map((d) => ({ ...d, ...digestParts(d) }));
+function pickLink(url: string) {
+  const local = links.get(url);
+  if (local) return local;
+  try {
+    const parsed = new URL(url);
+    if (['http:', 'https:'].includes(parsed.protocol)) return parsed.href;
+  } catch {
+    // 原记录没有可用的外链时，仅保留其原始标题与摘要。
+  }
+}
 ---
 
 {issues.length > 0 && (
-  <section class="brief" data-pagefind-ignore>
+  <section class="brief" aria-labelledby="brief-title" data-pagefind-ignore>
     <div class="bar">
-      <h1>研究简报</h1>
+      <h2 id="brief-title">历期研究简报</h2>
       <select aria-label="切换简报期数">
         {issues.map((d, i) => (
-          <option value={i}>
+          <option value={d.issue ?? issues.length - i}>
             第 {d.issue ?? issues.length - i} 期 · {d.date.slice(0, 10)} {i === 0 ? '（最新）' : ''}
           </option>
         ))}
       </select>
     </div>
-    <div class="cover">
+    <div class="cover" aria-live="polite">
       {issues.map((d, i) => (
         <article hidden={i !== 0}>
           <div class="focus">
-            <div class="meta">本期收录 {d.counts.total} 条　／　{d.date.slice(11)} 更新</div>
-            {d.headline || (d.lead && !/^本期新增\s*\d+\s*条/.test(d.lead)) ? (
-              <>
-                <h2 class:list={{ legacy: !d.headline }} set:html={boldify(d.headline || d.lead)} />
-                {d.headline && <p set:html={boldify(d.lead)} />}
-              </>
-            ) : (
-              <div class="lesson">
-                <h2>一句「这次坐过道」，<br/>该记多久？</h2>
-                <p>先让助手记住你平时喜欢靠窗，再试试它如何处理临时要求。改变写入方式，看看下次订座会发生什么。</p>
-                <a href={withBase('/learn/lab/')}>学习中心 · 交互实验 →</a>
-              </div>
-            )}
+            <div class="meta">第 {d.issue ?? issues.length - i} 期　／　{d.date}</div>
+            <h3 set:html={boldify(d.headline || d.lead || `本期收录 ${d.counts.total} 条资料`)} />
+            {d.headline && d.lead && <p set:html={boldify(d.lead)} />}
+            <div class="meta">论文 {d.counts.papers}　仓库 {d.counts.repos}　资讯 {d.counts.news}</div>
           </div>
           {d.picks?.length ? (
             <div class="picks">
               {d.picks.map((pick) => (
-                <a href={links.get(pick.url)}>
-                  <h3>{pick.label}</h3>
+                <a href={pickLink(pick.url)}>
+                  <h4>{pick.label}</h4>
                   <p>{pick.text}</p>
                 </a>
               ))}
@@ -64,25 +65,36 @@ const issues = getDigests().map((d) => ({ ...d, ...digestParts(d) }));
 <script>
   const chooser = document.querySelector<HTMLSelectElement>('.brief select');
   if (chooser) {
-    const show = () =>
-      document
-        .querySelectorAll<HTMLElement>('.brief article')
-        .forEach((article, i) => (article.hidden = i !== chooser.selectedIndex));
-    chooser.addEventListener('change', show);
-    show();
+    const articles = document.querySelectorAll<HTMLElement>('.brief article');
+    const show = () => articles.forEach((article, i) => (article.hidden = i !== chooser.selectedIndex));
+    const restore = () => {
+      const issue = new URLSearchParams(location.search).get('issue');
+      chooser.selectedIndex = Math.max(0, Array.from(chooser.options).findIndex((o) => o.value === issue));
+      show();
+    };
+    chooser.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('issue', chooser.value);
+      url.hash = '';
+      history.replaceState(null, '', url);
+      show();
+    });
+    window.addEventListener('pageshow', restore);
+    restore();
   }
 </script>
 <style>
   .bar {
     display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     justify-content: space-between;
     align-items: center;
     padding: 13px 0;
     border-bottom: 1px solid var(--rule);
   }
-  h1 {
-    font-size: 15px;
-    letter-spacing: 0.12em;
+  h2 {
+    font-size: 16px;
     color: var(--accent);
   }
   select {
@@ -94,9 +106,9 @@ const issues = getDigests().map((d) => ({ ...d, ...digestParts(d) }));
   }
   article:not([hidden]) {
     display: grid;
-    grid-template-columns: 46% 1fr;
+    grid-template-columns: 38% minmax(0, 1fr);
     gap: 4%;
-    padding: 38px 0;
+    padding: 24px 0;
     border-bottom: 2px solid var(--text);
     overflow-wrap: anywhere;
   }
@@ -108,27 +120,19 @@ const issues = getDigests().map((d) => ({ ...d, ...digestParts(d) }));
     color: #68655b;
     font-size: 13px;
   }
-  h2 {
-    font: bold clamp(32px, 3.4vw, 45px)/1.3 var(--serif);
+  h3 {
+    font: bold clamp(22px, 2vw, 28px)/1.45 var(--serif);
     text-wrap: balance;
-    margin: 20px 0;
-  }
-  .legacy {
-    font-size: 26px;
+    margin: 12px 0;
   }
   .focus p {
-    font-size: 17px;
-    line-height: 1.95;
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 1.8;
     color: #43423c;
   }
   a {
     display: block;
-  }
-  .lesson a {
-    margin-top: 18px;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 5px;
   }
   a + a,
   li + li {
@@ -136,15 +140,15 @@ const issues = getDigests().map((d) => ({ ...d, ...digestParts(d) }));
     padding-top: 15px;
     margin-top: 15px;
   }
-  h3 {
-    font: bold 21px/1.2 var(--serif);
+  h4 {
+    font: bold 19px/1.4 var(--serif);
     margin-bottom: 6px;
   }
-  a[href] h3 {
+  a[href] h4 {
     text-decoration: underline 1px #aba79a;
     text-underline-offset: 4px;
   }
-  a[href]:hover h3 {
+  a[href]:hover h4 {
     color: var(--accent);
     text-decoration-color: currentColor;
   }
@@ -167,12 +171,6 @@ const issues = getDigests().map((d) => ({ ...d, ...digestParts(d) }));
     .focus {
       border: 0;
       padding: 0;
-    }
-    h2 {
-      margin: 12px 0;
-    }
-    .focus p {
-      font-size: 16px;
     }
     .picks,
     ol {
