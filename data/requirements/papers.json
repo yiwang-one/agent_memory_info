@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2026-12-28",
-    "last_published_at": "2026-12-24",
-    "last_run_at": "2026-12-28T16:15:16.351Z",
+    "updated_at": "2026-12-29",
+    "last_published_at": "2026-12-25",
+    "last_run_at": "2026-12-29T04:07:11.888Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-24"
+      "until": "2026-12-25"
     },
-    "total_papers": 148,
+    "total_papers": 150,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,17 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-29T04:07:11.888Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-23",
+        "fetched": 2,
+        "attached": 2,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-28T16:15:16.351Z",
         "mode": "incremental-llm",
@@ -650,8 +661,20 @@
         "存储一致性"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-23",
+      "last_published": "2026-12-25",
       "papers": [
+        {
+          "arxiv_id": "2612.41935",
+          "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+          "url": "https://arxiv.org/abs/2612.41935",
+          "published_at": "2026-12-25",
+          "authors": [
+            "Jyoti Leeka"
+          ],
+          "local_slug": "2026/12/2612-41935",
+          "role": "core",
+          "note": "Engram 给工具调用 Agent 建了共享记忆与验证层：新发现进来先判 existing / new / needs review，存带 provenance 的主题记忆、已验证结论和按原因索引的方案模板，人审始终是权威；在 SQL Server 工程 Agent 的部署里，冻结节 21,150 条记忆、467 个方案模板，33 次实跑记录避免工作 18,916.4 credits、自身成本 6,223.8 credits，净省 12,692.6（约反事实成本的 2.2%），等于给记忆复用本身也算了证据账和成本账。"
+        },
         {
           "arxiv_id": "2612.38711",
           "title": "CoMATE: Consolidating Memory Across Trajectories for Long-Horizon Interactive Exploration",
@@ -1386,6 +1409,23 @@
       "first_published": "2026-12-08",
       "last_published": "2026-12-24",
       "papers": [
+        {
+          "arxiv_id": "2612.41207",
+          "title": "Evolving Agent Expertise from Conversational Feedback",
+          "url": "https://arxiv.org/abs/2612.41207",
+          "published_at": "2026-12-24",
+          "authors": [
+            "Changyue Wang",
+            "Run-Zhong Qiao",
+            "Qing-Yao Ai",
+            "Mo Yu",
+            "Blaze Chen",
+            "Wei-Hang Su"
+          ],
+          "local_slug": "2026/12/2612-41207",
+          "role": "core",
+          "note": "SkillWeave 只靠对话反馈日志（没有成功判据、不更新参数），同时演化技能库、有证据支撑的知识库和每条技能的适用条件；它指出只存事实的记忆系统提不出做法、只提技能的方法又丢掉事实且不知道技能何时不该用，两边各吸收一半信号，这篇用批量处理反馈把两者合起来。"
+        },
         {
           "arxiv_id": "2612.40671",
           "title": "Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory",

@@ -1,5 +1,27 @@
 [
   {
+    "issue": 33,
+    "date": "2026-12-29 12:08",
+    "lead": "本期新增 1 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+        "text": "Engram 是面向工具调用 Agent 的共享记忆与验证层，存储有界主题记忆、已验证经验与因果索引的计划模板并记录溯源。在 SQL Server 工程 Agent 实测中，匹配器对 73 个历史重复项正确标出 41 个且零误合并，计划模板命中率 58.1%，33 次运行净节省 12,692.6 积分，验证了带成本核算的跨 Agent 记忆复用的实际价值。",
+        "url": "https://arxiv.org/abs/2612.41935"
+      }
+    ],
+    "points": [
+      "**Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents** Engram 是面向工具调用 Agent 的共享记忆与验证层，存储有界主题记忆、已验证经验与因果索引的计划模板并记录溯源。在 SQL Server 工程 Agent 实测中，匹配器对 73 个历史重复项正确标出 41 个且零误合并，计划模板命中率 58.1%，33 次运行净节省 12,692.6 积分，验证了带成本核算的跨 Agent 记忆复用的实际价值。"
+    ],
+    "counts": {
+      "total": 1,
+      "papers": 1,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 32,
     "date": "2026-12-29 00:16",
     "lead": "本期新增 1 条记录。",
@@ -664,16 +686,5 @@
       "news": 0
     },
     "issue": 4
-  },
-  {
-    "date": "2026-12-08 22:59",
-    "summary": "本周期最重要的动态是 **MemOS** 开源发布，它将记忆提升为可统一调度的一等资源，通过自演化记忆操作系统与超持久化机制，让 Agent 能跨会话持续积累与复用经验。整体趋势显示，Agent 记忆正从简单上下文管理走向系统化架构：**Letta**（前身 MemGPT）以记忆块、档案与回忆的分层设计实现记忆自我编辑，**Graphiti** 则将对话增量写入时序知识图谱并以时间戳标记事实有效期，三者虽路径不同（操作系统、分层状态、时序图谱），但共同指向“持久化、可检索、可演化”的长期记忆这一核心方向，且各项目均处于高频迭代状态，领域竞争与成熟度同步提升。",
-    "counts": {
-      "total": 3,
-      "papers": 0,
-      "repos": 3,
-      "news": 0
-    },
-    "issue": 3
   }
 ]

@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-28",
-    "last_merged_at": "2026-12-28",
-    "last_run_at": "2026-12-28T16:09:45.831Z",
+    "updated_at": "2026-12-29",
+    "last_merged_at": "2026-12-29",
+    "last_run_at": "2026-12-29T04:06:02.025Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-28"
+      "until": "2026-12-29"
     },
-    "total_merged": 270,
+    "total_merged": 276,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,19 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-29T04:06:02.025Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-27",
+        "fetched": 6,
+        "attached": 3,
+        "created": [
+          "cli-riscv-platform"
+        ],
+        "small": 2,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-28T16:09:45.831Z",
         "mode": "incremental-llm",
@@ -2115,8 +2128,36 @@
         "Owner 引导"
       ],
       "first_merged": "2026-12-13",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10083,
+          "title": "fix(superagent): 每日定时任务按指定分钟的第 0 秒排程",
+          "url": "https://github.com/volcengine/OpenViking/pull/10083",
+          "merged_at": "2026-12-29",
+          "author": "axiomoth",
+          "additions": 27,
+          "deletions": 1,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "修好每日定时任务的排程精度：以前在 07:29:59 创建“每天 07:30”的提醒，首次触发会被拖到 07:30:59，现在固定排到指定分钟的第 0 秒，并补了创建时间边界和补跑逾期任务两条回归测试。"
+        },
+        {
+          "number": 9993,
+          "title": "test(superagent): 验证 Windows 控制台退出后仍能完成 PM2 重启",
+          "url": "https://github.com/volcengine/OpenViking/pull/9993",
+          "merged_at": "2026-12-29",
+          "author": "axiomoth",
+          "additions": 22,
+          "deletions": 8,
+          "changed_files": 1,
+          "type": "test",
+          "type_label": "测试",
+          "role": "support",
+          "note": "补了一条 Windows 回归测试：用短生命周期的 Node 子进程真实调用 scheduleConsoleRestart，验证控制台更新时负责安排重启的进程退出后，PM2 的删除/启动/保存命令仍按顺序照常执行，重启流程不因调用方退出而中断。"
+        },
         {
           "number": 10051,
           "title": "fix(superagent): support legacy OV timer writes with opt-in timestamp CAS",
@@ -2130,6 +2171,20 @@
           "type_label": "修复",
           "role": "core",
           "note": "接着 #9903 修定时任务状态保存：默认改用单文件无条件写入（结果不明先回读确认，不乱重发），让只支持单文件写入的旧版 OpenViking 也能新建、取消、触发定时任务；另提供默认关闭的 OV_SUPERAGENT_OV_TIMER_CAS 时间戳 CAS 防多写方互相覆盖。"
+        },
+        {
+          "number": 10007,
+          "title": "fix(superagent): 在 Windows 识别服务启动后安装的 Antigravity 等 Runtime",
+          "url": "https://github.com/volcengine/OpenViking/pull/10007",
+          "merged_at": "2026-12-28",
+          "author": "axiomoth",
+          "additions": 305,
+          "deletions": 28,
+          "changed_files": 17,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "装完 Antigravity（agy）等 runtime 不用再重启服务：daemon 和控制台在启动及显式检测时重新读取 Windows 系统/用户 PATH，新装的程序立刻能被发现并启动；顺带修了 dsh 在 PATH 尾部或中间有空分号段时控制台显示可用、启动却报 ENOENT 的问题，并发 Router 请求还会共享同一次探测避免重复开销。"
         },
         {
           "number": 9903,
@@ -4427,9 +4482,85 @@
           "note": "一次性修复编码、CRLF、文件句柄占用、路径分隔符和 DirectBackend 五类 Windows 兼容问题，覆盖主仓、CLI、gateway、bot、SDK 和示例。"
         }
       ]
+    },
+    {
+      "id": "cli-riscv-platform",
+      "module": "sdk",
+      "icon": "terminal",
+      "stage": "shipped",
+      "title": "CLI 支持 Linux RISC-V：新架构设备也能用 npm 装上 ov",
+      "one_liner": "新增 @openviking/cli-linux-riscv64 平台包，RISC-V 64 位 Linux 设备装 npm 包就能直接跑 ov 命令，不用再自己编译。",
+      "want": "我想在 RISC-V 的 Linux 设备上用 ov 命令连 OpenViking，但官方从来没出过这个架构的二进制，npm 包装上了也跑不起来。",
+      "problem": "之前 npm 分发的 CLI 只覆盖 x64、arm64 等常见架构，RISC-V 用户装不到对应的平台二进制，只能自己动手编译。",
+      "delivered": [
+        "新增 @openviking/cli-linux-riscv64 平台包，走现有 Zig + cargo-zigbuild 流水线编成 riscv64gc-unknown-linux-musl 静态二进制",
+        "rust-cli.yml 构建矩阵和 npm 平台元数据加入 linux-riscv64，npm wrapper 的 optionalDependencies 带上这个包，装包时自动匹配",
+        "npm/cli/README.md、RELEASE.md、RELEASE_CN.md 的平台表同步更新，写清 RISC-V 上要用发行版自带的 Node.js/npm",
+        "tests/misc/test_linux_runner.py 的 Linux musl target 断言同步更新，本地 103 个测试全过"
+      ],
+      "boundary": "官方 Node.js 不提供 linux-riscv64 二进制，RISC-V 用户需要先用发行版的包管理器装 Node.js/npm；目前只覆盖 Linux RISC-V 64 位 musl 目标。",
+      "why": [
+        "改了 13 个文件，横跨构建流水线、npm 包元数据、发布文档和测试，构成一次完整的平台支持交付",
+        "解决的是独立用户问题：RISC-V 设备装不上 CLI，和现有的 Agent 接入、SuperAgent 等需求线都不重叠",
+        "用户价值一句话讲得清：这个架构的设备从装不了变成能装能用"
+      ],
+      "audience": "在 RISC-V 开发板或服务器上部署 OpenViking CLI 的用户，以及维护 CLI 发布流水线的人",
+      "tags": [
+        "CLI",
+        "RISC-V",
+        "npm 平台包",
+        "musl 静态二进制",
+        "发布矩阵"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-29",
+      "prs": [
+        {
+          "number": 10052,
+          "title": "feat(cli): support Linux RISC-V distribution",
+          "url": "https://github.com/volcengine/OpenViking/pull/10052",
+          "merged_at": "2026-12-29",
+          "author": "MaojiaSheng",
+          "additions": 123,
+          "deletions": 5,
+          "changed_files": 13,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "新增 Linux RISC-V 64 平台包并接入构建矩阵、npm 平台映射与发布文档"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10093,
+      "title": "feat(privacy): support English and Chinese for the initial GLOBAL_POLICY.md",
+      "url": "https://github.com/volcengine/OpenViking/pull/10093",
+      "merged_at": "2026-12-29",
+      "author": "fujiajie666",
+      "additions": 119,
+      "deletions": 47,
+      "changed_files": 7,
+      "type": "feat",
+      "type_label": "新功能",
+      "module": "privacy",
+      "plain": "开启 preset_global_policy 的部署以前给每个用户初始化的 GLOBAL_POLICY.md 固定是中文，现在运维可以用 server.user_config_defaults.global_policy_language 选英文（默认）或简体中文，已有用户的文件不受影响。"
+    },
+    {
+      "number": 10082,
+      "title": "test(superagent): close onboarding stores before removing the fixture",
+      "url": "https://github.com/volcengine/OpenViking/pull/10082",
+      "merged_at": "2026-12-29",
+      "author": "axiomoth",
+      "additions": 8,
+      "deletions": 5,
+      "changed_files": 1,
+      "type": "test",
+      "type_label": "测试",
+      "module": "core",
+      "plain": "superagent 的 compact-tools 测试在 Windows 上删临时目录时报 EPERM，因为 SQLite 连接还没关；现在改成每个 Store 创建时就登记、清理时先关掉全部连接再删目录，测试能正常跑完，业务断言和运行代码都没动。"
+    },
     {
       "number": 10058,
       "title": "fix(content): ov write的 create mode 在写锁内刷新 stat，拒绝重复创建",
