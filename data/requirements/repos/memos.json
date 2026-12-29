@@ -7,13 +7,13 @@
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
     "updated_at": "2026-12-29",
-    "last_merged_at": "2026-12-28",
-    "last_run_at": "2026-12-29T04:06:03.251Z",
+    "last_merged_at": "2026-12-29",
+    "last_run_at": "2026-12-29T16:47:53.161Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-28"
+      "until": "2026-12-29"
     },
-    "total_merged": 105,
+    "total_merged": 113,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,19 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-29T16:47:53.161Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-27",
+        "fetched": 8,
+        "attached": 6,
+        "created": [
+          "plugin-hook-labels-host-status"
+        ],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T04:06:03.251Z",
         "mode": "incremental-llm",
@@ -223,8 +236,50 @@
         "确认合并"
       ],
       "first_merged": "2026-12-16",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 2850,
+          "title": "fix(project-memory): reject non-decisions in S4 without masking failed edits",
+          "url": "https://github.com/MemTensor/MemOS/pull/2850",
+          "merged_at": "2026-12-29",
+          "author": "MatthewZhuang",
+          "additions": 178,
+          "deletions": 59,
+          "changed_files": 6,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "S4 在判断决策状态时按成员引文和上下文逐条确认，一次性操作、进度说明、提问这类非决策会被带理由直接拒收，不再混进项目决策列表、参与冲突裁定或被后续动作引用；同时保住 #2817 的写入纠错流程，指定修改目标和写入校验失败的草稿不能靠拒收跳过纠错。"
+        },
+        {
+          "number": 2846,
+          "title": "fix: apply team rulings and preserve member support on decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2846",
+          "merged_at": "2026-12-29",
+          "author": "JunfengRan",
+          "additions": 1826,
+          "deletions": 458,
+          "changed_files": 31,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把团队裁决真正落到决策卡上：完整裁决对当前生效的父决策执行 overwrite，归档它和所有未关闭的反对票（含与胜出值相同的提案），提交前再核对一次家族关系；成员可 join 反对票，支持者改主意后剩余支持者保留；无效组合给校验反馈，重试预算耗尽后草稿按 DECISION_VALIDATION_FAILED 跳过，其余有效动作照常提交。"
+        },
+        {
+          "number": 2844,
+          "title": "fix(project-memory): verify decision quotes before fallback",
+          "url": "https://github.com/MemTensor/MemOS/pull/2844",
+          "merged_at": "2026-12-29",
+          "author": "MatthewZhuang",
+          "additions": 395,
+          "deletions": 7,
+          "changed_files": 8,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "在 S2 接受兜底引用前加了一道核实：只复核会用成员原话顶替无依据内容的草稿，同一消息里给引文和短摘录做证据，明确判定通过才保留原话，被拒的直接丢弃，审查失败也只丢当批、不波及其他草稿。这样成员的抱怨或编造出来的设置、路径不会被误当成决策，延续 #2836 的抽取提示词和从句过滤。"
+        },
         {
           "number": 2836,
           "title": "fix(project-memory): separate accepted decisions from one-off execution steps",
@@ -1628,8 +1683,36 @@
         "会话分组"
       ],
       "first_merged": "2026-12-24",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 2851,
+          "title": "feat(project-memory): isolate Antigravity App projects and decouple prompt recall",
+          "url": "https://github.com/MemTensor/MemOS/pull/2851",
+          "merged_at": "2026-12-29",
+          "author": "shinetata",
+          "additions": 885,
+          "deletions": 170,
+          "changed_files": 41,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "Antigravity App 侧边栏多个项目共用一个工作目录时，按原生项目 ID 解析来做 Viewer 选择、自动建 Space、召回和写入，CLI 和 App 配置保持兼容；这些适配器里的提示词召回也不再被历史采集卡住，可以独立进行。"
+        },
+        {
+          "number": 2849,
+          "title": "feat(project-memory): isolate ChatGPT bindings and speed up Codex recall",
+          "url": "https://github.com/MemTensor/MemOS/pull/2849",
+          "merged_at": "2026-12-29",
+          "author": "shinetata",
+          "additions": 1360,
+          "deletions": 222,
+          "changed_files": 48,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "ChatGPT 的 Space 绑定改按侧边栏项目 ID 解析，共用同一工作目录的项目不再互相继承或顶掉绑定，同目录的目录型 Agent 在同一云连接下共享绑定；Codex 提交提示词时改用独立读取器做实时检索提速，归档恢复先比对 session ID 再深比对快照，Viewer 状态标签也对齐了 #2842 的新钩子说明。"
+        },
         {
           "number": 2801,
           "title": "fix(project-memory): scope Get topic previews to the requested space",
@@ -2099,8 +2182,22 @@
         "候选诊断"
       ],
       "first_merged": "2026-12-28",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 2843,
+          "title": "fix: rank unfiled project entries and scale their candidate limit",
+          "url": "https://github.com/MemTensor/MemOS/pull/2843",
+          "merged_at": "2026-12-29",
+          "author": "hijzy",
+          "additions": 192,
+          "deletions": 19,
+          "changed_files": 8,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "把没归到 Topic 的独立条目也纳入搜索排序：按 95% 相关度跟 Topic 组一起排，每个 Space 初始搜索最多提供 max(6, K) 个未归档候选（每个 Topic 仍保留 6 个），原始分数和决策保留位都不受影响。"
+        },
         {
           "number": 2834,
           "title": "fix: rebalance project recall and protect multi-space decisions",
@@ -2116,9 +2213,71 @@
           "note": "校准强文本命中与语义匹配的排序关系，多 Space 搜索为有竞争力的活跃决策保留结果名额，候选诊断默认关闭并改为后台尽力写入，补齐回归测试"
         }
       ]
+    },
+    {
+      "id": "plugin-hook-labels-host-status",
+      "module": "plugin",
+      "icon": "tag",
+      "stage": "shipped",
+      "title": "插件在宿主里认得出：Codex 钩子有名字，Viewer 说清宿主状态",
+      "one_liner": "装完或重装插件后，Codex 设置里的 MemOS 钩子都带上「MemOS CLI ·」开头的英文名，Viewer 还能显示宿主来源、版本和待处理数量。",
+      "want": "我在 Codex 或 ChatGPT 里装了 MemOS 项目记忆插件，想一眼认出配置里哪些钩子是 MemOS 的，也想在 Viewer 里看清插件有没有找到我的宿主、还有哪些条目在等我确认，而不是看到「钩子 2」「未检测到宿主」这种让人发懵的提示。",
+      "problem": "重装插件后，ChatGPT 用户配置里只显示「钩子 2」这样的编号，认不出是 MemOS 的条目；macOS 上即使内置 Codex 能读到授权状态，Viewer 也可能因为终端里找不到命令就显示「未检测到宿主」，插件到底装好没有全靠猜。",
+      "delivered": [
+        "给 10 个 Codex 事件钩子注册了以「MemOS CLI ·」开头的英文状态名，更新旧配置时会保留其他工具的条目，重复更新也不会多出副本。",
+        "部署、Viewer 和原生授权查询共用同一套 Codex 检测逻辑，macOS 上优先看正在运行的桌面版安装，再查 PATH 和标准应用目录。",
+        "Viewer 里会显示宿主来源、版本和待处理数量，还能区分待信任、已禁用、配置缺失和暂时无法核验这几种状态。",
+        "中英文提示、终端提示和插件 README 一起更新；隔离环境实测独立 Codex 0.180.0 和 ChatGPT 内置 Codex 都能返回 10 个匹配的英文名，插件全量 1,649 项测试通过、0 失败。"
+      ],
+      "boundary": "授权还是得用户逐项确认，没有改成自动信任；改动只落在插件目录 apps/memos-project-memory-plugin，没动空间绑定、历史补传和轨迹处理；macOS 检测优先认已知的桌面安装，装在冷门位置仍可能要靠 PATH 才找得到。",
+      "why": [
+        "单条 PR 改动 308 行加 57 行、13 个文件，规模够大，且能独立讲清「插件接入痕迹认得出、状态看得清」这个用户价值。",
+        "钩子命名和宿主状态展示是新增能力：已有需求讲的是接上更多宿主、Viewer 浏览和云端接入指引，都没覆盖接入状态的可辨认性。",
+        "命名、检测逻辑、Viewer 状态展示和双语文档在同一条 PR 里一次交付完整，构成一个完整的接入可见性需求。"
+      ],
+      "audience": "在 Codex / ChatGPT 里安装或重装 MemOS 项目记忆插件的用户，以及排查「未检测到宿主」提示的人。",
+      "tags": [
+        "Codex 钩子",
+        "宿主检测",
+        "Viewer 状态",
+        "插件配置",
+        "macOS"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-29",
+      "prs": [
+        {
+          "number": 2842,
+          "title": "fix(project-memory): label Codex hooks and clarify Viewer setup",
+          "url": "https://github.com/MemTensor/MemOS/pull/2842",
+          "merged_at": "2026-12-29",
+          "author": "MatthewZhuang",
+          "additions": 308,
+          "deletions": 57,
+          "changed_files": 13,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "为 10 个 Codex 事件钩子加上「MemOS CLI ·」开头的英文名，统一 Codex 检测逻辑（macOS 认桌面版安装和内置 Codex），Viewer 显示宿主来源、版本和待处理数量并同步双语文档。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 2845,
+      "title": "fix(project-memory): include decision subjects in lists and details",
+      "url": "https://github.com/MemTensor/MemOS/pull/2845",
+      "merged_at": "2026-12-29",
+      "author": "hijzy",
+      "additions": 123,
+      "deletions": 34,
+      "changed_files": 9,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "decision",
+      "plain": "决策列表和详情接口现在会返回每条决策自己的 id、内容和主题（subject），历史版本和冲突记录也一并带上，老数据主题为空、搜索接口的返回保持不变。"
+    },
     {
       "number": 2807,
       "title": "Project memory",

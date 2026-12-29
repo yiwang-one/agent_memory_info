@@ -7,13 +7,13 @@
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
     "updated_at": "2026-12-29",
-    "last_merged_at": "2026-12-26",
-    "last_run_at": "2026-12-29T04:06:06.590Z",
+    "last_merged_at": "2026-12-29",
+    "last_run_at": "2026-12-29T16:49:32.606Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-26"
+      "until": "2026-12-29"
     },
-    "total_merged": 62,
+    "total_merged": 64,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -54,6 +54,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-29T16:49:32.606Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-25",
+        "fetched": 2,
+        "attached": 2,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T04:06:06.590Z",
         "mode": "incremental-llm",
@@ -209,8 +220,36 @@
         "长对话"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-22",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10353,
+          "title": "release(checkpoint-postgres): 3.3.1",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10353",
+          "merged_at": "2026-12-29",
+          "author": "eliornl",
+          "additions": 4,
+          "deletions": 4,
+          "changed_files": 4,
+          "type": "other",
+          "type_label": "改动",
+          "role": "history",
+          "note": "发布 langgraph-checkpoint-postgres 3.3.1，把 DeltaChannel 线程的 prune 支持（#10351）随版本正式带给用户。"
+        },
+        {
+          "number": 10351,
+          "title": "feat(checkpoint-postgres): prune threads that use a DeltaChannel",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10351",
+          "merged_at": "2026-12-29",
+          "author": "eliornl",
+          "additions": 738,
+          "deletions": 359,
+          "changed_files": 5,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "support",
+          "note": "让 PostgresSaver 的 prune/aprune 在 keep_latest 模式下也能处理用了 DeltaChannel 的线程：之前碰到一个这样的线程就抛 NotImplementedError、整批一个都不删；现在会从旧检查点的写入把通道重建回最近一次快照，只保留最新检查点读到的那些检查点。"
+        },
         {
           "number": 10282,
           "title": "feat(langgraph): let TranscriptChannel give each entry its search text",

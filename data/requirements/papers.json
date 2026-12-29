@@ -4,13 +4,13 @@
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
     "updated_at": "2026-12-29",
-    "last_published_at": "2026-12-25",
-    "last_run_at": "2026-12-29T04:07:11.888Z",
+    "last_published_at": "2026-12-28",
+    "last_run_at": "2026-12-29T16:54:21.595Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-25"
+      "until": "2026-12-28"
     },
-    "total_papers": 150,
+    "total_papers": 155,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,19 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-29T16:54:21.595Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-24",
+        "fetched": 5,
+        "attached": 4,
+        "created": [
+          "knowledge-self-improvement"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T04:07:11.888Z",
         "mode": "incremental-llm",
@@ -421,8 +434,22 @@
         "生命周期治理"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-24",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.44150",
+          "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+          "url": "https://arxiv.org/abs/2612.44150",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Wenjing Tan",
+            "Xiaowen Huang",
+            "Jitao Sang"
+          ],
+          "local_slug": "2026/12/2612-44150",
+          "role": "core",
+          "note": "发布 MEMFORGET 基准，把选择性遗忘拆成时间更新、撤回偏好解耦、用户驱动的隐私擦除、价值区分和局部定向遗忘五类场景，同时评检索暴露、间接泄漏、残留行为影响和非目标误删。测了 6 个长期记忆 Agent 和 5 个全上下文 LLM，发现没有系统满足全部遗忘约束：被撤回的偏好仍会影响决策，直接和间接隐私擦除的准确率最多差 52 个百分点，定向遗忘只做到 2%-15%，有的外挂记忆架构还不如同底座的全上下文基线。"
+        },
         {
           "arxiv_id": "2612.41075",
           "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
@@ -1175,8 +1202,41 @@
         "多模态检索"
       ],
       "first_published": "2026-12-10",
-      "last_published": "2026-12-24",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.44183",
+          "title": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.44183",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Suozhao Ji",
+            "Baodong Wu",
+            "Yuxuan Wu",
+            "Zehao Wang",
+            "Lei Xia",
+            "Zhenhua Zhu",
+            "Boxun Li",
+            "Guohao Dai"
+          ],
+          "local_slug": "2026/12/2612-44183",
+          "role": "core",
+          "note": "InfiniSense 把长期多模态记忆里存过的截图、照片当成可寻址证据，查询时用 Locator 和 Zoomer 两个指针子代理把问题点名的物品定位到最多一张存图、再框出放大细节区域的裁剪，且只允许返回候选集标识符或已交付图上的框，保证每条新加进上下文的证据都能对回存储像素核验。配合每张图 1,024 token 的计费预算和十二个图片槽里预留两个给重排会话图，在统一答题模型和裁判下拿到 89.0 精确匹配、79.8 裁判准确率。"
+        },
+        {
+          "arxiv_id": "2612.43628",
+          "title": "Which Memories Should a Dialogue Agent Use? Utility-Based Access to Long-Term Memory",
+          "url": "https://arxiv.org/abs/2612.43628",
+          "published_at": "2026-12-27",
+          "authors": [
+            "Anne Dedert",
+            "Frederic Kirstein",
+            "Terry Ruas",
+            "Bela Gipp"
+          ],
+          "role": "core",
+          "note": "提出 GATE，一个免训练的查询时策略：从现有记忆库给出的候选池里，按持久性（还作不作数）、收益（对用户长期有没有用）、代价（场景不匹配可能帮倒忙）三个维度打效用分来排序选记忆，替代只看向量相似度的做法。在 LoCoMo 和 LongMemEval 上比同库相似度基线分别提升 10.95 和 2.6 分，套用到 A-Mem 的候选池上提升 16.4 分，时间类和需组合多条记忆的问题提升最明显。"
+        },
         {
           "arxiv_id": "2612.40094",
           "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
@@ -1407,8 +1467,20 @@
         "经验编译"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-24",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.44300",
+          "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
+          "url": "https://arxiv.org/abs/2612.44300",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Minki Hong"
+          ],
+          "local_slug": "2026/12/2612-44300",
+          "role": "support",
+          "note": "NormGenesis-Evo 用 126 个多语言世界（英中韩，Qwen3.5-4B 和 OLMo 3 7B）配五组对照的多智能体社会模拟实验，检验'模拟社交经验能否教会模型分人分场合地适配'，给出的是负面证据：把他人历史打乱后内部接受度照样升到 0.702/0.840、和完整世界差不多，且用模拟记录训练和只用情景记忆的 LoRA 适配器在 51.4% 的配对里回复逐字相同——模拟出来的经验大多没被真正用上，给'存了经验不等于会用'又添了一组实证。"
+        },
         {
           "arxiv_id": "2612.41207",
           "title": "Evolving Agent Expertise from Conversational Feedback",
@@ -2774,6 +2846,57 @@
           "local_slug": "2026/12/2612-39825",
           "role": "core",
           "note": "HandyMem 在设备端实现零 LLM 写入的对话记忆：原始轮次加规则日期解析加交叉编码器重排，回答只调一次 1.7B reader，端到端跑通 Android/iPhone/Raspberry Pi 5。存一个会话只花几焦耳，在 LoCoMo 上胜过 11 个本地配置里的至少 9 个。"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-self-improvement",
+      "direction": "reliability",
+      "icon": "check",
+      "stage": "emerging",
+      "title": "知识库自检自修：不用外部提问，自己合成查询把缺失和错误事实修掉",
+      "one_liner": "LLM 自己建的知识库和记忆库天生带着缺失和错误事实，还会一直拖累下游问答；QCover 开辟“知识自改进”新设定：只靠知识库和自带语料，合成带覆盖保证的查询把缺陷探出来修掉，下游检索问答跟着变好。",
+      "want": "我们的 Agent 记忆是模型从对话和文档里自动抽出来的知识图谱，上线后才发现漏了关键事实、还有些抽错的，用户一问就露馅；我们想要系统部署后不等用户提问、不用额外找人出题标注，就能自己把这些缺陷找出来修掉，而且心里有数到底修没修全。",
+      "problem": "现有修法两头不讨好：做来源核查的精炼器只管单条事实对不对，对下游用起来好不好帮助不大；面向下游的精炼器又依赖外部查询，而查询本来就少、只盖住知识库一角，也很少有人故意把查询写成“专挑缺陷问”的样子，结果缺陷一直留着拖累性能。",
+      "delivered": [
+        "QCover 明确提出“知识自改进”（knowledge self-improvement）设定：部署后的知识库只靠自己加自带语料就能变好，不依赖外部查询。",
+        "利用 LLM 抽取知识库的近树结构（near-tree structure）做覆盖有保证的分区，每块小到一个 LLM 调用装得下，并给出覆盖度的双侧界。",
+        "缺陷导向的查询合成：每个区域专门生成冲着“可能缺失或错误事实”去的查询，让缺陷自己暴露出来。",
+        "区域批量精炼：一个区域的所有查询合并成一次调用处理，整个修复流程每个区域只需一批。",
+        "在 4 个基准、4 种检索器上稳定提升下游性能，在未见问题上也优于强基线。"
+      ],
+      "boundary": "目前只有这一篇论文支撑这个方向；摘要实验部分在“questions unseen during”处截断，看不到具体提升数字和对照细节；设定依赖知识库由 LLM 抽取、呈近树结构，且语料可用来交叉验证，对非树状结构、缺少语料或持续写入的记忆库是否成立还没有验证。",
+      "why": [
+        "论文自己命名并系统化了“knowledge self-improvement”这个新问题设定，与已有需求的“问答时处理冲突”“经验技能复用”都不在同一条研究线上。",
+        "机制完整成套：覆盖保证分区、缺陷导向查询合成、区域批量精炼三件套，还带覆盖度双侧界的理论刻画。",
+        "评测成体系：跨 4 个基准、4 种检索器看下游性能，而不是只报知识库内部指标，符合这个合集“记忆要为下游负责”的关注点。"
+      ],
+      "audience": "用 LLM 自动构建知识图谱或记忆库、上线后缺人审的 RAG 与 Agent 工程团队，做知识库精炼（KB refinement）的研究者，以及想用合成查询替代人工出题做质量检查的团队。",
+      "tags": [
+        "知识自改进",
+        "缺陷查询合成",
+        "覆盖保证",
+        "知识库精炼",
+        "Agent记忆"
+      ],
+      "first_published": "2026-12-28",
+      "last_published": "2026-12-28",
+      "papers": [
+        {
+          "arxiv_id": "2612.44536",
+          "title": "QCover: Coverage-Guaranteed Query Synthesis for Knowledge Self-Improvement",
+          "url": "https://arxiv.org/abs/2612.44536",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Yang Wei",
+            "Haoyu Huang",
+            "Yisen Gao",
+            "Jiaxin Bai",
+            "Yangqiu Song"
+          ],
+          "local_slug": "2026/12/2612-44536",
+          "role": "core",
+          "note": "提出 QCover：把部署后 LLM 建的知识库按近树结构切成覆盖有界的分区，合成专挑缺失/错误事实的查询，按区域一次批量精炼；4 个基准 4 种检索器上下游性能稳定提升，未见问题上也强于强基线。"
         }
       ]
     }

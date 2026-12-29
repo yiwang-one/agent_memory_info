@@ -1,5 +1,39 @@
 [
   {
+    "issue": 34,
+    "date": "2026-12-30 00:55",
+    "lead": "本期新增 19 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
+        "text": "论文提出 InfiniSense，把长期多模态记忆中的图像视为可寻址证据，针对证据预算被近重复帧占满、投递图像分辨率不足两个瓶颈。机制上检索键索引但不投递图像，每图计 1024 token，12 槽中 2 个留给重排会话图，Locator 与 Zoomer 子代理指针式补投定位图与放大裁剪，新增均可对照存储像素校验。",
+        "url": "https://arxiv.org/abs/2612.44183"
+      },
+      {
+        "label": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+        "text": "论文提出 MEMFORGET 基准，将个性化代理长期记忆的选择性遗忘拆为时间更新、撤销偏好解耦、用户隐私擦除、价值判别与局部定向遗忘五类场景，同时评估检索与生成行为。对六个长期记忆代理和五个全上下文 LLM 的评测显示，无系统满足全部遗忘约束，撤销偏好仍影响决策，外部记忆架构有时不如同骨干全上下文基线。",
+        "url": "https://arxiv.org/abs/2612.44150"
+      },
+      {
+        "label": "Equip, Don't Replace: Query-Time Memory Organisation with Retrieval as a Tool",
+        "text": "在首个个人助理记忆基准 ATM-Bench 上，现有记忆系统多证据题 QS 低于 20，瓶颈不止检索：oracle 检索也答不出多数多证据题，智能体替换检索器则在搜索上失败。提出 REMMI：智能体在提问时把记忆组织成事件，并调用优化检索器为工具，多证据 QS 从 32.8 升至 49.8，每分 token 约省 30%。",
+        "url": "https://arxiv.org/abs/2612.09750"
+      }
+    ],
+    "points": [
+      "**InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory** 论文提出 InfiniSense，把长期多模态记忆中的图像视为可寻址证据，针对证据预算被近重复帧占满、投递图像分辨率不足两个瓶颈。机制上检索键索引但不投递图像，每图计 1024 token，12 槽中 2 个留给重排会话图，Locator 与 Zoomer 子代理指针式补投定位图与放大裁剪，新增均可对照存储像素校验。",
+      "**Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting** 论文提出 MEMFORGET 基准，将个性化代理长期记忆的选择性遗忘拆为时间更新、撤销偏好解耦、用户隐私擦除、价值判别与局部定向遗忘五类场景，同时评估检索与生成行为。对六个长期记忆代理和五个全上下文 LLM 的评测显示，无系统满足全部遗忘约束，撤销偏好仍影响决策，外部记忆架构有时不如同骨干全上下文基线。",
+      "**Equip, Don't Replace: Query-Time Memory Organisation with Retrieval as a Tool** 在首个个人助理记忆基准 ATM-Bench 上，现有记忆系统多证据题 QS 低于 20，瓶颈不止检索：oracle 检索也答不出多数多证据题，智能体替换检索器则在搜索上失败。提出 REMMI：智能体在提问时把记忆组织成事件，并调用优化检索器为工具，多证据 QS 从 32.8 升至 49.8，每分 token 约省 30%。"
+    ],
+    "counts": {
+      "total": 19,
+      "papers": 16,
+      "repos": 1,
+      "news": 2
+    }
+  },
+  {
     "issue": 33,
     "date": "2026-12-29 12:08",
     "lead": "本期新增 1 条记录。",
@@ -675,16 +709,5 @@
       "news": 0
     },
     "issue": 5
-  },
-  {
-    "date": "2026-12-09 22:25",
-    "summary": "本周期最重要进展是记忆治理走向“资产化全生命周期”范式：**Ouroboros** 将工具、技能与记忆统一存入持久资产池，由 Worker/Judge/Manager 三角色负责写入、修订与退役，并用理论框架量化资产质量，在五个基准上显著提升任务表现。与之呼应，**FlashMEM** 把记忆构建与 LLM 推理服务协同设计，只保留即用上下文并按需回溯原始证据，通过超越共享前缀的 KV 复用优化负载，显示记忆优化正从算法层下沉到系统层。趋势上，**DejaVuBench** 以六类超长程任务系统评测后指出，现有记忆机制在长程任务流中仍不可靠、外部记忆收益有限，说明领域在治理与效率方案快速演进的同时，经验迁移这一核心能力仍是最大短板。",
-    "counts": {
-      "total": 3,
-      "papers": 3,
-      "repos": 0,
-      "news": 0
-    },
-    "issue": 4
   }
 ]

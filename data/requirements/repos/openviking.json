@@ -5,12 +5,12 @@
     "repo_url": "https://github.com/volcengine/OpenViking",
     "updated_at": "2026-12-29",
     "last_merged_at": "2026-12-29",
-    "last_run_at": "2026-12-29T04:06:02.025Z",
+    "last_run_at": "2026-12-29T16:43:22.600Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-29"
     },
-    "total_merged": 276,
+    "total_merged": 293,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,21 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-29T16:43:22.600Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-28",
+        "fetched": 17,
+        "attached": 12,
+        "created": [
+          "studio-task-success-rate",
+          "live-context-mounts",
+          "gateway-management-key"
+        ],
+        "small": 2,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T04:06:02.025Z",
         "mode": "incremental-llm",
@@ -369,8 +384,22 @@
         "状态一致性"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-25",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10128,
+          "title": "refactor(compile): store task and run error codes in result.code",
+          "url": "https://github.com/volcengine/OpenViking/pull/10128",
+          "merged_at": "2026-12-29",
+          "author": "fujiajie666",
+          "additions": 84,
+          "deletions": 99,
+          "changed_files": 16,
+          "type": "refactor",
+          "type_label": "重构",
+          "role": "core",
+          "note": "编译任务和运行历史的失败错误码统一放进 result.code，客户端要从 meta.error_code 换过去读，历史记录不回填；顺带修了失败恢复检查点、回滚锁耗尽和取消的处理。"
+        },
         {
           "number": 9850,
           "title": "Feat/compile taxonomy",
@@ -1139,8 +1168,92 @@
         "VikingFS 缓存"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10151,
+          "title": "fix(pathlock): 内部目录扫描避免逐文件 metadata 查询",
+          "url": "https://github.com/volcengine/OpenViking/pull/10151",
+          "merged_at": "2026-12-29",
+          "author": "zhoujh01",
+          "additions": 113,
+          "deletions": 14,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "内部目录扫描改用 DirEntry 的 file_type 判断，不再对每个文件单独查 metadata，大目录一次 Tree 锁获取能省下约 15 万次查询，NAS 等高延迟盘上不再因扫描太慢报 pathlock lease expired 和 HTTP 400。"
+        },
+        {
+          "number": 10110,
+          "title": "perf(superagent[console]): [100x faster] index Router batches and page timelines",
+          "url": "https://github.com/volcengine/OpenViking/pull/10110",
+          "merged_at": "2026-12-29",
+          "author": "PapriKey",
+          "additions": 588,
+          "deletions": 211,
+          "changed_files": 16,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "Router 复盘页刷新不再反复解析批次 JSON、全量合并历史收发记录：批次归属改成写入时用 SQLite 触发器维护、归档打开时建临时索引，目录和时间线按当前页读消息，只读归档复用连接并最多缓存 64 条预编译 SQL。"
+        },
+        {
+          "number": 10109,
+          "title": "perf(superagent[tasks]): [100x faster] filter candidates before scoring hints",
+          "url": "https://github.com/volcengine/OpenViking/pull/10109",
+          "merged_at": "2026-12-29",
+          "author": "PapriKey",
+          "additions": 133,
+          "deletions": 50,
+          "changed_files": 1,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "support",
+          "note": "Router 给新消息找相关任务提示不再每次读全部任务逐个切分算相似度：先按任务状态、等待人和会话范围筛出有资格的候选再打分，打分用的字符二元组最多缓存 256 份，2 万多条真实消息对比测试大幅提速（标题标注 100x faster）。"
+        },
+        {
+          "number": 10108,
+          "title": "perf(superagent[router]): [100x faster] index quotes and pending group messages",
+          "url": "https://github.com/volcengine/OpenViking/pull/10108",
+          "merged_at": "2026-12-29",
+          "author": "PapriKey",
+          "additions": 39,
+          "deletions": 7,
+          "changed_files": 2,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "Router 查用户引用的机器人旧消息和群聊待判消息时改走两条局部索引，只访问可能命中的行，回放实测引用查找 P95 从 25.26ms 降到 0.046ms，同样带查询计划回归测试。"
+        },
+        {
+          "number": 10107,
+          "title": "perf(superagent[ov-sync]): [100x faster] avoid full journal scans when idle",
+          "url": "https://github.com/volcengine/OpenViking/pull/10107",
+          "merged_at": "2026-12-29",
+          "author": "PapriKey",
+          "additions": 51,
+          "deletions": 19,
+          "changed_files": 3,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "ov-sync 空闲检查不再把认知日志整个扫一遍：复用现成的 (epoch, seq) 索引直接跳到每个旧会话末尾确认有无新内容，30 天真实快照实测提速约百倍，还补了查询计划回归测试防止索引悄悄失效。"
+        },
+        {
+          "number": 10105,
+          "title": "perf(storage): prune redundant roots for scoped resource reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/10105",
+          "merged_at": "2026-12-29",
+          "author": "zhanglistar",
+          "additions": 180,
+          "deletions": 184,
+          "changed_files": 3,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "租户按 viking://resources/docs 这类目录范围读资源时，不再把请求路径和租户可见根重复求交集，READ ACL 下过滤构建耗时降了约 72%，Top10 结果完全一致，还能处理多目录和 resource/user/agent 混合范围。"
+        },
         {
           "number": 10037,
           "title": "Backport/v0.5.9 shared upload queuefs indexed grep",
@@ -1598,8 +1711,22 @@
         "任务历程"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-25",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 4550,
+          "title": "fix(web-studio): hydrate missing file metadata",
+          "url": "https://github.com/volcengine/OpenViking/pull/4550",
+          "merged_at": "2026-12-29",
+          "author": "ousugo",
+          "additions": 169,
+          "deletions": 47,
+          "changed_files": 7,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Web Studio 经典文件预览打开时自动补齐缺失的大小、修改时间等元数据，不再一直显示 '- · -'；搜索面板保留已知字段，相关度分数不再和文件大小混着算。"
+        },
         {
           "number": 9901,
           "title": "fix(superagent): 修复邮箱连接状态与收件统计，区分邮件和微信渠道卡片",
@@ -1912,8 +2039,22 @@
         "任务进展播报"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-27",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10152,
+          "title": "fix(superagent): 允许末尾为非提及消息时前段文字带 @ 提及",
+          "url": "https://github.com/volcengine/OpenViking/pull/10152",
+          "merged_at": "2026-12-29",
+          "author": "qin-ptr",
+          "additions": 10,
+          "deletions": 4,
+          "changed_files": 3,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "放开 SuperAgent 分段回复里“前段一律不许 @ 人”的规则：末条是卡片、文件、选项这类不支持 @ 的消息时，允许前段 interim 文本 @ 相关成员，“前段 @ 提醒 + 卡片结单”不再互斥；进展更新和受理确认仍然不 @ 人。"
+        },
         {
           "number": 9972,
           "title": "fix(superagent): preserve delivered Lark card text in OpenViking session history",
@@ -2922,8 +3063,22 @@
         "QwenPaw"
       ],
       "first_merged": "2026-12-13",
-      "last_merged": "2026-12-24",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10127,
+          "title": "fix(plugins): set the auto-commit policy before a session's first write",
+          "url": "https://github.com/volcengine/OpenViking/pull/10127",
+          "merged_at": "2026-12-29",
+          "author": "t0saki",
+          "additions": 120,
+          "deletions": 62,
+          "changed_files": 29,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "插件改成在写入会话第一条消息之前就带好自动提交策略（新建会话时直接带上，已存在就先 PATCH 再写），修好 Antigravity、Cursor、TRAE、ZCode 这类没有会话结束钩子的宿主里，只聊一轮的会话要干等 24 小时才提交的问题，现在空闲 30 分钟就能提交进记忆。"
+        },
         {
           "number": 9833,
           "title": "fix(hermes-plugin): show the user when automatic context is off",
@@ -4402,8 +4557,36 @@
         "脱敏"
       ],
       "first_merged": "2026-12-28",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-29",
       "prs": [
+        {
+          "number": 10104,
+          "title": "docs: align filesystem attributes with the metadata revert",
+          "url": "https://github.com/volcengine/OpenViking/pull/10104",
+          "merged_at": "2026-12-29",
+          "author": "liiider",
+          "additions": 2,
+          "deletions": 98,
+          "changed_files": 4,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "support",
+          "note": "跟着 #10062 的回退把文档收拾干净：删掉已下线的 metadata PATCH 操作说明，GET attributes 返回字段改成和服务实际行为一致，API 参考检查恢复全绿（236 条挂载路由全覆盖）。"
+        },
+        {
+          "number": 10066,
+          "title": "feat(vectordb): 向量库层支持 json 字段类型",
+          "url": "https://github.com/volcengine/OpenViking/pull/10066",
+          "merged_at": "2026-12-29",
+          "author": "qin-ctx",
+          "additions": 227,
+          "deletions": 62,
+          "changed_files": 11,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "support",
+          "note": "给向量库层新增 FieldType=json：本地、VikingDB、pgvector/openGauss 三类后端都能存 JSON object 字段，写入前做严格校验，给资源结构化 metadata 的存储打底；json 字段暂不进 C++ 标量索引，只是先把存储层铺好。"
+        },
         {
           "number": 10062,
           "title": "Revert \"feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息 (#9794)\"",
@@ -4530,9 +4713,181 @@
           "note": "新增 Linux RISC-V 64 平台包并接入构建矩阵、npm 平台映射与发布文档"
         }
       ]
+    },
+    {
+      "id": "studio-task-success-rate",
+      "module": "console",
+      "icon": "activity",
+      "stage": "shipped",
+      "title": "Studio 任务成功率算准了：固定按最近 24 小时统计成败",
+      "one_liner": "成功率不再拿当前列表行数凑数：新增 tasks/summary 接口，按固定的滚动 24 小时窗口统计已完成和失败的任务，旧失败不再拖低今天的成功率。",
+      "want": "我在 Studio 看'任务成功率'卡片，想知道最近任务到底跑得怎么样。明明今天 8 成 2 败，页面却显示 40%，因为混进了一堆十几天前的旧失败，我根本没法拿这个数判断质量。",
+      "problem": "原来成功率直接用页面上显示的行来算：成功记录只保留 24 小时、失败却留 7 天，再加上 200 条上限、状态筛选和默认折叠资源，翻一页、筛一下数字就变，8 成 2 败加 10 条旧失败会被算成 40% 而不是 80%。",
+      "delivered": [
+        "新增 GET /api/v1/tasks/summary?task_type=... 接口，沿用任务列表已有的可见性规则并排除内部任务",
+        "成功卡片改用固定的滚动 24 小时窗口，只统计已完成和失败的任务",
+        "按任务终态的 updated_at 计数，分母为空时返回 null，不再显示误导性的 0%",
+        "原来的行数单独标注成'列表条数'，不再和成功率混为一谈"
+      ],
+      "boundary": "统计窗口固定为 24 小时，想看更长周期还得另想办法；分母为空时显示为 null 而不是 0%；内部任务不计入统计。",
+      "why": [
+        "改动 764 行、18 个文件，超过独立成需求的门槛",
+        "修的是用户直接看到的指标失真，还新增了 summary 接口，用户价值能单独讲清楚",
+        "已有需求没有覆盖 Studio 任务成功率的统计口径，塞进现有条目会跑题"
+      ],
+      "audience": "用 Studio 盯任务跑批质量的人，以及拿成功率做汇报或监控的运营",
+      "tags": [
+        "Studio",
+        "任务成功率",
+        "24 小时窗口",
+        "tasks/summary",
+        "统计口径"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-29",
+      "prs": [
+        {
+          "number": 4778,
+          "title": "fix(studio): calculate task success rate over a consistent 24h window",
+          "url": "https://github.com/volcengine/OpenViking/pull/4778",
+          "merged_at": "2026-12-29",
+          "author": "Laokashouji",
+          "additions": 732,
+          "deletions": 32,
+          "changed_files": 18,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "新增 tasks/summary 接口，把成功率改成固定 24 小时窗口统计，按终态 updated_at 计数，空分母返回 null"
+        }
+      ]
+    },
+    {
+      "id": "live-context-mounts",
+      "module": "storage",
+      "icon": "layers",
+      "stage": "shipped",
+      "title": "实时上下文挂载落库可备份：删 MCP 一次清干净，挂载列表能筛能翻页",
+      "one_liner": "实时上下文的挂载信息存进 Meta Store，ov backup / restore 连 MCP 注册表和挂载节点一起备份恢复，ov mcps remove --unmount 一条命令卸干净，挂载列表支持按节点路径筛选和分页。",
+      "want": "我把 MCP 挂到实时上下文节点上干活，希望重启、备份或搬家之后这些挂载还在、能原样恢复；挂载多了想按节点路径挑出某一组、分页翻完；下掉一个 MCP 时不想再满世界手动清关联节点和挂载记录。",
+      "problem": "以前挂载信息不进 Meta Store，重启或迁移容易丢；ov backup / restore 不管 MCP 注册表和实时上下文节点；挂载列表既不能按节点路径筛选也不能分页；删 MCP 得自己清理关联节点，Studio 删深层目录还会漏掉实时节点。",
+      "delivered": [
+        "实时上下文挂载信息支持存储到 Meta Store，不再只活在临时状态里",
+        "ov backup / restore 覆盖 MCP 注册表和实时上下文节点，full 和非 full 两种模式统一",
+        "新增 ov mcps remove <name> --unmount，一条命令连关联节点、挂载记录和 MCP 一起删",
+        "挂载列表支持按实时上下文节点路径筛选（ov mcps mounts --uri），并支持 offset / limit 分页",
+        "修好 Studio 删深层目录漏实时节点的坑，Python SDK ContextArranger 支持静态文件编排"
+      ],
+      "boundary": "ov mcps mounts 的筛选参数改为按实时上下文节点路径（--uri），是破坏性变更；本次测试勾选了 Linux 和 macOS，Windows 未覆盖。",
+      "why": [
+        "单条 PR 新增 2571 行、改动 65 个文件，围绕实时上下文挂载把存储、备份恢复、卸载、查询一次做完",
+        "已有需求列表里没有实时上下文这条线，ovpack-backup 只覆盖其中备份恢复这一小块，挂不下整条 PR",
+        "Meta Store、备份恢复、CLI、SDK 几块改动服务同一个目标：挂载可持久、可搬运、可管理"
+      ],
+      "audience": "把 MCP 挂到实时上下文节点上的重度用户，以及负责备份恢复、环境迁移的运维。",
+      "tags": [
+        "实时上下文",
+        "MCP 挂载",
+        "Meta Store",
+        "backup/restore",
+        "ContextArranger"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-29",
+      "prs": [
+        {
+          "number": 9869,
+          "title": "feat(live-context): support backup/restore; support meta store",
+          "url": "https://github.com/volcengine/OpenViking/pull/9869",
+          "merged_at": "2026-12-29",
+          "author": "vikinglbx",
+          "additions": 2571,
+          "deletions": 827,
+          "changed_files": 65,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "实时上下文挂载信息落 Meta Store，backup/restore 覆盖 MCP 注册表与挂载节点，新增 --unmount 卸载联动清理，挂载列表按节点路径筛选加分页，顺带修 Studio 深层目录删除遗漏、SDK 静态文件编排。"
+        }
+      ]
+    },
+    {
+      "id": "gateway-management-key",
+      "module": "privacy",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "改网关上游和记忆配置必须用管理密钥：普通用户动不了全账号配置",
+      "one_liner": "没配管理密钥时，上游和 context profiles 的增删改、连接测试、模型列表和 VLM 导入对所有人 403，只有本地 dev 模式例外。",
+      "want": "我部署了一个多人共用的网关，希望只有拿着管理密钥的管理员能改全账号共享的模型上游和记忆配置，普通用户不该有这个权力。",
+      "problem": "以前 Context API 管理路由开着、又没配管理密钥时，任何登录用户都能改共享上游和 context profiles——这些配置决定大家的模型流量走向和召回内容，等于一个普通用户就能重新配置所有人，而且所有安装路径默认就是这种状态。",
+      "delivered": [
+        "改上游和 profiles（新建、编辑、删除、连接测试、模型列表）以及导入 OpenViking 模型设置，现在都要管理密钥，没带就回 403 management_key_required",
+        "没配管理密钥的部署，这些写操作对所有人直接拒绝，root 也不例外",
+        "本地 dev 模式的 OpenViking 服务保持无密钥可用：只监听 localhost、调用者都是 root，没有要隔离开的人"
+      ],
+      "boundary": "这是破坏性变更：以前不需要密钥就能改的管理接口现在会被 403 拒绝，多用户部署必须先配好管理密钥才能继续改上游和 profiles。",
+      "why": [
+        "单个 PR 改动约 1036 行、69 个文件，远超新需求的规模门槛",
+        "是带行为对照表的破坏性安全修复，能独立讲清'谁能改共享配置'的用户价值",
+        "和已有 privacy-isolation 的'数据不串'不是同一件事：这条线讲的是管理操作的权限门槛"
+      ],
+      "audience": "自建多用户网关的部署管理员、负责 Context API 上游和记忆配置的运维",
+      "tags": [
+        "管理密钥",
+        "网关",
+        "上游配置",
+        "权限门槛",
+        "破坏性变更"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-29",
+      "prs": [
+        {
+          "number": 10132,
+          "title": "fix(gateway)!: require the management key to change upstreams and profiles",
+          "url": "https://github.com/volcengine/OpenViking/pull/10132",
+          "merged_at": "2026-12-29",
+          "author": "t0saki",
+          "additions": 565,
+          "deletions": 471,
+          "changed_files": 69,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "统一要求改上游和 profiles 的写操作必须持管理密钥，未配置密钥时对包括 root 在内的所有人拒绝，并保留本地 dev 模式无密钥可用。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10138,
+      "title": "chore: update parse network",
+      "url": "https://github.com/volcengine/OpenViking/pull/10138",
+      "merged_at": "2026-12-29",
+      "author": "qin-ptr",
+      "additions": 405,
+      "deletions": 260,
+      "changed_files": 9,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "parse",
+      "plain": "chore 类型改动，更新 parse 模块的网络相关代码（约 665 行、9 个文件），但 PR 没写任何说明，看不出具体改了什么行为，先按工程整理记录。"
+    },
+    {
+      "number": 10120,
+      "title": "fix(studio): 对齐后端规则支持飞书文件夹与文件链接自动识别",
+      "url": "https://github.com/volcengine/OpenViking/pull/10120",
+      "merged_at": "2026-12-29",
+      "author": "MagicSquarekey",
+      "additions": 55,
+      "deletions": 6,
+      "changed_files": 3,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "console",
+      "plain": "Studio 添加资源时自动识别类型的飞书链接判断规则补齐了：文件夹（/drive/folder/）和云盘文件（/file/）链接不再被误判成网页，粘贴后能正确显示飞书选项面板。"
+    },
     {
       "number": 10093,
       "title": "feat(privacy): support English and Chinese for the initial GLOBAL_POLICY.md",

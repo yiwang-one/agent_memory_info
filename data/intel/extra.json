@@ -1,6 +1,81 @@
 {
  "records": [
   {
+   "title": "[Bug]: Search can keep showing an older version of a memory after two quick writes",
+   "url": "https://github.com/volcengine/OpenViking/issues/10166",
+   "date": "2026-12-29T16:19:55Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment Bug Description If a memory file is written twice in quick succession, search can end up with the text and vector of the first write. The file itself is correct. Search stays wrong until the file is written again. It happens when the first wr",
+   "topics": []
+  },
+  {
+   "title": "[Bug] nodes.episode.retrieve episodes with a source raises a Cypher syntax error (FalkorDB, Neo4j, Neptune)",
+   "url": "https://github.com/getzep/graphiti/issues/2417",
+   "date": "2026-12-29T14:57:54Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description graphiti.nodes.episode.retrieve episodes(...) with a source and no saga raises a Cypher syntax error on FalkorD",
+   "topics": [
+    "知识图谱记忆",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Bug] Empty FALKORDB URI, FALKORDB DATABASE or FALKORDB PORT stops the MCP and REST servers from starting",
+   "url": "https://github.com/getzep/graphiti/issues/2415",
+   "date": "2026-12-29T14:55:14Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component MCP server, REST server Bug description A .env file often lists a variable with no value, such as FALKORDB URI= . When FALKORDB URI , FALKORD",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: ov find -o json prepends cmd: to stdout and breaks JSON consumers in 0.6.0",
+   "url": "https://github.com/volcengine/OpenViking/issues/10156",
+   "date": "2026-12-29T14:41:15Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description OpenViking 0.6.0 emits a human-readable command trace before the JSON result on stdout, despite -o json . The retrieval succeeds, but machine consumers cannot parse stdout as one JSON value. This was reproduced with synthetic",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Docs] Concurrent ingestion: say when it is not safe to remove episodes",
+   "url": "https://github.com/getzep/graphiti/issues/2413",
+   "date": "2026-12-29T14:20:10Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Before you file I searched existing issues and did not find a duplicate. Documentation location README.md, \"Concurrent Ingestion for One Graph\" Problem type Missing documentation What needs to change? The notes in this section do not say anything about removing data while an add is in progress. Sect",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "[Bug]: LocalFileStorage silently drops the host from file://host/path URIs on Unix",
+   "url": "https://github.com/topoteretes/cognee/issues/7481",
+   "date": "2026-12-29T13:42:38Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：bug、needs-triage。Bug Description On Unix, LocalFileStorage.get parsed path() in cognee/infrastructure/files/storage/LocalFileStorage.py ignores the host (netloc) component of a file:// URI and returns only the path component. For example, file://server.example/share/data.txt is treated as the local path /share/data.",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "[Feature]: 服务端上下文重写支持 recallCompressMinInputChars",
+   "url": "https://github.com/volcengine/OpenViking/issues/10147",
+   "date": "2026-12-29T12:28:36Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。问题来源 已在真实环境中观察并复现。 问题说明 当前 recallCompressMinInputChars 只会限制本地召回压缩器。在 Agent 集成使用 recallCompress: \"server\" 时，这个配置不会生效。 例如 Codex 可以这样配置： json { \"plugin\": { \"codex\": { \"recallCompress\": \"server\", \"recallCompressMinInputChars\": 4000 } } } 本地压缩路径中，召回文本少于 4000 字符时会直接返回原始召回内容，不再发起第二次模型调用。服务端路径中，只要启用了服务端重写，插",
+   "topics": [
+    "记忆检索",
+    "上下文管理与压缩"
+   ]
+  },
+  {
    "title": "fix: turn.start retrieval stalls 40–70 s when background pipeline blocks the bridge event loop (memos-local-plugin 2.0.22)",
    "url": "https://github.com/MemTensor/MemOS/issues/2847",
    "date": "2026-12-29T10:56:52Z",
@@ -548,6 +623,17 @@
    ]
   },
   {
+   "title": "AzureMySQL fetches Entra token once and never refreshes it on pool reconnects",
+   "url": "https://github.com/mem0ai/mem0/issues/8452",
+   "date": "2026-12-25T12:45:59Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：bug、vector-store。Component Vector Store Description Summary When use azure , AzureMySQL fetches a single Microsoft Entra ID token during init , throws away the DefaultAzureCredential object and token.expires on , and passes that token string as a fixed password into dbutils.pooled db.PooledDB . Micro",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
    "title": "Supermemory Local: after the server generates a new API key, every earlier key still works",
    "url": "https://github.com/supermemoryai/supermemory/issues/2051",
    "date": "2026-12-25T06:28:45Z",
@@ -600,7 +686,7 @@
    "date": "2026-12-24T11:32:00Z",
    "type": "release",
    "project": "OpenViking",
-   "summary": "官方未提供发布说明（版本 cli@0.5.8）。",
+   "summary": "官方未提供发布说明（版本 ）。",
    "topics": []
   },
   {
@@ -609,7 +695,7 @@
    "date": "2026-12-24T11:31:56Z",
    "type": "release",
    "project": "OpenViking",
-   "summary": "官方未提供发布说明（版本 python-sdk@0.1.26）。",
+   "summary": "官方未提供发布说明（版本 ）。",
    "topics": []
   },
   {
@@ -733,6 +819,15 @@
    "type": "release",
    "project": "Cognee",
    "summary": "v1.6.18 — 3 features, 14 fixes Release Date: 2026-12-22 Changes: v1.6.17 → v1.6.18 Pull Requests: #7074, #7246, #7340 --- Summary Cognee v1.6.18 includes 3 new features, 14 bug fixes, and 60 improvements. Highlights - feat(code-graph): Choose a repository branch through codegraph config (SDK-2207) (deccb5a54) by Alexander Uvizhev - feat(enola): Say which file content an enola answer was computed f",
+   "topics": []
+  },
+  {
+   "title": "langgraph==1.3.6",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
+   "date": "2026-12-22T18:54:43Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since 1.3.5 release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290) feat(langgraph): let TranscriptChannel give each entry its search text (#10282) fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel (#10221)",
    "topics": []
   },
   {
@@ -864,7 +959,7 @@
    "date": "2026-12-21T03:11:57Z",
    "type": "release",
    "project": "OpenViking",
-   "summary": "官方未提供发布说明（版本 cli@0.5.7）。",
+   "summary": "官方未提供发布说明（版本 ）。",
    "topics": []
   },
   {
@@ -873,7 +968,7 @@
    "date": "2026-12-21T03:11:55Z",
    "type": "release",
    "project": "OpenViking",
-   "summary": "官方未提供发布说明（版本 python-sdk@0.1.25）。",
+   "summary": "官方未提供发布说明（版本 ）。",
    "topics": []
   },
   {
@@ -939,6 +1034,15 @@
    "type": "release",
    "project": "Cognee",
    "summary": "v1.6.17 — 3 features, 31 fixes Release Date: 2026-12-18 Changes: v1.6.16 → v1.6.17 --- Summary Cognee v1.6.17 includes 3 new features, 31 bug fixes, and 0 improvements. Highlights - feat(cogx): COGX 1.0 on the OMP runtime interchange payload (COG-7056) (dffe0f37b) by vasilije - feat(chunking): Default chunk size to 2048 (SDK-2132) (095a6e0d8) by Igor Ilic - feat(chunking): Add DEFAULT CHUNK SIZE s",
+   "topics": []
+  },
+  {
+   "title": "langgraph==1.3.5",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.5",
+   "date": "2026-12-18T16:12:26Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since 1.3.4 release(prebuilt): 1.2.0, langgraph 1.3.5 (#10228)",
    "topics": []
   },
   {
@@ -1042,6 +1146,17 @@
    ]
   },
   {
+   "title": "langgraph==1.3.4",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
+   "date": "2026-12-16T17:53:02Z",
+   "type": "release",
+   "project": "LangGraph",
+   "summary": "Changes since 1.3.3 release(langgraph): 1.3.4 (#10208) release(checkpoint): 4.4.1 (#10207) feat(langgraph): deprecate step timeout on invoke() and stream() (#10205) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136)",
+   "topics": [
+    "记忆遗忘与撤销"
+   ]
+  },
+  {
    "title": "langgraph-checkpoint==4.4.1",
    "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.1",
    "date": "2026-12-16T17:15:24Z",
@@ -1128,6 +1243,15 @@
    ]
   },
   {
+   "title": "[Bug] MCP server starts several queue workers for one group when add memory calls arrive together",
+   "url": "https://github.com/getzep/graphiti/issues/2223",
+   "date": "2026-11-25T07:25:26Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：scope:mcp。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component MCP server Bug description The MCP server must process the episodes of one group one at a time ( QueueService docstring: \"sequential episode",
+   "topics": []
+  },
+  {
    "title": "Add a RocketRide integration page to the docs",
    "url": "https://github.com/mem0ai/mem0/issues/7992",
    "date": "2026-11-24T03:14:36Z",
@@ -1200,6 +1324,18 @@
    "project": "Mem0",
    "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：sdk-python、stale、vector-store。Path: /components/vectordbs/dbs/chroma Config Here are the parameters available for configuring Chroma: Python TypeScript :first-child:not(p)]:mt-0 [& :first-child:not(p) img]:mt-0 [& :first-child[data-table-wrapper]]:pt-0!\" data-component-part=\"tab-content\" Parameter | Description | Default Value -",
    "topics": []
+  },
+  {
+   "title": "[Feature]: 支持从 Session 对话内容抽取并持久化 title",
+   "url": "https://github.com/volcengine/OpenViking/issues/4969",
+   "date": "2026-09-13T03:11:01Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：enhancement、kernel。Issue Origin Observed or reproduced in a real environment Problem Statement Web Studio 的会话列表和详情标题目前经常显示完整或截断的 session id ，例如 cx-01a0988e-… 。来自 Codex、Claude Code 等接入端的会话积累后，用户无法通过列表判断每个会话讨论了什么，只能逐个打开。 当前服务端会话列表和详情没有 title 字段，创建接口也不支持标题。Studio 仅在首次对话后截取用户消息前 20 个字符，存入浏览器 localStorage；这无法覆盖外部同步会话，也无法在浏",
+   "topics": [
+    "记忆写入与更新",
+    "工程与性能"
+   ]
   },
   {
    "title": "[RFC] Feature Request: Introducing an Ingestion-Time Extension Hook for Knowledge Graph Hygiene",

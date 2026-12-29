@@ -1,29 +1,195 @@
 {
-  "generatedAt": "2026-12-29T20:41:34+08:00",
+  "generatedAt": "2026-12-30T00:57:51+08:00",
   "windows": {
     "24h": [
-      "req-openviking-superagent-runtime",
-      "req-memos-project-memory-add-reliability",
-      "req-openviking-api-slim",
+      "req-openviking-compile-pipeline",
+      "req-openviking-agent-integration",
+      "req-langgraph-transcript-channel",
       "req-memos-project-memory-decision-consistency",
-      "req-graphiti-graphiti-scoped-write-reliability"
+      "req-memos-viewer-native-project-alignment"
     ],
     "7d": [
       "paper-2612-38570",
       "req-openviking-compile-pipeline",
       "req-openviking-temp-buckets",
       "req-memos-project-memory-add-reliability",
-      "req-memos-local-plugin-host-compat"
+      "paper-2612-44150"
     ],
     "30d": [
       "paper-2612-38570",
-      "paper-2612-25673",
       "req-openviking-compile-pipeline",
+      "paper-2612-25673",
       "req-openviking-temp-buckets",
       "req-memos-project-memory-add-reliability"
     ]
   },
   "events": [
+    {
+      "id": "discussion-dc644f87",
+      "date": "2026-12-29T16:19:55+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: Search can keep showing an older version of a memory…",
+      "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment Bug Description If a memory file is written twice in quick succession, search can end up with the text and vector of the first write. The file itself is correct. Search stays wrong until the file is written again. It happens when the first wr",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: Search can keep showing an older version of a memory…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10166",
+          "date": "2026-12-29T16:19:55+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-a2e0ffa9",
+      "date": "2026-12-29T14:57:54+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] nodes.episode.retrieve episodes with a source raises a…",
+      "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description graphiti.nodes.episode.retrieve episodes(...) with a source and no saga raises a Cypher syntax error on FalkorD",
+      "topics": [
+        "知识图谱记忆",
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] nodes.episode.retrieve episodes with a source raises a…",
+          "url": "https://github.com/getzep/graphiti/issues/2417",
+          "date": "2026-12-29T14:57:54+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-9ffc2214",
+      "date": "2026-12-29T14:55:14+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] Empty FALKORDB URI",
+      "summary": "开放中的问题。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component MCP server, REST server Bug description A .env file often lists a variable with no value, such as FALKORDB URI= . When FALKORDB URI , FALKORD",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] Empty FALKORDB URI",
+          "url": "https://github.com/getzep/graphiti/issues/2415",
+          "date": "2026-12-29T14:55:14+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-2be8be04",
+      "date": "2026-12-29T14:41:15+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: ov find -o json prepends cmd: to stdout and breaks JS…",
+      "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description OpenViking 0.6.0 emits a human-readable command trace before the JSON result on stdout, despite -o json . The retrieval succeeds, but machine consumers cannot parse stdout as one JSON value. This was reproduced with synthetic",
+      "topics": [
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: ov find -o json prepends cmd: to stdout and breaks JS…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10156",
+          "date": "2026-12-29T14:41:15+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-a18c2253",
+      "date": "2026-12-29T14:20:10+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Docs] Concurrent ingestion: say when it is not safe to remo…",
+      "summary": "开放中的问题。Before you file I searched existing issues and did not find a duplicate. Documentation location README.md, \"Concurrent Ingestion for One Graph\" Problem type Missing documentation What needs to change? The notes in this section do not say anything about removing data while an add is in progress. Sect",
+      "topics": [
+        "记忆写入与更新"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Docs] Concurrent ingestion: say when it is not safe to remo…",
+          "url": "https://github.com/getzep/graphiti/issues/2413",
+          "date": "2026-12-29T14:20:10+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-defcfd22",
+      "date": "2026-12-29T13:42:38+00:00",
+      "type": "discussion",
+      "project": "Cognee",
+      "title": "[Bug]: LocalFileStorage silently drops the host from file://…",
+      "summary": "开放中的问题。标签：bug、needs-triage。Bug Description On Unix, LocalFileStorage.get parsed path() in cognee/infrastructure/files/storage/LocalFileStorage.py ignores the host (netloc) component of a file:// URI and returns only the path component. For example, file://server.example/share/data.txt is treated as the local path /share/data.",
+      "topics": [
+        "工程与性能"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: LocalFileStorage silently drops the host from file://…",
+          "url": "https://github.com/topoteretes/cognee/issues/7481",
+          "date": "2026-12-29T13:42:38+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-064d06b6",
+      "date": "2026-12-29T12:28:36+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Feature]: 服务端上下文重写支持 recallCompressMinInputChars",
+      "summary": "开放中的问题。问题来源 已在真实环境中观察并复现。 问题说明 当前 recallCompressMinInputChars 只会限制本地召回压缩器。在 Agent 集成使用 recallCompress: \"server\" 时，这个配置不会生效。 例如 Codex 可以这样配置： json { \"plugin\": { \"codex\": { \"recallCompress\": \"server\", \"recallCompressMinInputChars\": 4000 } } } 本地压缩路径中，召回文本少于 4000 字符时会直接返回原始召回内容，不再发起第二次模型调用。服务端路径中，只要启用了服务端重写，插",
+      "topics": [
+        "记忆检索",
+        "上下文管理与压缩"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Feature]: 服务端上下文重写支持 recallCompressMinInputChars",
+          "url": "https://github.com/volcengine/OpenViking/issues/10147",
+          "date": "2026-12-29T12:28:36+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
     {
       "id": "discussion-3c6402d8",
       "date": "2026-12-29T10:56:52+00:00",
@@ -191,26 +357,100 @@
       ]
     },
     {
-      "id": "release-langchain-ai-langgraph-checkpointpostgres-3-3-1",
-      "date": "2026-12-29T05:17:54+00:00",
-      "type": "release",
-      "project": "LangGraph",
-      "title": "langgraph-checkpoint-postgres==3.3.1",
-      "summary": "Changes since checkpointpostgres==3.3.0 release(checkpoint-postgres): 3.3.1 (#10353) feat(checkpoint-postgres): prune threads that use a DeltaChannel (#10351) release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290) release(checkpoint): 4.4.1 (#10207) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136) chore(checkpoint-postgres): bump httpx2 from 2.3.0 to 2.12.0 in /libs/checkpoint-postg",
+      "id": "req-openviking-compile-pipeline",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "记忆编译收成一条流水线：规则、资源和复杂任务都走 Compile",
+      "summary": "以前编译有好几套入口和各自的 worker 调度，现在统一成“计划 → 分片 → 汇总”，失败能定位、状态不再对不上、旧快照会定时清理。",
       "topics": [
-        "版本发布"
+        "记忆编译",
+        "Worker 管线",
+        "Run 保留",
+        "状态一致性"
       ],
-      "stage": "版本已发布",
-      "importance": 52,
-      "reason": "",
-      "audience": "正在使用 LangGraph 的开发者与运维",
-      "action": "建议升级前先读 LangGraph checkpointpostgres==3.3.1 的发布说明，核对不兼容变更与升级步骤；本条只确认 checkpointpostgres==3.3.1 已发布，未核对随版 PR",
+      "stage": "代码已合并",
+      "importance": 84,
+      "reason": "这是一次成体系的架构收敛：把模式分裂、重复劳动、状态不一致和空间无限增长一起解决。PR 规模大、持续多天迭代（#9450 → #9679 → #9078），并且有清晰的前后对比。直接影响使用 Compile 的开发者：任务可观测、可失败隔离、可长期运行。",
+      "audience": "使用 OpenViking Compile 编译记忆、规则和技能的个人与平台开发者。",
+      "action": "建议对照 PR #10128、#9850、#9812、#9679 阅读改动说明与验证方式；边界：规则编译现在已经并入统一 Compile API（见“公开接口做减法”里的破坏性变更）；统一管线目前只覆盖 Compile 相关流程，其他后台任务仍走各自的队列。",
       "evidence": [
         {
-          "title": "langgraph-checkpoint-postgres==3.3.1",
-          "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
-          "date": "2026-12-29T05:17:54+00:00",
-          "type": "release"
+          "title": "PR #10128 refactor(compile): store task and run error codes in result.code",
+          "url": "https://github.com/volcengine/OpenViking/pull/10128",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9850 Feat/compile taxonomy",
+          "url": "https://github.com/volcengine/OpenViking/pull/9850",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9812 Fix/compile stable reduce groups",
+          "url": "https://github.com/volcengine/OpenViking/pull/9812",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9679 feat(compile): unify compilation around a planned, validated worker pipeline",
+          "url": "https://github.com/volcengine/OpenViking/pull/9679",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9802 fix(compile): accept stable reduce groups",
+          "url": "https://github.com/volcengine/OpenViking/pull/9802",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9742 fix(compile): keep incremental baselines after model or instruction changes and allow one-time full runs",
+          "url": "https://github.com/volcengine/OpenViking/pull/9742",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9545 fix(compile): keep task and run statuses consistent on failure",
+          "url": "https://github.com/volcengine/OpenViking/pull/9545",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9078 feat(compile): add run retention and snapshot cleanup",
+          "url": "https://github.com/volcengine/OpenViking/pull/9078",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9450 feat(compile): coordinate complex compile workers under one task",
+          "url": "https://github.com/volcengine/OpenViking/pull/9450",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9419 fix(compile): settle runs after Runtime authentication rejection",
+          "url": "https://github.com/volcengine/OpenViking/pull/9419",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9326 fix(compile): 收紧输出目录命名空间校验与定时字段整数类型校验",
+          "url": "https://github.com/volcengine/OpenViking/pull/9326",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
         }
       ]
     },
@@ -397,6 +637,1124 @@
       ]
     },
     {
+      "id": "req-openviking-superagent-console",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "SuperAgent 控制台重做：活动轨迹像聊天一样好读，还能追任务质量",
+      "summary": "控制台把 9 个页面统一到同一套工作区外壳，活动轨迹改成左问右答的配对卡片，新增质量筛选和任务历程，能一眼看出哪一步没做完、哪一步偏了。",
+      "topics": [
+        "控制台",
+        "活动轨迹",
+        "质量筛选",
+        "任务历程"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "这是本轮 SuperAgent 最大的连续投入：十余个 PR、上万行改动围绕“看得懂、追得到”展开。解决了可观测性和质量评估的真实缺口，而不仅是换皮：质量筛选能发现 Router 派发范围之外的遗漏要求。核心改动（#9426、#9437、#9465）与配套修复边界清晰。",
+      "audience": "用 SuperAgent 管理渠道机器人和后台任务的 Owner 与运维。",
+      "action": "建议对照 PR #9677、#9796、#9465、#9437 阅读改动说明与验证方式；边界：质量分析依赖已有对话与执行记录，不会替用户补做未完成的任务；控制台改版分批合入，部分老页面入口和文案仍在持续打磨。",
+      "evidence": [
+        {
+          "title": "PR #9677 feat(console): clarify Router mentions and track compact and legacy tool actions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9677",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9796 fix(superagent): preserve Router inputs and show message memory in task history",
+          "url": "https://github.com/volcengine/OpenViking/pull/9796",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9465 feat(superagent): add quality screening and task history to the Console",
+          "url": "https://github.com/volcengine/OpenViking/pull/9465",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9437 feat(superagent): redesign console activity feed with paired split turn cards",
+          "url": "https://github.com/volcengine/OpenViking/pull/9437",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9426 feat(superagent): redesign console sessions workspace and decision drawer",
+          "url": "https://github.com/volcengine/OpenViking/pull/9426",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #4550 fix(web-studio): hydrate missing file metadata",
+          "url": "https://github.com/volcengine/OpenViking/pull/4550",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9901 fix(superagent): 修复邮箱连接状态与收件统计，区分邮件和微信渠道卡片",
+          "url": "https://github.com/volcengine/OpenViking/pull/9901",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9876 fix(react): close the file tree hover hint when the pointer leaves",
+          "url": "https://github.com/volcengine/OpenViking/pull/9876",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9875 fix(superagent): show held group messages as context only",
+          "url": "https://github.com/volcengine/OpenViking/pull/9875",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9762 fix(frontend): restore FilePreview level tab padding and VikingBot history menu button styles",
+          "url": "https://github.com/volcengine/OpenViking/pull/9762",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9386 refactor(frontend): streamline @openviking/react public APIs, React 19 compatibility, and FileTree performance",
+          "url": "https://github.com/volcengine/OpenViking/pull/9386",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9561 feat(superagent): fold console task history into a wide drawer and quality tab",
+          "url": "https://github.com/volcengine/OpenViking/pull/9561",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9541 fix(superagent): improve console responsive layouts for narrow and embedded viewports",
+          "url": "https://github.com/volcengine/OpenViking/pull/9541",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9077 feat(superagent): report instance token usage",
+          "url": "https://github.com/volcengine/OpenViking/pull/9077",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9477 fix(superagent): streamline activity summary scheduling badge, toolbar, and history pagination",
+          "url": "https://github.com/volcengine/OpenViking/pull/9477",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9480 style(superagent): polish background task detail drawer layout and readability",
+          "url": "https://github.com/volcengine/OpenViking/pull/9480",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9472 feat(superagent): differentiate activity decision statuses and add 60s auto-refresh for tasks & sessions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9472",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9430 feat(superagent): unify console workspace shell and fix channel avatar flicker",
+          "url": "https://github.com/volcengine/OpenViking/pull/9430",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9409 feat(superagent): add 10s activity auto-refresh and redesign task session tool-call UI",
+          "url": "https://github.com/volcengine/OpenViking/pull/9409",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9378 perf(superagent): speed up console list queries and HTTP responses",
+          "url": "https://github.com/volcengine/OpenViking/pull/9378",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9374 feat(superagent): redesign console activity drawer and human review modal",
+          "url": "https://github.com/volcengine/OpenViking/pull/9374",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-superagent-channels",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "渠道机器人更能干：QQ、飞书、钉钉的消息都接得住",
+      "summary": "OneBot 机器人拿得到 QQ 群里的真实账号与文件语音，飞书能扛住大消息页并区分“消息被撤回”，钉钉群聊和绑定私聊可以共存，长任务还能主动播报进展。",
+      "topics": [
+        "渠道机器人",
+        "飞书",
+        "钉钉",
+        "任务进展播报"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "每个 PR 都来自真实群里 / 私聊里的翻车现场：答非所问、消息截断、撤回混淆、私聊不可用。覆盖 QQ、飞书、钉钉三个主要渠道，是渠道体验的系统性补齐。核心能力（OneBot 事实、钉钉共存）与大量配套修复共同构成清晰需求。",
+      "audience": "把 SuperAgent 接入 QQ / 飞书 / 钉钉群聊和私聊的 Owner 与团队管理员。",
+      "action": "建议对照 PR #9972、#9622、#9503 阅读改动说明与验证方式；边界：进展播报默认关闭，需要实例配置开启；绑定私聊需要先完成账号绑定，不绑定就拿不到 Owner 权限；不同渠道能力不完全一致（比如钉钉私聊只支持 Markdown）。",
+      "evidence": [
+        {
+          "title": "PR #9972 fix(superagent): preserve delivered Lark card text in OpenViking session history",
+          "url": "https://github.com/volcengine/OpenViking/pull/9972",
+          "date": "2026-12-27",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9622 feat(superagent): give the OneBot agent the facts QQ shows everyone",
+          "url": "https://github.com/volcengine/OpenViking/pull/9622",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9503 feat(dingtalk): allow group chats and bound DMs to coexist",
+          "url": "https://github.com/volcengine/OpenViking/pull/9503",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #10152 fix(superagent): 允许末尾为非提及消息时前段文字带 @ 提及",
+          "url": "https://github.com/volcengine/OpenViking/pull/10152",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9854 perf(superagent): avoid double-encoding OV history pages in MCP output",
+          "url": "https://github.com/volcengine/OpenViking/pull/9854",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9800 fix(superagent): bound concurrent inline image preparation",
+          "url": "https://github.com/volcengine/OpenViking/pull/9800",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9670 fix(superagent): handle large Lark message pages and add time and sender filters",
+          "url": "https://github.com/volcengine/OpenViking/pull/9670",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9653 fix(superagent): distinguish withdrawn Lark reply targets from uncertain delivery",
+          "url": "https://github.com/volcengine/OpenViking/pull/9653",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9652 fix(superagent): describe schedules and delivery targets in create_timer",
+          "url": "https://github.com/volcengine/OpenViking/pull/9652",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9558 feat(superagent): default to current OV history and support searching past sessions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9558",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9299 feat(superagent): add opt-in worker task progress replies",
+          "url": "https://github.com/volcengine/OpenViking/pull/9299",
+          "date": "2026-12-20",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9563 fix(superagent): normalize Lark event timestamps and repair stored card callbacks",
+          "url": "https://github.com/volcengine/OpenViking/pull/9563",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9272 fix(superagent): allow interim sticker deliveries",
+          "url": "https://github.com/volcengine/OpenViking/pull/9272",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9353 feat(superagent): resume fresh sessions from SQLite and switch OpenViking from now on",
+          "url": "https://github.com/volcengine/OpenViking/pull/9353",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-agent-integration",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Agent 接入更广也更稳：MiniMax Code、DSH、Hermes 和托管沙箱都能用",
+      "summary": "新增 MiniMax Code host adapter 和 QwenPaw 接入指南，DSH 插件支持逐会话隐私策略，Hermes 和 actor scope 下的旧 peer 召回修复，CLI 支持用环境变量配置服务地址与 API Key。",
+      "topics": [
+        "Agent 接入",
+        "DSH 插件"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "OpenViking 的价值取决于能接进多少 Agent 宿主，这批 PR 同时补新宿主、修旧插件、改善托管接入。覆盖 MiniMax Code、DSH、Hermes、OpenClaw、QwenPaw 等多种生态，趋势清晰。既有功能（adapter、逐会话隐私）也有体验和文档配套，满足需求判定标准。",
+      "audience": "在各类 Coding Agent / 个人助理宿主和托管沙箱中使用 OpenViking 的开发者与平台方。",
+      "action": "建议对照 PR #8980 阅读改动说明与验证方式；边界：各宿主插件的隐私策略和自动召回能力取决于宿主提供的钩子；MiniMax Code 等新 adapter 需要对应宿主版本；托管平台需要在沙箱外自行部署凭证代理。",
+      "evidence": [
+        {
+          "title": "PR #8980 feat(agent-hook-plugin): add MiniMax Code host adapter",
+          "url": "https://github.com/volcengine/OpenViking/pull/8980",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #10127 fix(plugins): set the auto-commit policy before a session's first write",
+          "url": "https://github.com/volcengine/OpenViking/pull/10127",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9833 fix(hermes-plugin): show the user when automatic context is off",
+          "url": "https://github.com/volcengine/OpenViking/pull/9833",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9813 fix(installer): list only the OpenViking marketplace when validating Codex",
+          "url": "https://github.com/volcengine/OpenViking/pull/9813",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9782 fix(superagent): let Codex and TraeX load the owner's own plugins",
+          "url": "https://github.com/volcengine/OpenViking/pull/9782",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9572 feat(hermes): support a separate token budget for dynamic recall",
+          "url": "https://github.com/volcengine/OpenViking/pull/9572",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9642 chore: add Magpie plugin manifest",
+          "url": "https://github.com/volcengine/OpenViking/pull/9642",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9629 docs: add QwenPaw integration guide for OpenViking",
+          "url": "https://github.com/volcengine/OpenViking/pull/9629",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9312 fix(plugins): probe and scope legacy peer recall under actor scope",
+          "url": "https://github.com/volcengine/OpenViking/pull/9312",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9538 fix(openclaw): bundle the OpenViking icon in the plugin package",
+          "url": "https://github.com/volcengine/OpenViking/pull/9538",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9462 feat(dsh-plugin): support per-session privacy policy (normal, read-only, off)",
+          "url": "https://github.com/volcengine/OpenViking/pull/9462",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9440 fix(plugins): no URI guard notice for a viking:// URI passed to ov",
+          "url": "https://github.com/volcengine/OpenViking/pull/9440",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9345 feat(cli): 支持在 ovcli.conf 中通过环境变量配置服务地址和 API Key",
+          "url": "https://github.com/volcengine/OpenViking/pull/9345",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9332 fix(hermes): scope bridge environment and remote MCP trust",
+          "url": "https://github.com/volcengine/OpenViking/pull/9332",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        },
+        {
+          "title": "PR #9313 feat(plugins): expose per-harness plugin_version in channels.json",
+          "url": "https://github.com/volcengine/OpenViking/pull/9313",
+          "date": "2026-12-13",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/agent-integration"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-project-memory-decision-consistency",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "项目决策别越改越乱：部分修改、确认合并与冲突保留",
+      "summary": "团队只改一条规则的一部分、多人分别确认同一件事时，决策卡还能保持完整、可追溯，不会把旧结论悄悄冲掉。",
+      "topics": [
+        "决策一致性",
+        "项目记忆",
+        "部分替换",
+        "确认合并"
+      ],
+      "stage": "代码已合并",
+      "importance": 78,
+      "reason": "围绕项目决策“怎么改、怎么合并、怎么保留历史”连续合入十多个 PR，是 MemOS 这一时间窗最集中的改进线之一。PR 描述用 30 秒/60 秒超时、多人确认等具体场景讲清了原来的不便和改后的变化。既有核心机制改动，也有配套修复和回归测试，能成体系地写清边界。",
+      "audience": "用 MemOS 项目记忆记录团队规范、技术决策的开发者，以及需要维护决策卡一致性的维护者。",
+      "action": "建议对照 PR #2850、#2846、#2844、#2836 阅读改动说明与验证方式；边界：这一轮先把空间级决策处理收成唯一路径，并补上部分替换、确认合并、争议保留和历史回看；默认不改旧库数据，也不做自动回填，升级时 API 与队列 worker 需要一起更新。",
+      "evidence": [
+        {
+          "title": "PR #2850 fix(project-memory): reject non-decisions in S4 without masking failed edits",
+          "url": "https://github.com/MemTensor/MemOS/pull/2850",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2846 fix: apply team rulings and preserve member support on decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2846",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2844 fix(project-memory): verify decision quotes before fallback",
+          "url": "https://github.com/MemTensor/MemOS/pull/2844",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2836 fix(project-memory): separate accepted decisions from one-off execution steps",
+          "url": "https://github.com/MemTensor/MemOS/pull/2836",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2803 fix(project-memory): require member evidence for decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2803",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2797 fix: return conflict decisions by their own project memory IDs",
+          "url": "https://github.com/MemTensor/MemOS/pull/2797",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2794 fix: retain earlier decision versions when minutes arrive out of order",
+          "url": "https://github.com/MemTensor/MemOS/pull/2794",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2793 fix: keep approver lookups out of decision authors and progress",
+          "url": "https://github.com/MemTensor/MemOS/pull/2793",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2790 fix: separate personal tool settings from team approvals",
+          "url": "https://github.com/MemTensor/MemOS/pull/2790",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2789 fix: retire objections when a final ruling keeps the original value",
+          "url": "https://github.com/MemTensor/MemOS/pull/2789",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2782 fix: prevent duplicate decision objections when Add retries a message",
+          "url": "https://github.com/MemTensor/MemOS/pull/2782",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2747 refactor(project-memory): make space-wide Decision processing the only path",
+          "url": "https://github.com/MemTensor/MemOS/pull/2747",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2724 fix(project-memory): judge all incoming Decisions together",
+          "url": "https://github.com/MemTensor/MemOS/pull/2724",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2716 feat(project-memory): support Decision updates and partial replacements",
+          "url": "https://github.com/MemTensor/MemOS/pull/2716",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2770 fix(project-memory): require practical impact for Decision extraction",
+          "url": "https://github.com/MemTensor/MemOS/pull/2770",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2769 fix: preserve contextual project identifiers in memory drafts",
+          "url": "https://github.com/MemTensor/MemOS/pull/2769",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2763 fix(project-memory): skip Decision edits with unresolved targets",
+          "url": "https://github.com/MemTensor/MemOS/pull/2763",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2760 fix(project-memory): keep disputed values and join late confirmations",
+          "url": "https://github.com/MemTensor/MemOS/pull/2760",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2751 fix(project-memory): keep archived Decisions in search history",
+          "url": "https://github.com/MemTensor/MemOS/pull/2751",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2740 fix(project-memory): preserve Decision terms and sources across updates",
+          "url": "https://github.com/MemTensor/MemOS/pull/2740",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2737 fix(project-memory): enforce one action per Decision",
+          "url": "https://github.com/MemTensor/MemOS/pull/2737",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2734 fix(project-memory): join confirmations on one active Decision",
+          "url": "https://github.com/MemTensor/MemOS/pull/2734",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2720 fix: preserve Decision consistency across objections and partial replacements",
+          "url": "https://github.com/MemTensor/MemOS/pull/2720",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        }
+      ]
+    },
+    {
+      "id": "req-langgraph-transcript-channel",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "会话消息只追加一次：TranscriptChannel 转写存储",
+      "summary": "把长对话的 messages 从每个检查点都存整份，改成只追加的转写日志，检查点里只留一个指向日志的指针。",
+      "topics": [
+        "检查点与持久化",
+        "检查点",
+        "只追加日志",
+        "长对话"
+      ],
+      "stage": "代码已合并",
+      "importance": 78,
+      "reason": "围绕“消息如何从每个检查点存整份，改为只追加的转写存储”连续合入多个核心 PR，主线非常清楚。它解决长对话检查点膨胀和线程历史保留的真实问题，PR 描述给出了完整契约与测试。既有 saver 接口、通道实现、Pregel 接线，也有并发、通道切换、搜索文本和回归测试等配套改动。",
+      "audience": "用 LangGraph 构建长对话、可恢复 Agent 的开发者，以及实现自定义 checkpointer/saver 的维护者。",
+      "action": "建议对照 PR #10109、#10097、#10089、#9725 阅读改动说明与验证方式；边界：TranscriptChannel 仍是 beta 且未导出，目前只有 InMemorySaver 实现了转写存储；需要配套升级到对应 checkpoint 版本（4.4.x），后续 saver 支持和导出计划仍在推进。",
+      "evidence": [
+        {
+          "title": "PR #10109 fix(langgraph): let two runs on one TranscriptChannel thread both finish",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10109",
+          "date": "2026-12-11",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10097 feat(langgraph): wire TranscriptChannel into Pregel",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10097",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10089 feat(langgraph): add TranscriptChannel",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10089",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #9725 feat(checkpoint): add transcript storage to the saver interface",
+          "url": "https://github.com/langchain-ai/langgraph/pull/9725",
+          "date": "2026-12-08",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10351 feat(checkpoint-postgres): prune threads that use a DeltaChannel",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10351",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10282 feat(langgraph): let TranscriptChannel give each entry its search text",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10282",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10221 fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10221",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10139 fix(langgraph): stop an async run once one of its saves has failed",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10139",
+          "date": "2026-12-11",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10115 test(langgraph): cover going back in time on a TranscriptChannel thread",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10115",
+          "date": "2026-12-11",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10106 fix(langgraph): bump TranscriptChannel's version on unchanged writes",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10106",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        },
+        {
+          "title": "PR #10353 release(checkpoint-postgres): 3.3.1",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10353",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/transcript-channel"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-vector-metadata",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "资源自带 metadata：大小、创建人、导入来源可查，还能挂自定义业务元数据",
+      "summary": "向量索引的 description 字段升级为对外的 metadata：内部信息（file_info、source）用保留键只读隔离，外部业务元数据 ≤32KB，检索过滤仍走 tags。",
+      "topics": [
+        "存储",
+        "向量索引",
+        "来源溯源",
+        "脱敏"
+      ],
+      "stage": "代码已合并",
+      "importance": 74,
+      "reason": "单条 PR 改动 1505+226 行、涉及 36 个文件，远超普通修复的规模门槛。内部/外部元数据隔离、来源脱敏、配额约束构成一个完整、用户可见的 feature，自成一条线。与已有 search-context（检索输出增强）、models-vectordb（向量库性能与稳定）解决的不是同一个问题，塞不进现有需求。",
+      "audience": "往 OpenViking 导入仓库和文档、想给资源挂业务元数据或做来源审计的用户，以及要基于资源元数据写 Agent 的开发者。",
+      "action": "建议对照 PR #9794 阅读改动说明与验证方式；边界：metadata 不能当检索过滤条件用；外部元数据最多 32KB、整串硬顶 60KB；来源 URI 做了脱敏，upload/local 来源不记录宿主机本地路径。",
+      "evidence": [
+        {
+          "title": "PR #9794 feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息",
+          "url": "https://github.com/volcengine/OpenViking/pull/9794",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/vector-metadata"
+        },
+        {
+          "title": "PR #10104 docs: align filesystem attributes with the metadata revert",
+          "url": "https://github.com/volcengine/OpenViking/pull/10104",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/vector-metadata"
+        },
+        {
+          "title": "PR #10066 feat(vectordb): 向量库层支持 json 字段类型",
+          "url": "https://github.com/volcengine/OpenViking/pull/10066",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/vector-metadata"
+        },
+        {
+          "title": "PR #10062 Revert \"feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息 (#9794)\"",
+          "url": "https://github.com/volcengine/OpenViking/pull/10062",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/vector-metadata"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-perf-io",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "I/O 大扫除：检索、鉴权、会话、快照少做无用功",
+      "summary": "一组不改变对外接口的性能 PR：去掉重复的 ACL 查询、合并零碎 I/O、把会话提交的重复计算移出事件循环，并给 VikingFS 加了可选的本地正文缓存。",
+      "topics": [
+        "性能与 I/O",
+        "I/O 优化",
+        "VikingFS 缓存"
+      ],
+      "stage": "代码已合并",
+      "importance": 74,
+      "reason": "多项独立性能修复指向同一件事：同样的功能，部署在真实存储上时别被重复 I/O 拖慢。每个 PR 都给出了优化前后的机制或数据，收益可验证。不改变用户使用方式，属于“用户无感但体验变快”的底层需求。",
+      "audience": "在 NAS、云向量库或大规模数据上部署 OpenViking 的团队。",
+      "action": "建议对照 PR #10151、#10110、#10108、#10107 阅读改动说明与验证方式；边界：大多是对内优化，不改公开 API（除了删除 /stats/memories 和 grep 的调整）；VikingFS 内容缓存默认关闭，需要按部署自行评估内存与一致性。",
+      "evidence": [
+        {
+          "title": "PR #10151 fix(pathlock): 内部目录扫描避免逐文件 metadata 查询",
+          "url": "https://github.com/volcengine/OpenViking/pull/10151",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10110 perf(superagent[console]): [100x faster] index Router batches and page timelines",
+          "url": "https://github.com/volcengine/OpenViking/pull/10110",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10108 perf(superagent[router]): [100x faster] index quotes and pending group messages",
+          "url": "https://github.com/volcengine/OpenViking/pull/10108",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10107 perf(superagent[ov-sync]): [100x faster] avoid full journal scans when idle",
+          "url": "https://github.com/volcengine/OpenViking/pull/10107",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10105 perf(storage): prune redundant roots for scoped resource reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/10105",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9775 perf: scan indexed grep candidates concurrently",
+          "url": "https://github.com/volcengine/OpenViking/pull/9775",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9865 perf(queuefs): make idle polling configurable and pace retries",
+          "url": "https://github.com/volcengine/OpenViking/pull/9865",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9856 perf(grep): defer file metadata lookups and make ignore probing configurable",
+          "url": "https://github.com/volcengine/OpenViking/pull/9856",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9680 perf(skills,mcp): 收敛 Skills 与 MCP 链路冗余文件 I/O、VDB 扇出及长锁阻塞",
+          "url": "https://github.com/volcengine/OpenViking/pull/9680",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9665 perf(console,tasks,watches): 优化 UsageAudit 攒批裁剪与 Tasks/Watches 高频 SQL 路径",
+          "url": "https://github.com/volcengine/OpenViking/pull/9665",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9471 perf: 优化 Search、Content、Resources 与 Sessions 链路 I/O",
+          "url": "https://github.com/volcengine/OpenViking/pull/9471",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9159 perf(acl): 消除关闭 ACL 物化与跨层重复 ACL 查询",
+          "url": "https://github.com/volcengine/OpenViking/pull/9159",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10109 perf(superagent[tasks]): [100x faster] filter candidates before scoring hints",
+          "url": "https://github.com/volcengine/OpenViking/pull/10109",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10037 Backport/v0.5.9 shared upload queuefs indexed grep",
+          "url": "https://github.com/volcengine/OpenViking/pull/10037",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9673 perf(localfs): batch directory metadata reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/9673",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9657 perf!: 优化 Snapshot 与 Admin 链路 I/O 并移除 /stats/memories",
+          "url": "https://github.com/volcengine/OpenViking/pull/9657",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #7454 perf(vikingfs): add opt-in instance-local content cache",
+          "url": "https://github.com/volcengine/OpenViking/pull/7454",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9455 perf(locomo): 复用 VikingBot 答题进程，每题独立创建会话",
+          "url": "https://github.com/volcengine/OpenViking/pull/9455",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9286 fix(session): 消除 Phase 1 与上下文裁剪的二次复杂度及事件循环阻塞",
+          "url": "https://github.com/volcengine/OpenViking/pull/9286",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-viewer-native-project-alignment",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "项目记忆 Viewer 对齐各 Agent 原生项目：分组与空间绑定不再串门",
+      "summary": "Viewer 改用各 Agent 原生的项目 ID 来分组会话和绑定 Space，更多宿主的项目/工作区能被识别，界面叫法也统一了。",
+      "topics": [
+        "项目记忆",
+        "项目记忆 Viewer",
+        "原生项目 ID",
+        "Space 绑定",
+        "宿主集成"
+      ],
+      "stage": "代码已合并",
+      "importance": 74,
+      "reason": "单个 PR 就新增 1410 行、删除 440 行、改 39 个文件，规模远超门槛；从会话分组、Space 绑定、检索范围到界面标签，改动都围绕'让 Viewer 跟各 Agent 原生项目对齐'这一个目标；已有需求里没有覆盖 Viewer 项目对齐这条线；插件宿主兼容那条线只管运行版本和登录，不是同一个用户问题",
+      "audience": "同时用多个 Agent（Codex、ChatGPT、Claude Code、Grok Build 等）做项目、需要在项目记忆 Viewer 里查看和管理会话与 Space 的人。",
+      "action": "建议对照 PR #2851、#2849、#2795 阅读改动说明与验证方式；边界：合并后没有重跑完整插件测试套件；此前一次完整运行中，基于目录的 Codex fixtures 和部分测试存在失败，还需要后续验证。共享文件夹、多文件夹工作区目前仍不能单独绑定，只会提示说明。",
+      "evidence": [
+        {
+          "title": "PR #2851 feat(project-memory): isolate Antigravity App projects and decouple prompt recall",
+          "url": "https://github.com/MemTensor/MemOS/pull/2851",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/viewer-native-project-alignment"
+        },
+        {
+          "title": "PR #2849 feat(project-memory): isolate ChatGPT bindings and speed up Codex recall",
+          "url": "https://github.com/MemTensor/MemOS/pull/2849",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/viewer-native-project-alignment"
+        },
+        {
+          "title": "PR #2795 Align the project memory Viewer with native Agent projects",
+          "url": "https://github.com/MemTensor/MemOS/pull/2795",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/viewer-native-project-alignment"
+        },
+        {
+          "title": "PR #2801 fix(project-memory): scope Get topic previews to the requested space",
+          "url": "https://github.com/MemTensor/MemOS/pull/2801",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/viewer-native-project-alignment"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-live-context-mounts",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "实时上下文挂载落库可备份：删 MCP 一次清干净，挂载列表能筛能翻页",
+      "summary": "实时上下文的挂载信息存进 Meta Store，ov backup / restore 连 MCP 注册表和挂载节点一起备份恢复，ov mcps remove --unmount 一条命令卸干净，挂载列表支持按节点路径筛选和分页。",
+      "topics": [
+        "存储",
+        "实时上下文",
+        "MCP 挂载"
+      ],
+      "stage": "代码已合并",
+      "importance": 72,
+      "reason": "单条 PR 新增 2571 行、改动 65 个文件，围绕实时上下文挂载把存储、备份恢复、卸载、查询一次做完；已有需求列表里没有实时上下文这条线，ovpack-backup 只覆盖其中备份恢复这一小块，挂不下整条 PR；Meta Store、备份恢复、CLI、SDK 几块改动服务同一个目标：挂载可持久、可搬运、可管理",
+      "audience": "把 MCP 挂到实时上下文节点上的重度用户，以及负责备份恢复、环境迁移的运维。",
+      "action": "建议对照 PR #9869 阅读改动说明与验证方式；边界：ov mcps mounts 的筛选参数改为按实时上下文节点路径（--uri），是破坏性变更；本次测试勾选了 Linux 和 macOS，Windows 未覆盖。",
+      "evidence": [
+        {
+          "title": "PR #9869 feat(live-context): support backup/restore; support meta store",
+          "url": "https://github.com/volcengine/OpenViking/pull/9869",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/live-context-mounts"
+        }
+      ]
+    },
+    {
+      "id": "release-langchain-ai-langgraph-checkpointpostgres-3-3-1",
+      "date": "2026-12-29",
+      "type": "release",
+      "project": "LangGraph",
+      "title": "LangGraph 发布 checkpointpostgres==3.3.1：核心新增是对使用 DeltaChannel 的线程执行清理（prune）的功能",
+      "summary": "langgraph 发布 checkpoint-postgres 3.3.1，核心新增是对使用 DeltaChannel 的线程执行清理（prune）的功能，为 Postgres 检查点存储补上线程级生命周期管理；同期合入 checkpoint 4.4.x 与 langgraph 1.3.6 等版本及依赖更新。该检查点层是 Agent 状态与对话历史的持久化基础，线程清理属于 Agent 记忆数据治理的实用机制。",
+      "topics": [
+        "工程与基础设施",
+        "版本发布"
+      ],
+      "stage": "版本已发布",
+      "importance": 63,
+      "reason": "langgraph 发布 checkpoint-postgres 3.3.1，核心新增是对使用 DeltaChannel 的线程执行清理（prune）的功能",
+      "audience": "正在使用 LangGraph 的开发者与运维",
+      "action": "建议升级前先读 LangGraph checkpointpostgres==3.3.1 的发布说明，核对不兼容变更与升级步骤；本条只确认 checkpointpostgres==3.3.1 已发布，未核对随版 PR",
+      "evidence": [
+        {
+          "title": "LangGraph checkpointpostgres==3.3.1",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
+          "date": "2026-12-29",
+          "type": "release",
+          "local": "/repos/langchain-ai-langgraph"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-recall-ranking-rebalance",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "召回结果重新配平：文本命中对齐语义匹配，多 Space 决策保位",
+      "summary": "检索排序把强文本命中和语义匹配放到同一把尺子上校准，多 Space 搜索给有竞争力的活跃决策留一个结果名额，候选诊断默认关闭、开启后走后台静默写。",
+      "topics": [
+        "检索",
+        "召回排序",
+        "语义匹配",
+        "多 Space",
+        "活跃决策"
+      ],
+      "stage": "代码已合并",
+      "importance": 62,
+      "reason": "改动约 791+ 行、集中在检索排序链路，围绕同一个问题：召回配平与决策保位；文本/语义校准、多 Space 决策保位、候选诊断三件事共同服务'搜出来的结果更靠谱'这一个目标；已有检索需求只覆盖等待上限与超时兜底，排序质量这条线之前没有着落",
+      "audience": "依赖项目记忆搜索的开发者，尤其是多 Space 环境下要靠决策卡命中关键结论的团队",
+      "action": "建议对照 PR #2843、#2834 阅读改动说明与验证方式；边界：候选追踪默认不开启；诊断写入是尽力而为，不保证必达；排序和截断的具体行为以新增回归测试覆盖的范围为准。",
+      "evidence": [
+        {
+          "title": "PR #2843 fix: rank unfiled project entries and scale their candidate limit",
+          "url": "https://github.com/MemTensor/MemOS/pull/2843",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+        },
+        {
+          "title": "PR #2834 fix: rebalance project recall and protect multi-space decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2834",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-studio-task-success-rate",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Studio 任务成功率算准了：固定按最近 24 小时统计成败",
+      "summary": "成功率不再拿当前列表行数凑数：新增 tasks/summary 接口，按固定的滚动 24 小时窗口统计已完成和失败的任务，旧失败不再拖低今天的成功率。",
+      "topics": [
+        "控制台",
+        "任务成功率",
+        "24 小时窗口",
+        "统计口径"
+      ],
+      "stage": "代码已合并",
+      "importance": 59,
+      "reason": "改动 764 行、18 个文件，超过独立成需求的门槛；修的是用户直接看到的指标失真，还新增了 summary 接口，用户价值能单独讲清楚；已有需求没有覆盖 Studio 任务成功率的统计口径，塞进现有条目会跑题",
+      "audience": "用 Studio 盯任务跑批质量的人，以及拿成功率做汇报或监控的运营",
+      "action": "建议对照 PR #4778 阅读改动说明与验证方式；边界：统计窗口固定为 24 小时，想看更长周期还得另想办法；分母为空时显示为 null 而不是 0%；内部任务不计入统计。",
+      "evidence": [
+        {
+          "title": "PR #4778 fix(studio): calculate task success rate over a consistent 24h window",
+          "url": "https://github.com/volcengine/OpenViking/pull/4778",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/studio-task-success-rate"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-gateway-management-key",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "改网关上游和记忆配置必须用管理密钥：普通用户动不了全账号配置",
+      "summary": "没配管理密钥时，上游和 context profiles 的增删改、连接测试、模型列表和 VLM 导入对所有人 403，只有本地 dev 模式例外。",
+      "topics": [
+        "权限与隔离",
+        "管理密钥",
+        "网关",
+        "上游配置",
+        "权限门槛"
+      ],
+      "stage": "代码已合并",
+      "importance": 59,
+      "reason": "单个 PR 改动约 1036 行、69 个文件，远超新需求的规模门槛；是带行为对照表的破坏性安全修复，能独立讲清'谁能改共享配置'的用户价值；和已有 privacy-isolation 的'数据不串'不是同一件事：这条线讲的是管理操作的权限门槛",
+      "audience": "自建多用户网关的部署管理员、负责 Context API 上游和记忆配置的运维",
+      "action": "建议对照 PR #10132 阅读改动说明与验证方式；边界：这是破坏性变更：以前不需要密钥就能改的管理接口现在会被 403 拒绝，多用户部署必须先配好管理密钥才能继续改上游和 profiles。",
+      "evidence": [
+        {
+          "title": "PR #10132 fix(gateway)!: require the management key to change upstreams and profiles",
+          "url": "https://github.com/volcengine/OpenViking/pull/10132",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/gateway-management-key"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-plugin-hook-labels-host-status",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "插件在宿主里认得出：Codex 钩子有名字，Viewer 说清宿主状态",
+      "summary": "装完或重装插件后，Codex 设置里的 MemOS 钩子都带上「MemOS CLI ·」开头的英文名，Viewer 还能显示宿主来源、版本和待处理数量。",
+      "topics": [
+        "本地插件",
+        "Codex 钩子",
+        "宿主检测",
+        "Viewer 状态",
+        "插件配置"
+      ],
+      "stage": "代码已合并",
+      "importance": 59,
+      "reason": "单条 PR 改动 308 行加 57 行、13 个文件，规模够大，且能独立讲清「插件接入痕迹认得出、状态看得清」这个用户价值。钩子命名和宿主状态展示是新增能力：已有需求讲的是接上更多宿主、Viewer 浏览和云端接入指引，都没覆盖接入状态的可辨认性",
+      "audience": "在 Codex / ChatGPT 里安装或重装 MemOS 项目记忆插件的用户，以及排查「未检测到宿主」提示的人。",
+      "action": "建议对照 PR #2842 阅读改动说明与验证方式；边界：授权还是得用户逐项确认，没有改成自动信任；改动只落在插件目录 apps/memos-project-memory-plugin，没动空间绑定、历史补传和轨迹处理；macOS 检测优先认已知的桌面安装，装在冷门位置仍可能要靠 PATH 才找得到。",
+      "evidence": [
+        {
+          "title": "PR #2842 fix(project-memory): label Codex hooks and clarify Viewer setup",
+          "url": "https://github.com/MemTensor/MemOS/pull/2842",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/plugin-hook-labels-host-status"
+        }
+      ]
+    },
+    {
       "id": "req-openviking-cli-riscv-platform",
       "date": "2026-12-29",
       "type": "pr",
@@ -444,6 +1802,137 @@
         {
           "title": "PR #10093 feat(privacy): support English and Chinese for the initial GLOBAL_POLICY.md",
           "url": "https://github.com/volcengine/OpenViking/pull/10093",
+          "date": "2026-12-29",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "commit-volcengine-openviking-1e2ce5d4",
+      "date": "2026-12-29",
+      "type": "commit",
+      "project": "OpenViking",
+      "title": "OpenViking 合入 37 个 commit",
+      "summary": "火山引擎 OpenViking 近期合入 37 个提交，以工程优化为主：新增 live-context 的备份/恢复与元存储支持，并对已退役会话检查点、live 与归档时间线索引、路由器消息索引做性能优化，另含网关管理密钥的破坏性变更。对 Agent 记忆开发者而言，价值集中在上下文持久化与会话归档检索效率，而非新记忆架构。",
+      "topics": [
+        "上下文与缓存",
+        "长期记忆",
+        "代码提交"
+      ],
+      "stage": "代码已合并",
+      "importance": 43,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "volcengine/OpenViking 合入 37 个 commit",
+          "url": "https://github.com/volcengine/OpenViking/commit/1e2ce5d4a61745ae33d3aa025f2528ceace1378d",
+          "date": "2026-12-29",
+          "type": "commit",
+          "local": "/news/2026/12/e6c310d091"
+        }
+      ]
+    },
+    {
+      "id": "pr-memos-2845",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "决策列表和详情接口现在会返回每条决策自己的 id、内容和主题（subject），历史版本和冲突记录也一并带上",
+      "summary": "决策列表和详情接口现在会返回每条决策自己的 id、内容和主题（subject），历史版本和冲突记录也一并带上，老数据主题为空、搜索接口的返回保持不变。",
+      "topics": [
+        "决策一致性",
+        "合并 PR"
+      ],
+      "stage": "代码已合并",
+      "importance": 42,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #2845 fix(project-memory): include decision subjects in lists and details",
+          "url": "https://github.com/MemTensor/MemOS/pull/2845",
+          "date": "2026-12-29",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10120",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Studio 添加资源时自动识别类型的飞书链接判断规则补齐了",
+      "summary": "Studio 添加资源时自动识别类型的飞书链接判断规则补齐了：文件夹（/drive/folder/）和云盘文件（/file/）链接不再被误判成网页，粘贴后能正确显示飞书选项面板。",
+      "topics": [
+        "控制台",
+        "合并 PR"
+      ],
+      "stage": "代码已合并",
+      "importance": 36,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10120 fix(studio): 对齐后端规则支持飞书文件夹与文件链接自动识别",
+          "url": "https://github.com/volcengine/OpenViking/pull/10120",
+          "date": "2026-12-29",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "commit-getzep-graphiti-db7214ad",
+      "date": "2026-12-29",
+      "type": "commit",
+      "project": "Graphiti",
+      "title": "Graphiti 合入 6 个 commit：6 条 commit 中有 4 条（#2341、#2395、#2406、#241…",
+      "summary": "本批 6 条 commit 中 4 条为贡献者签署 CLA 的管理性提交，实质改动仅两个修复：Gemini 提供方将 RECITATION、BLOCKLIST、PROHIBITED_CONTENT、SPII 等内容拦截改为抛错上报；核心管线在 LLM 返回空摘要时保留 saga 摘要与 watermark，防止记忆写入进度状态丢失。整体属日常维护与稳健性修复，对 Agent 记忆研究者参考价值有限。",
+      "topics": [
+        "端侧与低成本",
+        "长期记忆",
+        "代码提交",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 31,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "getzep/graphiti 合入 6 个 commit",
+          "url": "https://github.com/getzep/graphiti/commit/db7214ad5a797bc5ce38650bf4aa62c987cce9e4",
+          "date": "2026-12-29",
+          "type": "commit",
+          "local": "/news/2026/12/d5271182d2"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10138",
+      "date": "2026-12-29",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "chore 类型改动，更新 parse 模块的网络相关代码（约 665 行、9 个文件）",
+      "summary": "chore 类型改动，更新 parse 模块的网络相关代码（约 665 行、9 个文件），但 PR 没写任何说明，看不出具体改了什么行为，先按工程整理记录。",
+      "topics": [
+        "导入解析",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10138 chore: update parse network",
+          "url": "https://github.com/volcengine/OpenViking/pull/10138",
           "date": "2026-12-29",
           "type": "pr"
         }
@@ -1412,6 +2901,33 @@
       ]
     },
     {
+      "id": "paper-2612-44150",
+      "date": "2026-12-28",
+      "type": "benchmark",
+      "project": "MEMFORGET",
+      "title": "MEMFORGET 基准：个性化代理选择性遗忘仍普遍失效",
+      "summary": "论文提出 MEMFORGET 基准，将个性化代理长期记忆的选择性遗忘拆为时间更新、撤销偏好解耦、用户隐私擦除、价值判别与局部定向遗忘五类场景，同时评估检索与生成行为。对六个长期记忆代理和五个全上下文 LLM 的评测显示，无系统满足全部遗忘约束，撤销偏好仍影响决策，外部记忆架构有时不如同骨干全上下文基线。",
+      "topics": [
+        "遗忘与删除",
+        "评测基准",
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 80,
+      "reason": "作者自建五场景遗忘基准，同时测检索与行为影响；对六个记忆代理和五个全上下文 LLM 的评测显示无系统满足全部约束，外部记忆架构有时低于同骨干基线；结论为作者自报，细节待正文核实。",
+      "audience": "长期记忆系统与个性化 Agent 开发者、记忆评测研究者",
+      "action": "可用 MEMFORGET 回归测试自家记忆系统的撤销偏好与隐私擦除链路，重点审计间接泄漏和残留行为影响；注意这是论文自报基准，跨系统结论需在自有数据与实际 Agent 上复核。",
+      "evidence": [
+        {
+          "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+          "url": "https://arxiv.org/abs/2612.44150",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44150"
+        }
+      ]
+    },
+    {
       "id": "req-openviking-codebase-wiki-skill",
       "date": "2026-12-28",
       "type": "pr",
@@ -1443,167 +2959,6 @@
           "date": "2026-12-28",
           "type": "pr",
           "local": "/requirements/repos/openviking/codebase-wiki-skill"
-        }
-      ]
-    },
-    {
-      "id": "req-memos-project-memory-decision-consistency",
-      "date": "2026-12-28",
-      "type": "pr",
-      "project": "MemOS",
-      "title": "项目决策别越改越乱：部分修改、确认合并与冲突保留",
-      "summary": "团队只改一条规则的一部分、多人分别确认同一件事时，决策卡还能保持完整、可追溯，不会把旧结论悄悄冲掉。",
-      "topics": [
-        "决策一致性",
-        "项目记忆",
-        "部分替换",
-        "确认合并"
-      ],
-      "stage": "代码已合并",
-      "importance": 78,
-      "reason": "围绕项目决策“怎么改、怎么合并、怎么保留历史”连续合入十多个 PR，是 MemOS 这一时间窗最集中的改进线之一。PR 描述用 30 秒/60 秒超时、多人确认等具体场景讲清了原来的不便和改后的变化。既有核心机制改动，也有配套修复和回归测试，能成体系地写清边界。",
-      "audience": "用 MemOS 项目记忆记录团队规范、技术决策的开发者，以及需要维护决策卡一致性的维护者。",
-      "action": "建议对照 PR #2836、#2803、#2797、#2794 阅读改动说明与验证方式；边界：这一轮先把空间级决策处理收成唯一路径，并补上部分替换、确认合并、争议保留和历史回看；默认不改旧库数据，也不做自动回填，升级时 API 与队列 worker 需要一起更新。",
-      "evidence": [
-        {
-          "title": "PR #2836 fix(project-memory): separate accepted decisions from one-off execution steps",
-          "url": "https://github.com/MemTensor/MemOS/pull/2836",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2803 fix(project-memory): require member evidence for decisions",
-          "url": "https://github.com/MemTensor/MemOS/pull/2803",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2797 fix: return conflict decisions by their own project memory IDs",
-          "url": "https://github.com/MemTensor/MemOS/pull/2797",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2794 fix: retain earlier decision versions when minutes arrive out of order",
-          "url": "https://github.com/MemTensor/MemOS/pull/2794",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2793 fix: keep approver lookups out of decision authors and progress",
-          "url": "https://github.com/MemTensor/MemOS/pull/2793",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2790 fix: separate personal tool settings from team approvals",
-          "url": "https://github.com/MemTensor/MemOS/pull/2790",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2789 fix: retire objections when a final ruling keeps the original value",
-          "url": "https://github.com/MemTensor/MemOS/pull/2789",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2782 fix: prevent duplicate decision objections when Add retries a message",
-          "url": "https://github.com/MemTensor/MemOS/pull/2782",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2747 refactor(project-memory): make space-wide Decision processing the only path",
-          "url": "https://github.com/MemTensor/MemOS/pull/2747",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2724 fix(project-memory): judge all incoming Decisions together",
-          "url": "https://github.com/MemTensor/MemOS/pull/2724",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2716 feat(project-memory): support Decision updates and partial replacements",
-          "url": "https://github.com/MemTensor/MemOS/pull/2716",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2770 fix(project-memory): require practical impact for Decision extraction",
-          "url": "https://github.com/MemTensor/MemOS/pull/2770",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2769 fix: preserve contextual project identifiers in memory drafts",
-          "url": "https://github.com/MemTensor/MemOS/pull/2769",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2763 fix(project-memory): skip Decision edits with unresolved targets",
-          "url": "https://github.com/MemTensor/MemOS/pull/2763",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2760 fix(project-memory): keep disputed values and join late confirmations",
-          "url": "https://github.com/MemTensor/MemOS/pull/2760",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2751 fix(project-memory): keep archived Decisions in search history",
-          "url": "https://github.com/MemTensor/MemOS/pull/2751",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2740 fix(project-memory): preserve Decision terms and sources across updates",
-          "url": "https://github.com/MemTensor/MemOS/pull/2740",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2737 fix(project-memory): enforce one action per Decision",
-          "url": "https://github.com/MemTensor/MemOS/pull/2737",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2734 fix(project-memory): join confirmations on one active Decision",
-          "url": "https://github.com/MemTensor/MemOS/pull/2734",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2720 fix: preserve Decision consistency across objections and partial replacements",
-          "url": "https://github.com/MemTensor/MemOS/pull/2720",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
         }
       ]
     },
@@ -1671,113 +3026,321 @@
       ]
     },
     {
-      "id": "req-openviking-perf-io",
+      "id": "paper-2612-44183",
       "date": "2026-12-28",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "I/O 大扫除：检索、鉴权、会话、快照少做无用功",
-      "summary": "一组不改变对外接口的性能 PR：去掉重复的 ACL 查询、合并零碎 I/O、把会话提交的重复计算移出事件循环，并给 VikingFS 加了可选的本地正文缓存。",
+      "type": "paper",
+      "project": "InfiniSense",
+      "title": "InfiniSense 提出图像可寻址的长期多模态记忆投递机制",
+      "summary": "论文提出 InfiniSense，把长期多模态记忆中的图像视为可寻址证据，针对证据预算被近重复帧占满、投递图像分辨率不足两个瓶颈。机制上检索键索引但不投递图像，每图计 1024 token，12 槽中 2 个留给重排会话图，Locator 与 Zoomer 子代理指针式补投定位图与放大裁剪，新增均可对照存储像素校验。",
       "topics": [
-        "性能与 I/O",
-        "I/O 优化",
-        "VikingFS 缓存"
+        "多模态与具身",
+        "长期记忆",
+        "检索与利用"
       ],
-      "stage": "代码已合并",
-      "importance": 74,
-      "reason": "多项独立性能修复指向同一件事：同样的功能，部署在真实存储上时别被重复 I/O 拖慢。每个 PR 都给出了优化前后的机制或数据，收益可验证。不改变用户使用方式，属于“用户无感但体验变快”的底层需求。",
-      "audience": "在 NAS、云向量库或大规模数据上部署 OpenViking 的团队。",
-      "action": "建议对照 PR #9775、#9865、#9856、#9680 阅读改动说明与验证方式；边界：大多是对内优化，不改公开 API（除了删除 /stats/memories 和 grep 的调整）；VikingFS 内容缓存默认关闭，需要按部署自行评估内存与一致性。",
+      "stage": "研究观点",
+      "importance": 77,
+      "reason": "该系统以检索键不投递、每图 1024 token、保留槽位与指针式子代理，解决证据预算被重复帧占满与细节读不出的问题；摘要未给出基线对比与评测数字，属自报设计，效果需独立实验验证。",
+      "audience": "构建多模态 Agent 长期记忆与证据检索的工程师与研究者。",
+      "action": "可借鉴其按 1024 token 计价、槽位保留与 Locator/Zoomer 校验式投递的机制用于截图或文档型 Agent 记忆系统；摘要缺评测数据，复现前应先核对论文完整实验与基线对比。",
       "evidence": [
         {
-          "title": "PR #9775 perf: scan indexed grep candidates concurrently",
-          "url": "https://github.com/volcengine/OpenViking/pull/9775",
+          "title": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.44183",
           "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44183"
+        }
+      ]
+    },
+    {
+      "id": "research-revoke-forget-control",
+      "date": "2026-12-28",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "删掉一条记忆不等于真正忘掉：14 篇论文把撤回、遗忘与用户控制权摊开来讲",
+      "summary": "「Losing Track of Sources」在 Graphiti、Mem0、Cognee 上用 10 个场景、40 个双来源案例测撤回错误，指出要记录声明级支持来源；Remnant 把删除残留拆成复制、谱系、推断三类；MemCtrl 基准发现六个记忆系统和 ChatGPT、Claude 都无法可靠执行不入库、遗忘、暂不使用三类指令；Uproot、MemSurgeon、MUTE 分别处理再推导路径、投毒修复和双路径遗忘。",
+      "topics": [
+        "写入与治理",
+        "记忆撤回",
+        "遗忘与控制",
+        "防投毒",
+        "生命周期治理"
+      ],
+      "stage": "研究观点",
+      "importance": 76,
+      "reason": "这是本月最集中的一条研究线：从测量（撤回错误、删除粒度、用户控制基准）到修复（溯源剪枝、切断再推导、投毒追溯）已经成体系，适合一次读全。",
+      "audience": "做记忆删除、合规与隐私控制的研究者和平台开发者。",
+      "action": "建议：先读两篇测量类论文（2612.28144、2612.16892）了解问题规模，再看修复类论文；做产品的先检查自己的删除是否只删了原文、而摘要、实体索引和推断结论里还能恢复。边界：多数结果基于合成数据或小规模用户研究，落地前需在自己的数据上复测。",
+      "evidence": [
         {
-          "title": "PR #9865 perf(queuefs): make idle polling configurable and pace retries",
-          "url": "https://github.com/volcengine/OpenViking/pull/9865",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9856 perf(grep): defer file metadata lookups and make ignore probing configurable",
-          "url": "https://github.com/volcengine/OpenViking/pull/9856",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9680 perf(skills,mcp): 收敛 Skills 与 MCP 链路冗余文件 I/O、VDB 扇出及长锁阻塞",
-          "url": "https://github.com/volcengine/OpenViking/pull/9680",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9665 perf(console,tasks,watches): 优化 UsageAudit 攒批裁剪与 Tasks/Watches 高频 SQL 路径",
-          "url": "https://github.com/volcengine/OpenViking/pull/9665",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9471 perf: 优化 Search、Content、Resources 与 Sessions 链路 I/O",
-          "url": "https://github.com/volcengine/OpenViking/pull/9471",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9159 perf(acl): 消除关闭 ACL 物化与跨层重复 ACL 查询",
-          "url": "https://github.com/volcengine/OpenViking/pull/9159",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10037 Backport/v0.5.9 shared upload queuefs indexed grep",
-          "url": "https://github.com/volcengine/OpenViking/pull/10037",
+          "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+          "url": "https://arxiv.org/abs/2612.44150",
           "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44150"
         },
         {
-          "title": "PR #9673 perf(localfs): batch directory metadata reads",
-          "url": "https://github.com/volcengine/OpenViking/pull/9673",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
+          "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.41075",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-41075"
         },
         {
-          "title": "PR #9657 perf!: 优化 Snapshot 与 Admin 链路 I/O 并移除 /stats/memories",
-          "url": "https://github.com/volcengine/OpenViking/pull/9657",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
+          "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+          "url": "https://arxiv.org/abs/2612.40465",
+          "date": "2026-12-24",
+          "type": "paper"
         },
         {
-          "title": "PR #7454 perf(vikingfs): add opt-in instance-local content cache",
-          "url": "https://github.com/volcengine/OpenViking/pull/7454",
+          "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
+          "url": "https://arxiv.org/abs/2612.40302",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-40302"
+        },
+        {
+          "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
+          "url": "https://arxiv.org/abs/2612.39085",
+          "date": "2026-12-23",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-39085"
+        },
+        {
+          "title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.33038",
+          "date": "2026-12-20",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-33038"
+        },
+        {
+          "title": "Remember Me, But Not Like That: Exploring User Expectations of Agent Memory in Design Collaboration Across Sessions",
+          "url": "https://arxiv.org/abs/2612.31810",
           "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-31810"
         },
         {
-          "title": "PR #9455 perf(locomo): 复用 VikingBot 答题进程，每题独立创建会话",
-          "url": "https://github.com/volcengine/OpenViking/pull/9455",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
+          "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+          "url": "https://arxiv.org/abs/2612.30670",
+          "date": "2026-12-18",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-30670"
         },
         {
-          "title": "PR #9286 fix(session): 消除 Phase 1 与上下文裁剪的二次复杂度及事件循环阻塞",
-          "url": "https://github.com/volcengine/OpenViking/pull/9286",
+          "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+          "url": "https://arxiv.org/abs/2612.28144",
+          "date": "2026-12-17",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-28144"
+        },
+        {
+          "title": "MemCtrl: Do users have control over their agent's memory?",
+          "url": "https://arxiv.org/abs/2612.16892",
+          "date": "2026-12-10",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-16892"
+        },
+        {
+          "title": "What Becomes of Intent? Lifecycles and Representations in Human-AI Interaction",
+          "url": "https://arxiv.org/abs/2612.34389",
+          "date": "2026-12-21",
+          "type": "paper"
+        },
+        {
+          "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+          "url": "https://arxiv.org/abs/2612.25873",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-25873"
+        },
+        {
+          "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+          "url": "https://arxiv.org/abs/2612.21492",
           "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-21492"
+        },
+        {
+          "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
+          "url": "https://arxiv.org/abs/2612.14093",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-14093"
+        },
+        {
+          "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
+          "url": "https://arxiv.org/abs/2612.13381",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-13381"
+        }
+      ]
+    },
+    {
+      "id": "research-experience-skill-reuse",
+      "date": "2026-12-28",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "经验和技能库要真能用：格式、验证与安全更新",
+      "summary": "存下经验不等于会用、用好：这批论文研究经验该以案例、规则还是可执行实例保存，技能库怎样安全更新，以及何时该让模型忽略一条看似相关的经验。",
+      "topics": [
+        "经验与自改进",
+        "经验复用",
+        "技能库",
+        "自我改进",
+        "经验编译"
+      ],
+      "stage": "研究观点",
+      "importance": 76,
+      "reason": "八篇论文围绕同一目标：让沉淀下来的经验/技能能被正确复用、安全更新并避免负面迁移。从经验表示格式、实例编译、启用决策、递归自我改进、到技能库回归门控和失败归因，覆盖经验生命周期的主要环节。多篇给出具体基准结果或完整机制，能形成可操作的研究需求。",
+      "audience": "做 Agent 自我改进、技能库、经验记忆和持续学习的研发人员。",
+      "action": "建议对照 论文 2612.41207（Evolving Agent Expertise from Conversati）、2612.40671（Lambda Meta Genesis: A Self-Programming ）、2612.38570（Memory as Program: Should Agents Run The） 阅读改动说明与验证方式；边界：这些工作分别在基准、生物医学开放题或特定 Agent 流程上验证，效果依赖反馈/验证信号的质量；经验蒸馏、反事实探测和回放门控都会增加额外调用或工程复杂度，还没有统一的标准方案。",
+      "evidence": [
+        {
+          "title": "Evolving Agent Expertise from Conversational Feedback",
+          "url": "https://arxiv.org/abs/2612.41207",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-41207"
+        },
+        {
+          "title": "Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory",
+          "url": "https://arxiv.org/abs/2612.40671",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-40671"
+        },
+        {
+          "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+          "url": "https://arxiv.org/abs/2612.38570",
+          "date": "2026-12-23",
+          "type": "paper"
+        },
+        {
+          "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+          "url": "https://arxiv.org/abs/2612.38409",
+          "date": "2026-12-23",
+          "type": "paper"
+        },
+        {
+          "title": "Vivid Memories: Fine-Grained Trajectory Memory For On-Policy Agent Self-Distillation",
+          "url": "https://arxiv.org/abs/2612.38171",
+          "date": "2026-12-23",
+          "type": "paper"
+        },
+        {
+          "title": "Beyond Initial Skills: Contrast-Guided Skill Evolution for Robust Learning in LLM Agents",
+          "url": "https://arxiv.org/abs/2612.36903",
+          "date": "2026-12-22",
+          "type": "paper"
+        },
+        {
+          "title": "A Lesson Is a Hypothesis: Gated Counterfactual Memory for Co-Evolving LLM Game Agents",
+          "url": "https://arxiv.org/abs/2612.36782",
+          "date": "2026-12-22",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-36782"
+        },
+        {
+          "title": "ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation",
+          "url": "https://arxiv.org/abs/2612.36465",
+          "date": "2026-12-22",
+          "type": "paper"
+        },
+        {
+          "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
+          "url": "https://arxiv.org/abs/2612.33962",
+          "date": "2026-12-21",
+          "type": "paper"
+        },
+        {
+          "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
+          "url": "https://arxiv.org/abs/2612.33053",
+          "date": "2026-12-20",
+          "type": "paper"
+        },
+        {
+          "title": "MUSEA: Towards Sample-Efficient Recursive Self-Improvement in Algorithm Synthesis",
+          "url": "https://arxiv.org/abs/2612.32345",
+          "date": "2026-12-19",
+          "type": "paper"
+        },
+        {
+          "title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
+          "url": "https://arxiv.org/abs/2612.22033",
+          "date": "2026-12-14",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-22033"
+        },
+        {
+          "title": "ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience",
+          "url": "https://arxiv.org/abs/2612.16090",
+          "date": "2026-12-10",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-16090"
+        },
+        {
+          "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
+          "url": "https://arxiv.org/abs/2612.44300",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44300"
+        },
+        {
+          "title": "Think in Language, Act in Code: Searching Programmatic Policies via Natural Language",
+          "url": "https://arxiv.org/abs/2612.35844",
+          "date": "2026-12-21",
+          "type": "paper"
+        },
+        {
+          "title": "When Visible Rules Fail: Rule Violations and Safeguards in Self-Evolving Agents",
+          "url": "https://arxiv.org/abs/2612.32722",
+          "date": "2026-12-20",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-32722"
+        },
+        {
+          "title": "VERGE-Mem: Counterfactual Policy Learning for Action-Conditioned Memory Intervention",
+          "url": "https://arxiv.org/abs/2612.27839",
+          "date": "2026-12-17",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-27839"
+        },
+        {
+          "title": "BoRSI: Brain-Oriented Recursive Self-Improvement for Agents",
+          "url": "https://arxiv.org/abs/2612.24958",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-24958"
+        },
+        {
+          "title": "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science",
+          "url": "https://arxiv.org/abs/2612.24873",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-24873"
+        },
+        {
+          "title": "Buffer of Program: Reusing Executable Examples for LLM Reasoning",
+          "url": "https://arxiv.org/abs/2612.21565",
+          "date": "2026-12-14",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-21565"
+        },
+        {
+          "title": "A Deconfounded Memory Mechanism for Machine Learning Engineer Agent Systems",
+          "url": "https://arxiv.org/abs/2612.14007",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-14007"
+        },
+        {
+          "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
+          "url": "https://arxiv.org/abs/2612.13341",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-13341"
         }
       ]
     },
@@ -1845,37 +3408,28 @@
       ]
     },
     {
-      "id": "req-openviking-vector-metadata",
+      "id": "paper-2612-44536",
       "date": "2026-12-28",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "资源自带 metadata：大小、创建人、导入来源可查，还能挂自定义业务元数据",
-      "summary": "向量索引的 description 字段升级为对外的 metadata：内部信息（file_info、source）用保留键只读隔离，外部业务元数据 ≤32KB，检索过滤仍走 tags。",
+      "type": "paper",
+      "project": "QCover",
+      "title": "QCover：LLM 构建的知识库（如知识图谱）常被用作 RAG 与 Agent 记忆的知识底座",
+      "summary": "LLM 构建的知识库（如知识图谱）常被用作 RAG 与 Agent 记忆的知识底座，但其中的缺失和错误事实会持续损害下游表现。QCover 提出让已部署的知识库仅凭自身和语料完成自改进：利用近树结构做覆盖有保证的分区、面向缺陷合成查询、按区域批量精炼，无需外部查询。四个基准、四个检索器的实验显示效果一致，为图谱型记忆的质量维护提供了自动化路径。",
       "topics": [
-        "存储",
-        "向量索引",
-        "来源溯源",
-        "脱敏"
+        "端侧与低成本",
+        "长期记忆"
       ],
-      "stage": "代码已合并",
+      "stage": "研究观点",
       "importance": 72,
-      "reason": "单条 PR 改动 1505+226 行、涉及 36 个文件，远超普通修复的规模门槛。内部/外部元数据隔离、来源脱敏、配额约束构成一个完整、用户可见的 feature，自成一条线。与已有 search-context（检索输出增强）、models-vectordb（向量库性能与稳定）解决的不是同一个问题，塞不进现有需求。",
-      "audience": "往 OpenViking 导入仓库和文档、想给资源挂业务元数据或做来源审计的用户，以及要基于资源元数据写 Agent 的开发者。",
-      "action": "建议对照 PR #9794 阅读改动说明与验证方式；边界：metadata 不能当检索过滤条件用；外部元数据最多 32KB、整串硬顶 60KB；来源 URI 做了脱敏，upload/local 来源不记录宿主机本地路径。",
+      "reason": "",
+      "audience": "",
+      "action": "",
       "evidence": [
         {
-          "title": "PR #9794 feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息",
-          "url": "https://github.com/volcengine/OpenViking/pull/9794",
+          "title": "QCover: Coverage-Guaranteed Query Synthesis for Knowledge Self-Improvement",
+          "url": "https://arxiv.org/abs/2612.44536",
           "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/vector-metadata"
-        },
-        {
-          "title": "PR #10062 Revert \"feat(metadata): 扩展向量索引 description 隔离维护内部与外部元信息 (#9794)\"",
-          "url": "https://github.com/volcengine/OpenViking/pull/10062",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/vector-metadata"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44536"
         }
       ]
     },
@@ -1931,6 +3485,157 @@
           "date": "2026-12-28",
           "type": "pr",
           "local": "/requirements/repos/memos/add-pipeline-lock-contention"
+        }
+      ]
+    },
+    {
+      "id": "research-query-time-retrieval",
+      "date": "2026-12-28",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "检索不止算相似度：查询时再拼证据、按需读记忆",
+      "summary": "与其离线把所有关系都连死，不如先保留可检索的原始记录，等查询来了再多轮找证据、按需读 KV 或用 Agent 自己判断够不够。",
+      "topics": [
+        "检索与利用",
+        "查询时检索",
+        "多轮证据",
+        "隐式记忆",
+        "多模态检索"
+      ],
+      "stage": "研究观点",
+      "importance": 67,
+      "reason": "六篇论文都把检索从“一次性相似度排序”推进到查询时多轮找证据或按需读取，属于同一条检索范式变化。覆盖多模态、隐式相关、超长对话、医疗知识库和个人长周期事务等不同场景。包含明确的基准结果和可迁移机制（KV 联合读、事件笔记、记忆优先读取），具备工程参考价值。",
+      "audience": "做 RAG、长期记忆检索和多模态 Agent 记忆的研发与评测人员。",
+      "action": "建议对照 论文 2612.44183（InfiniSense: Delivering the Visual Evide）、2612.43628（Which Memories Should a Dialogue Agent U）、2612.40094（What Matters Under a Token Budget? An Em） 阅读改动说明与验证方式；边界：多轮检索和 RL 觅食增加查询时延迟与训练/实现复杂度；ImpliRead 需要存取 KV 状态，对模型和架构有要求；EviLoom、EvaMM 等在多模态基准上验证，跨领域泛化还需观察。",
+      "evidence": [
+        {
+          "title": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.44183",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44183"
+        },
+        {
+          "title": "Which Memories Should a Dialogue Agent Use? Utility-Based Access to Long-Term Memory",
+          "url": "https://arxiv.org/abs/2612.43628",
+          "date": "2026-12-27",
+          "type": "paper"
+        },
+        {
+          "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.40094",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-40094"
+        },
+        {
+          "title": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.38351",
+          "date": "2026-12-23",
+          "type": "paper"
+        },
+        {
+          "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.36145",
+          "date": "2026-12-22",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-36145"
+        },
+        {
+          "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+          "url": "https://arxiv.org/abs/2612.34253",
+          "date": "2026-12-21",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-34253"
+        },
+        {
+          "title": "PocketGraph: Just-in-Time Knowledge Graphs for Efficient RAG",
+          "url": "https://arxiv.org/abs/2612.31845",
+          "date": "2026-12-19",
+          "type": "paper"
+        },
+        {
+          "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+          "url": "https://arxiv.org/abs/2612.30095",
+          "date": "2026-12-18",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-30095"
+        },
+        {
+          "title": "EviLoom: Query-Time Evidence Weaving from Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.26268",
+          "date": "2026-12-16",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-26268"
+        },
+        {
+          "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.23512",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-23512"
+        },
+        {
+          "title": "Let the Request Read the Memory: Affordable Joint Computation for Implicit Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.20088",
+          "date": "2026-12-12",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-20088"
+        },
+        {
+          "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
+          "url": "https://arxiv.org/abs/2612.35420",
+          "date": "2026-12-21",
+          "type": "paper"
+        },
+        {
+          "title": "LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation",
+          "url": "https://arxiv.org/abs/2612.26010",
+          "date": "2026-12-16",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-26010"
+        },
+        {
+          "title": "EvaMM: Relational Evidence Access in Multimodal Memory for Long-Video Reasoning",
+          "url": "https://arxiv.org/abs/2612.18196",
+          "date": "2026-12-11",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-18196"
+        },
+        {
+          "title": "From Patient Journeys to Medical Evidence Graphs - Optimizing Clinical Question Answering with Structured Memory",
+          "url": "https://arxiv.org/abs/2612.17673",
+          "date": "2026-12-10",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-17673"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44300",
+      "date": "2026-12-28",
+      "type": "paper",
+      "project": "NormGenesis-Evo",
+      "title": "NormGenesis-Evo：以可证伪命题检验多智能体社会模拟是否教会对话系统按对象与场景区分的规范适应",
+      "summary": "该工作以可证伪命题检验多智能体社会模拟是否教会对话系统按对象与场景区分的规范适应。126 个多语言世界的对照实验发现：内部接受度上升但打乱他人历史也获相近增益；全量历史与仅情景记忆训练的适配器在过半样本输出逐字相同，说明模拟经验并未超越情景记忆本身的贡献。",
+      "topics": [
+        "多智能体与共享记忆",
+        "记忆架构与表示",
+        "长期记忆",
+        "个性化与用户记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 67,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
+          "url": "https://arxiv.org/abs/2612.44300",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44300"
         }
       ]
     },
@@ -2062,31 +3767,32 @@
       ]
     },
     {
-      "id": "req-memos-recall-ranking-rebalance",
+      "id": "research-knowledge-self-improvement",
       "date": "2026-12-28",
-      "type": "pr",
-      "project": "MemOS",
-      "title": "召回结果重新配平：文本命中对齐语义匹配，多 Space 决策保位",
-      "summary": "检索排序把强文本命中和语义匹配放到同一把尺子上校准，多 Space 搜索给有竞争力的活跃决策留一个结果名额，候选诊断默认关闭、开启后走后台静默写。",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "知识库自检自修：不用外部提问，自己合成查询把缺失和错误事实修掉",
+      "summary": "LLM 自己建的知识库和记忆库天生带着缺失和错误事实，还会一直拖累下游问答；QCover 开辟“知识自改进”新设定：只靠知识库和自带语料，合成带覆盖保证的查询把缺陷探出来修掉，下游检索问答跟着变好。",
       "topics": [
-        "检索",
-        "召回排序",
-        "语义匹配",
-        "多 Space",
-        "活跃决策"
+        "记忆可靠与遗忘",
+        "知识自改进",
+        "缺陷查询合成",
+        "覆盖保证",
+        "知识库精炼",
+        "Agent记忆"
       ],
-      "stage": "代码已合并",
-      "importance": 59,
-      "reason": "改动约 791+ 行、集中在检索排序链路，围绕同一个问题：召回配平与决策保位；文本/语义校准、多 Space 决策保位、候选诊断三件事共同服务'搜出来的结果更靠谱'这一个目标；已有检索需求只覆盖等待上限与超时兜底，排序质量这条线之前没有着落",
-      "audience": "依赖项目记忆搜索的开发者，尤其是多 Space 环境下要靠决策卡命中关键结论的团队",
-      "action": "建议对照 PR #2834 阅读改动说明与验证方式；边界：候选追踪默认不开启；诊断写入是尽力而为，不保证必达；排序和截断的具体行为以新增回归测试覆盖的范围为准。",
+      "stage": "研究观点",
+      "importance": 52,
+      "reason": "论文自己命名并系统化了“knowledge self-improvement”这个新问题设定，与已有需求的“问答时处理冲突”“经验技能复用”都不在同一条研究线上。机制完整成套：覆盖保证分区、缺陷导向查询合成、区域批量精炼三件套，还带覆盖度双侧界的理论刻画。评测成体系：跨 4 个基准、4 种检索器看下游性能",
+      "audience": "用 LLM 自动构建知识图谱或记忆库、上线后缺人审的 RAG 与 Agent 工程团队，做知识库精炼（KB refinement）的研究者，以及想用合成查询替代人工出题做质量检查的团队。",
+      "action": "建议对照 论文 2612.44536（QCover: Coverage-Guaranteed Query Synthe） 阅读改动说明与验证方式；边界：目前只有这一篇论文支撑这个方向；摘要实验部分在“questions unseen during”处截断，看不到具体提升数字和对照细节；设定依赖知识库由 LLM 抽取、呈近树结构，且语料可用来交叉验证，对非树状结构、缺少语料或持续写入的记忆库是否成立还没有验证。",
       "evidence": [
         {
-          "title": "PR #2834 fix: rebalance project recall and protect multi-space decisions",
-          "url": "https://github.com/MemTensor/MemOS/pull/2834",
+          "title": "QCover: Coverage-Guaranteed Query Synthesis for Knowledge Self-Improvement",
+          "url": "https://arxiv.org/abs/2612.44536",
           "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44536"
         }
       ]
     },
@@ -2643,118 +4349,6 @@
           "url": "https://github.com/MemTensor/MemOS/issues/2820",
           "date": "2026-12-27T05:14:13+00:00",
           "type": "discussion"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-superagent-channels",
-      "date": "2026-12-27",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "渠道机器人更能干：QQ、飞书、钉钉的消息都接得住",
-      "summary": "OneBot 机器人拿得到 QQ 群里的真实账号与文件语音，飞书能扛住大消息页并区分“消息被撤回”，钉钉群聊和绑定私聊可以共存，长任务还能主动播报进展。",
-      "topics": [
-        "渠道机器人",
-        "飞书",
-        "钉钉",
-        "任务进展播报"
-      ],
-      "stage": "代码已合并",
-      "importance": 81,
-      "reason": "每个 PR 都来自真实群里 / 私聊里的翻车现场：答非所问、消息截断、撤回混淆、私聊不可用。覆盖 QQ、飞书、钉钉三个主要渠道，是渠道体验的系统性补齐。核心能力（OneBot 事实、钉钉共存）与大量配套修复共同构成清晰需求。",
-      "audience": "把 SuperAgent 接入 QQ / 飞书 / 钉钉群聊和私聊的 Owner 与团队管理员。",
-      "action": "建议对照 PR #9972、#9622、#9503 阅读改动说明与验证方式；边界：进展播报默认关闭，需要实例配置开启；绑定私聊需要先完成账号绑定，不绑定就拿不到 Owner 权限；不同渠道能力不完全一致（比如钉钉私聊只支持 Markdown）。",
-      "evidence": [
-        {
-          "title": "PR #9972 fix(superagent): preserve delivered Lark card text in OpenViking session history",
-          "url": "https://github.com/volcengine/OpenViking/pull/9972",
-          "date": "2026-12-27",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9622 feat(superagent): give the OneBot agent the facts QQ shows everyone",
-          "url": "https://github.com/volcengine/OpenViking/pull/9622",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9503 feat(dingtalk): allow group chats and bound DMs to coexist",
-          "url": "https://github.com/volcengine/OpenViking/pull/9503",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9854 perf(superagent): avoid double-encoding OV history pages in MCP output",
-          "url": "https://github.com/volcengine/OpenViking/pull/9854",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9800 fix(superagent): bound concurrent inline image preparation",
-          "url": "https://github.com/volcengine/OpenViking/pull/9800",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9670 fix(superagent): handle large Lark message pages and add time and sender filters",
-          "url": "https://github.com/volcengine/OpenViking/pull/9670",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9653 fix(superagent): distinguish withdrawn Lark reply targets from uncertain delivery",
-          "url": "https://github.com/volcengine/OpenViking/pull/9653",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9652 fix(superagent): describe schedules and delivery targets in create_timer",
-          "url": "https://github.com/volcengine/OpenViking/pull/9652",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9558 feat(superagent): default to current OV history and support searching past sessions",
-          "url": "https://github.com/volcengine/OpenViking/pull/9558",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9299 feat(superagent): add opt-in worker task progress replies",
-          "url": "https://github.com/volcengine/OpenViking/pull/9299",
-          "date": "2026-12-20",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9563 fix(superagent): normalize Lark event timestamps and repair stored card callbacks",
-          "url": "https://github.com/volcengine/OpenViking/pull/9563",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9272 fix(superagent): allow interim sticker deliveries",
-          "url": "https://github.com/volcengine/OpenViking/pull/9272",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9353 feat(superagent): resume fresh sessions from SQLite and switch OpenViking from now on",
-          "url": "https://github.com/volcengine/OpenViking/pull/9353",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
         }
       ]
     },
@@ -3472,6 +5066,30 @@
       ]
     },
     {
+      "id": "discussion-38217ec4",
+      "date": "2026-12-25T12:45:59+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "AzureMySQL fetches Entra token once and never refreshes it o…",
+      "summary": "开放中的问题。标签：bug、vector-store。Component Vector Store Description Summary When use azure , AzureMySQL fetches a single Microsoft Entra ID token during init , throws away the DefaultAzureCredential object and token.expires on , and passes that token string as a fixed password into dbutils.pooled db.PooledDB . Micro",
+      "topics": [
+        "工程与性能"
+      ],
+      "stage": "讨论中",
+      "importance": 23,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "AzureMySQL fetches Entra token once and never refreshes it o…",
+          "url": "https://github.com/mem0ai/mem0/issues/8452",
+          "date": "2026-12-25T12:45:59+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-7fd3c943",
       "date": "2026-12-25T06:28:45+00:00",
       "type": "discussion",
@@ -3574,258 +5192,6 @@
           "date": "2026-12-16",
           "type": "pr",
           "local": "/requirements/repos/openviking/temp-buckets"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-compile-pipeline",
-      "date": "2026-12-25",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "记忆编译收成一条流水线：规则、资源和复杂任务都走 Compile",
-      "summary": "以前编译有好几套入口和各自的 worker 调度，现在统一成“计划 → 分片 → 汇总”，失败能定位、状态不再对不上、旧快照会定时清理。",
-      "topics": [
-        "记忆编译",
-        "Worker 管线",
-        "Run 保留",
-        "状态一致性"
-      ],
-      "stage": "代码已合并",
-      "importance": 82,
-      "reason": "这是一次成体系的架构收敛：把模式分裂、重复劳动、状态不一致和空间无限增长一起解决。PR 规模大、持续多天迭代（#9450 → #9679 → #9078），并且有清晰的前后对比。直接影响使用 Compile 的开发者：任务可观测、可失败隔离、可长期运行。",
-      "audience": "使用 OpenViking Compile 编译记忆、规则和技能的个人与平台开发者。",
-      "action": "建议对照 PR #9850、#9812、#9679 阅读改动说明与验证方式；边界：规则编译现在已经并入统一 Compile API（见“公开接口做减法”里的破坏性变更）；统一管线目前只覆盖 Compile 相关流程，其他后台任务仍走各自的队列。",
-      "evidence": [
-        {
-          "title": "PR #9850 Feat/compile taxonomy",
-          "url": "https://github.com/volcengine/OpenViking/pull/9850",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9812 Fix/compile stable reduce groups",
-          "url": "https://github.com/volcengine/OpenViking/pull/9812",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9679 feat(compile): unify compilation around a planned, validated worker pipeline",
-          "url": "https://github.com/volcengine/OpenViking/pull/9679",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9802 fix(compile): accept stable reduce groups",
-          "url": "https://github.com/volcengine/OpenViking/pull/9802",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9742 fix(compile): keep incremental baselines after model or instruction changes and allow one-time full runs",
-          "url": "https://github.com/volcengine/OpenViking/pull/9742",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9545 fix(compile): keep task and run statuses consistent on failure",
-          "url": "https://github.com/volcengine/OpenViking/pull/9545",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9078 feat(compile): add run retention and snapshot cleanup",
-          "url": "https://github.com/volcengine/OpenViking/pull/9078",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9450 feat(compile): coordinate complex compile workers under one task",
-          "url": "https://github.com/volcengine/OpenViking/pull/9450",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9419 fix(compile): settle runs after Runtime authentication rejection",
-          "url": "https://github.com/volcengine/OpenViking/pull/9419",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9326 fix(compile): 收紧输出目录命名空间校验与定时字段整数类型校验",
-          "url": "https://github.com/volcengine/OpenViking/pull/9326",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-superagent-console",
-      "date": "2026-12-25",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "SuperAgent 控制台重做：活动轨迹像聊天一样好读，还能追任务质量",
-      "summary": "控制台把 9 个页面统一到同一套工作区外壳，活动轨迹改成左问右答的配对卡片，新增质量筛选和任务历程，能一眼看出哪一步没做完、哪一步偏了。",
-      "topics": [
-        "控制台",
-        "活动轨迹",
-        "质量筛选",
-        "任务历程"
-      ],
-      "stage": "代码已合并",
-      "importance": 79,
-      "reason": "这是本轮 SuperAgent 最大的连续投入：十余个 PR、上万行改动围绕“看得懂、追得到”展开。解决了可观测性和质量评估的真实缺口，而不仅是换皮：质量筛选能发现 Router 派发范围之外的遗漏要求。核心改动（#9426、#9437、#9465）与配套修复边界清晰。",
-      "audience": "用 SuperAgent 管理渠道机器人和后台任务的 Owner 与运维。",
-      "action": "建议对照 PR #9677、#9796、#9465、#9437 阅读改动说明与验证方式；边界：质量分析依赖已有对话与执行记录，不会替用户补做未完成的任务；控制台改版分批合入，部分老页面入口和文案仍在持续打磨。",
-      "evidence": [
-        {
-          "title": "PR #9677 feat(console): clarify Router mentions and track compact and legacy tool actions",
-          "url": "https://github.com/volcengine/OpenViking/pull/9677",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9796 fix(superagent): preserve Router inputs and show message memory in task history",
-          "url": "https://github.com/volcengine/OpenViking/pull/9796",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9465 feat(superagent): add quality screening and task history to the Console",
-          "url": "https://github.com/volcengine/OpenViking/pull/9465",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9437 feat(superagent): redesign console activity feed with paired split turn cards",
-          "url": "https://github.com/volcengine/OpenViking/pull/9437",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9426 feat(superagent): redesign console sessions workspace and decision drawer",
-          "url": "https://github.com/volcengine/OpenViking/pull/9426",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9901 fix(superagent): 修复邮箱连接状态与收件统计，区分邮件和微信渠道卡片",
-          "url": "https://github.com/volcengine/OpenViking/pull/9901",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9876 fix(react): close the file tree hover hint when the pointer leaves",
-          "url": "https://github.com/volcengine/OpenViking/pull/9876",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9875 fix(superagent): show held group messages as context only",
-          "url": "https://github.com/volcengine/OpenViking/pull/9875",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9762 fix(frontend): restore FilePreview level tab padding and VikingBot history menu button styles",
-          "url": "https://github.com/volcengine/OpenViking/pull/9762",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9386 refactor(frontend): streamline @openviking/react public APIs, React 19 compatibility, and FileTree performance",
-          "url": "https://github.com/volcengine/OpenViking/pull/9386",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9561 feat(superagent): fold console task history into a wide drawer and quality tab",
-          "url": "https://github.com/volcengine/OpenViking/pull/9561",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9541 fix(superagent): improve console responsive layouts for narrow and embedded viewports",
-          "url": "https://github.com/volcengine/OpenViking/pull/9541",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9077 feat(superagent): report instance token usage",
-          "url": "https://github.com/volcengine/OpenViking/pull/9077",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9477 fix(superagent): streamline activity summary scheduling badge, toolbar, and history pagination",
-          "url": "https://github.com/volcengine/OpenViking/pull/9477",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9480 style(superagent): polish background task detail drawer layout and readability",
-          "url": "https://github.com/volcengine/OpenViking/pull/9480",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9472 feat(superagent): differentiate activity decision statuses and add 60s auto-refresh for tasks & sessions",
-          "url": "https://github.com/volcengine/OpenViking/pull/9472",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9430 feat(superagent): unify console workspace shell and fix channel avatar flicker",
-          "url": "https://github.com/volcengine/OpenViking/pull/9430",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9409 feat(superagent): add 10s activity auto-refresh and redesign task session tool-call UI",
-          "url": "https://github.com/volcengine/OpenViking/pull/9409",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9378 perf(superagent): speed up console list queries and HTTP responses",
-          "url": "https://github.com/volcengine/OpenViking/pull/9378",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9374 feat(superagent): redesign console activity drawer and human review modal",
-          "url": "https://github.com/volcengine/OpenViking/pull/9374",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
         }
       ]
     },
@@ -4526,30 +5892,6 @@
       ]
     },
     {
-      "id": "release-volcengine-openviking-openviking-superagent-0-6-0",
-      "date": "2026-12-24T12:40:46+00:00",
-      "type": "release",
-      "project": "OpenViking",
-      "title": "OpenViking SuperAgent 0.6.0",
-      "summary": "Install macOS / Linux / WSL2 (this version): sh curl -fsSL https://ovrelease.tos-cn-beijing.volces.com/superagent/releases/0.6.0/install.sh | sh -s -- --version 0.6.0 Windows users: use the PowerShell one-line installer in the shared guide below. Windows previews are published separately; this command and these release assets are for macOS / Linux. Installation and setup guide",
-      "topics": [
-        "版本发布"
-      ],
-      "stage": "版本已发布",
-      "importance": 50,
-      "reason": "",
-      "audience": "正在使用 OpenViking 的开发者与运维",
-      "action": "建议升级前先读 OpenViking openviking-superagent@0.6.0 的发布说明，核对不兼容变更与升级步骤；本条只确认 openviking-superagent@0.6.0 已发布，未核对随版 PR",
-      "evidence": [
-        {
-          "title": "OpenViking SuperAgent 0.6.0",
-          "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent%400.6.0",
-          "date": "2026-12-24T12:40:46+00:00",
-          "type": "release"
-        }
-      ]
-    },
-    {
       "id": "release-volcengine-openviking-openviking-superagent-windows-0-6-0-windows-preview-b8340cc3dbd1",
       "date": "2026-12-24T11:57:42+00:00",
       "type": "release",
@@ -4579,13 +5921,13 @@
       "type": "release",
       "project": "OpenViking",
       "title": "OpenViking",
-      "summary": "官方未提供发布说明（版本 cli@0.5.8）。",
+      "summary": "官方未提供发布说明（版本 ）。",
       "topics": [
         "版本发布"
       ],
       "stage": "版本已发布",
       "importance": 50,
-      "reason": "官方未提供发布说明（版本 cli@0.5.8）",
+      "reason": "官方未提供发布说明（版本 ）",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking cli@0.5.8 的发布说明，核对不兼容变更与升级步骤；本条只确认 cli@0.5.8 已发布，未核对随版 PR",
       "evidence": [
@@ -4603,13 +5945,13 @@
       "type": "release",
       "project": "OpenViking",
       "title": "OpenViking",
-      "summary": "官方未提供发布说明（版本 python-sdk@0.1.26）。",
+      "summary": "官方未提供发布说明（版本 ）。",
       "topics": [
         "版本发布"
       ],
       "stage": "版本已发布",
       "importance": 50,
-      "reason": "官方未提供发布说明（版本 python-sdk@0.1.26）",
+      "reason": "官方未提供发布说明（版本 ）",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking python-sdk@0.1.26 的发布说明，核对不兼容变更与升级步骤；本条只确认 python-sdk@0.1.26 已发布，未核对随版 PR",
       "evidence": [
@@ -4668,123 +6010,6 @@
       ]
     },
     {
-      "id": "req-openviking-agent-integration",
-      "date": "2026-12-24",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "Agent 接入更广也更稳：MiniMax Code、DSH、Hermes 和托管沙箱都能用",
-      "summary": "新增 MiniMax Code host adapter 和 QwenPaw 接入指南，DSH 插件支持逐会话隐私策略，Hermes 和 actor scope 下的旧 peer 召回修复，CLI 支持用环境变量配置服务地址与 API Key。",
-      "topics": [
-        "Agent 接入",
-        "DSH 插件"
-      ],
-      "stage": "代码已合并",
-      "importance": 79,
-      "reason": "OpenViking 的价值取决于能接进多少 Agent 宿主，这批 PR 同时补新宿主、修旧插件、改善托管接入。覆盖 MiniMax Code、DSH、Hermes、OpenClaw、QwenPaw 等多种生态，趋势清晰。既有功能（adapter、逐会话隐私）也有体验和文档配套，满足需求判定标准。",
-      "audience": "在各类 Coding Agent / 个人助理宿主和托管沙箱中使用 OpenViking 的开发者与平台方。",
-      "action": "建议对照 PR #8980 阅读改动说明与验证方式；边界：各宿主插件的隐私策略和自动召回能力取决于宿主提供的钩子；MiniMax Code 等新 adapter 需要对应宿主版本；托管平台需要在沙箱外自行部署凭证代理。",
-      "evidence": [
-        {
-          "title": "PR #8980 feat(agent-hook-plugin): add MiniMax Code host adapter",
-          "url": "https://github.com/volcengine/OpenViking/pull/8980",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9833 fix(hermes-plugin): show the user when automatic context is off",
-          "url": "https://github.com/volcengine/OpenViking/pull/9833",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9813 fix(installer): list only the OpenViking marketplace when validating Codex",
-          "url": "https://github.com/volcengine/OpenViking/pull/9813",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9782 fix(superagent): let Codex and TraeX load the owner's own plugins",
-          "url": "https://github.com/volcengine/OpenViking/pull/9782",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9572 feat(hermes): support a separate token budget for dynamic recall",
-          "url": "https://github.com/volcengine/OpenViking/pull/9572",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9642 chore: add Magpie plugin manifest",
-          "url": "https://github.com/volcengine/OpenViking/pull/9642",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9629 docs: add QwenPaw integration guide for OpenViking",
-          "url": "https://github.com/volcengine/OpenViking/pull/9629",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9312 fix(plugins): probe and scope legacy peer recall under actor scope",
-          "url": "https://github.com/volcengine/OpenViking/pull/9312",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9538 fix(openclaw): bundle the OpenViking icon in the plugin package",
-          "url": "https://github.com/volcengine/OpenViking/pull/9538",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9462 feat(dsh-plugin): support per-session privacy policy (normal, read-only, off)",
-          "url": "https://github.com/volcengine/OpenViking/pull/9462",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9440 fix(plugins): no URI guard notice for a viking:// URI passed to ov",
-          "url": "https://github.com/volcengine/OpenViking/pull/9440",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9345 feat(cli): 支持在 ovcli.conf 中通过环境变量配置服务地址和 API Key",
-          "url": "https://github.com/volcengine/OpenViking/pull/9345",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9332 fix(hermes): scope bridge environment and remote MCP trust",
-          "url": "https://github.com/volcengine/OpenViking/pull/9332",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        },
-        {
-          "title": "PR #9313 feat(plugins): expose per-harness plugin_version in channels.json",
-          "url": "https://github.com/volcengine/OpenViking/pull/9313",
-          "date": "2026-12-13",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/agent-integration"
-        }
-      ]
-    },
-    {
       "id": "paper-2612-41075",
       "date": "2026-12-24",
       "type": "paper",
@@ -4808,284 +6033,6 @@
           "date": "2026-12-24",
           "type": "paper",
           "local": "/papers/2026/12/2612-41075"
-        }
-      ]
-    },
-    {
-      "id": "research-revoke-forget-control",
-      "date": "2026-12-24",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "删掉一条记忆不等于真正忘掉：14 篇论文把撤回、遗忘与用户控制权摊开来讲",
-      "summary": "「Losing Track of Sources」在 Graphiti、Mem0、Cognee 上用 10 个场景、40 个双来源案例测撤回错误，指出要记录声明级支持来源；Remnant 把删除残留拆成复制、谱系、推断三类；MemCtrl 基准发现六个记忆系统和 ChatGPT、Claude 都无法可靠执行不入库、遗忘、暂不使用三类指令；Uproot、MemSurgeon、MUTE 分别处理再推导路径、投毒修复和双路径遗忘。",
-      "topics": [
-        "写入与治理",
-        "记忆撤回",
-        "遗忘与控制",
-        "防投毒",
-        "生命周期治理"
-      ],
-      "stage": "研究观点",
-      "importance": 74,
-      "reason": "这是本月最集中的一条研究线：从测量（撤回错误、删除粒度、用户控制基准）到修复（溯源剪枝、切断再推导、投毒追溯）已经成体系，适合一次读全。",
-      "audience": "做记忆删除、合规与隐私控制的研究者和平台开发者。",
-      "action": "建议：先读两篇测量类论文（2612.28144、2612.16892）了解问题规模，再看修复类论文；做产品的先检查自己的删除是否只删了原文、而摘要、实体索引和推断结论里还能恢复。边界：多数结果基于合成数据或小规模用户研究，落地前需在自己的数据上复测。",
-      "evidence": [
-        {
-          "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
-          "url": "https://arxiv.org/abs/2612.41075",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-41075"
-        },
-        {
-          "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
-          "url": "https://arxiv.org/abs/2612.40465",
-          "date": "2026-12-24",
-          "type": "paper"
-        },
-        {
-          "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
-          "url": "https://arxiv.org/abs/2612.40302",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-40302"
-        },
-        {
-          "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
-          "url": "https://arxiv.org/abs/2612.39085",
-          "date": "2026-12-23",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-39085"
-        },
-        {
-          "title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
-          "url": "https://arxiv.org/abs/2612.33038",
-          "date": "2026-12-20",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-33038"
-        },
-        {
-          "title": "Remember Me, But Not Like That: Exploring User Expectations of Agent Memory in Design Collaboration Across Sessions",
-          "url": "https://arxiv.org/abs/2612.31810",
-          "date": "2026-12-19",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-31810"
-        },
-        {
-          "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
-          "url": "https://arxiv.org/abs/2612.30670",
-          "date": "2026-12-18",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-30670"
-        },
-        {
-          "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
-          "url": "https://arxiv.org/abs/2612.28144",
-          "date": "2026-12-17",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-28144"
-        },
-        {
-          "title": "MemCtrl: Do users have control over their agent's memory?",
-          "url": "https://arxiv.org/abs/2612.16892",
-          "date": "2026-12-10",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-16892"
-        },
-        {
-          "title": "What Becomes of Intent? Lifecycles and Representations in Human-AI Interaction",
-          "url": "https://arxiv.org/abs/2612.34389",
-          "date": "2026-12-21",
-          "type": "paper"
-        },
-        {
-          "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
-          "url": "https://arxiv.org/abs/2612.25873",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-25873"
-        },
-        {
-          "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
-          "url": "https://arxiv.org/abs/2612.21492",
-          "date": "2026-12-14",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-21492"
-        },
-        {
-          "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
-          "url": "https://arxiv.org/abs/2612.14093",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-14093"
-        },
-        {
-          "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
-          "url": "https://arxiv.org/abs/2612.13381",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-13381"
-        }
-      ]
-    },
-    {
-      "id": "research-experience-skill-reuse",
-      "date": "2026-12-24",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "经验和技能库要真能用：格式、验证与安全更新",
-      "summary": "存下经验不等于会用、用好：这批论文研究经验该以案例、规则还是可执行实例保存，技能库怎样安全更新，以及何时该让模型忽略一条看似相关的经验。",
-      "topics": [
-        "经验与自改进",
-        "经验复用",
-        "技能库",
-        "自我改进",
-        "经验编译"
-      ],
-      "stage": "研究观点",
-      "importance": 74,
-      "reason": "八篇论文围绕同一目标：让沉淀下来的经验/技能能被正确复用、安全更新并避免负面迁移。从经验表示格式、实例编译、启用决策、递归自我改进、到技能库回归门控和失败归因，覆盖经验生命周期的主要环节。多篇给出具体基准结果或完整机制，能形成可操作的研究需求。",
-      "audience": "做 Agent 自我改进、技能库、经验记忆和持续学习的研发人员。",
-      "action": "建议对照 论文 2612.41207（Evolving Agent Expertise from Conversati）、2612.40671（Lambda Meta Genesis: A Self-Programming ）、2612.38570（Memory as Program: Should Agents Run The） 阅读改动说明与验证方式；边界：这些工作分别在基准、生物医学开放题或特定 Agent 流程上验证，效果依赖反馈/验证信号的质量；经验蒸馏、反事实探测和回放门控都会增加额外调用或工程复杂度，还没有统一的标准方案。",
-      "evidence": [
-        {
-          "title": "Evolving Agent Expertise from Conversational Feedback",
-          "url": "https://arxiv.org/abs/2612.41207",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-41207"
-        },
-        {
-          "title": "Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory",
-          "url": "https://arxiv.org/abs/2612.40671",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-40671"
-        },
-        {
-          "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-          "url": "https://arxiv.org/abs/2612.38570",
-          "date": "2026-12-23",
-          "type": "paper"
-        },
-        {
-          "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
-          "url": "https://arxiv.org/abs/2612.38409",
-          "date": "2026-12-23",
-          "type": "paper"
-        },
-        {
-          "title": "Vivid Memories: Fine-Grained Trajectory Memory For On-Policy Agent Self-Distillation",
-          "url": "https://arxiv.org/abs/2612.38171",
-          "date": "2026-12-23",
-          "type": "paper"
-        },
-        {
-          "title": "Beyond Initial Skills: Contrast-Guided Skill Evolution for Robust Learning in LLM Agents",
-          "url": "https://arxiv.org/abs/2612.36903",
-          "date": "2026-12-22",
-          "type": "paper"
-        },
-        {
-          "title": "A Lesson Is a Hypothesis: Gated Counterfactual Memory for Co-Evolving LLM Game Agents",
-          "url": "https://arxiv.org/abs/2612.36782",
-          "date": "2026-12-22",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-36782"
-        },
-        {
-          "title": "ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation",
-          "url": "https://arxiv.org/abs/2612.36465",
-          "date": "2026-12-22",
-          "type": "paper"
-        },
-        {
-          "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
-          "url": "https://arxiv.org/abs/2612.33962",
-          "date": "2026-12-21",
-          "type": "paper"
-        },
-        {
-          "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-          "url": "https://arxiv.org/abs/2612.33053",
-          "date": "2026-12-20",
-          "type": "paper"
-        },
-        {
-          "title": "MUSEA: Towards Sample-Efficient Recursive Self-Improvement in Algorithm Synthesis",
-          "url": "https://arxiv.org/abs/2612.32345",
-          "date": "2026-12-19",
-          "type": "paper"
-        },
-        {
-          "title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
-          "url": "https://arxiv.org/abs/2612.22033",
-          "date": "2026-12-14",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-22033"
-        },
-        {
-          "title": "ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience",
-          "url": "https://arxiv.org/abs/2612.16090",
-          "date": "2026-12-10",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-16090"
-        },
-        {
-          "title": "Think in Language, Act in Code: Searching Programmatic Policies via Natural Language",
-          "url": "https://arxiv.org/abs/2612.35844",
-          "date": "2026-12-21",
-          "type": "paper"
-        },
-        {
-          "title": "When Visible Rules Fail: Rule Violations and Safeguards in Self-Evolving Agents",
-          "url": "https://arxiv.org/abs/2612.32722",
-          "date": "2026-12-20",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-32722"
-        },
-        {
-          "title": "VERGE-Mem: Counterfactual Policy Learning for Action-Conditioned Memory Intervention",
-          "url": "https://arxiv.org/abs/2612.27839",
-          "date": "2026-12-17",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-27839"
-        },
-        {
-          "title": "BoRSI: Brain-Oriented Recursive Self-Improvement for Agents",
-          "url": "https://arxiv.org/abs/2612.24958",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-24958"
-        },
-        {
-          "title": "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science",
-          "url": "https://arxiv.org/abs/2612.24873",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-24873"
-        },
-        {
-          "title": "Buffer of Program: Reusing Executable Examples for LLM Reasoning",
-          "url": "https://arxiv.org/abs/2612.21565",
-          "date": "2026-12-14",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-21565"
-        },
-        {
-          "title": "A Deconfounded Memory Mechanism for Machine Learning Engineer Agent Systems",
-          "url": "https://arxiv.org/abs/2612.14007",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-14007"
-        },
-        {
-          "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
-          "url": "https://arxiv.org/abs/2612.13341",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-13341"
         }
       ]
     },
@@ -5388,116 +6335,6 @@
       ]
     },
     {
-      "id": "research-query-time-retrieval",
-      "date": "2026-12-24",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "检索不止算相似度：查询时再拼证据、按需读记忆",
-      "summary": "与其离线把所有关系都连死，不如先保留可检索的原始记录，等查询来了再多轮找证据、按需读 KV 或用 Agent 自己判断够不够。",
-      "topics": [
-        "检索与利用",
-        "查询时检索",
-        "多轮证据",
-        "隐式记忆",
-        "多模态检索"
-      ],
-      "stage": "研究观点",
-      "importance": 65,
-      "reason": "六篇论文都把检索从“一次性相似度排序”推进到查询时多轮找证据或按需读取，属于同一条检索范式变化。覆盖多模态、隐式相关、超长对话、医疗知识库和个人长周期事务等不同场景。包含明确的基准结果和可迁移机制（KV 联合读、事件笔记、记忆优先读取），具备工程参考价值。",
-      "audience": "做 RAG、长期记忆检索和多模态 Agent 记忆的研发与评测人员。",
-      "action": "建议对照 论文 2612.40094（What Matters Under a Token Budget? An Em）、2612.38351（AdaMem: Adaptive Memory Selection and Or）、2612.36145（TAGGRAPH v2: Hierarchical 5W Filtering f） 阅读改动说明与验证方式；边界：多轮检索和 RL 觅食增加查询时延迟与训练/实现复杂度；ImpliRead 需要存取 KV 状态，对模型和架构有要求；EviLoom、EvaMM 等在多模态基准上验证，跨领域泛化还需观察。",
-      "evidence": [
-        {
-          "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
-          "url": "https://arxiv.org/abs/2612.40094",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-40094"
-        },
-        {
-          "title": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
-          "url": "https://arxiv.org/abs/2612.38351",
-          "date": "2026-12-23",
-          "type": "paper"
-        },
-        {
-          "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
-          "url": "https://arxiv.org/abs/2612.36145",
-          "date": "2026-12-22",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-36145"
-        },
-        {
-          "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
-          "url": "https://arxiv.org/abs/2612.34253",
-          "date": "2026-12-21",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-34253"
-        },
-        {
-          "title": "PocketGraph: Just-in-Time Knowledge Graphs for Efficient RAG",
-          "url": "https://arxiv.org/abs/2612.31845",
-          "date": "2026-12-19",
-          "type": "paper"
-        },
-        {
-          "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
-          "url": "https://arxiv.org/abs/2612.30095",
-          "date": "2026-12-18",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-30095"
-        },
-        {
-          "title": "EviLoom: Query-Time Evidence Weaving from Multimodal Memory",
-          "url": "https://arxiv.org/abs/2612.26268",
-          "date": "2026-12-16",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-26268"
-        },
-        {
-          "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
-          "url": "https://arxiv.org/abs/2612.23512",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-23512"
-        },
-        {
-          "title": "Let the Request Read the Memory: Affordable Joint Computation for Implicit Memory Retrieval",
-          "url": "https://arxiv.org/abs/2612.20088",
-          "date": "2026-12-12",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-20088"
-        },
-        {
-          "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
-          "url": "https://arxiv.org/abs/2612.35420",
-          "date": "2026-12-21",
-          "type": "paper"
-        },
-        {
-          "title": "LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation",
-          "url": "https://arxiv.org/abs/2612.26010",
-          "date": "2026-12-16",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-26010"
-        },
-        {
-          "title": "EvaMM: Relational Evidence Access in Multimodal Memory for Long-Video Reasoning",
-          "url": "https://arxiv.org/abs/2612.18196",
-          "date": "2026-12-11",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-18196"
-        },
-        {
-          "title": "From Patient Journeys to Medical Evidence Graphs - Optimizing Clinical Question Answering with Structured Memory",
-          "url": "https://arxiv.org/abs/2612.17673",
-          "date": "2026-12-10",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-17673"
-        }
-      ]
-    },
-    {
       "id": "research-embodied-personal-longterm",
       "date": "2026-12-24",
       "type": "paper",
@@ -5742,63 +6579,27 @@
       ]
     },
     {
-      "id": "req-memos-viewer-native-project-alignment",
-      "date": "2026-12-24",
-      "type": "pr",
-      "project": "MemOS",
-      "title": "项目记忆 Viewer 对齐各 Agent 原生项目：分组与空间绑定不再串门",
-      "summary": "Viewer 改用各 Agent 原生的项目 ID 来分组会话和绑定 Space，更多宿主的项目/工作区能被识别，界面叫法也统一了。",
-      "topics": [
-        "项目记忆",
-        "项目记忆 Viewer",
-        "原生项目 ID",
-        "Space 绑定",
-        "宿主集成"
-      ],
-      "stage": "代码已合并",
-      "importance": 63,
-      "reason": "单个 PR 就新增 1410 行、删除 440 行、改 39 个文件，规模远超门槛；从会话分组、Space 绑定、检索范围到界面标签，改动都围绕'让 Viewer 跟各 Agent 原生项目对齐'这一个目标；已有需求里没有覆盖 Viewer 项目对齐这条线；插件宿主兼容那条线只管运行版本和登录，不是同一个用户问题",
-      "audience": "同时用多个 Agent（Codex、ChatGPT、Claude Code、Grok Build 等）做项目、需要在项目记忆 Viewer 里查看和管理会话与 Space 的人。",
-      "action": "建议对照 PR #2795 阅读改动说明与验证方式；边界：合并后没有重跑完整插件测试套件；此前一次完整运行中，基于目录的 Codex fixtures 和部分测试存在失败，还需要后续验证。共享文件夹、多文件夹工作区目前仍不能单独绑定，只会提示说明。",
-      "evidence": [
-        {
-          "title": "PR #2795 Align the project memory Viewer with native Agent projects",
-          "url": "https://github.com/MemTensor/MemOS/pull/2795",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/viewer-native-project-alignment"
-        },
-        {
-          "title": "PR #2801 fix(project-memory): scope Get topic previews to the requested space",
-          "url": "https://github.com/MemTensor/MemOS/pull/2801",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/viewer-native-project-alignment"
-        }
-      ]
-    },
-    {
-      "id": "release-volcengine-openviking-v0-6-0",
+      "id": "release-volcengine-openviking-openviking-superagent-0-6-0",
       "date": "2026-12-24",
       "type": "release",
       "project": "OpenViking",
-      "title": "OpenViking 发布 v0.6.0：定位为面向 AI Agent 的自进化上下文数据库",
-      "summary": "火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层。它将记忆当作数据库问题而非提示词拼接来解，为构建能持续积累、整理经验的 Agent 提供基础设施，是记忆架构方向的代表性工程实践。",
+      "title": "OpenViking 发布 openviking-superagent@0.6.0：Release Notes 仅提供 macOS/Linux/WSL2 一键安装脚…",
+      "summary": "火山引擎 OpenViking 发布 superagent 0.6.0，Release Notes 仅提供 macOS/Linux/WSL2 一键安装脚本与安装指南，Windows 预览版另行发布，未列出任何功能或性能变更。项目自称面向 AI Agent 的自演化上下文数据库，方向与 Agent 记忆相关，但本版本无记忆机制的可验证证据，对研究的信息增量有限。",
       "topics": [
-        "长期记忆",
         "上下文与缓存",
-        "经验与技能复用",
+        "长期记忆",
+        "工程与基础设施",
         "版本发布"
       ],
       "stage": "版本已发布",
       "importance": 60,
-      "reason": "火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层",
+      "reason": "火山引擎 OpenViking 发布 superagent 0.6.0，Release Notes 仅提供 macOS/Linux/WSL2 一键安装脚本与安装指南",
       "audience": "正在使用 OpenViking 的开发者与运维",
-      "action": "建议升级前先读 OpenViking v0.6.0 的发布说明，核对不兼容变更与升级步骤；本条只确认 v0.6.0 已发布，未核对随版 PR",
+      "action": "建议升级前先读 OpenViking openviking-superagent@0.6.0 的发布说明，核对不兼容变更与升级步骤；本条只确认 openviking-superagent@0.6.0 已发布，未核对随版 PR",
       "evidence": [
         {
-          "title": "OpenViking v0.6.0",
-          "url": "https://github.com/volcengine/openviking/releases/tag/v0.6.0",
+          "title": "OpenViking openviking-superagent@0.6.0",
+          "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent%400.6.0",
           "date": "2026-12-24",
           "type": "release",
           "local": "/repos/volcengine-openviking"
@@ -6004,6 +6805,33 @@
           "url": "https://arxiv.org/abs/2612.40097",
           "date": "2026-12-24",
           "type": "paper"
+        }
+      ]
+    },
+    {
+      "id": "release-volcengine-openviking-v0-6-0",
+      "date": "2026-12-24",
+      "type": "release",
+      "project": "OpenViking",
+      "title": "OpenViking 发布 v0.6.0：定位为面向 AI Agent 的自进化上下文数据库",
+      "summary": "火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层。它将记忆当作数据库问题而非提示词拼接来解，为构建能持续积累、整理经验的 Agent 提供基础设施，是记忆架构方向的代表性工程实践。",
+      "topics": [
+        "长期记忆",
+        "上下文与缓存",
+        "经验与技能复用",
+        "版本发布"
+      ],
+      "stage": "版本已发布",
+      "importance": 50,
+      "reason": "火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层",
+      "audience": "正在使用 OpenViking 的开发者与运维",
+      "action": "建议升级前先读 OpenViking v0.6.0 的发布说明，核对不兼容变更与升级步骤；本条只确认 v0.6.0 已发布，未核对随版 PR",
+      "evidence": [
+        {
+          "title": "OpenViking v0.6.0",
+          "url": "https://github.com/volcengine/openviking/releases/tag/v0.6.0",
+          "date": "2026-12-24",
+          "type": "release"
         }
       ]
     },
@@ -7429,6 +8257,30 @@
       ]
     },
     {
+      "id": "release-langchain-ai-langgraph-1-3-6",
+      "date": "2026-12-22T18:54:43+00:00",
+      "type": "release",
+      "project": "LangGraph",
+      "title": "langgraph==1.3.6",
+      "summary": "Changes since 1.3.5 release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290) feat(langgraph): let TranscriptChannel give each entry its search text (#10282) fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel (#10221)",
+      "topics": [
+        "版本发布"
+      ],
+      "stage": "版本已发布",
+      "importance": 50,
+      "reason": "",
+      "audience": "正在使用 LangGraph 的开发者与运维",
+      "action": "建议升级前先读 LangGraph 1.3.6 的发布说明，核对不兼容变更与升级步骤；本条只确认 1.3.6 已发布，未核对随版 PR",
+      "evidence": [
+        {
+          "title": "langgraph==1.3.6",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
+          "date": "2026-12-22T18:54:43+00:00",
+          "type": "release"
+        }
+      ]
+    },
+    {
       "id": "release-langchain-ai-langgraph-checkpoint-4-4-2",
       "date": "2026-12-22T18:40:04+00:00",
       "type": "release",
@@ -7463,7 +8315,7 @@
         "记忆评测与基准"
       ],
       "stage": "讨论中",
-      "importance": 23,
+      "importance": 21,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7729,90 +8581,6 @@
           "date": "2026-12-22",
           "type": "pr",
           "local": "/requirements/repos/openviking/vikingbot-protocols"
-        }
-      ]
-    },
-    {
-      "id": "req-langgraph-transcript-channel",
-      "date": "2026-12-22",
-      "type": "pr",
-      "project": "LangGraph",
-      "title": "会话消息只追加一次：TranscriptChannel 转写存储",
-      "summary": "把长对话的 messages 从每个检查点都存整份，改成只追加的转写日志，检查点里只留一个指向日志的指针。",
-      "topics": [
-        "检查点与持久化",
-        "检查点",
-        "只追加日志",
-        "长对话"
-      ],
-      "stage": "代码已合并",
-      "importance": 74,
-      "reason": "围绕“消息如何从每个检查点存整份，改为只追加的转写存储”连续合入多个核心 PR，主线非常清楚。它解决长对话检查点膨胀和线程历史保留的真实问题，PR 描述给出了完整契约与测试。既有 saver 接口、通道实现、Pregel 接线，也有并发、通道切换、搜索文本和回归测试等配套改动。",
-      "audience": "用 LangGraph 构建长对话、可恢复 Agent 的开发者，以及实现自定义 checkpointer/saver 的维护者。",
-      "action": "建议对照 PR #10109、#10097、#10089、#9725 阅读改动说明与验证方式；边界：TranscriptChannel 仍是 beta 且未导出，目前只有 InMemorySaver 实现了转写存储；需要配套升级到对应 checkpoint 版本（4.4.x），后续 saver 支持和导出计划仍在推进。",
-      "evidence": [
-        {
-          "title": "PR #10109 fix(langgraph): let two runs on one TranscriptChannel thread both finish",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10109",
-          "date": "2026-12-11",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10097 feat(langgraph): wire TranscriptChannel into Pregel",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10097",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10089 feat(langgraph): add TranscriptChannel",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10089",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #9725 feat(checkpoint): add transcript storage to the saver interface",
-          "url": "https://github.com/langchain-ai/langgraph/pull/9725",
-          "date": "2026-12-08",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10282 feat(langgraph): let TranscriptChannel give each entry its search text",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10282",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10221 fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10221",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10139 fix(langgraph): stop an async run once one of its saves has failed",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10139",
-          "date": "2026-12-11",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10115 test(langgraph): cover going back in time on a TranscriptChannel thread",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10115",
-          "date": "2026-12-11",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
-        },
-        {
-          "title": "PR #10106 fix(langgraph): bump TranscriptChannel's version on unchanged writes",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10106",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/transcript-channel"
         }
       ]
     },
@@ -9157,13 +9925,13 @@
       "type": "release",
       "project": "OpenViking",
       "title": "OpenViking",
-      "summary": "官方未提供发布说明（版本 cli@0.5.7）。",
+      "summary": "官方未提供发布说明（版本 ）。",
       "topics": [
         "版本发布"
       ],
       "stage": "版本已发布",
       "importance": 48,
-      "reason": "官方未提供发布说明（版本 cli@0.5.7）",
+      "reason": "官方未提供发布说明（版本 ）",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking cli@0.5.7 的发布说明，核对不兼容变更与升级步骤；本条只确认 cli@0.5.7 已发布，未核对随版 PR",
       "evidence": [
@@ -9181,13 +9949,13 @@
       "type": "release",
       "project": "OpenViking",
       "title": "OpenViking",
-      "summary": "官方未提供发布说明（版本 python-sdk@0.1.25）。",
+      "summary": "官方未提供发布说明（版本 ）。",
       "topics": [
         "版本发布"
       ],
       "stage": "版本已发布",
       "importance": 48,
-      "reason": "官方未提供发布说明（版本 python-sdk@0.1.25）",
+      "reason": "官方未提供发布说明（版本 ）",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking python-sdk@0.1.25 的发布说明，核对不兼容变更与升级步骤；本条只确认 python-sdk@0.1.25 已发布，未核对随版 PR",
       "evidence": [
@@ -9655,6 +10423,33 @@
       ]
     },
     {
+      "id": "paper-2612-32646",
+      "date": "2026-12-19",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+      "summary": "面向智能眼镜上的多模态自我中心助手，该工作提出在日常重复经历中评测记忆的基准：日子相似但细节渐变，助手需区分相似经历并召回正确一天。基准针对现有评测依赖固定录制历史、难以扩展的缺口，考察记忆方法随相似日累积能否识别日常套路并发现偏差，对长周期个人记忆研究有直接评测价值。",
+      "topics": [
+        "评测基准",
+        "记忆架构与表示",
+        "多模态与具身"
+      ],
+      "stage": "研究观点",
+      "importance": 45,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+          "url": "https://huggingface.co/papers/2612.32646",
+          "date": "2026-12-19",
+          "type": "paper",
+          "local": "/news/2026/12/585932f0ee"
+        }
+      ]
+    },
+    {
       "id": "pr-memos-2746",
       "date": "2026-12-19",
       "type": "pr",
@@ -9749,6 +10544,30 @@
           "title": "Cognee v1.6.17 — 3 features, 31 fixes",
           "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.17",
           "date": "2026-12-18T17:09:20+00:00",
+          "type": "release"
+        }
+      ]
+    },
+    {
+      "id": "release-langchain-ai-langgraph-1-3-5",
+      "date": "2026-12-18T16:12:26+00:00",
+      "type": "release",
+      "project": "LangGraph",
+      "title": "langgraph==1.3.5",
+      "summary": "Changes since 1.3.4 release(prebuilt): 1.2.0, langgraph 1.3.5 (#10228)",
+      "topics": [
+        "版本发布"
+      ],
+      "stage": "版本已发布",
+      "importance": 48,
+      "reason": "",
+      "audience": "正在使用 LangGraph 的开发者与运维",
+      "action": "建议升级前先读 LangGraph 1.3.5 的发布说明，核对不兼容变更与升级步骤；本条只确认 1.3.5 已发布，未核对随版 PR",
+      "evidence": [
+        {
+          "title": "langgraph==1.3.5",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.5",
+          "date": "2026-12-18T16:12:26+00:00",
           "type": "release"
         }
       ]
@@ -10846,6 +11665,31 @@
       ]
     },
     {
+      "id": "release-langchain-ai-langgraph-1-3-4",
+      "date": "2026-12-16T17:53:02+00:00",
+      "type": "release",
+      "project": "LangGraph",
+      "title": "langgraph==1.3.4",
+      "summary": "Changes since 1.3.3 release(langgraph): 1.3.4 (#10208) release(checkpoint): 4.4.1 (#10207) feat(langgraph): deprecate step timeout on invoke() and stream() (#10205) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136)",
+      "topics": [
+        "记忆遗忘与撤销",
+        "版本发布"
+      ],
+      "stage": "版本已发布",
+      "importance": 48,
+      "reason": "",
+      "audience": "正在使用 LangGraph 的开发者与运维",
+      "action": "建议升级前先读 LangGraph 1.3.4 的发布说明，核对不兼容变更与升级步骤；本条只确认 1.3.4 已发布，未核对随版 PR",
+      "evidence": [
+        {
+          "title": "langgraph==1.3.4",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
+          "date": "2026-12-16T17:53:02+00:00",
+          "type": "release"
+        }
+      ]
+    },
+    {
       "id": "release-langchain-ai-langgraph-checkpoint-4-4-1",
       "date": "2026-12-16T17:15:24+00:00",
       "type": "release",
@@ -11043,7 +11887,7 @@
         "流式接口",
         "v3 事件流"
       ],
-      "stage": "代码已合并",
+      "stage": "版本已发布",
       "importance": 65,
       "reason": "核心 PR 与 SDK 废弃 PR 同日合入，并分别配套发布版本，属于同一条 API 退场线。PR 明确写出替换接口、移除版本和迁移文档，用户能据此安排升级。同时修正 v3 run.messages 投影问题，避免迁移过渡期继续踩坑。",
       "audience": "仍在使用 LangGraph v3 事件流、SDK threads.stream() 或同步 step_timeout 的应用开发者。",
@@ -11097,6 +11941,12 @@
           "date": "2026-12-10",
           "type": "pr",
           "local": "/requirements/repos/langgraph/streaming-api-deprecation"
+        },
+        {
+          "title": "langgraph==1.3.4",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
+          "date": "2026-12-16T17:53:02+00:00",
+          "type": "release"
         }
       ]
     },
@@ -14082,18 +14932,18 @@
       "date": "2026-12-07",
       "type": "benchmark",
       "project": "DejaVuBench",
-      "title": "提出 DejaVuBench",
-      "summary": "本文提出 DejaVuBench，用数据科学、金融/API 工作流、运维工单、算法优化、软件工程六类超长程任务套件系统评测 Agent 记忆的经验迁移能力，对比上下文学习与外部记忆系统。结论清醒：现有记忆机制在长程任务流中不可靠，外部记忆仅降低探索成本而未稳定提升成功率，基于记忆的自我改进不必然优于独立采样。",
+      "title": "DejaVuBench 新基准显示现有 Agent 记忆机制在超长任务流不稳定",
+      "summary": "DejaVuBench 是一个面向 Agent 记忆的新基准，含六个超长时程任务套件。跨九个前沿及开源权重模型的实验表明：现有记忆机制在长任务流中表现不稳定，外部记忆可降低探索成本但不稳定提升成功率，基于记忆的自我改进也不必然优于独立采样，揭示 Agent 经验迁移能力尚不成熟。",
       "topics": [
         "长期记忆",
         "评测基准",
         "经验与技能复用"
       ],
       "stage": "研究观点",
-      "importance": 68,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 71,
+      "reason": "跨九个模型大规模对比上下文学习与外部记忆，给出记忆机制不可靠、自我改进不超独立采样的负面证据；属作者自建基准与自报结论，尚未独立复现，结果受所选记忆系统与任务类型影响。",
+      "audience": "Agent 记忆系统开发者与长时程任务编排研究者",
+      "action": "构建长任务流 Agent 记忆时，可参照 DejaVuBench 检验自家记忆系统相对独立采样的边际收益，优先衡量探索成本降低而非默认成功率提升；结论限于其评测的记忆机制与模型，迁移前需自行复验。",
       "evidence": [
         {
           "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
@@ -14109,18 +14959,18 @@
       "date": "2026-12-07",
       "type": "paper",
       "project": "FlashMEM",
-      "title": "FlashMEM 提出 Agent 记忆构建与 LLM 推理服务协同设计的框架",
-      "summary": "FlashMEM 提出 Agent 记忆构建与 LLM 推理服务协同设计的框架：记忆层不再保留全部历史，而是只存即用上下文并按需回溯原始证据；服务层发现记忆负载在多变 prompt 组合下反复处理相同文本段，通过超越共享前缀的 KV 复用加速推理。在 LoCoMo、LME-S、HaluMem 上分别提升 10.9%、33.1%、62.3%，同时降低推理成本。",
+      "title": "FlashMem 论文协同设计 Agent 记忆与推理服务以降本提速",
+      "summary": "FlashMem 协同设计 Agent 记忆与 LLM 服务：记忆结构只保留可用上下文并按需引导访问原始证据，服务层发现记忆负载在不同提示下反复处理相同文本段，据此用超越共享前缀的 KV 复用加速推理，在 LoCoMo、LME-S、HaluMem 上分别提升 10.9%、33.1%、62.3% 并降低推理成本。",
       "topics": [
         "长期记忆",
-        "端侧与低成本",
-        "记忆架构与表示"
+        "记忆架构与表示",
+        "端侧与低成本"
       ],
       "stage": "研究观点",
-      "importance": 65,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 63,
+      "reason": "结论为论文自报、未经独立实测；实际影响在于识别记忆负载重复处理相同文本段的现象并将其转化为 KV 复用机会，可同时服务自有与现有记忆流水线。",
+      "audience": "构建长程 Agent 记忆系统与优化 LLM 推理服务的工程师和研究者",
+      "action": "可在 LoCoMo、HaluMem 等基准复现其 KV 复用收益，先统计自家记忆管线中重复文本段与跨查询命中率，再决定是否迁移该服务策略；注意提升数字为论文自报，需核对成本与质量指标的定义口径。",
       "evidence": [
         {
           "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
@@ -14163,17 +15013,17 @@
       "date": "2026-12-07",
       "type": "paper",
       "project": "TriviumDB",
-      "title": "TriviumDB 是面向长时程自主 Agent 记忆的嵌入式 Rust 存储引擎",
-      "summary": "TriviumDB 是面向长时程自主 Agent 记忆的嵌入式 Rust 存储引擎，用单一 NodeId、共享 WAL 和 ResourceRuntime 把向量、图、稀疏文本与文档存储统一管理，消除了多存储间 API 边界和内存预算割裂的问题。评测显示其在低内存约束下性能数倍优于 PostgreSQL+pgvector，且跨模态事务不会撕裂，为 Agent 记忆持久化提供了统一基础设施。",
+      "title": "TriviumDB 论文统一向量/图/文档存储，面向长时 Agent 记忆",
+      "summary": "针对长时运行 Agent 记忆分散在向量、文档与图存储带来的跨 API 检索和内存开销，TriviumDB 以单一 NodeId、共享 WAL 和共享资源运行时把四种模态并入一个嵌入式 Rust 引擎；在 LongMemEval-S 与 cgroup 内存上限下，向量搜索吞吐达 PostgreSQL+pgvector 的 6.67 倍，低内存场景延迟优势显著。",
       "topics": [
         "长期记忆",
-        "工程与基础设施"
+        "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 47,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 50,
+      "reason": "论文自报基准：统一存储消除跨 API 检索，384 MiB 内存下 P95 较 PostgreSQL+pgvector 低 10.58 倍，DuckDB+VSS 同条件 OOM；数据未经独立复现。",
+      "audience": "为长时 Agent 做记忆存储选型的后端工程师与数据库研究者。",
+      "action": "可用 cgroup v2 限内存在 LongMemEval-S 与自有记忆负载上复测其吞吐、P95 和崩溃恢复主张；结果属作者基准，迁移前需评估嵌入式引擎的运维与生态成本。",
       "evidence": [
         {
           "title": "TriviumDB: Resource-Bounded Embedded Vector, Graph, and Document Storage for Agentic Data Engineering",
@@ -14181,6 +15031,58 @@
           "date": "2026-12-07",
           "type": "paper",
           "local": "/papers/2026/12/2612-11517"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10920",
+      "date": "2026-12-07",
+      "type": "paper",
+      "project": "MemMESC",
+      "title": "MemMESC：用情感图式记忆库补齐情感支持对话的长期历史记忆",
+      "summary": "该论文面向多模态情感支持对话提出 MemMESC 框架，基于认知图式理论构建动态情感图式记忆库，将来访者画像、重要关系与关键事件组织成连贯网络，并训练 ESM 管理器引导 LLM 生成图式编辑动作以持续更新长期记忆，弥补现有方法仅依赖短期上下文、通用记忆框架难以捕捉情感影响要素的不足。",
+      "topics": [
+        "记忆架构与表示",
+        "长期记忆",
+        "个性化与用户记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 46,
+      "reason": "论文自述贡献：针对现有方法仅用短期上下文、通用记忆框架不捕捉情感要素的问题，提出动态ESM记忆库与训练的管理器。属arXiv阶段，效果与基线对比需看正文实验，适用面偏向情感支持对话场景。",
+      "audience": "研究对话长期记忆与情感计算的工程师及Agent记忆架构研究者。",
+      "action": "可关注其图式编辑动作空间与管理器优化设计能否迁移到通用Agent记忆管理，事件-关系-画像的网络化组织可作对照实验；注意该框架面向情感支持对话调优，直接迁移需重新验证效果。",
+      "evidence": [
+        {
+          "title": "MemMESC: An Emotional Schema Memory Framework for Multimodal Emotional Support Conversation",
+          "url": "https://arxiv.org/abs/2612.10920",
+          "date": "2026-12-07",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-10920"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-10320",
+      "date": "2026-12-07",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "新论文 MemRx 提出按查询路由记忆变换视图",
+      "summary": "论文发现整合、增强、关系结构化等记忆变换各擅长不同查询，无单一变换一致占优，据此提出 MemRx 按查询在原始与变换后的记忆视图间路由：其探针条件路由用轻量检索探针的内存状态信号估计视图效用，双层效用监督融合 LLM 证据充分性判断与答案 F1，为按需选择记忆组织方式提供新范式。",
+      "topics": [
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 46,
+      "reason": "作者实验显示整合、增强、关系结构化等固定记忆变换无一致优势，MemRx 用检索探针信号与双层效用监督按查询选记忆视图；结论为论文自报，摘要未含具体基准数字，效果待独立复现。",
+      "audience": "构建 LLM Agent 长期记忆管线与记忆管理机制的工程师和研究者",
+      "action": "可尝试将按查询路由思路迁移到自有记忆管线，对比固定变换与 MemRx 式路由的查询级收益差异；注意其训练依赖 gold-answer F1 与 LLM judge，无标注场景需先验证监督信号可得性。",
+      "evidence": [
+        {
+          "title": "Different Strokes for Different Folks: Memory Transformation Routing for LLM Agents",
+          "url": "https://arxiv.org/abs/2612.10320",
+          "date": "2026-12-07",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-10320"
         }
       ]
     },
@@ -14238,16 +15140,15 @@
       ]
     },
     {
-      "id": "paper-2612-10920",
+      "id": "paper-2612-10949",
       "date": "2026-12-07",
       "type": "paper",
-      "project": "MemMESC",
-      "title": "MemMESC 面向多模态情感支持对话提出情感图式记忆框架",
-      "summary": "MemMESC 面向多模态情感支持对话提出情感图式记忆框架：以动态情感图式记忆库（ESM）将用户画像、重要关系与影响性事件组织成连贯网络，并由训练好的 ESM 管理器选择记忆管理技能，引导 LLM 生成图式编辑动作来更新长期记忆，弥补现有方法仅依赖短期上下文、通用记忆框架无法捕捉情感成因的缺陷。",
+      "project": "ADAGE",
+      "title": "ADAGE 将 LLM 驱动的算法自动发现首次端到端用于自动竞价",
+      "summary": "ADAGE 将 LLM 驱动的算法自动发现首次端到端用于自动竞价：以蓝图图（元与设计描述加计算图）而非源码作为进化候选，并用 Wiki 知识库把搜索分支经验蒸馏为可复用的算法知识。对 Agent 记忆研究而言，它提供了结构化的经验写入、存储与检索复用机制实例，缓解了先验搜索经验难以跨代复用的问题。",
       "topics": [
-        "个性化与用户记忆",
-        "长期记忆",
-        "多模态与具身"
+        "端侧与低成本",
+        "经验与技能复用"
       ],
       "stage": "研究观点",
       "importance": 43,
@@ -14256,36 +15157,11 @@
       "action": "",
       "evidence": [
         {
-          "title": "MemMESC: An Emotional Schema Memory Framework for Multimodal Emotional Support Conversation",
-          "url": "https://arxiv.org/abs/2612.10920",
+          "title": "ADAGE: Automated Discovery of Auto-Bidding via Blueprint Graph Evolution with a Wiki Knowledge Base",
+          "url": "https://arxiv.org/abs/2612.10949",
           "date": "2026-12-07",
           "type": "paper",
-          "local": "/papers/2026/12/2612-10920"
-        }
-      ]
-    },
-    {
-      "id": "paper-2612-10320",
-      "date": "2026-12-07",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "论文实证发现整合、增强、关系结构化等固定记忆变换对不同查询收益互补，无一始终占优",
-      "summary": "论文实证发现整合、增强、关系结构化等固定记忆变换对不同查询收益互补，无一始终占优，据此提出记忆感知路由器 MemRx，为每个查询在原始与变换后的记忆视图间动态选择：PCR 用轻量检索探针的记忆状态信号估计各视图效用，DUS 融合 LLM 证据判断与答案 F1 监督，证明按查询路由记忆变换优于固定单一策略。",
-      "topics": [
-        "长期记忆"
-      ],
-      "stage": "研究观点",
-      "importance": 43,
-      "reason": "",
-      "audience": "",
-      "action": "",
-      "evidence": [
-        {
-          "title": "Different Strokes for Different Folks: Memory Transformation Routing for LLM Agents",
-          "url": "https://arxiv.org/abs/2612.10320",
-          "date": "2026-12-07",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-10320"
+          "local": "/papers/2026/12/2612-10949"
         }
       ]
     },
@@ -14293,20 +15169,19 @@
       "id": "paper-2612-09750",
       "date": "2026-12-06",
       "type": "benchmark",
-      "project": "arXiv",
-      "title": "面向个人助手跨多年照片、视频、邮件的多证据问答",
-      "summary": "该工作面向个人助手跨多年照片、视频、邮件的多证据问答，发布首个此类基准 ATM-Bench，并指出瓶颈不只在检索：用 LLM agent 替代检索器反而更差，oracle 检索也答不完多证据问题。REMMI 在查询时把相关记忆组织成事件、以优化检索器为工具，将多证据 QS 从 32.8 提至 49.8，token 效率提升约 30%，确立检索与 agent 分工原则。",
+      "project": "ATM-Bench",
+      "title": "REMMI 在 ATM-Bench 上将多证据问答 QS 由 32.8 提至 49.8",
+      "summary": "在首个个人助理记忆基准 ATM-Bench 上，现有记忆系统多证据题 QS 低于 20，瓶颈不止检索：oracle 检索也答不出多数多证据题，智能体替换检索器则在搜索上失败。提出 REMMI：智能体在提问时把记忆组织成事件，并调用优化检索器为工具，多证据 QS 从 32.8 升至 49.8，每分 token 约省 30%。",
       "topics": [
         "长期记忆",
         "检索与利用",
-        "记忆架构与表示",
         "评测基准"
       ],
       "stage": "研究观点",
-      "importance": 55,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 58,
+      "reason": "结果为作者自报评测，ATM-Bench 亦由其提出：Hard split 仅 31 题、每配置三次运行；对比显示保留优化检索器并让智能体组编证据，优于替换式智能体与纯检索流水线。",
+      "audience": "面向构建个人助理长期记忆、多证据检索与智能体记忆架构的工程师和研究者。",
+      "action": "做多证据记忆问答时可试验“检索器作工具＋智能体组事件”的分工架构，先测自家检索器在单证据题上的上限再决定是否加组编层；注意其基于 31 题小样本与作者自建基准，需自备数据验证后再迁移。",
       "evidence": [
         {
           "title": "Equip, Don't Replace: Query-Time Memory Organisation with Retrieval as a Tool",
@@ -14403,19 +15278,19 @@
       "date": "2026-12-05",
       "type": "benchmark",
       "project": "LifeTrail",
-      "title": "提出 LifeTrail 基准与 LifeAtlas 数据集",
-      "summary": "该论文提出 LifeTrail 基准与 LifeAtlas 数据集，用 150+ 用户至多三个月、超 18 万条多模态生活记录（照片、语音转写、位置、对话）评测个人 AI 助手的记忆、个性化与主动协助能力，共 1300+ 题、16 个任务。结论是整合历史的记忆系统表现最好，但所有配置仍落后金标证据至少 15 分，检索相关记录是个人 Agent 系统的主要瓶颈。",
+      "title": "LifeTrail 基准：以三个月真实生活记录评测多模态记忆与个性化助手",
+      "summary": "该工作以150余名用户最长三个月、超18万条真实多模态生活记录（照片、语音转写、位置、助手对话）构建 LifeAtlas 数据集和 LifeTrail 基准，含1300余道多选题、16个任务，覆盖个性化、记忆、主动协助与多模态定位。评测显示会整合历史的记忆系统表现最佳，但所有设置仍比金标准证据低至少15分，相关记录检索是个性化 Agent 的主要瓶颈。",
       "topics": [
-        "长期记忆",
         "多模态与具身",
         "评测基准",
-        "个性化与用户记忆"
+        "个性化与用户记忆",
+        "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 46,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 44,
+      "reason": "以数月级真实多模态数据评测记忆系统：整合式记忆最优，但均落后金标准证据至少15分，检索是瓶颈。结论来自选择题基准和三个回答模型，未覆盖开放任务。",
+      "audience": "做个性化 Agent 记忆与多模态检索的工程师和评测研究者",
+      "action": "可在该基准上对比整合式与检索式记忆方案，优先改进跨模态相关记录的召回；注意题目为多选题形式，结果外推到开放对话与真实部署需另行验证。",
       "evidence": [
         {
           "title": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces",
@@ -14423,6 +15298,59 @@
           "date": "2026-12-05",
           "type": "paper",
           "local": "/papers/2026/12/2612-09085"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-09161",
+      "date": "2026-12-05",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "提出由语言智能体控制视觉记忆的长视频生成框架",
+      "summary": "提出由语言智能体控制视觉记忆的长视频生成框架：Agent 将抽象提示分解为带子目标的分段计划，撰写各段提示，并通过选择与标注生成器所条件依赖的记忆帧来控制后续内容，以解决仅靠文本提示时各分段相互漂移的问题，展示了记忆可作为语言与视觉域之间的控制接口。",
+      "topics": [
+        "多模态与具身",
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 43,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Agent-Controlled Visual Memory for Video Generation",
+          "url": "https://arxiv.org/abs/2612.09161",
+          "date": "2026-12-05",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-09161"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-08528",
+      "date": "2026-12-05",
+      "type": "paper",
+      "project": "PFKE",
+      "title": "提出面向自主机器人开放世界持续理解的PFKE框架，结合LLM推理与小模型学习",
+      "summary": "该文提出面向自主机器人开放世界持续理解的PFKE框架，结合LLM推理与小模型学习，知识通过替换、组合、细化不断演化；新知识可回传更新历史经验，并迁移到类似物体和未来任务。对Agent记忆研究而言，它给出了长期知识修订、经验回写与保留旧知的具体机制，可资记忆更新与巩固策略借鉴。",
+      "topics": [
+        "端侧与低成本",
+        "经验与技能复用",
+        "多模态与具身"
+      ],
+      "stage": "研究观点",
+      "importance": 43,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Progressive Feature and Knowledge Evolution for Continuous Understanding of Complex Open Worlds by Autonomous Robots",
+          "url": "https://arxiv.org/abs/2612.08528",
+          "date": "2026-12-05",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-08528"
         }
       ]
     },
@@ -14482,6 +15410,32 @@
       ]
     },
     {
+      "id": "paper-2612-06827",
+      "date": "2026-12-04",
+      "type": "benchmark",
+      "project": "arXiv",
+      "title": "新论文提出 600 场景基准评测 Agent 记忆控制，最优方法因模型而异",
+      "summary": "该文提出 LLM Agent 记忆控制评测框架：源记录被修改或删除后，摘要、计划与任务输出中的残留信息会引发违规行为。基准含 600 场景、四种操作与 4550 条诊断查询；结果显示 Letta 违规率最低，但记忆清理与任务完成存在权衡，最优方法随模型而异。",
+      "topics": [
+        "长期记忆",
+        "评测基准"
+      ],
+      "stage": "研究观点",
+      "importance": 58,
+      "reason": "论文自报基准：Letta 违规率最低，但 Gemma 上任务完成率降 16.8 点，Record Control 仅在 Qwen 联合成功率占优，记忆清理收益随模型而异。",
+      "audience": "构建带外部记忆的 Agent 系统与评测记忆更新机制的工程师和研究者",
+      "action": "做记忆更新或删除功能时，可借鉴该基准的操作分类（删除、失效、取代、隔离）设计测试；注意其结论为论文自报且仅基于两模型，迁移到自己模型与记忆栈前需复测摘要、计划、输出等派生内容的残留信息。",
+      "evidence": [
+        {
+          "title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
+          "url": "https://arxiv.org/abs/2612.06827",
+          "date": "2026-12-04",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-06827"
+        }
+      ]
+    },
+    {
       "id": "paper-2612-06745",
       "date": "2026-12-04",
       "type": "paper",
@@ -14504,32 +15458,6 @@
           "date": "2026-12-04",
           "type": "paper",
           "local": "/papers/2026/12/2612-06745"
-        }
-      ]
-    },
-    {
-      "id": "paper-2612-06827",
-      "date": "2026-12-04",
-      "type": "benchmark",
-      "project": "arXiv",
-      "title": "提出首个系统评测 LLM Agent 记忆控制的基准",
-      "summary": "该工作提出首个系统评测 LLM Agent 记忆控制的基准：600 场景覆盖删除、失效、取代、隔离四种操作，并检验摘要、计划、任务输出等派生记忆的维护。核心结论是记忆控制与任务连续性存在张力——Letta 违规率最低但可能牺牲任务完成，最优策略依模型而异，为记忆编辑一致性研究提供了量化工具。",
-      "topics": [
-        "长期记忆",
-        "评测基准"
-      ],
-      "stage": "研究观点",
-      "importance": 55,
-      "reason": "",
-      "audience": "",
-      "action": "",
-      "evidence": [
-        {
-          "title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
-          "url": "https://arxiv.org/abs/2612.06827",
-          "date": "2026-12-04",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-06827"
         }
       ]
     },
@@ -14619,19 +15547,18 @@
       "date": "2026-12-04",
       "type": "paper",
       "project": "Plasmod",
-      "title": "论文提出 Plasmod——一个面向 Agent 的原生数据库",
-      "summary": "论文提出 Plasmod——一个面向 Agent 的原生数据库，将长期运行 Agent 产生的观测、工具结果等记录为因果链接的事件，并物化为带版本与关系的规范对象（记忆、状态、工件）。检索索引作为权威状态的派生投影维护，查询返回含版本、溯源与策略上下文的证据。它替代关系库与向量库拼接方案，为 Agent 记忆的存储、演化与证据重建提供统一架构。",
+      "title": "论文 Plasmod 提出 Agent 原生数据库，以事件物化统一记忆、状态与证据",
+      "summary": "Plasmod 提出 Agent 原生数据库，把运行时活动记录为因果关联事件，并物化为带版本与关系的记忆、Agent 状态、工件等规范对象；检索索引作为规范状态的派生投影，查询返回含溯源与策略上下文的证据。它将记忆演化与证据重构统一进数据库层，为长时 Agent 记忆管理提供新架构思路。",
       "topics": [
         "工程与基础设施",
         "长期记忆",
-        "记忆架构与表示",
         "写入治理与安全"
       ],
       "stage": "研究观点",
-      "importance": 43,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 46,
+      "reason": "这是论文自述设计，尚无独立实测；其价值在于把记忆写入、演化、检索与证据重构合并到数据库层，对比散落在向量库加关系库的拼装方案可减少应用层协调，但成熟度与性能待验证。",
+      "audience": "面向长时运行或多 Agent 系统的存储架构师与记忆组件开发者。",
+      "action": "可将其事件物化为带版本规范对象、索引作派生投影的模型，与自建向量库加元数据方案对比，评估证据溯源是否满足审计需求；注意摘要未给出基准数据与开源实现，采用前需确认代码可用性。",
       "evidence": [
         {
           "title": "Plasmod: An Agent-Native Database for Event-Derived Memory, State, and Evidence",
@@ -14723,29 +15650,29 @@
       ]
     },
     {
-      "id": "paper-2612-06375",
+      "id": "paper-2612-05129",
       "date": "2026-12-03",
       "type": "paper",
-      "project": "Nomi-Mem",
-      "title": "提出受海马体-新皮层交互启发的稀疏-稠密记忆自组织框架 Nomi-Mem",
-      "summary": "该论文提出受海马体-新皮层交互启发的稀疏-稠密记忆自组织框架 Nomi-Mem，将关联式记忆组织与细粒度证据检索统一到同一记忆库中，解决长程交互中跨时段关联信息漏检问题。在三个长程记忆基准上取得最优 R@5 和 QA 性能，表明类脑双向交互机制能有效提升 Agent 关联记忆召回质量。",
+      "project": "Mem-$\\infty$",
+      "title": "Mem-∞：端到端演化的记忆嵌入模型替代外部记忆脚手架",
+      "summary": "Mem-∞ 提出用端到端可学习的记忆嵌入模型（1B/4B）替代手工设计的外部记忆脚手架：参数更新器持续将经验写入关联状态，经低秩耦合重塑记忆生成器，按问题即时生成记忆嵌入用于检索。训练结合对比证据监督与回放、嵌入空间强化学习。自报在 LoCoMo 达 95.0%、BEAM-1M 达 77.0%，超过 Hindsight、Zep 与 Mem0。",
       "topics": [
-        "长期记忆",
         "记忆架构与表示",
+        "长期记忆",
         "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 52,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 55,
+      "reason": "把记忆形成、修订、留存与召回从手工脚手架转为可学习嵌入模型，自报 LoCoMo 95.0%、BEAM-1M 77.0%，优于 Mem0/Zep；属作者报告结果，尚缺独立复现。",
+      "audience": "研究长期记忆架构与 agentic RAG 检索的算法工程师。",
+      "action": "可在 LoCoMo 与 BEAM-1M 上复现并与 Mem0、Zep 基线对比验证召回收益；关注低秩耦合更新的长程稳定性与推理开销；数字为自报，独立复测后再评估迁移到现有记忆框架。",
       "evidence": [
         {
-          "title": "Nomi-Mem: Hippocampus-Neocortex-Inspired Sparse-Dense Memory Self-Organization for LLM Agents",
-          "url": "https://arxiv.org/abs/2612.06375",
+          "title": "Mem-$\\infty$: Test-time Evolving Memory Embedding Models",
+          "url": "https://arxiv.org/abs/2612.05129",
           "date": "2026-12-03",
           "type": "paper",
-          "local": "/papers/2026/12/2612-06375"
+          "local": "/papers/2026/12/2612-05129"
         }
       ]
     },
@@ -14831,32 +15758,6 @@
       ]
     },
     {
-      "id": "paper-2612-05129",
-      "date": "2026-12-03",
-      "type": "paper",
-      "project": "Mem-$\\infty$",
-      "title": "Mem-$\\infty$：论文提出 Mem-∞ 系列记忆嵌入模型（1B/4B）",
-      "summary": "论文提出 Mem-∞ 系列记忆嵌入模型（1B/4B），把记忆形成、修订、保留与召回从手工外挂脚手架改为端到端演化的情景状态：参数更新器持续累积经验，经低秩耦合重塑记忆生成器，按需生成记忆嵌入用于证据检索。配合对比监督与嵌入空间强化学习训练，4B 版在 LoCoMo 达 95.0%、BEAM-1M 达 77.0%，超越 Mem0 与 Zep。",
-      "topics": [
-        "长期记忆",
-        "记忆架构与表示"
-      ],
-      "stage": "研究观点",
-      "importance": 52,
-      "reason": "",
-      "audience": "",
-      "action": "",
-      "evidence": [
-        {
-          "title": "Mem-$\\infty$: Test-time Evolving Memory Embedding Models",
-          "url": "https://arxiv.org/abs/2612.05129",
-          "date": "2026-12-03",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-05129"
-        }
-      ]
-    },
-    {
       "id": "paper-2612-05380",
       "date": "2026-12-03",
       "type": "benchmark",
@@ -14905,6 +15806,33 @@
           "date": "2026-12-03",
           "type": "paper",
           "local": "/papers/2026/12/2612-04831"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-06375",
+      "date": "2026-12-03",
+      "type": "paper",
+      "project": "Nomi-Mem",
+      "title": "Nomi-Mem：海马-新皮层启发的稀疏-稠密 Agent 记忆自组织框架",
+      "summary": "提出受海马-新皮层交互启发的稀疏-稠密记忆自组织框架 Nomi-Mem：稀疏吸引子按主题盆地做联想索引，稠密表示对候选分块做细粒度固化，双向激活与校准构成闭环。在 LongMemEval、2WikiMultiHopQA、MuSiQue 上取得最优 R@5 及 GPT-4.1-mini 下最佳平均 QA，为 Agent 记忆组织与检索耦合提供了新架构范式。",
+      "topics": [
+        "长期记忆",
+        "记忆架构与表示",
+        "检索与利用"
+      ],
+      "stage": "研究观点",
+      "importance": 46,
+      "reason": "作者自报在 LongMemEval、2WikiMultiHopQA、MuSiQue 上取得最优 R@5 及 GPT-4.1-mini 下最佳平均 QA，属 arXiv 预印本、未独立复现；其价值在于把联想索引与细粒度检索耦合成双向闭环的新架构基线。",
+      "audience": "面向长程对话与多跳任务 Agent 的记忆架构和检索研发者。",
+      "action": "可在 LongMemEval 等基准上复现并与自有检索管线对比，重点检验 SA 主题盆地划分质量及稀疏-稠密校准的增益能否跨检索器稳定成立；注意结果为自报，迁移前需在自己语料分布上验证。",
+      "evidence": [
+        {
+          "title": "Nomi-Mem: Hippocampus-Neocortex-Inspired Sparse-Dense Memory Self-Organization for LLM Agents",
+          "url": "https://arxiv.org/abs/2612.06375",
+          "date": "2026-12-03",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-06375"
         }
       ]
     },
@@ -15128,19 +16056,18 @@
       "date": "2026-12-01",
       "type": "paper",
       "project": "arXiv",
-      "title": "指出LLM对话Agent普遍将情绪信息当作普通上下文token处理",
-      "summary": "该论文指出LLM对话Agent普遍将情绪信息当作普通上下文token处理，导致记忆同质化、个性化削弱与用户信任下降，并提出EMMA框架作为记忆管理架构层面的解法：通过情感-语境双通路编码防止情感衰减，结合高频/低频分层存储与混合检索，是面向长期对话记忆的新设计。",
+      "title": "论文提出 EMMA：情感解耦的 Agent 记忆管理框架",
+      "summary": "针对现有 LLM 会话 Agent 将情绪信息当作普通上下文 token、导致情感在记忆固化中衰减并稀释个性化的问题，提出 EMMA 框架：ARG-Net 门控网络把记忆编码解耦为情感与情境双通路，配合高频记忆池与低频长期向量库的双层存储及两阶段混合检索，兼顾个性化与检索速度。",
       "topics": [
-        "个性化与用户记忆",
         "长期记忆",
-        "记忆架构与表示",
+        "个性化与用户记忆",
         "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 43,
-      "reason": "",
-      "audience": "",
-      "action": "",
+      "importance": 46,
+      "reason": "将情绪从普通上下文 token 中分离、双通路编码，意图缓解长对话中的情感衰减与个性化稀释；目前仅为论文自述方案，摘要未提供独立实测对比或基线数据。",
+      "audience": "构建长期对话 Agent 的记忆系统研发者与个性化对话研究者",
+      "action": "关注 ARG-Net 双通路编码相对单一记忆流的增益，复现其在情绪保留与检索延迟上的对比实验；情绪解耦主要适用于情感密集的长期对话场景，任务型 Agent 的收益尚待验证。",
       "evidence": [
         {
           "title": "Emotion-Disentangled Memory Management Framework for LLM Agents",
@@ -15205,6 +16132,60 @@
       ]
     },
     {
+      "id": "paper-2611-40299",
+      "date": "2026-11-30",
+      "type": "paper",
+      "project": "H-Mem+",
+      "title": "H-Mem+提出源增强分层记忆，按证据预算匹配长对话证据",
+      "summary": "H-Mem+针对长对话问答提出源增强分层记忆：融合回合摘要与原始对话窗口的候选，用本地交叉编码器重排，并在2,048词片预算内打包关联源句，同时区分候选缺失与打包遗漏两类错误。该方法兼顾证据完整性与token开销，为分层记忆检索与预算化证据选择提供了可复用机制与量化结果。",
+      "topics": [
+        "记忆架构与表示",
+        "长期记忆",
+        "检索与利用"
+      ],
+      "stage": "研究观点",
+      "importance": 55,
+      "reason": "LoCoMo10非对抗题F1达0.5995，对抗题正确拒答75.11%；对比为作者自接HiGMem的50题回顾小样本，省95.04%检索与回答token，但未计记忆构建与本地计算。",
+      "audience": "面向长对话问答与Agent记忆检索的工程与研究角色。",
+      "action": "复现时注意token对比仅含在线检索与回答、不含记忆构建与本地计算，对照是作者自接HiGMem而非独立系统；建议在完整LoCoMo上检验证据打包质量与拒答行为，再评估迁移到长对话Agent的适用性。",
+      "evidence": [
+        {
+          "title": "H-Mem+: Source-Augmented Hierarchical Memory for Budgeted Evidence Matching",
+          "url": "https://arxiv.org/abs/2611.40299",
+          "date": "2026-11-30",
+          "type": "paper",
+          "local": "/papers/2026/11/2611-40299"
+        }
+      ]
+    },
+    {
+      "id": "paper-2611-40794",
+      "date": "2026-11-30",
+      "type": "benchmark",
+      "project": "MemRR",
+      "title": "新基准 MemRR 评测长期多模态记忆中的跨模态指代推理",
+      "summary": "该工作提出 MemRR 基准，将多模态长期记忆评测从事实检索扩展到跨模态指代关联与动态语义推理，包含 10 个场景和 2,271 个问答对，评估智能体在长期交互中解析指代并维持持久关联的能力。结果显示最强 MLLM 的 Judge 分约 0.6，记忆智能体整体低于 0.3，表明跨会话证据整合与指代推理是当前记忆系统的明显短板。",
+      "topics": [
+        "多模态与具身",
+        "评测基准",
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 49,
+      "reason": "将记忆评测从事实检索扩展到跨模态指代关联与动态语义推理；最强 MLLM 约 0.6、记忆智能体低于 0.3，揭示跨会话证据整合是普遍短板。分数来自论文自报的 Judge 评测，尚缺独立实测。",
+      "audience": "做多模态记忆智能体与记忆评测的研究者",
+      "action": "做多模态记忆系统的团队可将 MemRR 纳入评测，重点检验跨会话指代关联与证据整合能力；注意其依赖 Judge 评分，宜辅以人工抽检，结论适用范围限于基准覆盖的 10 个场景。",
+      "evidence": [
+        {
+          "title": "MemRR: Benchmarking Cross-Modal Referential Reasoning in Long-Term Multimodal Memory",
+          "url": "https://arxiv.org/abs/2611.40794",
+          "date": "2026-11-30",
+          "type": "paper",
+          "local": "/papers/2026/11/2611-40794"
+        }
+      ]
+    },
+    {
       "id": "discussion-f7d37ee1",
       "date": "2026-11-28T16:59:03+00:00",
       "type": "discussion",
@@ -15253,6 +16234,28 @@
           "date": "2026-11-28",
           "type": "news",
           "local": "/news/2026/11/qbitai-agent-memory"
+        }
+      ]
+    },
+    {
+      "id": "discussion-64ad8a1f",
+      "date": "2026-11-25T07:25:26+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] MCP server starts several queue workers for one group…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：scope:mcp。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component MCP server Bug description The MCP server must process the episodes of one group one at a time ( QueueService docstring: \"sequential episode",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 17,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] MCP server starts several queue workers for one group…",
+          "url": "https://github.com/getzep/graphiti/issues/2223",
+          "date": "2026-11-25T07:25:26+00:00",
+          "type": "discussion"
         }
       ]
     },
@@ -15448,6 +16451,33 @@
       ]
     },
     {
+      "id": "release-mem0ai-mem0-ts-v3-3-1",
+      "date": "2026-09-25",
+      "type": "release",
+      "project": "mem0",
+      "title": "Mem0 TS v3.3.1 修复跨提供商配置与 Turbopuffer 检索缺陷",
+      "summary": "Mem0 TypeScript SDK v3.3.1 为缺陷修复版本：修复 OSS ConfigManager 向 DeepSeek、xAI 等非 OpenAI 提供商错误注入 OpenAI 默认 baseURL 与 model，以及 Turbopuffer 向量库过滤器静默丢弃 eq/in/nin 等算子和 euclidean_squared 相似度映射反转的问题。三处修复直接关系记忆写入配置与检索排序正确性。",
+      "topics": [
+        "工程与基础设施",
+        "检索与利用",
+        "版本发布"
+      ],
+      "stage": "版本已发布",
+      "importance": 56,
+      "reason": "过滤器静默丢弃与相似度映射反转会使记忆检索结果失真，配置误注入会让非 OpenAI 模型指向 OpenAI。内容为维护者自报的发布说明，无独立实测，仅限 TypeScript SDK。",
+      "audience": "使用 Mem0 TS SDK 搭配 DeepSeek/xAI 或 Turbopuffer 的工程师",
+      "action": "若以 Turbopuffer 作向量库或接非 OpenAI LLM，可升级到 ts-v3.3.1 并回归验证生产环境的元数据过滤与检索排序；新 \"*\" 语义、数组按 in 处理及抛错行为可能改变既有查询结果；Python 版用户需先确认是否有对应修复。",
+      "evidence": [
+        {
+          "title": "mem0 ts-v3.3.1",
+          "url": "https://github.com/mem0ai/mem0/releases/tag/ts-v3.3.1",
+          "date": "2026-09-25",
+          "type": "release",
+          "local": "/repos/mem0ai-mem0"
+        }
+      ]
+    },
+    {
       "id": "release-mem0ai-mem0-v2-2-1",
       "date": "2026-09-25",
       "type": "release",
@@ -15460,7 +16490,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 54,
+      "importance": 43,
       "reason": "Mem0 是面向 AI Agent 的开源记忆层，定位为即插即用的记忆基础设施",
       "audience": "正在使用 mem0 的开发者与运维",
       "action": "建议升级前先读 mem0 v2.2.1 的发布说明，核对不兼容变更与升级步骤；本条只确认 v2.2.1 已发布，未核对随版 PR",
@@ -15469,8 +16499,32 @@
           "title": "mem0 v2.2.1",
           "url": "https://github.com/mem0ai/mem0/releases/tag/v2.2.1",
           "date": "2026-09-25",
-          "type": "release",
-          "local": "/repos/mem0ai-mem0"
+          "type": "release"
+        }
+      ]
+    },
+    {
+      "id": "discussion-4e6b6677",
+      "date": "2026-09-13T03:11:01+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Feature]: 支持从 Session 对话内容抽取并持久化 title",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：enhancement、kernel。Issue Origin Observed or reproduced in a real environment Problem Statement Web Studio 的会话列表和详情标题目前经常显示完整或截断的 session id ，例如 cx-01a0988e-… 。来自 Codex、Claude Code 等接入端的会话积累后，用户无法通过列表判断每个会话讨论了什么，只能逐个打开。 当前服务端会话列表和详情没有 title 字段，创建接口也不支持标题。Studio 仅在首次对话后截取用户消息前 20 个字符，存入浏览器 localStorage；这无法覆盖外部同步会话，也无法在浏",
+      "topics": [
+        "记忆写入与更新",
+        "工程与性能"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Feature]: 支持从 Session 对话内容抽取并持久化 title",
+          "url": "https://github.com/volcengine/OpenViking/issues/4969",
+          "date": "2026-09-13T03:11:01+00:00",
+          "type": "discussion"
         }
       ]
     },
