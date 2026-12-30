@@ -6,14 +6,14 @@
     "repo_slug": "langgraph",
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
-    "updated_at": "2026-12-29",
-    "last_merged_at": "2026-12-29",
-    "last_run_at": "2026-12-29T16:49:32.606Z",
+    "updated_at": "2026-12-30",
+    "last_merged_at": "2026-12-30",
+    "last_run_at": "2026-12-30T16:32:46.264Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-29"
+      "until": "2026-12-30"
     },
-    "total_merged": 64,
+    "total_merged": 66,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -54,6 +54,28 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-30T16:32:46.264Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-30T04:30:47.048Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-28",
+        "fetched": 2,
+        "attached": 1,
+        "created": [],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T16:49:32.606Z",
         "mode": "incremental-llm",
@@ -527,8 +549,22 @@
         "依赖迁移"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-14",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10364,
+          "title": "chore(deps): bump minimatch from 11.0.10 to 11.0.31 in /libs/cli/js-monorepo-example",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10364",
+          "merged_at": "2026-12-30",
+          "author": "dependabot[bot]",
+          "additions": 13,
+          "deletions": 13,
+          "changed_files": 1,
+          "type": "chore",
+          "type_label": "杂项",
+          "role": "support",
+          "note": "把 CLI 的 JavaScript 示例里的 minimatch 从 11.0.10 升到 11.0.31，接着 #10178 的补丁线继续把示例依赖保持在新版本上。"
+        },
         {
           "number": 10178,
           "title": "fix(cli): patch minimatch in JavaScript examples",
@@ -791,6 +827,20 @@
     }
   ],
   "small_prs": [
+    {
+      "number": 10047,
+      "title": "chore(deps-dev): bump ty from 0.0.94 to 1.1.0 in /libs/checkpoint-postgres in the ty group",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10047",
+      "merged_at": "2026-12-30",
+      "author": "dependabot[bot]",
+      "additions": 22,
+      "deletions": 21,
+      "changed_files": 2,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "把 checkpoint-postgres 开发用的 ty 类型检查器从 0.0.94 升到 1.1.0，属于例行开发工具链升级，不影响运行行为。"
+    },
     {
       "number": 10276,
       "title": "fix(langgraph): apply HTTP retry policy to httpx2 errors",

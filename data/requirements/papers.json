@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2026-12-29",
-    "last_published_at": "2026-12-28",
-    "last_run_at": "2026-12-29T16:54:21.595Z",
+    "updated_at": "2026-12-30",
+    "last_published_at": "2026-12-29",
+    "last_run_at": "2026-12-30T16:36:35.418Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-28"
+      "until": "2026-12-29"
     },
-    "total_papers": 155,
+    "total_papers": 177,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,30 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-30T16:36:35.418Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-28",
+        "fetched": 6,
+        "attached": 6,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-30T04:44:06.419Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-27",
+        "fetched": 16,
+        "attached": 12,
+        "created": [
+          "agent-native-storage"
+        ],
+        "small": 3,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T16:54:21.595Z",
         "mode": "incremental-llm",
@@ -248,8 +272,24 @@
         "实体消歧"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-22",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.46500",
+          "title": "A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial Results",
+          "url": "https://arxiv.org/abs/2612.46500",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Jee-Eun Kim",
+            "Dong-Hyeon Choi",
+            "Sun-Ho Lee",
+            "Seon-Hwa Kim",
+            "Jung-In Jang",
+            "W. Han"
+          ],
+          "role": "support",
+          "note": "在高光谱图像分析里维护一个显式可修订的场景逻辑状态：VLM 读图写场景图再转成带概率的真/假/未知命题，冲突不强行裁决而是带权重留在状态里，查询返回证明轨迹或 'unknown' 外加下一个该看的窗口，规则只围绕变更事实检查。这是'冲突和不确定时别硬答'机制在视觉领域的一个完整系统设计样本，另设计了根因引导的自改进来修规则和本体。"
+        },
         {
           "arxiv_id": "2612.36217",
           "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
@@ -436,6 +476,20 @@
       "first_published": "2026-12-08",
       "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.45072",
+          "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+          "url": "https://arxiv.org/abs/2612.45072",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Yan-Li Jiang",
+            "Chang-Sheng Lu",
+            "Si-Yu Xia"
+          ],
+          "local_slug": "2026/12/2612-45072",
+          "role": "support",
+          "note": "这篇论文提出 TimingAttack：普通用户注入就能对动态图记忆投毒，靠隐式关系推理链传播假信息、改写关键支撑节点、再用 TTSU 强化注入内容，在广泛使用的 Graphiti 框架上六组数据集-防御组合都拿到最高的防御后攻击成功率（相对三个同类方法最高超出 68.7%）。它说明记忆更新和修复机制修不干净这类投毒，给需求里'记忆投毒修复'这条线补上了攻击侧的证据。"
+        },
         {
           "arxiv_id": "2612.44150",
           "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
@@ -688,8 +742,24 @@
         "存储一致性"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-25",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.46241",
+          "title": "TandemMem: Sparse-Write, Tandem-Read Memory for Multi-Party Conversations",
+          "url": "https://arxiv.org/abs/2612.46241",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Zheng-Da Jin",
+            "Bing-Bing Wang",
+            "Jing Li",
+            "Rui-Feng Xu",
+            "Min Zhang"
+          ],
+          "local_slug": "2026/12/2612-46241",
+          "role": "core",
+          "note": "面向多人群聊的长期记忆，写入时所有消息保持可检索、只按固定记忆需求做稀疏标注，把笔记和证据的依赖关系显式化；读取时用双向检索加一次性规划，把选中的笔记连同其完整原始消息一起拼进上下文。在 EverMemBench 拿 61.08%、GroupMemBench 拿 54.63%，胜过七个基线，是'记忆要挂着原始证据'这条线的直接推进。"
+        },
         {
           "arxiv_id": "2612.41935",
           "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
@@ -901,8 +971,24 @@
         "长程 Agent"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-24",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.44876",
+          "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
+          "url": "https://arxiv.org/abs/2612.44876",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Yu-Zhou Chen",
+            "Yi-Fan Zhu",
+            "Yan Wang",
+            "Yu Mi",
+            "Xue-Kun Zhang",
+            "Run-Ze Jiang"
+          ],
+          "role": "support",
+          "note": "在 84 个组织世界、2688 个任务、五种上下文表示、十个模型的 OrgGrid 基准上拟合出组织上下文缩放律（成功率 R²=0.842、成本 R²=0.993），发现没有万能表示：按条件选表示能在 85% 的未见场景选中最优，平均提升 3.45 个百分点成功率、最多省 30.9% token，给'该往上下文里放哪种表示'提供了量化依据。"
+        },
         {
           "arxiv_id": "2612.41020",
           "title": "Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty",
@@ -1202,8 +1288,36 @@
         "多模态检索"
       ],
       "first_published": "2026-12-10",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.45998",
+          "title": "After the Lookup: Temporal Query Rebasing for Long-Horizon Memory",
+          "url": "https://arxiv.org/abs/2612.45998",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Jia-Yu Ying"
+          ],
+          "local_slug": "2026/12/2612-45998",
+          "role": "core",
+          "note": "把检索当成'查询已被部分执行'来处理：历史变长后'几天前'这类时间偏移会漂移，TQR 免训练地按记忆系统已推进到的状态给历史问题重新定基准，让模型只专注剩下的信息请求；Qwen3-4B 上比最强基线高 6.28、6.70 和 21.19 个百分点。这正好补上该需求里'查询来了再拼证据、边检索边改写问题'这条线。"
+        },
+        {
+          "arxiv_id": "2612.45291",
+          "title": "Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs",
+          "url": "https://arxiv.org/abs/2612.45291",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Ivaxi Sheth",
+            "Padmanabh Pande",
+            "Diana Maria Avram",
+            "Hugo D. Lopes",
+            "Mugurel-Ionut Andreica"
+          ],
+          "local_slug": "2026/12/2612-45291",
+          "role": "support",
+          "note": "这篇论文把焦点放在检索之后的'利用'环节：检索到正确记忆不等于模型会好好用，可能出现个性化不足、过度个性化或安全失误。它提出免训练的 MemOrch，在生成前规划哪些记忆该用、该压制，再自我批评并修订草稿来消除残留冲突，在三个基准上把过度个性化和安全类失败平均降约 18 个百分点。"
+        },
         {
           "arxiv_id": "2612.44183",
           "title": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
@@ -1222,6 +1336,23 @@
           "local_slug": "2026/12/2612-44183",
           "role": "core",
           "note": "InfiniSense 把长期多模态记忆里存过的截图、照片当成可寻址证据，查询时用 Locator 和 Zoomer 两个指针子代理把问题点名的物品定位到最多一张存图、再框出放大细节区域的裁剪，且只允许返回候选集标识符或已交付图上的框，保证每条新加进上下文的证据都能对回存储像素核验。配合每张图 1,024 token 的计费预算和十二个图片槽里预留两个给重排会话图，在统一答题模型和裁判下拿到 89.0 精确匹配、79.8 裁判准确率。"
+        },
+        {
+          "arxiv_id": "2612.44151",
+          "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+          "url": "https://arxiv.org/abs/2612.44151",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Zheng-Jun Huang",
+            "Zhou-Jin Tian",
+            "Junle Chen",
+            "Yong-Qi Li",
+            "Yao Tian",
+            "Hao Zhang"
+          ],
+          "local_slug": "2026/12/2612-44151",
+          "role": "core",
+          "note": "SPECTRA 不把长程状态-动作轨迹改写成会丢结构、会被假前提带偏的散文摘要，而是离线保留三层结构化和状态差异存储，查询时由预算受限的 navigator 在完整性前提门控下在线编译逐字轨迹片段当证据。在三个长程 Agent 记忆基准上超过检索、摘要、图谱和 summary-controller 类记忆，同栈查询延迟降 5 倍以上，是'先留原始记录、查询来了再拼证据'路线在长程轨迹上的代表作。"
         },
         {
           "arxiv_id": "2612.43628",
@@ -1467,8 +1598,34 @@
         "经验编译"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.45911",
+          "title": "Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents",
+          "url": "https://arxiv.org/abs/2612.45911",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Yuxuan Zhao",
+            "Si-Jia Chen"
+          ],
+          "local_slug": "2026/12/2612-45911",
+          "role": "core",
+          "note": "在金融交易 agent 里点名\"经验海市蜃楼\"：真实盈利的经历也会给出坏建议——形成时把其实跑输\"什么都不做\"的盈利调仓记成成功，复用时照搬跑赢参照的交易教训反而拉低下次决策的净收益；跨 6 种记忆方法、3 个 LLM、3 个市场数据集的多年评测说明问题同时出在记忆形成和复用两个环节，更强的推理也救不稳。"
+        },
+        {
+          "arxiv_id": "2612.45872",
+          "title": "CoEMA: A Self-Evolving Online Data Agent for Continuous Model Adaptation",
+          "url": "https://arxiv.org/abs/2612.45872",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Fang-Fei Liu",
+            "Fan Liu",
+            "Jin-Dong Han"
+          ],
+          "role": "core",
+          "note": "把数据 agent 的适应技能进化搬到在线场景：用反事实归因和重放验证从延迟稀疏的反馈里提炼可靠学习信号，只让被验证过的经验进技能库，再用环境生成扩充有限的漂移场景，学到的适应技能能迁移到训练时没见过的漂移模式。"
+        },
         {
           "arxiv_id": "2612.44300",
           "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
@@ -1846,8 +2003,59 @@
         "LoRA 内化"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.45943",
+          "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+          "url": "https://arxiv.org/abs/2612.45943",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Kaining Liu",
+            "Wuqiang Zheng",
+            "Xiang Yu",
+            "Wenjie Wang",
+            "Sunhao Dai",
+            "Xinyu Lin",
+            "Siqi Wu",
+            "Yang Zhang"
+          ],
+          "role": "core",
+          "note": "MemGist 把历史编码进选定 memory token 的上下文隐状态，既当紧凑工作表示、又当原生索引去取回配对的逐字原文；再用专门 memory token 自主决定存什么、何时召回隐式记忆、何时检索逐字细节，靠三阶段监督微调逐步学会。它直接回应现有原生记忆架构的两个毛病：隐压缩丢信息、管理策略预定义写死不够灵活。"
+        },
+        {
+          "arxiv_id": "2612.44477",
+          "title": "Retrieval Layers: Fast End-to-End Retrieval with Sparse Attention",
+          "url": "https://arxiv.org/abs/2612.44477",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Rohun Agrawal",
+            "Hong-Fei Zhang",
+            "Venkata Anoop Suhas Kumar Morisetty",
+            "Kuan-Heng Lin",
+            "Mihir Agarwal",
+            "Aleksander Holynski"
+          ],
+          "role": "core",
+          "note": "Retrieval Layers 把检索做成能端到端训练的稀疏交叉注意力层，在隐空间直接查外部文本，不用再把检索结果预填进上下文；只需少量后训练插进现成 Qwen3-4B 得到 ReLay-LM，在多跳问答基准上准确率超过 vanilla 基线。"
+        },
+        {
+          "arxiv_id": "2612.44208",
+          "title": "MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training",
+          "url": "https://arxiv.org/abs/2612.44208",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Shengtao Zhang",
+            "Jia-Qian Wang",
+            "Ruiwen Zhou",
+            "Hao-Kai Zhang",
+            "Zi-Meng Chen",
+            "Jun-Wei Liao"
+          ],
+          "local_slug": "2026/12/2612-44208",
+          "role": "core",
+          "note": "MemDist 把'记忆帮忙练模型'做成三步：冻结的父模型先攒记忆库、当带记忆检索的老师；只保留老师明显打赢父模型的优势轨迹；再把轨迹里检索来的记忆去掉后蒸馏进权重，让 Agent 不靠外部专家、不用昂贵的在线 RL，就把自己的经验有选择地内化成参数记忆。"
+        },
         {
           "arxiv_id": "2612.33999",
           "title": "Which Memories Are Worth Consolidating? Selective Memory Consolidation for Language Model Agents",
@@ -2076,8 +2284,37 @@
         "多模态组织"
       ],
       "first_published": "2026-12-09",
-      "last_published": "2026-12-23",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.46302",
+          "title": "HYPER-MACNET: Task-Aware Hypergraphs for Collective Intelligence in Multi-Agent LLMs",
+          "url": "https://arxiv.org/abs/2612.46302",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Qi-Hao Huang",
+            "Shuo Wang",
+            "Yang Zhang",
+            "Zian Liu",
+            "Chao-Jie Gu",
+            "Shi-Bo He"
+          ],
+          "role": "support",
+          "note": "把多智能体协作组织成任务感知超图：每条超边绑定子任务、智能体团队、协作协议和结构化结果，团队关系和子任务依赖的 DAG 分开表示，再用共享黑板传播中间承诺和未解决冲突；50 个复杂规划任务上约束满足率 73.3%，比换成成对协作的 40.7% 高 32.56 个百分点。它不存长期记忆，但给这条线补了'用超图组织多智能体共享工作状态'这个结构设计样本。"
+        },
+        {
+          "arxiv_id": "2612.45303",
+          "title": "Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models",
+          "url": "https://arxiv.org/abs/2612.45303",
+          "published_at": "2026-12-28",
+          "authors": [
+            "A. Chattopadhyay",
+            "Ashraf Abdul-Muumin",
+            "Kaushik Roy"
+          ],
+          "role": "support",
+          "note": "Q-PAIR 让模型在从连续文档增量构建知识图式符号世界模型时，自己对缺失信息提出开放问题当预测，再用这些问题决定后读文档里该记录哪些事实；在 609 篇新闻上按发表顺序读两遍对比，引入先前事实和开放问题后，后到条目答中模型问题相对合理干扰项的领先优势从 2.9 分升到 7.9 分。"
+        },
         {
           "arxiv_id": "2612.38552",
           "title": "When Does Symbolic Structure Help Retrieval from Meeting Archives? Comparing Evidence Gathering and Precedent Search",
@@ -2307,8 +2544,20 @@
         "状态维护"
       ],
       "first_published": "2026-12-11",
-      "last_published": "2026-12-24",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.44430",
+          "title": "Enoch-Muse: A Testbed for Longitudinal Studies of Persistent Multi-Agent Interaction",
+          "url": "https://arxiv.org/abs/2612.44430",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Zhen-Yu Zhao",
+            "Roy Zhao"
+          ],
+          "role": "context",
+          "note": "Enoch-Muse 给带独立身份、记忆和软件体的持久 Agent 搭了长期共处测试平台（共享通信服务加跨会话证据协议，追踪交流如何开始、承诺如何落实），跑了四个角色 Agent 共 71 天；发现它们会回应同伴、立下承诺，但几乎不会自发形成持久的新关系或新联合活动。"
+        },
         {
           "arxiv_id": "2612.41181",
           "title": "When Should Robot-Use Agents Forget?",
@@ -2549,8 +2798,23 @@
         "多层评估"
       ],
       "first_published": "2026-12-20",
-      "last_published": "2026-12-21",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.45009",
+          "title": "RTS-Bench for Measuring Repeatability and Transfer After First Success in Open-Weight LLMs",
+          "url": "https://arxiv.org/abs/2612.45009",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Zhen-Yu Peng",
+            "Ting-Ting Wang",
+            "Xing-Xuan Zhang",
+            "Yuan-Yi Zheng"
+          ],
+          "local_slug": "2026/12/2612-45009",
+          "role": "core",
+          "note": "RTS-Bench 在模型首次解出题的同一检查点上清空历史、随机施加记忆干预，把\"存下的笔记对重做同一题和做变体到底有没有因果帮助\"单独拎出来测，而不是混在端到端结果里看。发现 Reflexion、ExpeL、A-MEM 经统计校正后不比打乱的笔记强，ExpeL 还拉低了 Qwen4 的端到端保持率；合成规则失效压力测试里过期规则的笔记会被照用，单条探针通过就可能放进有害笔记，而严格配对门控又会拒掉大多数有好处的笔记。"
+        },
         {
           "arxiv_id": "2612.35738",
           "title": "Are We Done with Multi-Hop RAG? An Evidence-Ladder Audit of Five QA Benchmarks",
@@ -2665,8 +2929,25 @@
         "端到端评测"
       ],
       "first_published": "2026-12-22",
-      "last_published": "2026-12-22",
+      "last_published": "2026-12-27",
       "papers": [
+        {
+          "arxiv_id": "2612.43997",
+          "title": "Memory Self-Play: Self-Evolving Memory Agents That Learn from Raw Conversations Alone",
+          "url": "https://arxiv.org/abs/2612.43997",
+          "published_at": "2026-12-27",
+          "authors": [
+            "Ahmed Bahloul",
+            "Si-Kuan Yan",
+            "Yi-Lun Liu",
+            "Zheng-Xi Lu",
+            "Yuqicheng Zhu",
+            "Bo-Liang Liu"
+          ],
+          "local_slug": "2026/12/2612-43997",
+          "role": "core",
+          "note": "MemSP 把'训练记忆模型得靠人工标注或教师模型生成问答对'这个成本瓶颈直接绕开：同一个模型分饰 writer、proposer、solver 三个角色，writer 在 token 预算内维护记忆，proposer 就原始对话提问，solver 只靠 writer 整理的记忆答题，三者用强化学习互相当奖励共同进化。纯靠原始多轮对话就能训出更强的记忆 Agent，不同模型规模和家族都有效，还能迁移到训练时没见过的基准，正好接上'用问答质量当奖励学该记什么'这条线并去掉外部标注依赖。"
+        },
         {
           "arxiv_id": "2612.37536",
           "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
@@ -2719,8 +3000,19 @@
         "权限控制平面"
       ],
       "first_published": "2026-12-24",
-      "last_published": "2026-12-24",
+      "last_published": "2026-12-28",
       "papers": [
+        {
+          "arxiv_id": "2612.45209",
+          "title": "Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments",
+          "url": "https://arxiv.org/abs/2612.45209",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Gopi Balasingam"
+          ],
+          "role": "support",
+          "note": "这篇论文没直接谈记忆，但和'记忆不是授权'是同一条控制平面思路：把工具调用分成确定性(D)/外部(E)/概率性(P)三类，概率性输出带污点标记，网关在注册的确定性校验器放行前拒绝其流入受监管参数。变更控制实验里，无管控时 32 集里 12 次被违规改动、仅靠指令提示 5 次、强制管控下 64 集里 0 次，给'敏感执行前强制拦截'提供了可复现的实现样板。"
+        },
         {
           "arxiv_id": "2612.40629",
           "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
@@ -2899,9 +3191,97 @@
           "note": "提出 QCover：把部署后 LLM 建的知识库按近树结构切成覆盖有界的分区，合成专挑缺失/错误事实的查询，按区域一次批量精炼；4 个基准 4 种检索器上下游性能稳定提升，未见问题上也强于强基线。"
         }
       ]
+    },
+    {
+      "id": "agent-native-storage",
+      "direction": "other",
+      "icon": "repo",
+      "stage": "emerging",
+      "title": "给 Agent 用的数据库底座：日志即状态，原生支持分支、撤销和历史视图",
+      "one_liner": "Agent 要试错回退、留 append-only 操作记录、随时查历史；这篇论文把事务状态放进日志而非存储数据，让行存、列存、变更流、分支全当日志消费者，给 Agent 零拷贝分支、细粒度撤销和内建记忆层。",
+      "want": "我们让 Agent 自己搭和运维企业应用，它要反复探索再回退、从浏览器标签页到云端集群到处运行、还要把做过的事以 append-only 方式记下来；我们希望数据库原生提供分支、撤销、历史视图这些能力，而不是在应用层自己搭版本管理，Agent 的状态和记忆也直接放进同一套可靠底座。",
+      "problem": "现有数据库按人类应用的读写模式设计：想要历史视图和细粒度撤销要么没有、要么要拷贝数据、代价高；Agent 自己的状态和记忆往往还要外挂别的系统，和业务数据分成两套体系。",
+      "delivered": [
+        "Zeta 用 Rust 从零写了一套数据库家族，核心决策是事务状态只活在日志和内存里、绝不放进存储数据，行存及索引、面向分析的列存、变更流、整个数据库的分支全部是日志的消费者",
+        "对 Agent：版本化数据带来零数据拷贝的分支、按保留时长可见的历史视图，以及语句、保存点、分支三种粒度的撤销，对外仍走 PostgreSQL 和 MySQL 接口",
+        "在兼容的引擎之上分层提供 Agent 记忆 Zengram 和面向 Agent 的查询语言 Pipette",
+        "规模侧：单分片提交就是一次日志追加，读节点不需要跨节点查别的事务状态，提交后也没有遗留清理工作"
+      ],
+      "boundary": "摘要只描述架构与设计动机，没有给出与现有数据库的性能对比或 Agent 任务上的实测数字；Zengram 和 Pipette 只有定位介绍、内部机制未展开；摘要末句在 'isolating analyt' 处被截断，分析负载隔离的具体效果未知。",
+      "why": [
+        "已有需求全都围绕记忆模块本身，没人覆盖'Agent 作为新型数据库用户、状态与业务数据同底座'这条基础设施线",
+        "试错回退、append-only 操作记录、历史视图这些诉求是 Agent 用法特有的，和撤回记忆、上下文压缩等既有需求不是一类问题",
+        "单篇论文即给出从日志引擎到记忆层的完整架构，符合单篇开辟新问题且给出完整机制的建条标准"
+      ],
+      "audience": "数据库与存储系统研究者、为 Agent 搭持久化底座的平台工程团队、关注 Agent 基础设施与状态管理的人",
+      "tags": [
+        "Agent数据库",
+        "日志架构",
+        "版本分支",
+        "细粒度撤销",
+        "内建记忆层"
+      ],
+      "first_published": "2026-12-28",
+      "last_published": "2026-12-28",
+      "papers": [
+        {
+          "arxiv_id": "2612.45476",
+          "title": "Zeta: One Log, Many Consumers -- A Database Family Built for AI Agents",
+          "url": "https://arxiv.org/abs/2612.45476",
+          "published_at": "2026-12-28",
+          "authors": [
+            "Gene Zhang"
+          ],
+          "role": "core",
+          "note": "Zeta 用 Rust 从零写了一套面向 AI Agent 的数据库家族，核心决策是事务状态只放在日志和内存里、各种读存储都是日志消费者；给 Agent 提供零拷贝分支、语句/保存点/分支粒度的撤销和历史视图，并在引擎上层内建 Agent 记忆 Zengram 与查询语言 Pipette。"
+        }
+      ]
     }
   ],
   "small_papers": [
+    {
+      "arxiv_id": "2612.44975",
+      "title": "Aligning LLMs with Human Response Distributions via Energy Score Post-Training",
+      "url": "https://arxiv.org/abs/2612.44975",
+      "published_at": "2026-12-28",
+      "authors": [
+        "Yu-Shiou Willy Lin",
+        "Kai-Zheng Wang",
+        "Ya-Qi Duan",
+        "G. Iyengar"
+      ],
+      "direction": "application",
+      "plain": "这篇跟 Agent 记忆关系不大：提出 ESPOT 能量分数后训练，让 LLM 对开放式问题的回答分布贴近真人、不塌缩到少数几个答案，还能把大量不完整记录和少量完整回答一起拿来训练；在 Goodreads 书评上比监督微调把 LLM 与人评分布的能量分数差距降了 11.2%，面向市场调研、问卷模拟这类数字孪生用途。"
+    },
+    {
+      "arxiv_id": "2612.44590",
+      "title": "AFORTS: Reflective Tree Search with Pareto Guidance for Agentic Workflow Optimization",
+      "url": "https://arxiv.org/abs/2612.44590",
+      "published_at": "2026-12-28",
+      "authors": [
+        "V. Nguyen",
+        "Tue Minh Truong",
+        "Gia Nam Vu",
+        "Thi Ha Nguyen",
+        "V. Pham"
+      ],
+      "direction": "learning",
+      "plain": "提出 AFORTS：用反思式树搜索加 Pareto 引导自动优化 Agent 工作流，靠失败样例、块级执行轨迹和搜索历史决定该改结构还是改指令，用有界 Pareto 摘要保留质量-成本不同档位的备选并让不确定改进进置信感知归档，在数学推理、代码生成、阅读理解等六个基准里五个拿下最佳、平均分 85.19。"
+    },
+    {
+      "arxiv_id": "2612.44367",
+      "title": "Agentic AI in System-on-Chip Design and Verification: A Survey",
+      "url": "https://arxiv.org/abs/2612.44367",
+      "published_at": "2026-12-28",
+      "authors": [
+        "Muhammed Kawser Ahmed",
+        "Forcha Peter",
+        "Zhao-Qi Wang",
+        "C. Bobda"
+      ],
+      "direction": "application",
+      "plain": "一篇垂直领域综述：盘点 SoC 设计与验证全流程里的 Agentic AI（RTL 生成、功能与形式验证、流程自动化、设计空间探索、物理与模拟设计、安全验证），按自主程度、Agent 组织方式和 oracle 三个轴组织，并用概率模型论证只有更强的 oracle 才能真正提高答案正确率，还讨论了 Agent 自身安全（提示注入、投毒、滥用）和片上运行支持。"
+    },
     {
       "arxiv_id": "2612.41259",
       "title": "SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model",

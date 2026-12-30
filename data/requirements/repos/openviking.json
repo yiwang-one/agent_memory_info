@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-29",
-    "last_merged_at": "2026-12-29",
-    "last_run_at": "2026-12-29T16:43:22.600Z",
+    "updated_at": "2026-12-30",
+    "last_merged_at": "2026-12-30",
+    "last_run_at": "2026-12-30T16:30:48.314Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-29"
+      "until": "2026-12-30"
     },
-    "total_merged": 293,
+    "total_merged": 312,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,34 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-30T16:30:48.314Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 18,
+        "attached": 9,
+        "created": [
+          "task-token-usage",
+          "installer-dependencies",
+          "gateway-request-diagnostics",
+          "content-write-queue",
+          "fs-async-dataplane"
+        ],
+        "small": 4,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-30T04:21:44.231Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-28",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T16:43:22.600Z",
         "mode": "incremental-llm",
@@ -572,8 +600,22 @@
         "元数据迁移"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10154,
+          "title": "fix(agents): 在单机部署的最小配置示例中补上 SQLite 元存储",
+          "url": "https://github.com/volcengine/OpenViking/pull/10154",
+          "merged_at": "2026-12-30",
+          "author": "hezhang-1216",
+          "additions": 6,
+          "deletions": 0,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "把单机部署文档里的最小配置示例补上 storage.meta_store 一行和密钥说明（中英文各加一行，合计 +6），让照抄示例新装的用户也能带上 SQLite 元存储默认配置，和 #9898 的交互向导行为对齐。"
+        },
         {
           "number": 9898,
           "title": "feat(init): 仅新建配置时默认启用 SQLite 元存储",
@@ -689,8 +731,22 @@
         "过期清理"
       ],
       "first_merged": "2026-12-16",
-      "last_merged": "2026-12-25",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 9737,
+          "title": "fix(task): skip non-directory entries in cleanup scan",
+          "url": "https://github.com/volcengine/OpenViking/pull/9737",
+          "merged_at": "2026-12-30",
+          "author": "laoyyu",
+          "additions": 13,
+          "deletions": 3,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "过期清理扫描以前把 /local 下的普通文件（如 backend_meta.json）也当成账号目录去列，直接报错中断、清理跑不完；现在跳过非目录条目，并补了回归测试保证清理能正常走完。"
+        },
         {
           "number": 9883,
           "title": "refactor(task): 拆分 TaskEmitter 与 handlers 目录并将清理域更名为 target",
@@ -807,8 +863,36 @@
         "向量批量写入"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-21",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10204,
+          "title": "fix(task): retain task records and OVPack artifacts for 30 days",
+          "url": "https://github.com/volcengine/OpenViking/pull/10204",
+          "merged_at": "2026-12-30",
+          "author": "runyunzhou",
+          "additions": 25,
+          "deletions": 3,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "任务记录和 OVPack 备份产物统一保留 30 天，备份产物不会被过早清理，恢复时还能找到对应的归档。"
+        },
+        {
+          "number": 10072,
+          "title": "fix(ovpack): keep archive finalization off the event loop",
+          "url": "https://github.com/volcengine/OpenViking/pull/10072",
+          "merged_at": "2026-12-30",
+          "author": "Kiko0301",
+          "additions": 36,
+          "deletions": 4,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "备份归档收尾（算 manifest 哈希、压缩索引和向量快照、关 ZIP）挪到 worker 里跑，不再占着事件循环；以前索引写慢时连已排队的回调都跑不动，备份会卡住，取消清理也不会误关 worker 还在用的文件。"
+        },
         {
           "number": 9547,
           "title": "perf(ovpack): 优化导出向量批量点查与 AGFS 有界并发预取",
@@ -1168,8 +1252,22 @@
         "VikingFS 缓存"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10182,
+          "title": "perf(pathlock): add async release binding",
+          "url": "https://github.com/volcengine/OpenViking/pull/10182",
+          "merged_at": "2026-12-30",
+          "author": "zhanglistar",
+          "additions": 118,
+          "deletions": 4,
+          "changed_files": 10,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "路径锁释放新增原生 Tokio 异步绑定，不再绕 Python 默认线程池排队，会话提交时锁不会被拖着不放，减少 pathlock 等待超时和 P99 尖峰。"
+        },
         {
           "number": 10151,
           "title": "fix(pathlock): 内部目录扫描避免逐文件 metadata 查询",
@@ -1467,8 +1565,22 @@
         "Understanding"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-25",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10193,
+          "title": "fix(parse): 飞书文件夹定时同步未传 source_name 时使用显示名",
+          "url": "https://github.com/volcengine/OpenViking/pull/10193",
+          "merged_at": "2026-12-30",
+          "author": "qin-ptr",
+          "additions": 3,
+          "deletions": 2,
+          "changed_files": 1,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "修复飞书文件夹定时同步不传 source_name 时，导入目录和 Watch 监听目标回退成本机临时目录名 ov_feishu_folder_* 的问题，现在统一改用飞书里的显示名。"
+        },
         {
           "number": 9851,
           "title": "feat(parse): 飞书人员提及显示姓名和邮箱",
@@ -1711,8 +1823,22 @@
         "任务历程"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10188,
+          "title": "fix(frontend): resolve and copy relative and absolute L1 overview links",
+          "url": "https://github.com/volcengine/OpenViking/pull/10188",
+          "merged_at": "2026-12-30",
+          "author": "LaamGinghong",
+          "additions": 697,
+          "deletions": 166,
+          "changed_files": 21,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "把 @openviking/react 终端里 overview 的 Markdown 链接修好：相对链接按 FileBrowser 同样的路径规则解析、显示完整 viking:// URI，点击不再把右括号和后面说明并进链接目标；复制 L1 内容时相对链接转成绝对 URI，不再依赖原来的目录。"
+        },
         {
           "number": 4550,
           "title": "fix(web-studio): hydrate missing file metadata",
@@ -3528,8 +3654,22 @@
         "PR 演进"
       ],
       "first_merged": "2026-12-23",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10183,
+          "title": "Feat/compile image abstract latest",
+          "url": "https://github.com/volcengine/OpenViking/pull/10183",
+          "merged_at": "2026-12-30",
+          "author": "lihaozheCharlie1",
+          "additions": 436,
+          "deletions": 298,
+          "changed_files": 18,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "Wiki 生成在规划前先读已入库的 VLM 图片摘要，跳过缺失、失败或不支持的图片，纯图片里的事实也能带原始图片引用写进 Wiki 页面（路径空格做 %20 编码）。"
+        },
         {
           "number": 10029,
           "title": "fix(ingest): decode git identity as UTF-8",
@@ -4557,8 +4697,22 @@
         "脱敏"
       ],
       "first_merged": "2026-12-28",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 10130,
+          "title": "feat(metadata): 向量索引独立 json metadata 列读写与 extra_fields 投影支持",
+          "url": "https://github.com/volcengine/OpenViking/pull/10130",
+          "merged_at": "2026-12-30",
+          "author": "qin-ctx",
+          "additions": 2256,
+          "deletions": 678,
+          "changed_files": 68,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "把 metadata 从复用 description 升级为向量索引独立的 json 列，内部信息统一用 __* 保留键隔离，存量 description.file_info.size 双读兼容；fs/search 读接口的按需字段统一收敛到 extra_fields，Python/TS/Go SDK 和 ov CLI、中英文文档同步覆盖，旧 include_* 参数保留兼容并标记废弃。"
+        },
         {
           "number": 10104,
           "title": "docs: align filesystem attributes with the metadata revert",
@@ -4857,9 +5011,321 @@
           "note": "统一要求改上游和 profiles 的写操作必须持管理密钥，未配置密钥时对包括 root 在内的所有人拒绝，并保留本地 dev 模式无密钥可用。"
         }
       ]
+    },
+    {
+      "id": "task-token-usage",
+      "module": "models",
+      "icon": "monitor",
+      "stage": "iterating",
+      "title": "导入任务用量算得清：跨 worker 的 token 用量持久化汇总，不漏算",
+      "one_liner": "资源导入的解析、语义处理和向量化可能分给不同 worker，现在 token 用量按 Work 持久化、任务结束时统一汇总进 result.usage.tokens，不再从单个 worker 的快照取数漏算。",
+      "want": "我提交一个资源导入任务，想知道这次导入到底花了多少 token——解析、语义处理、向量化各环节加起来是多少，最好还能按模型拆开看，方便核算成本。",
+      "problem": "以前用量从单个 worker 的 telemetry 快照取数，而导入的解析、语义处理和向量化可能由不同 worker 执行，快照对不上就容易漏算，任务结果里的用量数字不可信。",
+      "delivered": [
+        "LLM、Embedding、Understanding 的 token 用量按 Work 保存，任务结束时统一汇总进 result.usage.tokens，wait=true 的调用方式和字段保持不变",
+        "用量支持按模型拆分，missing_calls 能标出没拿到完整用量的调用",
+        "能确定源文件数量时返回 total_files，只统计源文件，不含切片和向量数",
+        "开启 telemetry 时顶层 telemetry.summary.tokens 用同一份汇总数据；Task Store 加了数据库迁移，HTTP work/finish 请求新增可选的 token_usage 字段"
+      ],
+      "boundary": "使用 HTTP Task Store 的部署需要 MetaStore 服务端支持接收、持久化并汇总 token_usage，远端联调尚未完成；如果 worker 在保存导入中间结果后、写入 Work 用量前退出，恢复时会跳过已完成的处理，这部分 token 仍可能漏算；wait=false 的回包行为保持不变。",
+      "why": [
+        "改动规模大：新增 639 行、删除 151 行、改了 41 个文件，远超小改动范围",
+        "解决的是“导入任务跨 worker 用量漏算”这个独立问题；已有 usage-attribution 只覆盖 Understanding 在 Responses API 入口的上报，不是同一条改进线",
+        "带 Task Store 数据库迁移和新的 work/finish 字段，是对任务用量可观测的一次成体系交付"
+      ],
+      "audience": "部署运维 OpenViking、要核算导入成本的团队，以及依赖 result.usage.tokens 对账的开发者",
+      "tags": [
+        "token 用量",
+        "任务汇总",
+        "Worker",
+        "result.usage.tokens",
+        "missing_calls"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 10222,
+          "title": "Backport/v0.5.9 pr10094 pr10144",
+          "url": "https://github.com/volcengine/OpenViking/pull/10222",
+          "merged_at": "2026-12-30",
+          "author": "runyunzhou",
+          "additions": 985,
+          "deletions": 308,
+          "changed_files": 59,
+          "type": "other",
+          "type_label": "改动",
+          "role": "support",
+          "note": "把 #10094（资源导入 token 用量持久化）和 #10144 回移到 v0.5.9 热修分支，让老版本也能把导入任务的用量算清、汇总不漏。"
+        },
+        {
+          "number": 10094,
+          "title": "feat(tasks): persist resource import token usage",
+          "url": "https://github.com/volcengine/OpenViking/pull/10094",
+          "merged_at": "2026-12-30",
+          "author": "runyunzhou",
+          "additions": 639,
+          "deletions": 151,
+          "changed_files": 41,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "按 Work 持久化 LLM/Embedding/Understanding 的 token 用量并在任务结束时统一汇总，支持按模型拆分和 missing_calls 标注，返回 total_files，并加 Task Store 数据库迁移与 work/finish 的 token_usage 字段"
+        }
+      ]
+    },
+    {
+      "id": "installer-dependencies",
+      "module": "ecosystem",
+      "icon": "terminal",
+      "stage": "shipped",
+      "title": "安装器自动补依赖：缺 Node.js 也能一条命令装好",
+      "one_liner": "install.sh 和 install.ps1 对缺依赖统一一套规则：终端交互只确认一次，加 --with-dependencies 直接自动装，不再一句 node not found 就退出。",
+      "want": "我想在一台没装 Node.js 的干净机器上复制一条安装命令就把 ov 装好，或者让 Agent 自己跑一键安装，而不是先手动装一堆依赖再来装 OpenViking。",
+      "problem": "原来 install.sh 缺 Node.js 直接报 node not found 退出，install.ps1 却能自动装，两边规则不一致；--yes 又不会装依赖，Agent 一键安装经常卡在缺依赖上，还可能陷入反复重试。",
+      "delivered": [
+        "新增 --with-dependencies（或环境变量 OPENVIKING_WITH_DEPENDENCIES=1），缺依赖时打印并直接执行安装命令，不再询问。",
+        "终端里不带 flag 时，先列出缺什么、要跑什么命令，只问一次 [Y/n]。",
+        "用 --yes 或在无终端环境又不带 flag 时，什么都不装、退出码 1，并明确提示加 --with-dependencies 会执行什么。",
+        "统一依赖判定：Node.js 带 npm（macOS/Linux 低于 18、Windows 低于 22 算过旧）和 Linux 上的 unzip，两个启动器一套规则。",
+        "安装失败时给出手动步骤且不再重复提这个 flag，避免 Agent 无限循环重试；本次共改 33 个文件、约 884 行。"
+      ],
+      "boundary": "--yes 单独使用永远不会自动装依赖；自动安装只覆盖 Node.js/npm 和 unzip 这几类依赖；装失败后要按提示手动处理，脚本不会替你兜底。",
+      "why": [
+        "单 PR 改动 884 行、33 个文件，远超新需求的规模门槛。",
+        "有独立完整的用户价值：从缺依赖装不了变成一条命令装好，与已有 installer-uninstall（卸载）解决的问题不同。",
+        "跨 install.sh / install.ps1 双平台统一缺依赖行为，是一个自洽的功能交付，不是零碎修复。"
+      ],
+      "audience": "第一次在干净机器上装 OpenViking CLI 的用户，以及让 Agent 自动完成安装的运维和开发者。",
+      "tags": [
+        "installer",
+        "--with-dependencies",
+        "Node.js",
+        "依赖安装",
+        "install.sh"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 10157,
+          "title": "feat(installer): install missing dependencies with --with-dependencies",
+          "url": "https://github.com/volcengine/OpenViking/pull/10157",
+          "merged_at": "2026-12-30",
+          "author": "t0saki",
+          "additions": 763,
+          "deletions": 121,
+          "changed_files": 33,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "为两个安装启动器统一缺依赖处理规则，新增 --with-dependencies 自动安装缺失依赖，并明确 --yes 不装依赖、失败时给手动步骤防循环重试。"
+        }
+      ]
+    },
+    {
+      "id": "gateway-request-diagnostics",
+      "module": "api",
+      "icon": "monitor",
+      "stage": "shipped",
+      "title": "网关请求诊断：一个开关让回复自带「这单我做了什么」的说明",
+      "one_liner": "部署配置 response_diagnostics 和请求头 X-OpenViking-Diagnostics: 1 两个开关都打开后，Context API 回复里多一段诊断：上下文有没有加、每阶段耗时、调了哪些服务商和内置工具。",
+      "want": "我接 Context API 排查问题时，想知道网关这次请求到底往上下文里塞了什么、耗时卡在哪一步、背后调了哪些模型服务商和内置工具，而不是只拿到一段最终回复自己猜。",
+      "problem": "以前网关只在回复里给最终结果，内部做了什么（上下文注入、各阶段耗时、上游调用、工具执行）全靠猜，出问题没有抓手。",
+      "delivered": [
+        "回复里直接带请求诊断：上下文是否新增、每个阶段耗时多久、哪些服务商被调用、内置工具的参数和结果都写清楚",
+        "两个开关同时打开才生效：部署配置 response_diagnostics: true 加请求头 X-OpenViking-Diagnostics: 1",
+        "任一开关关着时，回复和现在逐字节一致，不影响现有调用方",
+        "改动约 1181 行、38 个文件，描述里的示例输出都来自本地假 provider 和假 server 的实测"
+      ],
+      "boundary": "默认关闭，必须部署配置和请求头同时打开才有诊断；描述中的示例基于本地假上游实测，真实部署下的具体字段表现以实际运行为准。",
+      "why": [
+        "改动约 1181 行、38 个文件，远超小改动门槛",
+        "对外功能完整：自带配置开关、请求头协议和默认关闭的安全策略，能独立讲清用户价值",
+        "和已有可观测需求分工不同：model-execution-metrics 管模型执行用量上报，这条管网关单次请求的行为诊断"
+      ],
+      "audience": "接 Context API 的集成开发者、排查问题的运维，以及想看清网关每单请求行为的高级用户",
+      "tags": [
+        "Context API",
+        "请求诊断",
+        "X-OpenViking-Diagnostics",
+        "response_diagnostics",
+        "可观测性"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 10185,
+          "title": "feat(gateway): return request diagnostics in the reply on request",
+          "url": "https://github.com/volcengine/OpenViking/pull/10185",
+          "merged_at": "2026-12-30",
+          "author": "t0saki",
+          "additions": 1051,
+          "deletions": 130,
+          "changed_files": 38,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "给 Context API 网关回复加请求诊断：response_diagnostics 配置加 X-OpenViking-Diagnostics 头双开关控制，默认关闭，回复里带上下文新增、阶段耗时、服务商调用和内置工具执行明细"
+        }
+      ]
+    },
+    {
+      "id": "content-write-queue",
+      "module": "parse",
+      "icon": "layers",
+      "stage": "shipped",
+      "title": "单文件写入也走队列：wait=true 不再旁路，索引不被旧任务覆盖",
+      "one_liner": "POST /api/v1/content/write 传 wait=true 时也先创建持久化 content_write 任务、走 ContentWrite / Semantic / Embedding 队列，等全部完成才返回，不再在请求里内联写索引。",
+      "want": "我往 OpenViking 写单文件并传 wait=true，想等它真正写完、立刻能检索到；同时我还有别的异步写入在排队，不希望滞后的旧任务把刚写好的索引又覆盖回去。",
+      "problem": "以前 wait=true 会绕过队列，直接在请求里内联调 SemanticProcessor 写索引，不建任务、不走队列，返回 queue_status 为 null；如果之前还有 wait=false 或会话提交的队列任务没出队，滞后的旧任务可能覆盖刚内联写完的新索引。",
+      "delivered": [
+        "wait=true（defer_processing=false）与 wait=false 一致：先创建持久化 content_write 任务并投递 ContentWrite 队列，等任务及 Semantic / Embedding 子队列完成才返回",
+        "响应仍不含 task_id，带 queue_status，semantic_status / vector_status 由任务终态置为 complete",
+        "模型或索引失败按既有任务错误映射返回对应 HTTP 状态码",
+        "删掉不再使用的内联索引代码，这次净删 359 行、改动 17 个文件"
+      ],
+      "boundary": "defer_processing=true 的契约不变，仍优先于 wait 直接落盘且不创建任务；Skill 目录写入拦截保留；同步写入的响应依旧不返回 task_id。",
+      "why": [
+        "单个 PR 改动 461 行、17 个文件，且带明确的前后行为变化对比",
+        "解决独立的用户问题：同步写入与后台队列竞争同一条向量记录，导致索引被旧数据覆盖",
+        "和已有需求（解析质量、API 精简、存储后端）都不属同一条改进线，没有现成的挂靠位置"
+      ],
+      "audience": "直接调 POST /api/v1/content/write 写内容的应用与 Agent 开发者，以及关心导入/写入队列稳定性的运维",
+      "tags": [
+        "content write",
+        "wait=true",
+        "content_write 任务",
+        "队列竞态",
+        "queue_status"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 10189,
+          "title": "fix(content): 恢复单文件 wait=true 写入走队列任务",
+          "url": "https://github.com/volcengine/OpenViking/pull/10189",
+          "merged_at": "2026-12-30",
+          "author": "qin-ptr",
+          "additions": 102,
+          "deletions": 359,
+          "changed_files": 17,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "撤回 #8796 的内联写索引旁路：wait=true 单文件写入恢复走持久化 content_write 任务与后台队列（ContentWrite / Semantic / Embedding），等任务及子队列完成才返回，并删除无用的内联索引代码。"
+        }
+      ]
+    },
+    {
+      "id": "fs-async-dataplane",
+      "module": "perf",
+      "icon": "zap",
+      "stage": "shipped",
+      "title": "文件系统数据面换原生异步：读写、建目录、加解密进 Tokio 线程池不再卡",
+      "one_liner": "pyagfs 底层新增 Tokio 原生异步绑定，AsyncAGFSClient 的读写、stat、建目录、加解密全部走异步线程池，再用专用 resolver 线程唤醒 Python Future，事件循环不再被阻塞调用拖慢。",
+      "want": "我自己部署 OpenViking，多个会话同时读写文件、导入还要做加解密，我不希望一个慢 I/O 把整个服务卡住，高并发下每个请求都能及时响应。",
+      "problem": "原来 FS 数据面大量操作是同步阻塞的，只靠 asyncio 桥接整段包起来，操作期间一直占着执行资源；LocalFS 文件与元数据读写、SQLFS 元数据调用、QueueFS 本地 SQLite 操作、加解密都在堵，大文件一读写整个事件循环都跟着慢。",
+      "delivered": [
+        "RAGFSBindingClient 新增 read_async、cat_async、write_async、stat_async、mkdir_async、ensure_parent_dirs_async 六个 Tokio 原生异步绑定",
+        "AsyncAGFSClient 的热路径数据面方法直连这些异步绑定，保留原有的取消清理语义",
+        "LocalFS 文件与元数据、SQLFS 元数据调用、QueueFS 本地 SQLite 操作、加解密等阻塞工作改进 Tokio blocking pool",
+        "新增 FileSystem::write_owned(bytes::Bytes)，绑定层、封装栈和加密全程持有所有权不拷贝，LocalFS 写不再多一次 to_vec()",
+        "asyncio 桥接换成专用 resolver 线程：拿 GIL 唤醒 Python Future，Tokio worker 和 blocking pool 不再等 GIL"
+      ],
+      "boundary": "属于底层 I/O 改造，对外接口不变；改动集中在 pyagfs / RAGFS 绑定层，任务 panic 和运行时关闭时的清理语义按原样保留。",
+      "why": [
+        "单 PR 合计改动约 2167 行、35 个文件，远超独立成需求的规模门槛",
+        "主题聚焦且独立：把 FS 数据面真正异步化，与已有 perf-io 的“去掉冗余 I/O”是两条不同的改进线",
+        "用户价值讲得清：高并发下文件读写、加解密不再阻塞事件循环"
+      ],
+      "audience": "自部署 OpenViking 的运维，以及关注高并发 I/O 性能的开发者",
+      "tags": [
+        "异步 I/O",
+        "Tokio",
+        "pyagfs",
+        "事件循环",
+        "零拷贝"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 10190,
+          "title": "perf(pyagfs): add native async FS data-plane bindings",
+          "url": "https://github.com/volcengine/OpenViking/pull/10190",
+          "merged_at": "2026-12-30",
+          "author": "zhanglistar",
+          "additions": 1756,
+          "deletions": 411,
+          "changed_files": 35,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "给 RAGFS 绑定层加 Tokio 原生异步数据面方法，把各类阻塞操作移进 blocking pool，并重做 asyncio 桥接，避免 Tokio worker 与 Python GIL 互相等待"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10194,
+      "title": "refactor(parse): 移除 ParserRegistry 中未使用的目录路由与死方法",
+      "url": "https://github.com/volcengine/OpenViking/pull/10194",
+      "merged_at": "2026-12-30",
+      "author": "qin-ptr",
+      "additions": 7,
+      "deletions": 17,
+      "changed_files": 2,
+      "type": "refactor",
+      "type_label": "重构",
+      "module": "core",
+      "plain": "清理 ParserRegistry 里永远不会被走到的目录转发分支和两个没人调用的查询方法，目录解析明确提示走 DirectoryParser，生产导入行为完全不变。"
+    },
+    {
+      "number": 10192,
+      "title": "fix(ragfs): 修复 S3FS 负缓存未失效导致 PathLock 建目录 500",
+      "url": "https://github.com/volcengine/OpenViking/pull/10192",
+      "merged_at": "2026-12-30",
+      "author": "qin-ctx",
+      "additions": 82,
+      "deletions": 25,
+      "changed_files": 4,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "storage",
+      "plain": "S3FS 开本地缓存时，写文件不清祖先目录的负缓存，PathLock 建锁目录误判“已存在”，会话提交大面积返回 500；现在写、建目录等操作后统一清掉目标路径和祖先目录的负缓存，兜底 stat 也改为绕过缓存直接核实后端真实状态。"
+    },
+    {
+      "number": 10187,
+      "title": "fix(server): 单 worker 监听后再打印就绪提示并修复启动失败退出码",
+      "url": "https://github.com/volcengine/OpenViking/pull/10187",
+      "merged_at": "2026-12-30",
+      "author": "qin-ptr",
+      "additions": 59,
+      "deletions": 24,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "runtime",
+      "plain": "单 worker 启动 openviking-server 时，「OpenViking HTTP Server is running on ...」改到端口真正监听成功后才打印；初始化抛错时退出码从 0 改成 3（STARTUP_FAILURE），systemd 的 Restart=on-failure 和 pm2 能正确识别失败并自动重启。"
+    },
+    {
+      "number": 10139,
+      "title": "fix(semantic): 改用相对链接并保障 L1 导航条目最低摘要预算",
+      "url": "https://github.com/volcengine/OpenViking/pull/10139",
+      "merged_at": "2026-12-30",
+      "author": "qin-ctx",
+      "additions": 134,
+      "deletions": 29,
+      "changed_files": 6,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "parse",
+      "plain": "目录概览导航不再挤成几个字的碎片：链接改用 ./ 相对路径、每条摘要保底约 80 字预算并清掉图片摘要里的标题噪音，Studio 预览同时兼容相对链接和 viking:// 链接，点击不再整页跳 404。"
+    },
     {
       "number": 10138,
       "title": "chore: update parse network",

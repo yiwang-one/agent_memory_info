@@ -1,6 +1,279 @@
 {
  "records": [
   {
+   "title": "[Bug] The AI Moderator workflow no longer checks anything, because GitHub Models was retired",
+   "url": "https://github.com/getzep/graphiti/issues/2451",
+   "date": "2026-12-30T16:01:32Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、scope:ci。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component CI, Docker, or release Bug description The AI Moderator workflow ( .github/workflows/ai-moderator.yml ) says that there is no spam, whatever",
+   "topics": []
+  },
+  {
+   "title": "[Enhancement]: General prose parse error recovery in ExtractLoop without disabling tools (avoid extra full LLM retry)",
+   "url": "https://github.com/volcengine/OpenViking/issues/10218",
+   "date": "2026-12-30T15:31:22Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Summary On OpenViking 0.6.0, a single parse error where the VLM returns prose (natural-language preamble or a plan instead of operations) costs one extra full LLM generation round. The current retry path disables tools on the format retry, which is especially harmful for reasoning/thinking models th",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: Studio first-use setup drops the pending OAuth authorization, MCP client never gets its callback",
+   "url": "https://github.com/volcengine/OpenViking/issues/10215",
+   "date": "2026-12-30T14:38:47Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description When an MCP client (e.g. a claude.ai custom connector) starts the OAuth flow in a browser that has no saved Studio connection, the consent page never appears. AppShell redirects /studio/oauth/consent?pending= to /studio/onboar",
+   "topics": []
+  },
+  {
+   "title": "[Feature]: Ingest and replace structured records using a dataset’s graph schema",
+   "url": "https://github.com/topoteretes/cognee/issues/7492",
+   "date": "2026-12-30T14:29:51Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Problem Statement Can Cognee accept a JSON record that already matches a dataset’s graph model, validate it and store it as typed DataPoint objects without running LLM extraction? In 1.6.21 I could supply a graph model for document extraction and write typed objects from Python. I couldn’t find a su",
+   "topics": [
+    "记忆评测与基准",
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "[Feature]: opt-in actor-peer header for the DSH memory MCP proxy — broad-recall mode leaves MCP tools unable to read the current peer's own subtree",
+   "url": "https://github.com/volcengine/OpenViking/issues/10210",
+   "date": "2026-12-30T13:25:03Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Problem With recallPeerScope: all (the default broad-recall mode), the long-lived MCP proxy of the DSH memory plugin intentionally leaves the actor-peer header unset: resolveMcpActorPeerId() in examples/dsh-memory-plugin/shared/mcp-proxy-config.mjs returns \"\" unless the scope is actor . The server's",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Feature]: Trust explicit OIDC clients for an API audience and map groups to ACLs",
+   "url": "https://github.com/volcengine/OpenViking/issues/10205",
+   "date": "2026-12-30T12:38:22Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment Problem Statement A CLI or MCP client can ask Dex for a signed ID token addressed to a separate OpenViking API client. Dex includes the requesting client in azp and an at hash for the access token returned to that client. OpenViking receives",
+   "topics": []
+  },
+  {
+   "title": "Make OpenAI embedder request batch size configurable",
+   "url": "https://github.com/getzep/graphiti/issues/2450",
+   "date": "2026-12-30T12:22:44Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Problem Embedding providers can impose a maximum number of texts accepted in one embedding request, and that limit can vary between services or deployments. The OpenAI-compatible embedder currently submits the complete input list in one request, so large inputs can exceed a provider's request limit.",
+   "topics": []
+  },
+  {
+   "title": "Allow CLA Assistant to be disabled through a repository Actions variable",
+   "url": "https://github.com/getzep/graphiti/issues/2449",
+   "date": "2026-12-30T12:13:43Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Problem The CLA Assistant workflow always runs for pull requests. Fork maintainers and repositories that use the same workflow template need a supported way to skip the CLA Assistant job when its repository-specific integration is not configured, without changing the default behavior for the upstrea",
+   "topics": []
+  },
+  {
+   "title": "Support explicit, consistent Socket Firewall modes across CI and Docker builds",
+   "url": "https://github.com/getzep/graphiti/issues/2447",
+   "date": "2026-12-30T11:48:22Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Problem Graphiti does not have one explicit mode contract for Socket Firewall across GitHub Actions and Docker builds. The GitHub Actions composite setup previously enabled Socket Firewall Enterprise only when SOCKET API KEY was available and otherwise skipped the firewall. Docker builds used a sepa",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "Closing, since this isn't related to Supermemory. If you hit a problem with Supermemory itself, please open a new issue with the details.",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2061",
+   "date": "2026-12-30T10:52:19Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。Closing, since this isn't related to Supermemory. If you hit a problem with Supermemory itself, please open a new issue with the details. Originally posted by in https://github.com/supermemoryai/supermemory/issues/1969#issuecomment-7748414813",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: Hindi, Urdu and Arabic sentence endings are not recognised when chunking",
+   "url": "https://github.com/topoteretes/cognee/issues/7488",
+   "date": "2026-12-30T10:25:14Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：bug、needs-triage。Bug Description Cognee does not see where a sentence ends in Hindi, Urdu, or an Arabic question. These marks are missing from SENTENCE ENDINGS in cognee/tasks/chunks/chunk by word.py: - । and ॥ (Hindi) - ۔ (Urdu) - ؟ (Arabic and Urdu question mark) Because of this, a chunk can be cut in the middle o",
+   "topics": []
+  },
+  {
+   "title": "memu-cli 0.11.1b1",
+   "url": "https://github.com/NevaMind-AI/memU/releases/tag/memu-cli-v0.11.1b1",
+   "date": "2026-12-30T09:28:54Z",
+   "type": "release",
+   "project": "memU",
+   "summary": "预发布版本。https://pypi.org/project/memu-cli/0.11.1b1/ What's Changed docs(site): add memu-cli 0.11.0 release notes and upgrade steps by in https://github.com/NevaMind-AI/memU/pull/1004 fix(dist): stage the memu-cli draft before publishing to PyPI by in https://github.com/NevaMind-AI/memU/pull/1005 fix(cli): read piped memu payloads as UTF-8 by in https://github.com/NevaMi",
+   "topics": []
+  },
+  {
+   "title": "bug(memory): safe deepcopy config fallback redacts credentials to None and crashes on dict configs",
+   "url": "https://github.com/mem0ai/mem0/issues/8513",
+   "date": "2026-12-30T08:13:28Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary safe deepcopy config ( mem0/memory/main.py ) clones vector store configs when deepcopy fails (configs holding client instances, locks, or sockets). Its dict-based fallback has two defects: 1. Sensitive fields are redacted to None — but every consumer needs th",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "memu-cli 0.11.0",
+   "url": "https://github.com/NevaMind-AI/memU/releases/tag/memu-cli-v0.11.0",
+   "date": "2026-12-30T07:43:05Z",
+   "type": "release",
+   "project": "memU",
+   "summary": "https://pypi.org/project/memu-cli/0.11.0/ What's Changed feat(hermes): unify OS scheduling and self-session skipping by in https://github.com/NevaMind-AI/memU/pull/619 fix(cursor): skip OS-scheduled bridging sessions by in https://github.com/NevaMind-AI/memU/pull/622 docs: give install report a verbatim welcome template by in https://github.com/NevaMind-AI/memU/",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: Neo4j get id filtered graph data copies both endpoints' properties onto every edge row and scans all relationships",
+   "url": "https://github.com/topoteretes/cognee/issues/7486",
+   "date": "2026-12-30T07:02:14Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description Neo4jAdapter.get id filtered graph data is the projection behind GRAPH COMPLETION searches without node name . Apart from the provenance lists (#7485), it has two scaling problems: cypher MATCH ()-[r]-() WHERE startNode(r).id IN $target ids OR endNode(r).id IN $target ids WITH DISTIN",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: Neo4j adapter loads provenance lists for every projected row, so GRAPH COMPLETION memory grows with degree × provenance length",
+   "url": "https://github.com/topoteretes/cognee/issues/7485",
+   "date": "2026-12-30T07:02:12Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description With the Neo4j graph backend, the queries that feed retrieval return properties(n) / properties(r) in full, including the four provenance list properties ( source ref keys , source run refs , source run ids , source dataset ids ). Callers never receive these lists: the adapter drops",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Bug] Saga NEXT EPISODE chain breaks when an episode is backfilled out of valid at order",
+   "url": "https://github.com/getzep/graphiti/issues/2445",
+   "date": "2026-12-30T06:22:57Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and pull requests for the same problem. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description Saga episodes are meant to form a chronological NEXT EPISODE chain: add episode bulk sorts episodes b",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "bug(memory): \"Recently Extracted Memories\" in the extraction prompt is always empty, so the same facts are stored again",
+   "url": "https://github.com/mem0ai/mem0/issues/8512",
+   "date": "2026-12-30T06:09:52Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：bug、sdk-python。Component Python SDK Description Summary The extraction prompt has a section \"Recently Extracted Memories\" and calls it \"your primary deduplication reference\": memories already captured from recent messages in this session, up to 20. But Memory.add() and AsyncMemory.add() never fill it. Both call ge",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "[Bug] remove episode leaves an empty community with the removed content",
+   "url": "https://github.com/getzep/graphiti/issues/2443",
+   "date": "2026-12-30T05:55:09Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When remove episode deletes the last members of a community, the community itself stays, with a summary of the",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "Telemetry insights: 2026-12-30 — 1.6.21 recall: 18% of API calls fail on the session cache",
+   "url": "https://github.com/topoteretes/cognee/issues/7484",
+   "date": "2026-12-30T05:42:01Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：telemetry-insights。Simply put | # | Problem | Fix | |---|---|---| | 1 | On the newest release, nearly one in five memory questions failed yesterday, on three installs whose session storage looks misconfigured. | Check the session storage setting when the server starts, then confirm these failures stop. | | 2 | Six ins",
+   "topics": [
+    "记忆检索",
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "[Bug] remove episode leaves removed content in the saga summary",
+   "url": "https://github.com/getzep/graphiti/issues/2440",
+   "date": "2026-12-30T05:27:06Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description remove episode deletes the episode, but the summary of its saga keeps the removed content. Later summarize saga",
+   "topics": [
+    "知识图谱记忆",
+    "上下文管理与压缩"
+   ]
+  },
+  {
+   "title": "[Bug] Neptune driver preserves datetime offsets, breaking temporal ordering/filtering",
+   "url": "https://github.com/getzep/graphiti/issues/2439",
+   "date": "2026-12-30T04:35:35Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and pull requests for the same problem. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description NeptuneDriver. sanitize parameters() serializes datetime parameters with raw datetime.isoformat() . T",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug] Fuzzy dedup merges names that differ only in a symbol (\"Visual C++\" / \"Visual C#\")",
+   "url": "https://github.com/getzep/graphiti/issues/2420",
+   "date": "2026-12-29T20:10:33Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description Entity deduplication can merge two different entities when their names differ only in a + , # or - , such as \"V",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "PGVectorConfig validator accepts user-without-password / host-without-port despite \"Both ... must be provided\"",
+   "url": "https://github.com/mem0ai/mem0/issues/8505",
+   "date": "2026-12-29T17:52:32Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python、vector-store。Component: Vector Store Summary PGVectorConfig 's validator says \"Both 'user' and 'password' must be provided\" and \"Both 'host' and 'port' must be provided\", but it only raises when both members of a pair are missing. Providing exactly one of each pair passes validation, and the missing value is lat",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "bug(client): search()/get all() send blank entity IDs inside filters, matching every memory in the project",
+   "url": "https://github.com/mem0ai/mem0/issues/8504",
+   "date": "2026-12-29T17:48:54Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：bug、sdk-python。Component Python SDK Description Summary Component: Python SDK hosted client. The existing reject blank entity ids guard states that a blank entity ID matches every memory, but it is only called by delete all / delete users . search() and get all() require entity IDs inside filters and never check t",
+   "topics": []
+  },
+  {
+   "title": "bug(memory): delete all() reports success while matching memories remain (repeated batch, sync + async)",
+   "url": "https://github.com/mem0ai/mem0/issues/8503",
+   "date": "2026-12-29T17:40:20Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：bug、sdk-python。Component Python SDK Description Summary Memory.delete all() and AsyncMemory.delete all() (Core / Python SDK) can return success even when the batch loop stops on a repeated batch and matching memories remain. In the async path, the entity store is also bulk-cleared, and individual delete errors are",
+   "topics": []
+  },
+  {
+   "title": "bug(client): delete users() silently deletes only the first named entity",
+   "url": "https://github.com/mem0ai/mem0/issues/8502",
+   "date": "2026-12-29T17:32:41Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：bug、sdk-python。Component Python SDK Description Summary MemoryClient.delete users() and AsyncMemoryClient.delete users() in the Python SDK hosted client accept user id , agent id , app id , and run id , but an if/elif chain deletes only the first named entity. The remaining named entities are silently ignored, and",
+   "topics": []
+  },
+  {
    "title": "[Bug]: Search can keep showing an older version of a memory after two quick writes",
    "url": "https://github.com/volcengine/OpenViking/issues/10166",
    "date": "2026-12-29T16:19:55Z",
@@ -418,6 +691,15 @@
    ]
   },
   {
+   "title": "Python SDK: Gemini tool conversion drops a required parameter named additionalProperties",
+   "url": "https://github.com/mem0ai/mem0/issues/8473",
+   "date": "2026-12-27T22:18:12Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary A tool for configuring JSON schemas can legitimately take a boolean parameter named additionalProperties . When Mem0 converts the tool for Gemini, it deletes this parameter from properties but leaves the name in required . Steps to Reproduce Save this as mem0",
+   "topics": []
+  },
+  {
    "title": "[Feature] Pass custom extraction instructions to the node and edge dedupe prompts",
    "url": "https://github.com/getzep/graphiti/issues/2402",
    "date": "2026-12-27T21:02:21Z",
@@ -579,6 +861,17 @@
    "topics": []
   },
   {
+   "title": "[Bug] Temporary fact permanently invalidates the older open-ended fact",
+   "url": "https://github.com/getzep/graphiti/issues/2388",
+   "date": "2026-12-26T06:53:59Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description If a new fact has a future end date and contradicts an older fact without an end date, the older fact gets inva",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
    "title": "MemoryStoreManager.search()/asearch() return the \"default\" memory for any empty page, so pagination never ends and filters are ignored",
    "url": "https://github.com/langchain-ai/langmem/issues/245",
    "date": "2026-12-26T03:14:20Z",
@@ -599,6 +892,15 @@
    "topics": [
     "记忆评测与基准"
    ]
+  },
+  {
+   "title": "bug(memory): delete(memory id) leaves the source message in session history, so the next add() sends it to the LLM and can save it again",
+   "url": "https://github.com/mem0ai/mem0/issues/8455",
+   "date": "2026-12-25T17:03:58Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：bug、sdk-python。Component Python SDK Description delete(memory id) removes the memory, but the raw message it came from stays in the messages table. The next add() for that user sends the last 10 messages to the LLM again, so the deleted fact can be extracted and saved as a new memory. A common way to hit this: a u",
+   "topics": []
   },
   {
    "title": "memu-cli 0.11.0b4",
@@ -634,6 +936,15 @@
    ]
   },
   {
+   "title": "[Feature]: ov CLI 在只接受 Viking URI 的参数位置自动补全 viking:// 前缀，支持 '~/memories/…' 等简写",
+   "url": "https://github.com/volcengine/OpenViking/issues/9892",
+   "date": "2026-12-25T10:06:50Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。Issue Origin Observed or reproduced in a real environment Problem Statement 在 ov read 、 ov ls 这类只接受 Viking URI 的参数位置，用户已经选定了 OpenViking 文件系统，仍然需要每次手写固定的 viking:// 前缀。尤其是已有个人目录别名 ~ 时，直觉上会试着直接输入 ov read '~/memories/soul.md' 。 使用 CLI 0.5.7、Server v0.5.10、macOS zsh 实测。短路径均返回 INVALID URI ，对应的完整 URI 均成功。",
+   "topics": []
+  },
+  {
    "title": "Supermemory Local: after the server generates a new API key, every earlier key still works",
    "url": "https://github.com/supermemoryai/supermemory/issues/2051",
    "date": "2026-12-25T06:28:45Z",
@@ -661,6 +972,15 @@
    "topics": [
     "记忆检索"
    ]
+  },
+  {
+   "title": "[Question]: Which Codex setup should we recommend for explicit memory lookups only?",
+   "url": "https://github.com/volcengine/OpenViking/issues/9858",
+   "date": "2026-12-24T13:49:05Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。Issue Origin Inferred by an AI agent and not observed or reproduced Your Question For a new Codex user who wants to look up and save selected decisions without automatic turn capture, would you recommend direct HTTP /mcp or the Codex plugin with hooks left off? Context I maintain Agentic AI For Good",
+   "topics": []
   },
   {
    "title": "OpenViking SuperAgent 0.6.0",
@@ -901,6 +1221,17 @@
    ]
   },
   {
+   "title": "File task store cleanup loop aborts with AGFSNotADirectoryError when a non-directory entry exists under /local",
+   "url": "https://github.com/volcengine/OpenViking/issues/9717",
+   "date": "2026-12-22T05:42:27Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。Environment - OpenViking v0.5.9 ( ghcr.io/volcengine/openviking:v0.5.9 ), Docker, localfs backend - storage.workspace=/app/.openviking/data , agfs.pathlock.provider=sqlite , auth mode=api key Symptom Every ~10 minutes the server logs: ERROR openviking.service.task tracker message=\"[TaskTracker] clea",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
    "title": "Namespace segments like \"user-{langgraph user id}\" are never templated, so all users share one memory namespace",
    "url": "https://github.com/langchain-ai/langmem/issues/241",
    "date": "2026-12-22T04:54:52Z",
@@ -1055,6 +1386,17 @@
    "topics": []
   },
   {
+   "title": "Make memU upgrades safe for Cloud v4: preserve recall-file IDs and distinguish invalid inputs",
+   "url": "https://github.com/NevaMind-AI/memU/issues/945",
+   "date": "2026-12-18T07:56:07Z",
+   "type": "discussion",
+   "project": "memU",
+   "summary": "已关闭的问题。What we need to build Cloud v4 consumers need to upgrade the shared AgenticMixin without creating a second searchable copy of an existing memory or mistaking a client input error for a backend failure. The goal is to solve these two problems once in memU, so adapters do not have to fork the commit p",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
    "title": "OpenClaw: bundle the Mem0 icon for the plugin catalog",
    "url": "https://github.com/mem0ai/mem0/issues/8363",
    "date": "2026-12-18T00:04:27Z",
@@ -1173,6 +1515,17 @@
    "project": "Cognee",
    "summary": "v1.6.15 — 0 features, 2 fixes Release Date: 2026-12-16 Changes: v1.6.14 → v1.6.15 --- Summary Cognee v1.6.15 includes 0 new features, 2 bug fixes, and 3 improvements. Highlights - docs(hermes): Open the README with what the plugin does and shorten Features (SDK-2157) (cb3b342be) by Milenko Gavric - revert(hermes): Leave repo paths and URLs off on the local server, as the other plugins do (SDK-2152",
    "topics": []
+  },
+  {
+   "title": "[Bug]: TaskTracker cleanup loop aborts with AGFSNotADirectoryError when a stray file exists in the storage root",
+   "url": "https://github.com/volcengine/OpenViking/issues/9432",
+   "date": "2026-12-16T02:17:30Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Issue Origin Observed or reproduced in a real environment Bug Description The TaskTracker cleanup loop ( service/task tracker.py , cleanup loop - delete expired ) fails every CLEANUP INTERVAL (10 minutes) with AGFSNotADirectoryError . Because the exception escapes delete expired , the whole pass abo",
+   "topics": [
+    "工程与性能"
+   ]
   },
   {
    "title": "Cognee v1.6.14 — 4 features, 24 fixes",
@@ -1317,6 +1670,31 @@
    ]
   },
   {
+   "title": "[Feature]: Deterministic source provenance tracking for long-term memory extraction and merge",
+   "url": "https://github.com/volcengine/OpenViking/issues/5745",
+   "date": "2026-10-08T07:51:34Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：kernel。Issue Origin Observed or reproduced in a real environment Problem Statement In multi-agent environments where agents continuously extract, merge, and retrieve shared memories, OpenViking currently lacks deterministic source provenance tracking throughout the memory lifecycle ( archive - extract - me",
+   "topics": [
+    "多智能体与共享记忆",
+    "记忆写入与更新",
+    "记忆检索",
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "mem0-ts: fastembed ^2.1.0 downloads models from a Qdrant GCS bucket that is being shut down",
+   "url": "https://github.com/mem0ai/mem0/issues/7518",
+   "date": "2026-09-30T18:07:24Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale。Hi, mem0-ts declares fastembed as an optional peer dependency with range ^2.1.0 , used by FastEmbedEmbedder . fastembed 1.x and 2.x download their built-in models from a hardcoded URL: https://storage.googleapis.com/qdrant-fastembed/ .tar.gz That bucket is a legacy download path from early versions",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
    "title": "Issue on docs",
    "url": "https://github.com/mem0ai/mem0/issues/7498",
    "date": "2026-09-29T09:58:36Z",
@@ -1324,6 +1702,80 @@
    "project": "Mem0",
    "summary": "开放中的问题。旧问题近期有更新（2026-12-29）。标签：sdk-python、stale、vector-store。Path: /components/vectordbs/dbs/chroma Config Here are the parameters available for configuring Chroma: Python TypeScript :first-child:not(p)]:mt-0 [& :first-child:not(p) img]:mt-0 [& :first-child[data-table-wrapper]]:pt-0!\" data-component-part=\"tab-content\" Parameter | Description | Default Value -",
    "topics": []
+  },
+  {
+   "title": "Regression from #4805: safe deepcopy config redacts the bool switch use azure credential, silently breaking config reconstruction",
+   "url": "https://github.com/mem0ai/mem0/issues/7490",
+   "date": "2026-09-29T03:41:38Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale、vector-store。Component sdk-python ( mem0/memory/main.py — safe deepcopy config / is sensitive field ) Description TL;DR: safe deepcopy config() redacts the boolean switch use azure credential because of the credential suffix, which makes the pydantic reconstruction throw and silently degrade the config to a plai",
+   "topics": []
+  },
+  {
+   "title": "bug(vector stores/pinecone): OR / NOT filters are sent as {\"$or\": {\"$eq\": [...]}} and every such search fails with HTTP 400",
+   "url": "https://github.com/mem0ai/mem0/issues/7483",
+   "date": "2026-09-28T14:01:06Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：stale、vector-store。Component Vector Store Summary Any Memory.search() that uses the OR or NOT metadata-filter operators fails with an HTTP 400 on Pinecone. Memory. process metadata filters() hands the vector store \"$or\": [ {...}, ... ] and \"$not\": [ {...}, ... ] . PineconeDB. create filter() treats those keys as ordin",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "bug(vector stores/pinecone): euclidean indexes return raw squared distance as the score, so Memory.search drops the nearest memories",
+   "url": "https://github.com/mem0ai/mem0/issues/7482",
+   "date": "2026-09-28T14:01:04Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：stale、vector-store。Component Vector Store Summary PineconeDB.search() returns Pinecone's raw score as-is. For an index created with metric=\"euclidean\" (a documented config option), that value is the squared Euclidean distance: 0 means identical and larger means farther away. Memory treats score as similarity instead.",
+   "topics": [
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "bug(llms/openai): the OpenRouter models fallback option makes every LLM call raise TypeError",
+   "url": "https://github.com/mem0ai/mem0/issues/7469",
+   "date": "2026-09-26T21:20:07Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale。Component Python SDK Description Summary With OPENROUTER API KEY set and the documented models fallback option configured ( docs/components/llms/config.mdx ), every OpenAI LLM call raises TypeError before a request is sent, so Memory.add (fact extraction), updates and procedural memory all fail. Roo",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "bug(qdrant): entity-store operations silently truncate after 10k rows",
+   "url": "https://github.com/mem0ai/mem0/issues/7454",
+   "date": "2026-09-25T14:48:43Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale。What happened On Qdrant, several Python entity-store operations call list(..., top k=10000) and consume only the first returned page. Qdrant.list() delegates to a single scroll(limit=top k, with payload=True, with vectors=False) and returns the scroll result unchanged, including a next-page offset w",
+   "topics": []
+  },
+  {
+   "title": "Request for review: open, matched memory benchmark protocol",
+   "url": "https://github.com/mem0ai/mem0/issues/7453",
+   "date": "2026-09-25T13:42:11Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：cli。Hello Mem0 maintainers, I maintain Agent Memory, an OSS local memory SDK. We are preparing a public benchmark suite and explicitly do not want to publish a \"better than Mem0\" claim without a configuration you consider fair. The proposed protocol keeps these tracks separate: - retrieval: one LongMemE",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "normalize facts mishandles wrapped {facts: [...]} objects and bare strings",
+   "url": "https://github.com/mem0ai/mem0/issues/7446",
+   "date": "2026-09-25T03:00:12Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale。Description normalize facts is meant to turn LLM fact extraction output into a list of strings. It already unwraps list items shaped like {\"fact\": \"...\"} / {\"text\": \"...\"} . Two shapes still go wrong: 1. The full response object {\"facts\": [\"User likes Python\"]} is iterated as dict keys , so the resu",
+   "topics": [
+    "记忆写入与更新"
+   ]
   },
   {
    "title": "[Feature]: 支持从 Session 对话内容抽取并持久化 title",
@@ -1368,6 +1820,15 @@
    "topics": [
     "工程与性能"
    ]
+  },
+  {
+   "title": "feat: Add native OpenCode local plugin support",
+   "url": "https://github.com/MemTensor/MemOS/issues/2188",
+   "date": "2026-07-30T01:53:02Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-29）。标签：status:stale、area:plugin、status:needs-triage。Feature Request: OpenCode Local Plugin Support Problem Currently /memos-local-plugin only supports OpenClaw and Hermes Agent . There is no native plugin or adapter for OpenCode (v1.18.9+), which is a widely used open-source AI coding agent. OpenCode users can only integrate MemOS via the M",
+   "topics": []
   },
   {
    "title": "Security: OWASP Agent Memory Guard for memory poisoning defense (ASI06)",

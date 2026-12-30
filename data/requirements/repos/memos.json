@@ -6,14 +6,14 @@
     "repo_slug": "memos",
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
-    "updated_at": "2026-12-29",
-    "last_merged_at": "2026-12-29",
-    "last_run_at": "2026-12-29T16:47:53.161Z",
+    "updated_at": "2026-12-30",
+    "last_merged_at": "2026-12-30",
+    "last_run_at": "2026-12-30T16:32:39.352Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-29"
+      "until": "2026-12-30"
     },
-    "total_merged": 113,
+    "total_merged": 120,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,30 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-30T16:32:39.352Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 4,
+        "attached": 4,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-30T04:24:38.696Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-28",
+        "fetched": 3,
+        "attached": 2,
+        "created": [
+          "viewer-controls-streamline"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T16:47:53.161Z",
         "mode": "incremental-llm",
@@ -593,8 +617,22 @@
         "后台任务"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 2848,
+          "title": "fix: preserve project Add inputs and drop unverified memory rewrites",
+          "url": "https://github.com/MemTensor/MemOS/pull/2848",
+          "merged_at": "2026-12-30",
+          "author": "JunfengRan",
+          "additions": 1411,
+          "deletions": 983,
+          "changed_files": 58,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "客户端发来的 Add 消息原样保留，历史检索结果的删留交回插件和 CLI 自己处理，空工具响应、纯空白消息也能正常收尾且每条轨迹有可查的任务 ID；决策/经验重写只针对缺证据的草稿并在默认三次预算内重试，Add 相关默认参数集中进了 config.py。"
+        },
         {
           "number": 2817,
           "title": "fix: preserve Add drafts and publish Topics after invalid model output",
@@ -1244,8 +1282,22 @@
         "ChatGPT 登录"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-26",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 2860,
+          "title": "fix(project-memory): restore DeepSeek Harness search and improve recall guidance",
+          "url": "https://github.com/MemTensor/MemOS/pull/2860",
+          "merged_at": "2026-12-30",
+          "author": "shinetata",
+          "additions": 160,
+          "deletions": 56,
+          "changed_files": 9,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "修复 DeepSeek Harness Desktop 把执行快照用 toolStep 字段传、而适配器只认 toolSet，导致原生和 Bash 搜记忆报 CONTEXT_MISSING 的问题：两种字段名都接受，并要求同一 agent 和快照、拒绝冲突快照；顺带更新记忆技能指引，让模型会应用相关决策、区分提议和已确认的改动，手动保存只留给明确请求。"
+        },
         {
           "number": 2818,
           "title": "fix(project-memory): align Codex live capture and history backfill",
@@ -1683,8 +1735,50 @@
         "会话分组"
       ],
       "first_merged": "2026-12-24",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 2856,
+          "title": "fix(project-memory): polish Viewer Agent integration and topic table",
+          "url": "https://github.com/MemTensor/MemOS/pull/2856",
+          "merged_at": "2026-12-30",
+          "author": "shinetata",
+          "additions": 105,
+          "deletions": 40,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "宿主接入体验打磨：检测到宿主后才显示 Connect to MemOS、已接入的集成仍可管理、使用说明跟随 Viewer 语言，QwenWork Skill 目录表单加宽并在切换语言时保留已输入的路径；All Topics 表格标题改为可点击、悬停/键盘聚焦带下划线并直接打开详情抽屉。"
+        },
+        {
+          "number": 2855,
+          "title": "feat(project-memory): show local Space bindings in Viewer",
+          "url": "https://github.com/MemTensor/MemOS/pull/2855",
+          "merged_at": "2026-12-30",
+          "author": "shinetata",
+          "additions": 111,
+          "deletions": 7,
+          "changed_files": 5,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "Space 详情页在 Topic 搜索旁列出绑定的本地 Agent 名字，新增「Local bindings」面板能看到关联项目和完整工作目录路径；即使是从筛选列表进入，也能看到该 Space 的全部本地绑定关系。"
+        },
+        {
+          "number": 2853,
+          "title": "feat(project-memory): bind WorkBuddy Spaces by project, group, or directory",
+          "url": "https://github.com/MemTensor/MemOS/pull/2853",
+          "merged_at": "2026-12-30",
+          "author": "shinetata",
+          "additions": 359,
+          "deletions": 78,
+          "changed_files": 13,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "WorkBuddy 同一个工作目录里可能跑着不同项目或群组的任务，这条 PR 先按会话 ID 解析出项目或群组，再据此给每个项目/群组绑定独立的 MemOS Space，纯目录任务沿用原来的目录绑定。Viewer 能区分项目、群组、目录三种来源，召回和上传用同一个范围，会话换了群组也不会把记忆串到别处。"
+        },
         {
           "number": 2851,
           "title": "feat(project-memory): isolate Antigravity App projects and decouple prompt recall",
@@ -2182,8 +2276,22 @@
         "候选诊断"
       ],
       "first_merged": "2026-12-28",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 2858,
+          "title": "fix(project-memory): rank message hits by distinct query keywords",
+          "url": "https://github.com/MemTensor/MemOS/pull/2858",
+          "merged_at": "2026-12-30",
+          "author": "hijzy",
+          "additions": 424,
+          "deletions": 27,
+          "changed_files": 9,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "检索排序改成按不同查询关键词分散命中：先圈定一组有限的查询词，在 SQL 候选截断前和最终排序时都优先覆盖不同关键词的匹配，查询里不写产品名或标识符也能排得上，同时保留原始相关度分数用于阈值和融合。"
+        },
         {
           "number": 2843,
           "title": "fix: rank unfiled project entries and scale their candidate limit",
@@ -2259,6 +2367,54 @@
           "type_label": "修复",
           "role": "core",
           "note": "为 10 个 Codex 事件钩子加上「MemOS CLI ·」开头的英文名，统一 Codex 检测逻辑（macOS 认桌面版安装和内置 Codex），Viewer 显示宿主来源、版本和待处理数量并同步双语文档。"
+        }
+      ]
+    },
+    {
+      "id": "viewer-controls-streamline",
+      "module": "project-memory",
+      "icon": "sparkles",
+      "stage": "shipped",
+      "title": "Viewer 界面做减法：Topic 描述渲染 Markdown，上传暂停功能下线",
+      "one_liner": "Topic 描述在 Viewer 里按 Markdown 排版显示，绑已有 Space 默认选中一步到位，上传状态卡和暂停/恢复控件被移除，升级后自动恢复上传。",
+      "want": "我希望在 Viewer 里直接读到带标题、列表、代码块格式的 Topic 描述，绑定 Space 时少点几下，界面别堆一堆让我看不懂的上传控件。",
+      "problem": "原来 Topic 描述是纯文本，Markdown 排版显示不出来；Projects & Spaces 页的绑定入口顺序不顺手；上传状态卡和暂停/恢复控件让界面变复杂，暂停状态还可能让对话一直传不上去。",
+      "delivered": [
+        "Topic 描述在 Viewer 里按 Markdown 渲染，视图内置 Markdown-it，原始 HTML 保持惰性不会执行",
+        "Projects & Spaces 页把 Bind Existing Space 提到第一位并默认选中",
+        "移除上传状态卡、暂停/恢复控件以及 README 里对应的说明",
+        "升级前保存过暂停的安装，升级后自动恢复自动上传；与旧暂停期重叠的对话轮次仍不会进入实时上传"
+      ],
+      "boundary": "暂停/恢复上传功能被移除，属于破坏性变更：升级后没有入口再暂停上传；与旧暂停时间重叠的对话轮次不会被补传；Topic Markdown 里的原始 HTML 不会渲染执行。",
+      "why": [
+        "单个 PR 改动 350 行新增、171 行删除、29 个文件，规模远超小修门槛",
+        "包含功能移除的破坏性变更（暂停/恢复控件下线），需要单独向用户讲清楚",
+        "Markdown 渲染、绑定默认值与控件移除共同指向同一个目标：Viewer 更清爽好用，能独立讲清用户价值"
+      ],
+      "audience": "用 MemOS 项目记忆 Viewer 浏览 Topic、管理 Projects & Spaces 绑定的用户，以及部署过本地插件、关心上传行为的团队。",
+      "tags": [
+        "项目记忆 Viewer",
+        "Markdown 渲染",
+        "Space 绑定",
+        "上传暂停下线",
+        "界面精简"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-29",
+      "prs": [
+        {
+          "number": 2852,
+          "title": "feat(project-memory): streamline Viewer controls and render Topic Markdown",
+          "url": "https://github.com/MemTensor/MemOS/pull/2852",
+          "merged_at": "2026-12-29",
+          "author": "shinetata",
+          "additions": 350,
+          "deletions": 171,
+          "changed_files": 29,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "Topic 描述渲染 Markdown、Bind Existing Space 默认选中，并移除上传状态卡与暂停/恢复控件，老安装升级后自动恢复上传"
         }
       ]
     }

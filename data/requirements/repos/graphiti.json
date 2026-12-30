@@ -6,14 +6,14 @@
     "repo_slug": "graphiti",
     "description": "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。",
     "order": 4,
-    "updated_at": "2026-12-29",
-    "last_merged_at": "2026-12-28",
-    "last_run_at": "2026-12-29T16:47:57.099Z",
+    "updated_at": "2026-12-30",
+    "last_merged_at": "2026-12-30",
+    "last_run_at": "2026-12-30T16:32:42.076Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-28"
+      "until": "2026-12-30"
     },
-    "total_merged": 15,
+    "total_merged": 29,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -48,6 +48,30 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-30T16:32:42.076Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2026-12-30T04:30:10.936Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-27",
+        "fetched": 14,
+        "attached": 7,
+        "created": [
+          "safe-episode-removal"
+        ],
+        "small": 6,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-29T16:47:57.099Z",
         "mode": "incremental-llm",
@@ -344,8 +368,92 @@
         "瞬时错误重试"
       ],
       "first_merged": "2026-12-08",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-30",
       "prs": [
+        {
+          "number": 2434,
+          "title": "Preserve bulk fact sources and verify removal against Relate",
+          "url": "https://github.com/getzep/graphiti/pull/2434",
+          "merged_at": "2026-12-30",
+          "author": "devin-ai-integration[bot]",
+          "additions": 231,
+          "deletions": 8,
+          "changed_files": 3,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "批量写入时先把指向同一条边的多次更新合并成一次再落库，让这条事实保留所有来源 episode 和最早的失效、过期时间，重述过的事实不再丢来源；回归测试也改用内存版 Relate 存储，删除后直接读剩下的边来验证。"
+        },
+        {
+          "number": 2404,
+          "title": "fix(edges): prioritize contradiction when a fact also appears as a duplicate",
+          "url": "https://github.com/getzep/graphiti/pull/2404",
+          "merged_at": "2026-12-30",
+          "author": "danielchalef",
+          "additions": 100,
+          "deletions": 1,
+          "changed_files": 3,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "当模型把同一条相关边既标成\"重复\"又标成\"矛盾\"时，去重逻辑会复用旧边导致新事实被丢掉；现在解析器按 UUID 把矛盾边从重复列表里剔除，批量写入时每条事实都能保住自己的来源 episode。"
+        },
+        {
+          "number": 2391,
+          "title": "fix(core): bind batch timestamps to their source facts",
+          "url": "https://github.com/getzep/graphiti/pull/2391",
+          "merged_at": "2026-12-30",
+          "author": "qinruizhang001-hash",
+          "additions": 149,
+          "deletions": 34,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "批量抽取日期时，回复里的日期会错位贴到相邻事实（比如 A、C 的日期落到 B 上）；现在每条事实带 fact_index、先校验再应用，日期不再张冠李戴，对不上的批次宁可留空也不乱填。"
+        },
+        {
+          "number": 2341,
+          "title": "Preserve attributes when add_triplet endpoints resolve to the same entity",
+          "url": "https://github.com/getzep/graphiti/pull/2341",
+          "merged_at": "2026-12-30",
+          "author": "Youngboy01",
+          "additions": 184,
+          "deletions": 4,
+          "changed_files": 2,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "add_triplet 的两端解析到同一个实体时，以前会写两条同 UUID 的记录、各带一端属性互相覆盖；现在合并成一条记录保存，两端属性更新都保住，不丢数据。"
+        },
+        {
+          "number": 2332,
+          "title": "fix: preserve saga summary watermark ties with episode uuid",
+          "url": "https://github.com/getzep/graphiti/pull/2332",
+          "merged_at": "2026-12-30",
+          "author": "startGalway",
+          "additions": 300,
+          "deletions": 13,
+          "changed_files": 12,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "给 saga 摘要进度在时间戳之外再加 episode uuid 做次序依据，同一时刻批量写入的 episode 不会再被后续摘要永久跳过，升级前已卡住的旧 saga 下次运行也能把漏掉的 episode 补摘回来。延续了这条需求里 saga 摘要与水位线相关的稳定性修复。"
+        },
+        {
+          "number": 2293,
+          "title": "fix: discard partial Gemini batch embeddings before the per-item fallback",
+          "url": "https://github.com/getzep/graphiti/pull/2293",
+          "merged_at": "2026-12-30",
+          "author": "startGalway",
+          "additions": 50,
+          "deletions": 2,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Gemini 批量 embedding 中途失败时，先丢掉已经累积的部分向量再走逐条兜底，避免返回的向量数量和输入对不上、位置错位。和这条需求里已有的 Gemini 报错处理、瞬时错误重试是同一条“模型服务出错也不丢数据”的改进线。"
+        },
         {
           "number": 2395,
           "title": "fix(gemini): raise RECITATION, BLOCKLIST, PROHIBITED_CONTENT and SPII blocks like SAFETY",
@@ -431,9 +539,155 @@
           "note": "写入前把嵌套字典或含嵌套列表的属性值序列化为 JSON 字符串，避免数据库拒绝导致整个 episode 失败。"
         }
       ]
+    },
+    {
+      "id": "safe-episode-removal",
+      "module": "stability",
+      "icon": "check",
+      "stage": "shipped",
+      "title": "并发增删不丢数据：remove_episode 删除前重新校验实体与事实",
+      "one_liner": "删除旧 episode 时会在删除语句里再确认实体和事实没被其他 episode 引用，和新增并发跑也不会把新写入的数据连带删掉。",
+      "want": "我在同一个 group 里既清理旧 episode 又添加新 episode，希望删除操作不要把新 episode 刚提到的实体、刚写的事实一起删掉，被新 episode 重述过的事实也不要丢。",
+      "problem": "原来 remove_episode 先统计引用、后执行删除，两步之间如果有并发的 add_episode 写入了新的 MENTIONS 和事实，DETACH DELETE 会把这些新数据一并删掉，被新 episode 重述的事实也会被删或回退，1.0.1 里实体和事实这两个问题都还在。",
+      "delivered": [
+        "实体删除改成在一条语句里二次确认：没有其他 episode 提到它才删，新增的 delete_mentioned_only_by 操作负责执行，且限定在同一 group_id 内。",
+        "删除语句会返回被删实体的 uuid，被保留下来的实体能据此继续做后续处理。",
+        "事实的删除与保留同样重新校验，新 episode 重述的事实不会再被旧 episode 的删除带走。",
+        "同一处修复覆盖了实体（#2159 报告）和事实（review 中发现）两个 stale read 问题。"
+      ],
+      "boundary": "校验范围限定在同一个 group_id 内；候选实体仍由原先的计数逻辑选出，只是删除时再确认一次；PR 描述在返回值用途处被截断，被保留实体的完整后续行为以 PR 全文为准。",
+      "why": [
+        "改动 589 行新增、40 行删除、11 个文件，超过独立成条需求的规模门槛。",
+        "解决的是删除与新增并发时的竞态丢数据，和已有需求里的按 group 路由、序列化、瞬时错误重试是不同的故障模式。",
+        "引入了新的 driver 操作（entity_node_ops.delete_mentioned_only_by），属于删除路径的行为级改造，不只是小补丁。"
+      ],
+      "audience": "在同一 group 上并发增删 episode、把 Graphiti 当长期记忆并需要定期清理旧数据的应用开发者。",
+      "tags": [
+        "并发安全",
+        "remove_episode",
+        "数据一致性",
+        "group 隔离",
+        "竞态修复"
+      ],
+      "first_merged": "2026-12-29",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 2422,
+          "title": "Preserve concurrent entity updates when rebuilding summaries after episode removal",
+          "url": "https://github.com/getzep/graphiti/pull/2422",
+          "merged_at": "2026-12-30",
+          "author": "danielchalef",
+          "additions": 23,
+          "deletions": 3,
+          "changed_files": 3,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "删除 episode 后重建实体摘要时，改用 UUID 和 group 精确匹配已有实体、只更新摘要字段，避免把并发新增时改过的属性用旧值冲掉，也不会重新加载 embedding 或把已删除的实体复活。"
+        },
+        {
+          "number": 2177,
+          "title": "Re-check mentions and fact episodes when remove_episode deletes",
+          "url": "https://github.com/getzep/graphiti/pull/2177",
+          "merged_at": "2026-12-29",
+          "author": "suryaprasanthcse",
+          "additions": 589,
+          "deletions": 40,
+          "changed_files": 11,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "重写 remove_episode 的实体与事实删除逻辑，新增按 group_id 限定的 delete_mentioned_only_by 等 driver 操作，删除前二次校验引用，修掉与并发 add_episode 竞争导致的误删。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 2438,
+      "title": "Update Graphiti and MCP dependencies to address 79 Dependabot alerts",
+      "url": "https://github.com/getzep/graphiti/pull/2438",
+      "merged_at": "2026-12-30",
+      "author": "danielchalef",
+      "additions": 433,
+      "deletions": 218,
+      "changed_files": 3,
+      "type": "other",
+      "type_label": "改动",
+      "module": "release",
+      "plain": "升级 core 和 MCP 两个锁文件里的依赖，解决 79 个 Dependabot 安全告警（含全部高危），Pillow 还有两个中危暂时没有补丁版本。"
+    },
+    {
+      "number": 2433,
+      "title": "Deduplicate BFS nodes before limiting results across graph stores",
+      "url": "https://github.com/getzep/graphiti/pull/2433",
+      "merged_at": "2026-12-30",
+      "author": "devin-ai-integration[bot]",
+      "additions": 51,
+      "deletions": 2,
+      "changed_files": 3,
+      "type": "other",
+      "type_label": "改动",
+      "module": "stability",
+      "plain": "BFS 搜索里同一个节点可能被多个起点到达、占了多个结果名额，现在在 Neo4j、FalkorDB、Neptune 共用的查询里先去重再 LIMIT，每个节点只出现一次；顺带修了 Relate 回归测试的 Ruff 报错和过时参数。"
+    },
+    {
+      "number": 2418,
+      "title": "fix: keep group and source filters apart in retrieve_episodes query",
+      "url": "https://github.com/getzep/graphiti/pull/2418",
+      "merged_at": "2026-12-30",
+      "author": "Naseem77",
+      "additions": 67,
+      "deletions": 6,
+      "changed_files": 4,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "stability",
+      "plain": "修复 retrieve_episodes 同时按 group 和 source 过滤时两个可选子句拼在一起缺分隔符、导致 FalkorDB、Neo4j、Neptune 上查询直接报语法错误的问题，现在每个可选子句都独立成行，并补了三种驱动的查询形状测试。"
+    },
+    {
+      "number": 2234,
+      "title": "Return each node once from the Relate node BFS search",
+      "url": "https://github.com/getzep/graphiti/pull/2234",
+      "merged_at": "2026-12-30",
+      "author": "akollegger",
+      "additions": 48,
+      "deletions": 0,
+      "changed_files": 2,
+      "type": "other",
+      "type_label": "改动",
+      "module": "stability",
+      "plain": "Relate 驱动的 node_bfs_search 之前同个节点会按到达路径数重复返回，占 LIMIT 名额还干扰 RRF 排名，现在查询里加了 WITH DISTINCT n 让每个节点只返回一次，补上了 #2218 修其他后端时没覆盖到的 Relate 这份独立拷贝。"
+    },
+    {
+      "number": 2118,
+      "title": "fix(mcp): persist FalkorDB data across container restarts",
+      "url": "https://github.com/getzep/graphiti/pull/2118",
+      "merged_at": "2026-12-30",
+      "author": "christancho",
+      "additions": 75,
+      "deletions": 11,
+      "changed_files": 5,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "stability",
+      "plain": "修好了 FalkorDB 容器重启后数据丢失的问题：给镜像里自带的 Redis 开了 AOF 持久化（每秒落盘），docker-compose 里的两个服务还加了 restart: unless-stopped；顺带把 FalkorDB 版 compose 改成用镜像内置的配置文件，Portainer、Coolify 这类 Git 部署不用再想办法挂载 ../config 目录，本地构建和挂载挪到了 docker-compose-falkordb.build.yml。"
+    },
+    {
+      "number": 2363,
+      "title": "Use an explicit start date for valid_at in present-tense facts",
+      "url": "https://github.com/getzep/graphiti/pull/2363",
+      "merged_at": "2026-12-29",
+      "author": "iammayankg",
+      "additions": 50,
+      "deletions": 3,
+      "changed_files": 2,
+      "type": "other",
+      "type_label": "改动",
+      "module": "stability",
+      "plain": "抽取事实时，如果句子本身写了生效日期（比如 \"Effective June 1, 2026\"、\"since 2023\"），就优先用这个日期当 valid_at，不再一律套用 episode 时间，避免新旧事实冲突时把更新的那条错判成旧的而被作废。"
+    },
     {
       "number": 2403,
       "title": "Upgrade Ruff to 0.17.8 and CLA Assistant to the September 28 revision",

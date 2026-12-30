@@ -1,5 +1,73 @@
 [
   {
+    "issue": 36,
+    "date": "2026-12-31 00:37",
+    "lead": "本期新增 9 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+        "text": "MemGist 提出一种原生 LLM 记忆架构，以混合表征缓解潜在压缩导致的信息丢失：记忆 token 的隐状态既作紧凑工作表征，又充当检索配对逐字文本的原生索引；专用记忆 token 自主决定保留内容、潜在召回与逐字检索时机，经三阶段监督微调实现跨场景自适应记忆管理。",
+        "url": "https://arxiv.org/abs/2612.45943"
+      },
+      {
+        "label": "TandemMem: Sparse-Write, Tandem-Read Memory for Multi-Party Conversations",
+        "text": "针对多方对话长期记忆中'找回相关来源'与'选出完整答案上下文'被割裂的问题，提出稀疏写入、双路读取架构 TandemMem：写入保留全量可检索消息并按需生成源注解，读取用双向检索加单趟规划与目的感知重排，把笔记连同完整源消息一并组装。在 EverMemBench 达 61.08%，为多说话人记忆管理提供可复用机制。",
+        "url": "https://arxiv.org/abs/2612.46241"
+      },
+      {
+        "label": "Enhancing Learned Relevance Eviction with Temporal Optimization and Semantic Decision Models",
+        "text": "论文针对长时程 Agent 在固定存储预算下的记录淘汰问题，扩展 Learned Relevance Eviction：中性化拟合的对数长度项、按时间交换记录重分 token 预算，并用部分会话视图的语义决策分数调整局部排序。在 SubtleMemory 20% 容量下完整证据集保留较基线提升 58.18%，但作者如实指出最短优先等简单基线仍更优，Jev-Gemini 对比无定论。",
+        "url": "https://arxiv.org/abs/2612.42192"
+      }
+    ],
+    "points": [
+      "**MemGist: Towards Autonomous Hybrid Memory for Large Language Models** MemGist 提出一种原生 LLM 记忆架构，以混合表征缓解潜在压缩导致的信息丢失：记忆 token 的隐状态既作紧凑工作表征，又充当检索配对逐字文本的原生索引；专用记忆 token 自主决定保留内容、潜在召回与逐字检索时机，经三阶段监督微调实现跨场景自适应记忆管理。",
+      "**TandemMem: Sparse-Write, Tandem-Read Memory for Multi-Party Conversations** 针对多方对话长期记忆中'找回相关来源'与'选出完整答案上下文'被割裂的问题，提出稀疏写入、双路读取架构 TandemMem：写入保留全量可检索消息并按需生成源注解，读取用双向检索加单趟规划与目的感知重排，把笔记连同完整源消息一并组装。在 EverMemBench 达 61.08%，为多说话人记忆管理提供可复用机制。",
+      "**Enhancing Learned Relevance Eviction with Temporal Optimization and Semantic Decision Models** 论文针对长时程 Agent 在固定存储预算下的记录淘汰问题，扩展 Learned Relevance Eviction：中性化拟合的对数长度项、按时间交换记录重分 token 预算，并用部分会话视图的语义决策分数调整局部排序。在 SubtleMemory 20% 容量下完整证据集保留较基线提升 58.18%，但作者如实指出最短优先等简单基线仍更优，Jev-Gemini 对比无定论。"
+    ],
+    "counts": {
+      "total": 9,
+      "papers": 6,
+      "repos": 0,
+      "news": 3
+    }
+  },
+  {
+    "issue": 35,
+    "date": "2026-12-30 12:45",
+    "lead": "本期新增 19 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+        "text": "SPECTRA 将长程 Agent 记忆检索从有损散文摘要重构为结构化指针证据编译：离线建三层结构与状态差异存储，在线由预算约束导航器在前提门控下编译逐字轨迹片段。作者称其在三个长程基准上超越检索、抽象、图与摘要控制器记忆，并将同等配置查询延迟降低逾5倍，兼顾结构因果保留与低延迟查询。",
+        "url": "https://arxiv.org/abs/2612.44151"
+      },
+      {
+        "label": "RTS-Bench for Measuring Repeatability and Transfer After First Success in Open-Weight LLMs",
+        "text": "RTS-Bench 在首次成功后的同一检查点清空历史并随机化记忆干预，衡量冻结模型凭笔记重解原题与迁移变体的能力。结果显示任务笔记提升 Qwen 两模型的五次重解可重复性，但 Reflexion、ExpeL、A-MEM 等记忆机制经 Holm 校正未胜过打乱对照，且单条通过探针的笔记即可写入有害记忆。",
+        "url": "https://arxiv.org/abs/2612.45009"
+      },
+      {
+        "label": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+        "text": "该文提出针对动态图式 Agent 记忆的投毒攻击 TimingAttack：借助隐式关系推理链传播虚假信息、改写关键支撑节点以削弱正确证据、用文本支撑三元组单元（TTSU）固化注入内容，使攻击在记忆更新与防御后仍然有效。在 Graphiti 上六组数据集-防御组合均取得最高防御后攻击成功率，并可用于检验记忆更新机制的完备性。",
+        "url": "https://arxiv.org/abs/2612.45072"
+      }
+    ],
+    "points": [
+      "**SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory** SPECTRA 将长程 Agent 记忆检索从有损散文摘要重构为结构化指针证据编译：离线建三层结构与状态差异存储，在线由预算约束导航器在前提门控下编译逐字轨迹片段。作者称其在三个长程基准上超越检索、抽象、图与摘要控制器记忆，并将同等配置查询延迟降低逾5倍，兼顾结构因果保留与低延迟查询。",
+      "**RTS-Bench for Measuring Repeatability and Transfer After First Success in Open-Weight LLMs** RTS-Bench 在首次成功后的同一检查点清空历史并随机化记忆干预，衡量冻结模型凭笔记重解原题与迁移变体的能力。结果显示任务笔记提升 Qwen 两模型的五次重解可重复性，但 Reflexion、ExpeL、A-MEM 等记忆机制经 Holm 校正未胜过打乱对照，且单条通过探针的笔记即可写入有害记忆。",
+      "**TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory** 该文提出针对动态图式 Agent 记忆的投毒攻击 TimingAttack：借助隐式关系推理链传播虚假信息、改写关键支撑节点以削弱正确证据、用文本支撑三元组单元（TTSU）固化注入内容，使攻击在记忆更新与防御后仍然有效。在 Graphiti 上六组数据集-防御组合均取得最高防御后攻击成功率，并可用于检验记忆更新机制的完备性。"
+    ],
+    "counts": {
+      "total": 19,
+      "papers": 18,
+      "repos": 0,
+      "news": 1
+    }
+  },
+  {
     "issue": 34,
     "date": "2026-12-30 00:55",
     "lead": "本期新增 19 条记录。",
@@ -687,27 +755,5 @@
       "news": 0
     },
     "issue": 7
-  },
-  {
-    "date": "2026-12-10 12:49",
-    "summary": "本周期最突出的动态是记忆可信性与安全问题集中浮现：**MemSurgeon** 针对“以群组形式潜伏”的投毒记忆提出追踪与修复方案，**SOMem** 以 schema 与版本化内容联合维护来阻断“记忆自污染”，**MADE** 则在生成前审计记忆包的方向性偏置，表明领域关注点正从“记住更多”转向“确保记忆正确、无偏、可信”。架构层面呈现多形态化趋势：**MGTM** 用树形分层兼顾构建成本与时间局部性，**CarryKV** 证明 KV 状态可保留文本摘要丢失的实体绑定，**EnMem** 将活跃经验编译进编码器实现毫秒级、零输出 token 的记忆执行，**EvoSkillQA** 把技能库视为带回归门控的程序性记忆，**HIVE** 则以共享概率潜变量图支撑多智能体协作。工程落地方面，Zep 开源的 **Graphiti** 发布 1.0 候选版，以实时演化的时序知识图谱和混合检索推动 Agent 记忆走向生产化。",
-    "counts": {
-      "total": 10,
-      "papers": 9,
-      "repos": 1,
-      "news": 0
-    },
-    "issue": 6
-  },
-  {
-    "date": "2026-12-09 22:39",
-    "summary": "本周期最重要的进展是长程 Agent 记忆从算法到系统的工程化落地：**Context Bookmarking (CB)** 以级联压缩加确定性指针实现“低开销且可复原”的上下文管理，**GuardMem** 与 **TriviumDB** 则分别在 IoT 边缘小模型和资源受限嵌入式场景给出门控长期记忆与统一向量/图/文档存储的方案。趋势上，贴近真实生活的多模态长时程基准密集涌现，**LifeTrail** 用 150+ 用户三个月超 18 万条生活记录评测记忆、个性化与主动协助，**ATM-Bench** 更揭示多年跨模态多证据问答的瓶颈不在检索而在查询时的记忆组织。整体来看，领域正沿“压缩—存储—检索—组织”全链路演进，多模态与资源受限约束正成为记忆系统设计的核心考量。",
-    "counts": {
-      "total": 5,
-      "papers": 5,
-      "repos": 0,
-      "news": 0
-    },
-    "issue": 5
   }
 ]
