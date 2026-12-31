@@ -97,9 +97,10 @@ def fetch_hf_papers(days: int) -> list[dict]:
     滞后数天，此时放宽时间窗（至少 10 天）补齐断档期间的论文。
     """
     out: list[dict] = []
+    window = days
+    used_mirror = False
     try:
         data = None
-        used_mirror = False
         for api in HF_APIS:
             try:
                 data = http_get(api, headers={"User-Agent": "agent-memory-info"}, retries=1).json()

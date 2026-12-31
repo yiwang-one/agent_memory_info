@@ -1258,7 +1258,7 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})?)?$")
 LOCAL_RE = re.compile(r"^/(?!/)(?!.*(?:\\|\.\.))[^?#]+$")
 BAD_TEXT_RE = re.compile(r"<[a-zA-Z/][^>]*>|\]\(|\*\*|`|\]\(/|^\s*#{1,6}\s|^\s*\[\s*['\"]", re.M)
-SECRET_RE = re.compile(r"(?:sk-[A-Za-z0-9]{8,}|ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16})")
+SECRET_RE = re.compile(r"(?<![A-Za-z0-9_-])(?:sk-[A-Za-z0-9]{8,}|ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16})")
 
 
 def validate(feed_obj: dict[str, Any], now: dt.datetime) -> list[str]:
