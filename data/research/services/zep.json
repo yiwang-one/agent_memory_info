@@ -2,11 +2,11 @@
   "slug": "zep",
   "name": "Zep",
   "vendor": "Zep（Getzep, Inc.，YC 2024，法律实体名本轮未核）",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "kind": "开源与托管",
   "intro": "企业级 Agent 上下文与记忆平台，核心是双时间轴时序知识图谱，解决 Agent 业务上下文分散、过时与权限治理问题。",
   "verdict": "Zep 已从单品记忆转向企业上下文层，自报亚秒级检索与每用户图隔离。具名案例真实存在但数字均为厂商发布，Konig 数据面闭源，效果与规模缺独立核验。",
-  "yesterday": "12 月 30 日 Graphiti 开源仓库集中合入一批 PR：批量抽取时间戳绑定源事实（#2391）、跨图存储 BFS 节点先去重再截断（#2433）、retrieve_episodes 的 group 与 source 过滤分离（#2418）等，站内需求雷达当日记录 10 余个 PR；Zep Cloud 侧无可核实新发布。",
+  "yesterday": "12 月 31 日 Graphiti 仓库无新 release，稳定版仍是 v0.32.1（11-24），v1.0.0rc1 停留 12-09 预发布；Zep Cloud changelog 首页首条仍是 2026-10-01。",
   "month": "12 月主线是开源与云产品化收口：12 月 17 日公告 Graphiti 1.0 稳定 API、并发摄取与类型层级；12 月 27 日 PR #2399 合入 MCP Server 2.0.0 发布准备（固定搭配 graphiti-core 1.0.1）；12 月 8 日上线 Setup Agent 从数据源与任务描述自动构建上下文图；12 月 1 日新增内容策略阻止敏感内容进入持久事实；12 月 7 日公布 2027 年 Q2 前迁移 NIST 后量子加密的计划。11 月 24 日 Smart Query 多跳检索在窗口外，仅作背景。客户数与收入无披露。",
   "architecture": [
     {
@@ -96,7 +96,7 @@
       "url": "https://www.getzep.com/pricing"
     }
   ],
-  "business": "官方定价页当前为 Free then Metered 加 Enterprise 两段：消息与业务数据按量计费、不另收存储费，另有初创 5000 美元抵扣计划；Enterprise 支持客户 VPC 内 BYOC 与 AWS KMS BYOK、SOC 2 Type II；面向 100 万至 1000 万美元融资阶段公司的 Emerging 计划年约 1.3 万美元（页面仍提及 Flex、Flex Plus 存量档）。开源 Graphiti 为 Apache-2.0，可跑在 Neo4j、FalkorDB 等图数据库上。BYOC 交付借助 Omnistrate 控制面加 PrivateLink 单向连接，厂商称部署时间缩短 80%。定位从 Agent 记忆扩展到企业上下文层（Context Lake、Agent Skills），与 Mem0、Hindsight、Letta 及模型厂商内置记忆竞争。定价、客户数与效果数字均为厂商或第三方口径，无审计数据。",
+  "business": "官方定价页本轮直读到两套口径：Free 每月 1 万 credits；Flex 125 美元含 5 万 credits（超出部分每万 25 美元）；Flex Plus 375 美元含 20 万 credits；Agent Skills 标「Free until January 4, 2027」。档案此前记录的「1 万条消息免费、超出每千条 1.25 美元」为另一种按消息计费的说法，两者并存且未注明迁移关系，采购前须以当前页面为准。Enterprise 支持客户 VPC 内 BYOC 与 AWS KMS BYOK、SOC 2 Type II；面向早期公司的 Emerging 计划年约 1.3 万美元。开源 Graphiti 为 Apache-2.0，可跑在 Neo4j、FalkorDB 等图数据库上。BYOC 交付借助 Omnistrate 控制面加 PrivateLink 单向连接。定位从 Agent 记忆扩展到企业上下文层（Context Lake、Agent Skills），与 Mem0、Hindsight、Letta 及模型厂商内置记忆竞争。定价与效果数字均为厂商口径，无审计数据。",
   "opportunities": [
     {
       "title": "受监管行业垂直 Agent 的上下文合规验证",
@@ -127,5 +127,5 @@
       "url": "https://www.getzep.com/customers/"
     }
   ],
-  "limits": "客户墙与 Select Customers 为图片，名单未读全；Zep Cloud 总客户数、调用量与收入未披露；融资额 740 万与 230 万美元口径冲突，需查公司官方或权威报道；Graphiti star 数因 API 缓存不一致待下轮复核；官网称 OpenClaw、Claude Code、Cursor 等可经 MCP 接入，但未见使用方仓库或文档佐证，未计入接入关系；官方定价页本轮已直读核实并改写为 Free then Metered 口径；FlockX 案例页本轮复读未含互动提升 85%、响应加快 60% 数字，已删除。changelog 页本轮抓取最新条目仅到 2026-10-01，Setup Agent（12-08）与后量子迁移计划（12-07）未能复读，待下轮核；Omnistrate 博客另称 Graphiti「逾 26000 星」，与站内 33975、API 20375 第三种口径，star 数需下轮统一复核；Konig 与云版关系说明待抓。"
+  "limits": "客户墙与 Select Customers 为图片，名单未读全；Zep Cloud 总客户数、调用量与收入未披露；融资额 740 万与 230 万美元口径冲突，需查公司官方或权威报道；Graphiti star 数因 API 缓存不一致待下轮复核；官网称 OpenClaw、Claude Code、Cursor 等可经 MCP 接入，但未见使用方仓库或文档佐证，未计入接入关系；官方定价页本轮已直读核实并改写为 Free then Metered 口径；FlockX 案例页本轮复读未含互动提升 85%、响应加快 60% 数字，已删除。changelog 页本轮抓取最新条目仅到 2026-10-01，Setup Agent（12-08）与后量子迁移计划（12-07）未能复读，待下轮核；Omnistrate 博客另称 Graphiti「逾 26000 星」，与站内 33975、API 20375 第三种口径，star 数需下轮统一复核；Konig 与云版关系说明待抓。 2027-01-01 复核：定价页出现 credits 制（Flex、Flex Plus）与按消息计费两套口径并存，未见官方迁移说明，需下轮确认哪套生效、Agent Skills 免费期结束后如何计价；客户墙仍为图片，名单未读全。"
 }

@@ -3,12 +3,12 @@
   "name": "GitHub Copilot",
   "company": "GitHub",
   "category": "Coding",
-  "updated": "2026-12-31",
-  "verifiedThrough": "2026-12-26",
-  "version": "平台无统一版本；Copilot CLI v1.0.129",
+  "updated": "2027-01-01",
+  "verifiedThrough": "2026-12-31",
+  "version": "平台无统一版本；Copilot CLI 1.0.130-21（预发布）",
   "summary": "记忆放在 GitHub 服务端托管库而非仓库文件：仓库事实与个人偏好两类，自动投票、90 天过期；必须稳定的约定仍建议写自定义指令文件。",
   "architecture": "Copilot 的上下文分三层：随仓库提交的自定义指令管硬约束，服务端 Copilot Memory 跨十个入口共享软经验，Dreaming 后台整理记忆并把指令改动以 PR 提案。云端代理跑在 GitHub Actions 临时环境，代码和记忆都以平台数据形态存在，本机 CLI 另有沙箱策略，执行边界由平台鉴权而非本地目录决定。",
-  "coverage": "官方 changelog 核到 12 月 26 日：12 月 22 日至 26 日为安全扫描与 Copilot for JetBrains 条目，12 月 27 日至 31 日无条目。12 月 24 日的 JetBrains 条目提到未接受的改动随对话迁移、可把旧会话载入当前项目历史、共享远端会话在 IDE 重启后可续接，属会话延续而非记忆条目，未计入动态。Copilot CLI 更新日志与 npm 上的最新版本仍为 1.0.129（12 月 18 日）。Memory 公开预览的 93% 与 42% 提升数字为官方自报、未见方法细节。Dreaming 的触发频率与积分消耗量未见文档。GitHub 文档称云端代理记忆仍标公开预览，与 10 月 28 日 GA 公告的口径差异未核实原因。",
+  "coverage": "平台 changelog 核到 12 月 24 日的 Copilot for JetBrains 条目（自动化 cron 触发、把旧会话载入当前项目历史、共享远端会话在 IDE 重启后续接），12 月 27 日至 31 日的平台条目未能核到：changelog 列表页与 label 页只渲到 11 月 25 日、feed 的 lastBuildDate 为 12 月 26 日，不能据此断言空窗。Copilot CLI 稳定版仍是 1.0.129（12 月 18 日），changelog.md 未更新；12 月 28 日至 31 日有 1.0.130-13 至 -22 共十个预发布，其中 -21 写明续接会话保留工具钩子加入的上下文、可把时间线视图设为按时间排序，-20 修续接会话里混用模型提供方的工具调用 ID 与图片重复拒绝。Memory 公开预览的 93% 与 42% 提升为官方自报、未见方法；Dreaming 触发频率与积分消耗未见文档；云端代理记忆仍标公开预览与 10 月 28 日 GA 公告的口径差异未核实。",
   "overviewTrend": "12 月中旬云端沙箱向人开放文件、终端、端口转发和 Tailscale 私网，代理会话从黑盒变成可进入的工作环境。",
   "sources": [
     {"id": "memory-docs", "title": "About GitHub Copilot Memory", "label": "Memory", "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory"},
@@ -104,6 +104,15 @@
   ],
   "events": [
     {
+      "id": "cli-130-21",
+      "date": "2026-12-31",
+      "version": "CLI 1.0.130-21（预发布）",
+      "title": "续接会话保留工具钩子上下文",
+      "summary": "1.0.130-21 预发布写明续接会话保留工具钩子加入的上下文，并可把时间线视图设为按时间排序。",
+      "body": "同日预发布还修了续接会话里混用不同模型提供方留下的工具调用 ID 导致 400 报错、继续或压缩会话时图片被重复拒绝等问题；前一日版本则称续接时保留提示缓存以减少积分消耗、压缩后仍保留本轮已发消息。含义是会话续接开始承担上下文完整性，钩子注入的内容与工具调用状态都要跨恢复保留；这些改动只在预发布渠道，官方未说明何时进入稳定版，也未给失败率。",
+      "refs": ["cli-releases"]
+    },
+    {
       "id": "cli-129",
       "date": "2026-12-18",
       "version": "CLI 1.0.129",
@@ -142,9 +151,14 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）官方 changelog 无 Copilot 条目，最近一条核到 12 月 26 日（安全扫描），Copilot for JetBrains 的 12 月 24 日条目属会话延续，无法判断当日有无变化。",
-      "events": [],
-      "refs": ["changelog-sandbox"]
+      "summary": "昨日（12 月 31 日）CLI 发布 1.0.130-21 预发布，写明续接会话保留工具钩子加入的上下文；平台 changelog 当日无可核条目，列表页只渲到 11 月 25 日。",
+      "events": [
+      "cli-130-21"
+      ],
+      "refs": [
+      "cli-releases",
+      "cli-changelog"
+      ]
     },
     "month": {
       "summary": "近 30 天的更新集中在云端执行环境的可进入性与 CLI 定制承接：沙箱开放文件、终端、端口转发与私网（12-15），dotfiles 上云（12-17），CLI 加载仓库内技能与持久目录授权（12-18）。方向是把云代理从提交 PR 的黑盒变成可检查、可带入个人环境的工作机。",

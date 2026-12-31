@@ -3,12 +3,12 @@
   "name": "Hermes Agent",
   "company": "Nous Research",
   "category": "常驻型",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "verifiedThrough": "2026-12-31",
   "version": "v1.1.2",
   "summary": "记忆是两份有字符上限的小文件，装不下就报错让代理自己腾地方。会话存 SQLite 可全文检索，压缩改为提前在后台写摘要，技能按需分层加载。",
   "architecture": "核心理念是自我改进的闭环：记忆由代理自己整理且不自动压缩，技能由代理从经验中写成 Markdown 并可修改，过去对话靠全文索引找回。提示词在会话开始时固定以保住前缀缓存，中途变化通过附在下一条消息上的说明传达。运行形态是本机 CLI 加一个连到各聊天平台的 gateway，也可托管到 Hermes Cloud。",
-  "coverage": "正式发行说明核到 2026-12-27 的 v1.1.2（汇总 v1.1.1 以来 343 个 PR），12 月 28 日至 31 日只有 canary 预发布。该版把逐条改动留到 v1.2.0，本轮据发行页说明登记记忆相关项，未逐条追到 PR。源码按主分支在 2026-12-31 读取了 5 个文件，未锁定提交，也未在本机运行。记忆文档写明 MEMORY.md 与 USER.md 的字符上限与会话开始的冻结快照，但压缩的具体阈值与保留比例未读到数字。外部记忆提供方的实现与计费未读。",
+  "coverage": "正式版仍为 2026-12-27 的 v1.1.2，v1.2.0 的发行页返回 404、尚未发布；12 月 28 日至 31 日只有 canary 预发布。12 月 28 日 canary 在插件目录新增 Claude-Mem 作为社区记忆提供方，并把 AgentMemory 提供方更新到 0.9.39；12 月 31 日 canary 的记忆审核相关改动包括短聊天也能保存一条普通事实、MEMORY.md 关闭时短聊天不产生事实、短聊天的事实要遵守跳过插件与自定义提示词及已压缩会话的设置、只把真实写入与真实用户消息当信号并禁止把凭据写进技能、重置或备份恢复会等待进行中的记忆保存。这些均以 canary 逐条改动为依据，v1.2.0 的完整说明未发布；源码按主分支读取 5 个文件，未锁定提交，也未在本机运行；压缩阈值与保留比例仍未读到数字；外部记忆提供方的实现与计费未读。",
   "overviewTrend": "12 月的两个大版本把压缩从阻塞变成提前准备，把存储收口到统一接口，并把 ByteRover 与 RetainDB 移出核心成为插件。",
   "sources": [
     {"id": "docs", "title": "官方文档首页", "label": "Docs", "url": "https://hermes-agent.nousresearch.com/docs"},
@@ -17,6 +17,8 @@
     {"id": "sessions", "title": "会话", "label": "Sessions", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/sessions"},
     {"id": "skills", "title": "技能系统", "label": "Skills", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"},
     {"id": "v1-1-2", "title": "v1.1.2 发行说明（12-27）", "label": "v1.1.2", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"},
+    {"id": "canary-1231", "title": "canary 20261231T064742Z 发行说明", "label": "Canary 12-31", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2"},
+    {"id": "canary-1228", "title": "canary 20261228T065539Z 发行说明", "label": "Canary 12-28", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T065539Z-v1.1.2"},
     {"id": "v1-1-0", "title": "v1.1.0 发行说明", "label": "v1.1.0", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"},
     {"id": "v1-0-0", "title": "v1.0.0 发行说明", "label": "v1.0.0", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0"},
     {"id": "repo", "title": "仓库首页", "label": "Repo", "url": "https://github.com/NousResearch/hermes-agent"},
@@ -108,6 +110,24 @@
   ],
   "events": [
     {
+      "id": "h-canary-1231",
+      "date": "2026-12-31",
+      "version": "canary.20261231",
+      "title": "短聊天事实纳入记忆审核",
+      "summary": "12 月 31 日 canary 让短聊天也能保存一条普通事实，并让重置与备份恢复等待进行中的记忆保存。",
+      "body": "canary 改动写明短聊天可保存一条普通事实到记忆，MEMORY.md 关闭时短聊天不产生事实，短聊天的事实要遵守跳过插件、自定义提示词与已压缩会话的设置；审核只把真实写入与真实用户消息当信号，并禁止把凭据写进技能；重置记忆或恢复备份会等待进行中的记忆保存完成。含义是写入触发面从长会话扩到短会话，同时把开关与压缩状态纳入判定；代价与误报率官方未给数据，本轮只读发行说明里的逐条条目，未运行。",
+      "refs": ["canary-1231"]
+    },
+    {
+      "id": "h-catalog-claude-mem",
+      "date": "2026-12-28",
+      "version": "canary.20261228",
+      "title": "插件目录接入 Claude-Mem",
+      "summary": "12 月 28 日 canary 把 Claude-Mem 加为社区记忆提供方，并把 AgentMemory 提供方更新到 0.9.39。",
+      "body": "发行说明在插件目录一节写明新增 Claude-Mem 作为社区记忆提供方，并对其做披露审查与版本固定，同时把 AgentMemory 提供方更新到 0.9.39。此前该目录已把 ByteRover 与 RetainDB 移出核心改为插件，这一条继续扩大外接记忆方的可选面。官方未给这些提供方的接入量、计费与默认启用状态，属可选插件而非默认内置。",
+      "refs": ["canary-1228"]
+    },
+    {
       "id": "v1-1-2",
       "date": "2026-12-27",
       "version": "v1.1.2",
@@ -146,9 +166,14 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）无新正式版本，最新稳定版是 12 月 27 日的 v1.1.2，其后只有 canary 预发布。",
-      "events": [],
-      "refs": ["releases", "v1-1-2"]
+      "summary": "昨日（12 月 31 日）无新正式版，v1.2.0 仍未发布；当日 canary 把短聊天事实纳入记忆写入与审核，并让重置与备份恢复等待进行中的记忆保存。",
+      "events": [
+      "h-canary-1231"
+      ],
+      "refs": [
+      "canary-1231",
+      "v1-1-2"
+      ]
     },
     "month": {
       "summary": "近 30 天有 v1.0.0、v1.1.0、v1.1.2 三个正式版本。与记忆相关的变化四处：存储收口为统一接口，两个记忆提供方移出核心，压缩改为提前准备并保留压缩期间到达的消息，12 月 27 日的补丁版加入待处理记忆变更的审核对话框。",

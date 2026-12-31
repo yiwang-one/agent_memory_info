@@ -2,11 +2,11 @@
   "slug": "openviking",
   "name": "OpenViking",
   "vendor": "火山引擎 Volcengine（字节跳动）",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "kind": "开源与托管",
   "intro": "面向AI Agent的上下文数据库，把记忆资源技能统一为viking://虚拟文件系统，差异是目录分层检索与可检视可编辑。",
   "verdict": "文件系统范式把黑盒记忆变成可ls可改的目录树，学术线VLDB与ICDE论文背书，火山方舟Agent Plan已把它做成托管记忆底座；但DolphinBench成绩为厂商自报且官方榜待合并，真实客户名单未公开。",
-  "yesterday": "2026-12-30无可核实的官方发布。最新正式版v0.6.0发布于2026-12-24，12-30无新增版本或公告，昨日变化无法确认。",
+  "yesterday": "12 月 31 日主仓库有一次提交：在人设表单中单独编辑回复与沟通策略（#10244），属 SuperAgent 功能迭代，不是记忆机制变化；正式版仍是 12-24 的 v0.6.0。",
   "month": "近30天主线为v0.6.0（2026-12-24）：SuperAgent合入主仓库并接飞书、Slack、Telegram、微信渠道，新增viking://buckets命名空间与会话图片持久化到记忆，Compile统一为规划加校验的Map-Shuffle-Reduce流水线，网关更名上下文API并改/context前缀，批量移除旧接口，pgvector改用psycopg 3异步连接池并走原生异步读路径。背景（窗口外）：Understanding API按4.8元每百万token计费上线。缺口：托管服务实例数与调用量无公开数据。",
   "architecture": [
     {
@@ -137,5 +137,5 @@
       "url": "https://arxiv.org/abs/2605.29640"
     }
   ],
-  "limits": "火山方舟Agent Plan采用OpenViking Context为同厂商产品链披露，外部具名大客户未公开；DolphinBench自报成绩尚未合并进官方榜，跨层对比需等榜单收录；v0.6.0移除旧接口对存量部署的实际破坏面未评估；桌面版v1.0.47与SuperAgent的真实使用量无数据。下轮核DolphinBench官方榜收录状态、BytePlus与火山托管的计费细则和可引用的企业案例。"
+  "limits": "火山方舟Agent Plan采用OpenViking Context为同厂商产品链披露，外部具名大客户未公开；DolphinBench自报成绩尚未合并进官方榜，跨层对比需等榜单收录；v0.6.0移除旧接口对存量部署的实际破坏面未评估；桌面版v1.0.47与SuperAgent的真实使用量无数据。下轮核DolphinBench官方榜收录状态、BytePlus与火山托管的计费细则和可引用的企业案例。 2027-01-01 复核：v0.6.0 说明写明把 SuperAgent 合入主仓库、引入 viking://buckets 与 Compile 统一流水线并移除旧接口，PyPI 产物同日发布；DolphinBench 官方榜收录状态与企业案例仍未核。"
 }

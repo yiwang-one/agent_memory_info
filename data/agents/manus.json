@@ -3,15 +3,17 @@
   "name": "Manus",
   "company": "Butterfly Effect（独立代理实验室）",
   "category": "通用任务",
-  "updated": "2026-12-31",
-  "verifiedThrough": "2026-10-30",
+  "updated": "2027-01-01",
+  "verifiedThrough": "2026-12-28",
   "version": "Manus 2.0（2026-09-28 发布）",
   "summary": "记忆走显式确认路线：Project 更新要审批，知识条目据称经用户接受才写入（流程待核官方原文）；沙箱随任务擦除，跨会话延续全靠文件、知识、Project 与 Cloud Computer。",
   "architecture": "每个任务在云端隔离沙箱 VM 里跑模型无关的代理循环，靠上下文工程（KV 缓存、追加式上下文、todo 复述、可还原压缩）撑长任务。2.0 的 Cascade 引擎按需加载专业能力；Project 承载跨任务指令与文件，持久负载交给 Cloud Computer 与 Cue。",
-  "coverage": "官方博客本轮复核最新带日期条目仍为 10 月 30 日，11 月 1 日至 12 月 31 日未见官方带日期更新；帮助中心的 Manus 2.0 文章只有相对时间（一周以上），无法定为 12 月中旬。第三方站点的 12 月条目（Research 垂直检索、Creations 视图）仅见二手，未获官方原文；本轮检索 Persistent Mode 的结果全部指向 OpenAI Codex，未见任何 Manus 出处，已从观察面撤下，不再引用。Cascade 实现细节、知识条目过期机制、Cue 代理间的记忆隔离、2.0 定价均未核实。知识条目「先弹窗建议、用户接受才写入」的流程与创始人设计动机本轮未核到官方帮助或文档原文，条目上限（Pro 100、Free 50）与质量警告核到帮助中心，Project 更新须批准核到官方博客。",
+  "coverage": "本轮更正上一轮的覆盖结论：官方博客总列表页顶部 Recent posts 仍停在 2026-09-01，据此曾误判 11 月起无官方更新；按分类页核到 11 月 6 日的数据代理工程博客、11 月 16 日的 Godot 基金会赞助公告、12 月 7 日的 DesignArena 幻灯片榜第一、12 月 28 日的模型评估工程博客，12 月 29 日至 2027 年 1 月 1 日无新条目。知识库上限帮助页仍标 2025-12-09，Pro 100 与 Free 50 未变；窗口内无记忆或持久化新说明。docs/features/knowledge 本轮返回空。Cascade 实现细节、知识条目过期机制、Cue 代理间的记忆隔离、2.0 定价、12 月 28 日博客所称按阶段路由的具体模型均未核实。",
   "overviewTrend": "9 月底的 2.0 把“只加载项目需要的能力”立为架构主线，Cue 又把常驻代理推到带邮箱钱包的身份层。",
   "sources": [
     {"id": "context-eng", "title": "AI 代理的上下文工程：构建 Manus 的经验", "label": "上下文工程博客", "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"},
+    {"id": "blog-eval", "title": "How Manus evaluates models across tasks（12-28）", "label": "Engineering", "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks"},
+    {"id": "blog-data-agent", "title": "How we built a data agent with Manus（11-06）", "label": "Engineering", "url": "https://manus.im/blog/how-we-built-a-data-agent"},
     {"id": "manus2", "title": "Introducing Manus 2.0", "label": "2.0 发布博客", "url": "https://manus.im/blog/introducing-manus-2-0"},
     {"id": "manus2-help", "title": "Manus 2.0 有什么新变化", "label": "2.0 帮助文档", "url": "https://help.manus.im/en/articles/17190150-what-is-new-in-manus-2-0"},
     {"id": "schedules2", "title": "Scheduled Tasks 2.0 发布", "label": "定时任务 2.0", "url": "https://manus.im/blog/manus-schedules"},
@@ -103,6 +105,24 @@
     }
   ],
   "events": [
+    {
+      "id": "m-eval-1228",
+      "date": "2026-12-28",
+      "version": "公开文档",
+      "title": "官方说明按任务阶段路由模型",
+      "summary": "12 月 28 日工程博客写把任务各阶段路由到最合适的模型，未涉及记忆机制。",
+      "body": "博客讲内部如何跨任务评测模型，并称 Manus 把任务的每个阶段交给更合适的模型。文中没有说明路由决策是否参考历史记忆、是否按用户或项目维度保存偏好，也未给切换模型的成本数据。这条只用于说明官方在 12 月下旬仍在持续发布工程内容，与记忆无关，不计入观察。",
+      "refs": ["blog-eval"]
+    },
+    {
+      "id": "m-data-agent-1106",
+      "date": "2026-11-06",
+      "version": "公开文档",
+      "title": "数据代理称项目知识库自动更新",
+      "summary": "11 月 6 日工程博客写数据代理把项目知识库自动维护，属 Project 内知识随任务更新的官方表述。",
+      "body": "该文讲用 Manus 搭数据代理服务各团队决策，文中一句写道知识库在 Manus 项目内自动更新，未给更新频率、条目上限或人工审核环节。它与 5 月 Project 自更新回顾会话、改动须批准的机制不是同一层：前者是项目知识库的维护，后者是指令与技能的改动审核。本轮只读博客正文，未实测知识库写入路径。",
+      "refs": ["blog-data-agent"]
+    },
     {
       "id": "rebuilding",
       "date": "2026-10-30",
@@ -205,9 +225,12 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）无官方带日期条目。官方博客最新一篇仍是 10 月 30 日的内部实践复盘，11 月以来有无发布未核实。",
+      "summary": "昨日（12 月 31 日）博客分类页无新条目，最近一篇为 12 月 28 日的模型评估工程博客；本轮更正上一轮「11 月起无官方更新」的判断，11 月 6 日起确有条目。",
       "events": [],
-      "refs": ["bloglist", "manus2-help"]
+      "refs": [
+      "bloglist",
+      "blog-eval"
+      ]
     },
     "month": {
       "summary": "近 30 天未核到官方带日期的更新条目：博客列表最新仍是 10 月 30 日。2.0 帮助文档约在 12 月中旬有过更新但无精确日期；第三方站点称 12 月有 Research 垂直检索与 Creations 视图，未获官方证实，不计入。",

@@ -3,12 +3,12 @@
   "name": "Gemini",
   "company": "Google",
   "category": "Personal",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "verifiedThrough": "2026-12-14",
   "version": "公开文档",
   "summary": "记忆的主体是聊天历史本身而非独立条目库：2026 年 3 月把 Past chats 改名 memory，个性化靠连接 Gmail、Photos 等自家应用数据。",
   "architecture": "以单一 Google 账号为数据底座：历史聊天、Gmail、Photos、搜索、密码与支付都可按需接入；Agent 把执行放进硬件隔离云虚拟机，Live 把语音变成任务交接入口，网页、移动与桌面五端共享同一份个人上下文。",
-  "coverage": "support.google.com 的 Memory 与记忆摘要帮助页本轮抓取为空（页面需脚本渲染），仅博客与第三方转述可证，记忆功能的年龄、账号与活动保存条件未核到官方原文；12 月 15 日至 31 日未读到带日期的 Gemini App 官方博客，最新仍是 12 月 14 日的代理发布；11 月 9 日第三方报道的 Memory summary 灰度未获官方页面确认。App 内上下文压缩与保留期细节未公开。Gemini CLI 为另一产品线，其 12 月 30 日的 nightly 版本不据此推断 App 变化，本档案未展开。",
+  "coverage": "blog.google 的 Gemini 集合页与 Gemini App 产品页最新带日期文章仍是 2026-12-14 的代理发布，12 月 15 日至 2027 年 1 月 1 日无新 Gemini App 产品文章；12 月 29 日只有年终汇总，属回顾而非变更。support.google.com 的 Memory 与记忆摘要帮助页本轮再次抓取为空（页面需脚本渲染），记忆功能的年龄、账号与活动保存条件仍未核到官方原文，第三方转述不作为依据。11 月 9 日第三方报道的 Memory summary 灰度未获官方确认。App 内上下文压缩与保留期细节未公开。Gemini CLI 属另一产品线，其 nightly 版本不据此推断 App 变化。",
   "overviewTrend": "12 月 14 日 Agent 标签页与 Live 代理化同时上线免费开放，Gemini 从问答工具转为常驻执行者。",
   "sources": [
     {"id": "agent", "title": "Meet the new Gemini agent 官方博客", "label": "Gemini agent", "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"},
@@ -147,9 +147,12 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12-30）未读到带日期的官方 Gemini App 公告；Gemini CLI 发布页有 12-30 的 nightly 版本，但 CLI 属另一产品线，不能据此推断 App 变化。",
+      "summary": "昨日（12 月 31 日）没有新的 Gemini App 产品公告；12 月 29 日的年终汇总属回顾而非变更，记忆帮助页本轮仍抓取为空，账号与年龄条件未核到原文。",
       "events": [],
-      "refs": ["cli-releases"]
+      "refs": [
+      "agent",
+      "controls"
+      ]
     },
     "month": {
       "summary": "12-02 以来最重要的变化是 12-14 的 Agent 标签页与 Live 代理化：免费、常驻、跨 Google 应用后台执行，把 Gemini 从问答改造成执行者；12-10 连接应用破 70 个补上了第三方数据面。",

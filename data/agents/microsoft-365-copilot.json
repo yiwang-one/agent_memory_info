@@ -3,12 +3,12 @@
   "name": "Microsoft 365 Copilot",
   "company": "Microsoft",
   "category": "Work",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "verifiedThrough": "2026-12-17",
   "version": "公开文档（Current Channel）",
   "summary": "记忆挂在 Work IQ 层：保存的记忆、工作洞察、聊天推断三条通道统一开关，但 Cowork 和 Code 不用它们。",
   "architecture": "Work IQ 把 Microsoft 365 数据、记忆与推理统一成权限感知的智能层，经 A2A、MCP、REST 对外提供 Chat、Context、Tools、Workspaces 四类能力。动作按用户作用域执行，Rego 策略与调用审计集中收口，代理执行留在租户边界内。",
-  "coverage": "官方 release notes 最新批次仍为 2026-12-01（覆盖 11-17 至 12-01），12 月 2 日至 31 日未见新批次；本轮补到 12 月 17 日 Work IQ 内容理解对代理开放的官方博客（文末标注发布于 12 月 16 日），路线图摘要在 12 月 29 日抓取时无记忆相关条目。Work IQ 记忆层的内部结构、语义索引更新频率未公开；Copilot Code、Autopilot 未见独立文档核对；12 月 2 日至 16 日、12 月 18 日至 31 日的产品更新未逐条核实；Ignite 2025 至 2026-06 之间的演进未逐一回查。",
+  "coverage": "官方 release notes 最新批次仍是 2026-12-01（覆盖 11-17 至 12-01），12 月 2 日至 31 日官方未发布新批次，属未刊载而非确认无变化；同一文档的另一路径本次抓取顶部批次为 2026-03-24，两路径并存的原因未核实。本轮在记忆管理帮助页读到范围与保留语义：已保存记忆适用于 Copilot 应用内的 Chat 与 Word、Excel、PowerPoint、Teams、Outlook、Edge 内 Copilot、Copilot Workspaces 与 Learning Agent，不适用于 Copilot 应用内的 Cowork、Code 与 Autopilot；关闭已保存记忆不会自动删除既有记忆，关掉聊天历史后 30 天内重新打开会恢复被删记忆，临时聊天不保存但组织保留策略仍可能要求留存；保存期限本身仍未公开。Work IQ 记忆层结构与语义索引更新频率未公开；12 月 18 日至 31 日的产品更新未逐条核实。",
   "overviewTrend": "12 月 17 日把 Work IQ 的文件内容理解经 MCP 开放给 Copilot Studio 与外部代理，同期 Workspaces 分组与联邦写操作上线，代理式交付向租户内外的受治理入口同时延伸。",
   "sources": [
     {"id": "work-iq", "title": "Work IQ 总览（扩展性文档）", "label": "Work IQ", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/"},
@@ -178,14 +178,23 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）未核到官方带日期条目：release notes 最新批次为 12 月 1 日，路线图摘要 12 月 29 日抓取时无记忆相关条目，无法判断 12 月下旬有无变化。",
+      "summary": "昨日（12 月 31 日）release notes 仍无新批次，最新批次为 12 月 1 日；官方在 12 月 2 日至 31 日没有发布新批次，无法判断其间有无变化。",
       "events": [],
-      "refs": ["release-notes", "roadmap-digest"]
+      "refs": [
+      "release-notes",
+      "memory-manage"
+      ]
     },
     "month": {
-      "summary": "近 30 天可核条目偏少：12 月 2 日 Workspaces 内容分组与项目链接、12 月 17 日 Work IQ 文件内容理解对代理开放（公开预览）、12 月 SharePoint 生成内容先预览后发布。方向是给代理产出加组织与确认关口，同时把上下文能力经 MCP 交给外部代理。12 月上旬至中旬的逐条变更仍有抽样空白。",
-      "events": ["workspaces-sections", "work-iq-context-preview", "sp-preview"],
-      "refs": ["roadmap-digest", "sp-dec", "work-iq-context"]
+      "summary": "近 30 天可核条目偏少：12 月 17 日 Work IQ 文件内容理解对代理开放（公开预览），12 月内 SharePoint 生成内容改为先预览后发布。方向是给代理产出加组织与确认关口，同时把上下文能力经 MCP 交给外部代理。12 月上旬至中旬的逐条变更仍有抽样空白；12 月 2 日的 Workspaces 内容分组已随窗口前移移出本期。",
+      "events": [
+      "work-iq-context-preview",
+      "sp-preview"
+      ],
+      "refs": [
+      "work-iq-context",
+      "memory-manage"
+      ]
     },
     "half": {
       "summary": "近半年可核的集中变化在 12 月初批次：联邦连接器从只读扩到写改删、Cowork 客服插件、Copilot Studio 工作流代理节点与 Teams 界面统一（12-01），Workspaces 内容分组（12-02）与 SharePoint 生成先预览后发布（12 月）补上组织与确认关口，12 月 17 日又把文件内容理解经 MCP 开放给外部代理。代理式执行的动作半径与治理同步外扩，Copilot 从问答助手转向带治理的委托工作系统；Work IQ 智能层是这些能力的共同底座。",

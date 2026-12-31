@@ -1,11 +1,23 @@
 {
-  "date": "2026-12-31",
-  "title": "记忆研究从召回转向控制，低成本与可学习两线并进",
-  "summary": "本期主线有三条：免LLM与免训练的记忆管线在12月下旬集中出现并自报大幅降本；MemGist、Mem-∞等把记忆形成与召回内化进可学习模型；评测重心从记得住转向忘得掉与防得住。全部效果数字为作者自报，独立复现证据仍缺，跨系统结论以各自基准协议为界。",
-  "coverage": "以站内src/content/papers已收录191篇（2023-04至2026-12-30）为基础，逐篇经arXiv原文页核对标题、作者、提交日期与完整摘要，并检索作者仓库与第三方报道。观察窗口截止2026-12-30（北京时间），核验日2026-12-31。时间空白：12-30当日新提交仅核到SparseMem一篇，12-31投稿未入窗口；库内12月中旬前论文未逐篇重读全文，部分摘要截断处以arXiv页面全文摘要为准。",
-  "yesterday": "2026-12-30（周二）可核实的正式发布为arXiv 2612.47959 SparseMem（免LLM稀疏检索，UTC提交于30日07:59）。同日未检索到其他记忆方向的高影响新发布。",
-  "latest": ["sparsemem", "memprop", "memgist", "tandemmem", "spectra"],
-  "hot": ["longmemos", "mem-infinity", "memforget", "engram", "memdist"],
+  "date": "2027-01-01",
+  "title": "记忆研究转向隔离、成本核算与存储底座",
+  "summary": "本期新增集中在评测与底座：MnemBound 揭示片段真实但事件可跨租户虚构，QMemBench 用真实订单分层评记忆，ICDE 教程把长期记忆映射到五类数据库范式。免训练检索与可学习写入两条线延续，均未见第三方复现。",
+  "coverage": "核验日 2027-01-01（北京时间），观察窗口截止 2026-12-31。依据 arXiv 列表与 API（索引更新至 2026-12-31T23:04Z）、论文摘要与官方代码库；12 月 31 日在记忆相关关键词下无新提交，最近一篇为 12-30 的 SparseMem。本期新增 MnemBound、QMemBench 与 ICDE 2027 教程三篇，均只读摘要，全文与实验细节未逐页核对；机构信息仅 MnemBound 在元数据中给出，其余按作者列表登记。分类索引覆盖 src/content/papers 下 199 篇已发布条目，另有 8 篇先前未分类的条目本期补齐。",
+  "yesterday": "12 月 31 日 arXiv 索引在记忆关键词下无新提交，最近一篇为 12 月 30 日的 SparseMem，正文与实验未复核。",
+  "latest": [
+    "mnembound",
+    "sparsemem",
+    "tandemmem",
+    "spectra",
+    "qmembench"
+  ],
+  "hot": [
+    "engram",
+    "memforget",
+    "ltm-db",
+    "memdist",
+    "qmembench"
+  ],
   "papers": [
     {
       "id": "sparsemem",
@@ -234,6 +246,63 @@
       "product": "",
       "exercise": "下载审计包用离线校验器复核10957条评估记录，再在自有企业多会话数据上对比其supersedes链与LLM抽取管线的事实更新正确率与每千轮写入成本。",
       "services": []
+    },
+    {
+      "id": "mnembound",
+      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+      "name": "MnemBound 测多租户记忆的事件级越界召回",
+      "subject": "R07",
+      "published": "2026-12-29",
+      "authors": "Aditya Jain、Anmol Pandey、Liang Chen（华威大学、赫特福德大学）",
+      "url": "https://arxiv.org/abs/2612.46914",
+      "reason": "ACSAC 2026 论文，作者自建受控基准并公开代码，是少见把多租户记忆隔离拆到片段与事件两级做实证的工作。",
+      "problem": "片段级访问控制能保证每条证据有真实出处，但多条真实片段组合出的回答仍可能跨租户虚构事件，现有评测只看单条召回是否越权。",
+      "novelty": "把边界完整性做成受控基准：固定租户、会话与片段来源，只改变检索是否跨边界，再比较谨慎提示与分块渲染两种常见缓解。",
+      "result": "14,400 条回答、两个开源权重模型：跨边界检索的 2,400 条中 2,378 条（99.1%）被判为边界无效召回，边界保持检索为 0，谨慎提示与分块渲染无明显改善。作者自报，未测商业系统。",
+      "limit": "样本来自受控构造，未在真实多租户部署上测暴露频率；结论以跨租户证据已进入上下文为前提，对已严格隔离片段的系统不直接适用。",
+      "landing": "有公开基准代码，未见产品采用；不能据此推断任何商用记忆服务的隔离水平。",
+      "code": "https://github.com/adi271213/mnembound",
+      "product": "",
+      "exercise": "在自家检索层复现：构造同租户与跨租户两组证据，固定模型与提示，只改是否允许跨边界同现，比较边界无效召回率与正常问答准确率。",
+      "services": []
+    },
+    {
+      "id": "qmembench",
+      "title": "QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce",
+      "name": "QMemBench 用真实订单分层评测记忆",
+      "subject": "R07",
+      "published": "2026-12-20",
+      "authors": "Jiaxuan Shen 等 9 人",
+      "url": "https://arxiv.org/abs/2612.33267",
+      "reason": "少见以即时零售真实订单与查询构建记忆基准，并把评测对象从下游回答拉回记忆本身。",
+      "problem": "现有基准多以最终回答打分，无法区分记忆存错、取错与用错，也难以覆盖偏好随时间变化。",
+      "novelty": "按参数、语义、槽位、偏好四层评估记忆，把查询条件作为输入变量而不是固定问答对。",
+      "result": "摘要称五个记忆系统在四层上差异显著，并在生产侧协议中做过一次验证；具体数值与样本规模以原文为准，本轮只读摘要。",
+      "limit": "数据来自单一电商场景与单一语言，跨行业外推需重测；作者自报，未见第三方复现。",
+      "landing": "未见开源代码与产品采用；生产侧验证的规模与方法未在摘要说明。",
+      "code": "",
+      "product": "",
+      "exercise": "用自家订单日志构造同样四层样本，固定模型与预算，比较各记忆系统在参数变更与偏好漂移上的分层得分。",
+      "services": []
+    },
+    {
+      "id": "ltm-db",
+      "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+      "name": "把长期记忆当数据库负载的五范式综述",
+      "subject": "R08",
+      "published": "2026-12-22",
+      "authors": "Yu Wang、Bowen Qin、Xinle Wu、Yao Lu、Jiaheng Lu",
+      "url": "https://arxiv.org/abs/2612.36815",
+      "reason": "ICDE 2027 教程型综述，用数据管理视角把记忆系统归到五类数据库范式，可与产品侧的存储选型对照阅读。",
+      "problem": "记忆研究多按模型与提示组织，缺少从存储与查询角度解释写入、索引、更新、压缩、遗忘与检索的系统归类。",
+      "novelty": "把六项记忆任务逐一映射到知识图、多模、时空、概率、流式五类范式，并给出 polyglot 组合方式与两套演示系统。",
+      "result": "属综述与系统演示，摘要未给实验数字；演示系统用于说明组合方式，不是性能对比。",
+      "limit": "分类是作者框架，覆盖以数据库文献为主，对纯提示工程的记忆方案着墨有限，也没有基准结果。",
+      "landing": "未见开源实现与商业产品；材料以会议教程为主。",
+      "code": "",
+      "product": "",
+      "exercise": "按该框架给自己系统的每项记忆任务标注范式与索引结构，找出缺失的更新与遗忘路径，再设计对照实验。",
+      "services": []
     }
   ],
   "trends": [
@@ -243,7 +312,11 @@
       "title": "免训练访问与检索层成为低成本线主力",
       "why": "近30天SparseMem（免LLM稀疏检索、构建快150至3600倍）、GATE（免训练效用访问、EACL 2027接收）、LongMemOS（零LLM写入）同向证明：不改底座模型也能在检索与写入两端拿到作者自报的大幅收益。分歧在于结构信息来源——SparseMem用学习型稀疏表示，GATE用LLM打分，LongMemOS完全确定性。局限是三者数字均自报且基准协议互不相同，横向比较不成立。",
       "next": "观察是否出现同一协议下三者的头对头复现，以及商用记忆服务是否把免训练访问层作为默认检索后处理。",
-      "papers": ["sparsemem", "gate", "longmemos"]
+      "papers": [
+        "sparsemem",
+        "gate",
+        "longmemos"
+      ]
     },
     {
       "period": "month",
@@ -251,7 +324,11 @@
       "title": "记忆管理决策内化进可学习模型",
       "why": "MemGist用记忆token自主决定保留与召回时机，Mem-∞把形成修订留存召回全部交给演化的嵌入模型，MemSP用三角色自博弈RL学出管理策略，三者共同押注学习到的记忆动态优于手工脚手架。依据是各自自报的跨基准增益；局限是训练成本、可解释性与长程稳定性均未充分报告，与低成本确定性线构成本月最直接的方法分歧。",
       "next": "关注是否出现把内化记忆与外部逐字检索混合的中间路线，以及权重内化在底座升级后的迁移损耗数据。",
-      "papers": ["memgist", "mem-infinity", "memsp"]
+      "papers": [
+        "memgist",
+        "mem-infinity",
+        "memsp"
+      ]
     },
     {
       "period": "month",
@@ -259,7 +336,12 @@
       "title": "评测重心从记得住转向忘得掉与防得住",
       "why": "MEMFORGET显示六个记忆agent与五个全上下文LLM无一满足全部遗忘约束、目标遗忘率仅2%至15%，MemProp证明共享记忆可被单条提示多跳投毒并零样本迁移。两者把控制与安全提到与召回同级的位置。局限：均为作者自建评测与实验，覆盖系统清单与攻击场景有限，尚无反制方案的公开对比。",
       "next": "预期下一批工作转向防御侧——来源隔离、传播跳数限制、遗忘的行为层验证；信号是带防御评测的后续论文出现。",
-      "papers": ["memforget", "memprop"]
+      "papers": [
+        "memforget",
+        "memprop",
+        "mnembound",
+        "qmembench"
+      ]
     },
     {
       "period": "month",
@@ -267,7 +349,10 @@
       "title": "共享记忆进入成本核算实证阶段",
       "why": "Engram给出罕见的一线部署账本：33次运行净省12692.6积分但仅9次单独为正，说明共享记忆收益高度依赖复用的具体性与可验证性。同月TandemMem从写入侧支撑多方记忆组装。局限是单一组织个案、积分口径不透明，尚不能外推为普遍结论。",
       "next": "关注更多组织公开带成本的复用核算，以及跨agent记忆是否形成带审计的默认层。",
-      "papers": ["engram", "tandemmem"]
+      "papers": [
+        "engram",
+        "tandemmem"
+      ]
     },
     {
       "period": "half",
@@ -275,7 +360,11 @@
       "title": "表征从扁平摘要走向结构化与来源绑定",
       "why": "近半年主线是保留原始证据链：TandemMem笔记必须带完整源消息，SPECTRA编译逐字轨迹片段并门控前提，Mem-∞把记忆压进可演化的嵌入状态。背景是窗口更早的分层与图式记忆工作（站内库中HippoRAG、Zep时间知识图谱等，属窗口外背景）。分歧在保真与成本的权衡：逐字保留换结构完整，嵌入内化换紧凑。局限是各方案评测基准重叠度低。",
       "next": "观察来源绑定能否成为新基准的默认要求，以及纯摘要式记忆是否退出长程任务主线。",
-      "papers": ["tandemmem", "spectra", "mem-infinity"]
+      "papers": [
+        "tandemmem",
+        "spectra",
+        "mem-infinity"
+      ]
     },
     {
       "period": "half",
@@ -283,7 +372,10 @@
       "title": "经验学习分化为外部检索与权重内化两条路线",
       "why": "半年窗口内MemSP证明免标注自博弈可训练外部记忆管理，MemDist证明记忆可作脚手架在蒸馏前剥离、把经验写进权重并省下过半GPU小时。早期提示级经验复用（Reflexion一类经典工作，站内库未收录，属窗口外背景参照）正被这两条路线取代。局限：两条路线的算力门槛都远高于提示工程，收益幅度均为作者自报。",
       "next": "关注内化路线能否在底座快速更替下保持增益，以及自博弈训练稳定性分析的公开复现。",
-      "papers": ["memsp", "memdist"]
+      "papers": [
+        "memsp",
+        "memdist"
+      ]
     },
     {
       "period": "half",
@@ -291,7 +383,11 @@
       "title": "记忆存储底座成为系统研究竞争面",
       "why": "近半年站内库出现多个agent原生存储提案（Plasmod、TriviumDB、Zeta等，未入选本期清单，作为窗口内背景），LongMemOS以单二进制加全量审计包把确定性写入做成可核查工件，Engram把成本核算引入共享层。方向共识是记忆负载的追加、版本化与审计特征不同于传统OLTP。局限：多数仍是论文原型，无公开生产采用证据。",
       "next": "观察是否出现跨系统可移植的记忆存储接口标准，以及审计包式可复现工件能否成为评测常态。",
-      "papers": ["longmemos", "engram"]
+      "papers": [
+        "longmemos",
+        "engram",
+        "ltm-db"
+      ]
     },
     {
       "period": "half",
@@ -299,7 +395,11 @@
       "title": "记忆治理从边缘议题进入主会评测",
       "why": "半年内评测从能力转向治理：MEMFORGET的遗忘约束、GATE把纳入危害写成成本项、MemProp的多跳投毒，加上站内库同期多个删除粒度与投毒修复基准（窗口内背景，未入选清单），共同说明合规与攻击面已成选型因素。依据是各论文覆盖系统数量持续增加且结论一致偏负面。局限是基准全部作者自建，尚无第三方统一治理评测。",
       "next": "预期出现整合遗忘、授权与注入防御的单一治理基准；信号是多个团队在同一协议下报告控制类指标。",
-      "papers": ["memforget", "gate", "memprop"]
+      "papers": [
+        "memforget",
+        "gate",
+        "memprop"
+      ]
     }
   ]
 }

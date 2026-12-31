@@ -2,11 +2,11 @@
   "slug": "supermemory",
   "name": "Supermemory",
   "vendor": "Supermemory（旧金山，创始人 Dhravya Shah，前身 Cloudflare AI 基础设施工程师）",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "kind": "开源与托管",
   "intro": "托管记忆与上下文 API，从对话和文档抽取可更新、可派生、会遗忘的事实图并维护用户画像，让任意模型跨会话记住用户。",
   "verdict": "Supermemory 自报十万级组织与月万亿 token 规模，但全部为厂商口径、无法交叉核验；12 月 22 日 Learner-1 显示自训小模型成为成本抓手。引擎闭源、缺具名生产案例，star 与跑分证明不了落地深度。",
-  "yesterday": "12 月 30 日无可核实的新发布或公告；开源仓库最后推送为 2026-12-10，站内可见的最新官方动作是 12 月 22 日的 Learner-1 发布页。",
+  "yesterday": "12 月 31 日无新 release，开源侧最新仍是 server-v0.0.9（2026-10-12），当日有一次文档提交；12 月 25 日的更新日志改了请求限速：Free 每分钟 60 次、Pro 300 次、Max 600 次、Scale 与 Enterprise 1000 次。",
   "month": "12 月主线是自研模型与企业上下文：12 月 22 日发布 Learner-1 梦境模型（Prasanna AP、Dhravya Shah 署名），用于离线整理记忆与画像，自报 94.3% 准确率、以远低于前沿模型的成本达到记忆基准 SOTA，并称已在 Cloud 上线一个多月、日新增记忆数十万条；API changelog 显示 Company Brain 聚合 Granola、PostHog、Linear、GitHub、Sentry、Gmail、Notion、Plain 及多个 MCP 来源的企业上下文，具体上线日期未核。定价与融资无新变化，客户数与收入未披露。",
   "architecture": [
     {
@@ -96,7 +96,7 @@
       "url": "https://supermemory.ai/learner-1/"
     }
   ],
-  "business": "官方定价页 2026-12-31 核验为 Free（0 美元，月 100 万 token 处理加 1 万次检索）、Pro 19 美元（200 万 token 加 10 万次）、Scale 399 美元（8000 万 token 加 2000 万次）、Enterprise 定制，Pro 与 Scale 超量按每千 token 0.01 美元、每千次检索 0.10 美元计；About 页 FAQ 口径为 Free 每月含 5 美元额度、各档同价；SOC 2 Type II 认证，Scale 与 Enterprise 提供 HIPAA BAA，GDPR 合规。开源范围是主仓库、MCP 服务器与插件（MIT）及 SDK（Apache-2.0），记忆引擎闭源，只能跑在官方云、免费本地二进制（上限 1 万存储文档）或 Scale/Enterprise 的自有云与气隙部署。前身是 2024 年夏的消费级第二大脑应用（曾超 5 万用户），后退役转型为引擎。竞争 Mem0、Zep、Hindsight 与模型厂商内置记忆。风险：规模数字全自报且组织数口径可能含历史与免费用户；引擎闭源削弱自托管退路；19 岁创始团队的公开报道带来关注度也放大核验压力。",
+  "business": "官方定价页 2026-12-31 核验为 Free（0 美元，月 100 万 token 处理加 1 万次检索）、Pro 19 美元（200 万 token 加 10 万次）、Scale 399 美元（8000 万 token 加 2000 万次）、Enterprise 定制，Pro 与 Scale 超量按每千 token 0.01 美元、每千次检索 0.10 美元计；About 页 FAQ 口径为 Free 每月含 5 美元额度、各档同价。12 月 25 日更新日志出现 Max 档但定价页没有该档，两处口径不一致。SOC 2 Type II 认证，Scale 与 Enterprise 提供 HIPAA BAA，本轮起更新日志写明向 Scale 与 Enterprise 开放自助 DPA、BAA 与 SOC 2 下载。开源范围是主仓库、MCP 服务器与插件（MIT）及 SDK（Apache-2.0），记忆引擎闭源，只能跑在官方云、免费本地二进制（上限 1 万存储文档）或 Scale/Enterprise 的自有云与气隙部署。竞争 Mem0、Zep、Hindsight 与模型厂商内置记忆。风险：规模数字全自报，引擎闭源削弱自托管退路。",
   "opportunities": [
     {
       "title": "dreamer 式离线整理的成本收益验证",
@@ -127,5 +127,5 @@
       "url": "https://supermemory.ai/product/"
     }
   ],
-  "limits": "10 万+ 组织与月万亿 token 的口径未细分（免费、试用与付费占比不明），未找到任何具名生产客户案例页；Company Brain 的连接源清单与上线日期需逐条核 changelog；Learner-1 的模型规模、权重与训练细节未披露；本地二进制与开源仓库的代码关系需源码对照；融资 300 万与 260 万美元差异待公司口径确认；定价页与 Hermes 官方目录本轮已核实（Hermes 收录属实，接入关系升级为官方可选），OpenClaw 官方文档是否收录其插件、状态页与 Company Brain 上线日期待下轮核。"
+  "limits": "10 万+ 组织与月万亿 token 的口径未细分（免费、试用与付费占比不明），未找到任何具名生产客户案例页；Company Brain 的连接源清单与上线日期需逐条核 changelog；Learner-1 的模型规模、权重与训练细节未披露；本地二进制与开源仓库的代码关系需源码对照；融资 300 万与 260 万美元差异待公司口径确认；定价页与 Hermes 官方目录本轮已核实（Hermes 收录属实，接入关系升级为官方可选），OpenClaw 官方文档是否收录其插件、状态页与 Company Brain 上线日期待下轮核。 2027-01-01 复核：更新日志出现定价页没有的 Max 档，需确认该档是否已上线及其价格；请求限速按套餐分层已实锤，但未说明超限后的退避策略。"
 }

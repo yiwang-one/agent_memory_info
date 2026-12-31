@@ -3,12 +3,12 @@
   "name": "Cursor",
   "company": "Cursor",
   "category": "Coding",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "verifiedThrough": "2026-12-07",
   "version": "3.x（2026-11-30 起并入 Grok Build 品牌）",
   "summary": "编辑器内的自动记忆据第三方转述已撤场，跨会话知识改放三层：随仓库的规则、云端 Projects 的共享上下文库、按自动化独立的 MEMORIES.md。检索从语义索引退回本机 grep。",
   "architecture": "Cursor 的记忆设计理念从助手转向代理编排：规则文件在上下文开头注入，Team/Project/User 三层合并；真正的持久状态在云端——Projects 维护跨机器同步的 Agent Store（项目库与个人库分离），Automations 各自带记忆文件。执行位置分本机 IDE、云端 VM 与自托管机器，多人协作时代理跑在团队服务账号下而非个人账号。",
-  "coverage": "官方 changelog 订阅源在 12 月 31 日重新生成后，最新条目仍是 12 月 7 日，12 月 8 日至 31 日无带日期的官方条目；第三方站点所称 Grok Build 2.0.3x 的嵌套子代理等说明未获官方原文，不计入。11 月 30 日更名公告引自官方论坛置顶公告，grok.com 新闻页抓取为空。编辑器 Memories 功能于 2.1（2025 年 11 月）移除仅有第三方转述，未直接核到原帖。Grok Build TUI 的 Dynamic memory 只在公告中见到一句描述，未见独立文档。8 月 5 日撤销语义索引为官方创始人在论坛的答复，非文档。",
+  "coverage": "本轮直连 cursor.com/changelog 被重定向到镜像域，只显示 2026-11-06 的旧条目；官方 RSS 生成于 12 月 25 日、最新项仍是 12 月 7 日的多人代理更新，12 月 8 日至 2027 年 1 月 1 日未见带日期条目。第三方站点所称 Grok Build 2.0.3x 的嵌套子代理等说明未获官方原文，不计入。11 月 30 日更名公告引自官方论坛置顶公告，grok.com 新闻页抓取为空。编辑器 Memories 功能于 2.1（2025 年 11 月）移除仅有第三方转述。Grok Build TUI 的 Dynamic memory 只在公告中见到一句描述。8 月 5 日撤销语义索引为官方创始人在论坛的答复，非文档。镜像域与主站哪个为准未核实。",
   "overviewTrend": "12 月 7 日起云端代理默认多人可开：跑团队服务账号、按操作者鉴权计费，个人凭据不再挂载。",
   "sources": [
     {"id": "rules-doc", "title": "Rules 官方文档", "label": "Rules", "url": "https://cursor.com/docs/context/rules"},
@@ -150,9 +150,12 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）官方 changelog 订阅源没有新条目，最近一条仍是 12 月 7 日的多人代理更新，无法判断当日有无变化。",
+      "summary": "昨日（12 月 31 日）官方订阅源仍无新条目，最新为 12 月 7 日；本轮直连 changelog 被重定向到只含 11 月 6 日旧内容的镜像页，无法据此判断 12 月下旬有无更新。",
       "events": [],
-      "refs": ["changelog-rss"]
+      "refs": [
+      "changelog-rss",
+      "projects-doc"
+      ]
     },
     "month": {
       "summary": "12 月窗口内官方可核的变更是 12 月 7 日的多人化改造：共享场景的代理与个人凭据彻底解绑，改由团队服务账号运行、按操作者鉴权计费。配合 11 月末更名后的产品合并，12 月的主题是执行与身份边界的重划，而非新记忆机制。",

@@ -3,12 +3,12 @@
   "name": "Codex",
   "company": "OpenAI",
   "category": "Coding",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "verifiedThrough": "2026-12-29",
   "version": "v0.180.0",
   "summary": "指令靠 AGENTS.md 分层随目录传递，经验靠默认关闭的本机 Memories 后台管线沉淀。执行边界由沙箱和审批策略定义，云端任务与本机记忆互不相通。",
   "architecture": "Codex 是 Rust 开源 CLI，状态集中在 CODEX_HOME：配置、历史、会话记录和记忆文件各占一处。启动时按全局、项目根到当前目录拼指令链；记忆是根会话启动时异步跑的两阶段管线（逐线程抽取、全局整合）。本地执行受沙箱与审批双层约束，云端任务在 OpenAI 环境克隆仓库运行，不回读本机记忆。",
-  "coverage": "官方 Releases 最新稳定版是 2026-12-23 的 v0.180.0，预发布 0.181.0-alpha.34 发布于 12-29（北京时间凌晨），12 月 29 日至 31 日无新 release；窗口内 alpha 版本正文只有版本号、没有说明，不能据此判断记忆机制变化。7 月至 9 月的版本仅抽查，未逐个核对。Chronicle（屏幕上下文恢复记忆）只核到文档入口存在，未细读。云端任务能否读本机记忆是按文档推断，未实测。memory v1 与 v2 的并存差异来自第三方描述，官方发布说明只确认新 profile 默认 v2。",
+  "coverage": "官方 Releases 最新稳定版仍是 2026-12-23 的 v0.180.0；本轮核到 12 月 27 日至 28 日共十个 0.181.0-alpha 预发布（alpha.25 至 .34），正文只有版本号、没有变更说明，不能据此判断记忆机制变化；12 月 29 日至 2027 年 1 月 1 日无新 release。GitHub releases API 直接抓取在 15.6KB 处被截断，改用 releases.atom 与单版本页才拿到列表。7 月至 9 月的版本仅抽查；Chronicle 只核到文档入口存在，未细读；云端任务能否读本机记忆是按文档推断，未实测；memory v1 与 v2 的并存差异来自第三方描述。",
   "overviewTrend": "12 月两条线：云端任务收进 codex exec 脚本化，合格会话的审批默认交给自动评审，人的干预点在后移。",
   "sources": [
     {"id": "cli-docs", "title": "Codex CLI 官方文档", "label": "CLI", "url": "https://developers.openai.com/codex/cli/"},
@@ -143,9 +143,12 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）官方 Releases 订阅源没有新条目，最近一条是 12 月 29 日凌晨（北京时间）的 0.181.0-alpha.34 预发布，无法判断当日有无变化。",
+      "summary": "昨日（12 月 31 日）官方 Releases 无新条目，稳定版仍是 12 月 23 日的 v0.180.0；12 月 27 至 28 日的十个 alpha 预发布正文只有版本号，无法判断机制变化。",
       "events": [],
-      "refs": ["releases"]
+      "refs": [
+      "memories-docs",
+      "cloud-docs"
+      ]
     },
     "month": {
       "summary": "近 30 天可核到两个稳定版。0.175 把云端任务收进 codex exec 并移除旧子命令，0.180 让合格会话的审批默认走自动评审、记忆读取变成每次调用可选项。自动化在两个方向同时推进：谁来批、记不记，都开始由策略默认值决定。",

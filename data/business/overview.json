@@ -1,72 +1,40 @@
 {
-  "date": "2026-12-31",
-  "title": "记忆成为云厂计费项，具名付费仍未见披露",
-  "summary": "目标买家多为开发者与Agent团队，另有运营商与终端路线；火山、腾讯、阿里云已对托管记忆按量计费。陪伴、辅导、推荐与团队知识场景有具名使用，各类具名关系付费均未披露，收入与用量未公开。",
-  "yesterday": "昨日（12-30）已核公司未见新的签约、定价、融资或客户披露，无实质商业变化；Mem0事件影响与云厂计费后的账单动向仍待观察。",
-  "month": "计费与合规推进：继火山11月正式计费后，阿里云AgentLoop 12-07起收费，Supermemory 12-25开放SOC 2与DPA自助获取；定位与融资活跃：Vectorize更名Hindsight AI，Plastic Labs获千万美元种子轮，GraceX等新玩家进入。反证：Mem0曝721账户被入侵，已核13家的具名关系付费均未披露。",
-  "coverage": "2026-12-31核验，事件窗口截至12-30。覆盖国内5家、海外8家共13家公司，独立复查定价、计费、客户与融资原文，并检索国内外新入局者与云厂记忆动态。EverMind商业主体未核实，具名关系付费均未披露，用量与规模多为厂商自报，Letta 12月末版本为第三方监测口径。",
+  "date": "2027-01-01",
+  "title": "个人记忆硬件与欧洲合规层同时入场",
+  "summary": "本轮新增两家早期公司：WithEcho 以硬件加订阅做个人持久上下文，GraceX 以掩码与本地部署做受监管企业上下文层。存量十三家公司在 12 月最后一周无签约、付费或用量披露，变化集中在限速分层、计费档位与股东变更。",
+  "yesterday": "12 月 31 日无签约、付费或用量披露；当日可核的是 Letta Code 提交版本号与元宝隐私政策换版，都不构成商业进展。",
+  "month": "近 30 天商业侧可核的是三类动作：记忆张量 12-30 工商变更引入华为哈勃等股东、Supermemory 12-25 按套餐分层限速并开放自助 DPA 与 SOC 2、Zep 定价页出现 credits 制新档；同期八款记忆服务没有新签约公告，客户名单与调用量仍全部自报。反证是 Mem0、Cognee 等仍无付费证据，只能说明本轮没核到，不能推断行业没有需求。",
+  "coverage": "复核 china、global-a、global-b 三组共 15 家（新增 WithEcho 与 GraceX），窗口 2026-12-24 至 2026-12-31，来源为官网、定价页、GitHub 与媒体报道。缺口：多数公司无官方公告，融资与股东变更只有媒体或工商记录；GraceX 无定价与客户，WithEcho 无出货与留存数据；腾讯云文档不标发布日期；Zep 定价页两套口径未统一。",
   "highlights": [
     {
-      "title": "国内云厂把记忆做成独立计费项",
-      "text": "火山Mem0托管自11-02起按Credit与存储计费（1.12元每百万Credit），腾讯云按量计费且白名单限免已于8-15截止，记忆成为可出账服务；两家的具名客户、实例数与记忆收入均未披露，企业版仍需商务洽谈。",
-      "companies": ["volcengine-openviking", "tencent-cloud-tdb"],
-      "label": "火山引擎记忆库Mem0计费说明",
-      "url": "https://docs.volcengine.com/docs/mem0/billing-instructions?lang=zh"
+      "title": "个人记忆硬件出现完成轮次且已上线订阅的样本",
+      "text": "WithEcho 12 月 23 日完成数千万人民币天使轮，顺为资本与金山办公联合投资，资金明确投向持久化个人上下文与活记忆算法；硬件 2026 年 5 月底上市、7 月上线会员订阅。证据只有媒体报道，出货量、订阅规模与留存均未披露，因此只能说明有人愿意投这条路线，不能说明个人记忆硬件已被验证。",
+      "companies": ["withecho"],
+      "label": "界面新闻报道（12-23）",
+      "url": "https://m.jiemian.com/article/15480412.html"
     },
     {
-      "title": "Mem0安全事件把信任写进采购清单",
-      "text": "12月6-8日攻击者用内部密钥伪造会话cookie访问721个账户，少量账户记忆被读、两个账户记忆被删，12-09处置、12-18官方复盘。事件把SOC 2、ABAC治理与BYOC从卖点变成采购必查项，已过SOC 2 Type II并主打治理的Zep等合规先行者相对受益。",
-      "companies": ["mem0", "zep"],
-      "label": "Mem0官方事件复盘",
-      "url": "https://mem0.ai/blog/postmortem-december-2026-security-incident"
+      "title": "欧洲出现以合规为前提的企业记忆层",
+      "text": "GraceX 12 月 15 日宣布 770 万欧元 pre-seed，做法是把内部系统汇成 company brain，敏感值先在可信执行环境内掩码再交给外部模型，支持自有云与本地部署。官网只有等候名单与预约演示，没有定价与具名客户，商业化仍在最早期；它的意义是把合规与私有部署做成产品前提，与国内私有化路线可对照。",
+      "companies": ["gracex"],
+      "label": "融资报道（12-18）",
+      "url": "https://www.sesamers.com/funding/gracex-raise-7m-pre-seed-private-enterprise-ai-memory/"
     },
     {
-      "title": "记忆张量月内宣布三项云市场合作，均未见成交披露",
-      "text": "百度千帆12-04战略合作、火山引擎12-08合作意向、阿里云百炼12-15宣布接入（商业版上架模型广场直接调用）；虎嗅专访自报云服务每天200多万次调用、2026年商业化规模较上年翻番、约七成收入来自标准化产品加前置部署工程师。三项合作未披露定价与分成，自报数字无独立来源，仙乐健康付费与上线深度未披露。",
+      "title": "股东变更不等于新一轮融资",
+      "text": "记忆张量 12 月 30 日工商变更新增深圳哈勃科技投资合伙企业等股东，注册资本增至 715 万元。这属第三方工商记录，公司与投资方均未发公告，未披露对应轮次、金额与估值；不能把它计入新融资，也不能据此推算估值。企业简介称与仙乐健康的 AI 配方工作台已投入日常研发，属自述，客户侧未确认。",
       "companies": ["memory-tensor"],
-      "label": "界面新闻百炼合作报道",
-      "url": "https://m.jiemian.com/article/15448495_sina.html"
+      "label": "企查查工商信息",
+      "url": "https://www.qcc.com/crun/9a94fdd974df0210e2d017704c342b2c.html"
     },
     {
-      "title": "具名使用分四类口径，付费均未披露",
-      "text": "Mem0、Zep、Letta、Cognee的具名客户均为厂商案例（Sunflower称token降约七成、Bilt自报百万级推荐Agent、拜耳出自Cognee案例页）；仙乐健康为签约（中证报报道）、Comcast AI Grid为现场试验（客户官方通稿）、dltHub与Hermes目录为生态合作（伙伴方文档）；Kognitos近50万美元扩容是其自身合同而非Letta收入。已核13家的具名关系付费均未披露。",
-      "companies": ["mem0", "zep", "letta", "cognee", "personal-ai", "memory-tensor", "hindsight-ai"],
-      "label": "Letta官网Kognitos案例",
-      "url": "https://www.letta.com/case-studies/kognitos/"
-    },
-    {
-      "title": "Letta重心转向自家编码Agent",
-      "text": "Letta Code 12月高频发版（12-29/30再连发补丁），记忆服务器主仓库10-18后停更，重心从记忆API转向第一方编码Agent；云端收入与客户数未披露，转向本身或说明记忆API难以单独支撑商业模型。",
-      "companies": ["letta"],
-      "label": "Letta Code Releases",
-      "url": "https://github.com/letta-ai/letta-code/releases"
+      "title": "计费口径仍在变，采购须按当前页面核对",
+      "text": "Supermemory 12 月 25 日把请求限速改为按套餐分层（Free 60 次每分钟、Pro 300、Max 600、Scale 与 Enterprise 1000），并向 Scale 与 Enterprise 开放自助下载 DPA、BAA 与 SOC 2；但更新日志出现定价页没有的 Max 档。Zep 定价页同期出现 credits 制（Flex 125 美元含 5 万 credits）与按消息计费两套说法。对买方，采购前必须按页面当前档位核算，不能沿用旧口径。",
+      "companies": ["supermemory", "zep"],
+      "label": "Supermemory 更新日志（12-25）",
+      "url": "https://supermemory.ai/changelog"
     }
   ],
-  "partners": ["volcengine-openviking", "memory-tensor", "zep", "mem0", "cognee"],
-  "watch": [
-    {
-      "name": "阿里云AgentLoop",
-      "reason": "记忆库、经验库及优化任务自12-07起按AI Credits实际消耗计费（公告11-23发布），云厂记忆计费再添一家；出现用量或客户披露、或记忆能力独立产品化时升级。",
-      "label": "阿里云公告",
-      "url": "https://www.alibabacloud.com/zh/notice/detail?id=2312"
-    },
-    {
-      "name": "AWS NeptuneMemory",
-      "reason": "12-10开源Apache 2.0图记忆MCP服务器，跑在Neptune Analytics或Graph Sessions上按底层资源收费，自报比markdown方案省最多80倍上下文token；出现企业采用案例或资源用量披露时升级。",
-      "label": "AWS What's New",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/"
-    },
-    {
-      "name": "GraceX",
-      "reason": "罗马团队12-15宣布770万欧元pre-seed，做先脱敏再写入的企业AI记忆（创始团队来自Keyless），直指记忆层安全与隐私顾虑；产品上线或首批客户披露时升级。",
-      "label": "sesamers报道",
-      "url": "https://www.sesamers.com/funding/gracex-raises-7m-pre-seed-private-enterprise-ai-memory/"
-    },
-    {
-      "name": "Petrichor",
-      "reason": "贝尔格莱德团队12月下旬完成260万欧元pre-seed（LAUNCHub与Day One Capital领投），自报上线9周达30万美元ARR，把记忆垂直化到销售营收场景；ARR获独立佐证或扩展到其他业务场景时升级。",
-      "label": "Petrichor官方博客",
-      "url": "https://trypetrichor.com/blog/petrichor-raises-2-6m-pre-seed"
-    }
-  ]
+  "partners": ["supermemory", "zep", "withecho", "memory-tensor", "gracex"],
+  "watch": []
 }

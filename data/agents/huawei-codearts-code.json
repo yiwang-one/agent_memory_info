@@ -3,12 +3,12 @@
   "name": "华为云码道",
   "company": "华为云",
   "category": "Coding",
-  "updated": "2026-12-31",
-  "verifiedThrough": "2026-12-27",
+  "updated": "2027-01-01",
+  "verifiedThrough": "2026-12-31",
   "version": "v26.12.400",
   "summary": "编码记忆分项目级与个人级并设条数上限，11 月起端云记忆合一。经验沉淀把每次任务结束变成一次提炼，但要求自动审批并额外消耗 Token。代码检索走图谱加向量双引擎，再叠一层可同步的 CodebaseWiki。",
   "architecture": "华为云码道提供 IDE、Web、移动端、小程序和 CLI 多个入口，核心是 Agent Space 与 Agent Team。规则按云端企业、云端团队、本地项目、本地个人、云端个人五级优先级在对话开始时加载。记忆与经验都存放在用户目录的 .codeartsdoer 下，经验库随项目仓库分发。检索由本地图谱索引、云端向量索引和 CodebaseWiki 三部分组成，上下文用量在会话中实时可见。",
-  "coverage": "官方更新日志核到 2026-12-27 的 v26.12.400，12 月 28 日至 31 日未见条目。本轮补到 12 月 25 日更新的记忆手册：个人级不超过 20 条、项目级不超过 200 条、总内容不超过 25KB，项目级存于本机 .codeartsdoer/memory 下按项目路径命名的目录，个人级存于 codearts-data/opencode.db，项目级可导出为 .codeagent-memory-export.md 再导入其他项目；该手册「导出项目级记忆」第 3 步写的是单击「导入」，与导入章节重复，疑为原文笔误，待下轮复核。记忆、经验、规则、索引、Wiki 五份文档的更新时间均在 2026 年 12 月。7 月的日志条目未能抓到，半年归纳从 8 月开始。云端记忆的存储位置与保留期、Agent Team 成员的持续上下文是否写入记忆、经验召回的命中率均未核实。",
+  "coverage": "官方更新日志核到 2026-12-27 的 v26.12.400（提交增量同步的响应参数新增 operation_kind 与 original_commit_ids），「最新动态」页 12 月 31 日上线旗舰模型 DeepSeek-V4.1-Flash-1214、12 月 26 日上线 GLM-5.4，均为模型供给，与记忆无关；更新日志页与最新动态页未同步。记忆手册维持 2026-12-25 版本：个人级不超过 20 条、项目级不超过 200 条、总内容不超过 25KB，项目级存于本机 .codeartsdoer/memory 下按项目路径命名的目录，个人级存于 codearts-data/opencode.db，项目级可导出为 .codeagent-memory-export.md 再导入其他项目；该手册「导出项目级记忆」第 3 步到 12 月 25 日版本仍写「单击导入」，按原文笔误保留记录。云端记忆的存储位置与保留期、Agent Team 成员的持续上下文是否写入记忆、经验召回的命中率均未核实。",
   "overviewTrend": "9 月一次性补上项目级记忆、经验沉淀和 Token 明细，10 月到 12 月把记忆推向云端与三端合一，把检索推向跨仓知识与 Knowledge Plan，同时用三级工具加载和目录地图预注入压低上下文占用。",
   "sources": [
     {"id": "memory-doc", "title": "记忆（IDE 用户指南）", "label": "Memory", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0039.html"},
@@ -196,9 +196,12 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）在官方更新日志中没有条目，最近一条是 12 月 27 日的 v26.12.400，内容是提交增量同步接口与 GLM-5.4 上线，无法判断有无变化。",
+      "summary": "昨日（12 月 31 日）「最新动态」页上线旗舰模型 DeepSeek-V4.1-Flash-1214，12 月 27 日的 v26.12.400 只改提交增量同步参数，两者与记忆无关；更新日志页仍停在 12 月 27 日，与最新动态页未同步。",
       "events": [],
-      "refs": ["changelog"]
+      "refs": [
+      "changelog",
+      "whatsnew"
+      ]
     },
     "month": {
       "summary": "近 30 天有两次发布。记忆扩展到 Web 端，知识扩展到跨仓库，Skill 在 Web 端改为按需加载。小程序可连接 IDE，SDD 流程可以自定义，Agent 执行中可以插入消息。变化的方向是入口增多与加载收紧同时进行。",

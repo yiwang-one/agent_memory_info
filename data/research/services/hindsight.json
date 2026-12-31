@@ -2,11 +2,11 @@
   "slug": "hindsight",
   "name": "Hindsight",
   "vendor": "Hindsight AI（法律实体 Vectorize AI, Inc.，2026-12-01 由 Vectorize 更名，Boulder, CO）",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "kind": "开源与托管",
   "intro": "开源 Agent 记忆服务，以 retain、recall、reflect 三操作和四网络记忆表示，让 Agent 从经验学习而非只回忆对话。",
   "verdict": "Hindsight 是近期增长最快的开源记忆系统（星数 6.9 万至 7.7 万，API 口径未定），自称首个 LongMemEval 破 90%；更名显示产品已成公司主体。但财富 500 在产仅见论文自报、无具名客户，基准与效果数字均缺独立复现。",
-  "yesterday": "12 月 30 日无可核实的新 release 或官方公告；本轮 GitHub API 复核 pushed_at 为 2026-12-10，未见 12-30 推送的直接证据，维护强度以 releases 线与提交为准。",
+  "yesterday": "12 月 31 日无新 release 或公告。本轮确认最新正式版为 v1.4.1（2026-12-22），tags 中 v1.3.2 确实存在，此前待核的版本断点已补齐。",
   "month": "12 月主线是公司品牌与版本收口：12 月 1 日官方博客与通稿宣布由 Vectorize 更名 Hindsight AI，开源仓库从 vectorize-io 迁至 hindsightai，域名切到 hindsight.ai，法律实体与 Vectorize RAG 平台保留原名；12 月 2 日发布更名后首版 v1.3.1；12 月 22 日发布 v1.4.1，提供 Linux、macOS、Windows 二进制与 Python wheel；第三方称 12 月 10 日有 v1.3.2，本轮 releases 接口未确认，待核。11 月 24 日上线 Knowledge Banks 多模态文档记忆库，作背景。客户数与收入无披露。",
   "architecture": [
     {
@@ -127,5 +127,5 @@
       "url": "https://ui.hindsight.vectorize.io/signup"
     }
   ],
-  "limits": "财富 500 在产客户名单与部署规模未披露，仅论文自报；Cloud 客户数、付费转化与收入未披露；v1.0 发布时点（第三方称 2026-10）与 v1.3.2 是否存在需查 releases 标签史；Knowledge Banks 的客服答对率 75% 到 85% 为厂商口径；Hermes 目录插件的维护责任与更新节奏待对照 Hermes 仓库核实（Hermes 官方文档已证实目录收录 Hindsight，本轮 API 显示 pushed_at 为 12-10，12-30 推送与 v1.4.1 具体日期均待复核）。"
+  "limits": "财富 500 在产客户名单与部署规模未披露，仅论文自报；Cloud 客户数、付费转化与收入未披露；v1.0 发布时点（第三方称 2026-10）与 v1.3.2 是否存在需查 releases 标签史；Knowledge Banks 的客服答对率 75% 到 85% 为厂商口径；Hermes 目录插件的维护责任与更新节奏待对照 Hermes 仓库核实（Hermes 官方文档已证实目录收录 Hindsight，本轮 API 显示 pushed_at 为 12-10，12-30 推送与 v1.4.1 具体日期均待复核）。 2027-01-01 复核：v1.4.1 发布日与 v1.3.2 存在性已确认；星数口径与客户名单仍未解决，Cloud 客户数、付费转化与收入未披露。"
 }

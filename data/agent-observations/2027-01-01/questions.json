@@ -1,0 +1,95 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "Q01",
+      "title": "是否出现外接独立记忆服务的需求",
+      "position": "需求以插件位的形式存在：常驻代理维护可选记忆提供方目录，平台把上下文开放成接口；成立为独立服务市场还需看到默认路由或生产级接入。",
+      "change": "较上期补充 12 月 28 日 Hermes 插件目录新增 Claude-Mem 与 AgentMemory 0.9.39，仍维持原判断。",
+      "support": [
+        {"text": "12 月 28 日 canary 在插件目录新增 Claude-Mem 作为社区记忆提供方，并对其做披露审查与版本固定", "ref": "hermes-agent#canary-1228"},
+        {"text": "12 月 3 日 Agent Memory 经 API、SDK、MCP 开放给 Claude、ChatGPT、Copilot、Gemini 接入", "ref": "salesforce-agentforce#agent-identity"},
+        {"text": "12 月 17 日文件内容理解进入 Copilot Studio 与 Work IQ MCP 服务器，外部代理按租户权限取用同一份上下文", "ref": "microsoft-365-copilot#work-iq-context"}
+      ],
+      "counter": [
+        {"text": "默认内置的仍是本机 SQLite 加文件方案，外接记忆方要用户显式选择", "ref": "openclaw#memory"},
+        {"text": "Codex 记忆是本机后台管线生成，官方定位为本机辅助回忆而非控制面，未提供外接入口", "ref": "codex#memories-docs"},
+        {"text": "Databricks 公开 MemCurrent 并推出自家 Agent Memory Beta，走平台内置而非采购独立服务", "ref": "databricks-genie#agent-memory-blog"}
+      ],
+      "unknown": "这些插件的实际安装与使用比例；是否有产品把外部记忆提供方设为默认；独立记忆厂商可核实的营收或部署规模。",
+      "revisit": "出现任一大产品默认路由到第三方记忆服务，或独立记忆厂商公布生产级客户名单时上调；若插件目录一年内仍无可核接入量，判定需求以平台内置形态为主。"
+    },
+    {
+      "id": "Q02",
+      "title": "编程 Agent 长期记忆是否跟随执行环境迁往云端",
+      "position": "未跟随。执行环境在扩展，但多数编程产品的记忆仍留本机，云端执行不读本机记忆；例外走服务端托管。",
+      "change": "本周期编码产品无改变记忆归属的新条目，维持原判断。",
+      "support": [
+        {"text": "托管云会话在 Anthropic 虚拟机里克隆仓库运行，拿不到本机自动记忆；自托管会话在非 Claude Tag 会话中默认关闭自动记忆", "ref": "claude-code#cloud"},
+        {"text": "云端任务在 OpenAI 环境克隆仓库运行，记忆管线只处理本机状态库，云端不回读本机记忆", "ref": "codex#cloud-docs"},
+        {"text": "Agent 窗口只有本地与工作树任务生成记忆，云端与 SSH 任务不写", "ref": "trae#memory-doc"}
+      ],
+      "counter": [
+        {"text": "10 月 28 日记忆 GA 后托管在 GitHub 服务端，跨十个入口含云端代理共享", "ref": "github-copilot#changelog-memory"},
+        {"text": "11 月 10 日端云三端记忆合一，编码记忆从本机文件变成账号级资产", "ref": "huawei-codearts-code#changelog"},
+        {"text": "Projects 维护跨云端与本机同步的共享上下文库，持久状态明确放云端", "ref": "cursor#projects-doc"}
+      ],
+      "unknown": "Claude Code 托管云会话的自动记忆默认值；码道云端记忆的保留期与上限；Cursor Agent Store 的实际写入时机。",
+      "revisit": "Claude Code 或 Codex 云端任务开始读取并写入跨环境记忆时改判；若默认保持本机且云端仍不读，维持原判断。"
+    },
+    {
+      "id": "Q03",
+      "title": "文件式记忆能否支撑长期复杂任务",
+      "position": "能支撑跨会话偏好与项目背景，但依赖检索层、写入时序与可寻址性兜底；纯文件常驻注入在多周任务上会超限退化。",
+      "change": "较上期补充 12 月 31 日 OpenClaw 把写入排到摘要之前，仍维持原判断。",
+      "support": [
+        {"text": "12 月 31 日的 v2026.12.25 让长轮次在每次摘要前保存记忆笔记，持久思考跨摘要继续，写入失败时等待中的聊天重试恢复", "ref": "openclaw#v2026-12-25"},
+        {"text": "MEMORY.md 启动只加载前 200 行或 25KB，主题文件按需读取，文件层加索引加载策略可长期运行", "ref": "claude-code#memory"},
+        {"text": "记忆即 Markdown 文件，启动只装索引与精选，细节靠 SQLite 混合检索取回", "ref": "openclaw#memory"}
+      ],
+      "counter": [
+        {"text": "记忆锁在约 3575 字符内，装不下直接报错要求先删再写，容量本身成为长期任务的硬约束", "ref": "hermes-agent#memory"},
+        {"text": "MEMORY.md 超限部分下次不加载但文件仍在，靠 12 月 21 日补的超限提示与审计兜底，说明纯文件会漂移", "ref": "claude-code#v2-1-354-release"},
+        {"text": "MemCurrent 消融显示派生记忆通过率 66.1% 高于仅情景记忆 35.8%，价值在提炼结构而非原始文件", "ref": "databricks-genie#memcurrent"}
+      ],
+      "unknown": "文件记忆在数月尺度任务上的过期率与召回质量；文件方案与数据库方案在同一任务集上的对比；跨压缩边界找回的成功率。",
+      "revisit": "出现同任务集上文件与结构化数据库的公开对比并显示明显差距时改判；若文件产品继续补检索、时序与提炼层而未换载体，维持能支撑的判断。"
+    },
+    {
+      "id": "Q04",
+      "title": "上下文扩容会不会削弱长期记忆需求",
+      "position": "不会。扩容降低单会话压缩频率，但不解决跨会话延续；扩容与记忆建设同期推进，两者互补。",
+      "change": "本周期没有扩容替代记忆的新证据，维持原判断。",
+      "support": [
+        {"text": "10 月 20 日开放 1M 上下文并配套占用可视化，同期记忆、经验、Wiki 三条线继续独立建设", "ref": "huawei-codearts-code#changelog"},
+        {"text": "官方称输入输出 token 比约 100 比 1、缓存命中与否成本差十倍，全量保留历史在经济上不可行", "ref": "manus#context-eng"},
+        {"text": "MemCurrent 消融中离线提炼通道 63.5% 高于在线工具 53.9%，跨会话提炼的价值独立于窗口大小", "ref": "databricks-genie#memcurrent"}
+      ],
+      "counter": [
+        {"text": "撤销语义索引的官方理由是大模型用 grep 已够好，说明能力提升确实会淘汰部分专用组件", "ref": "cursor#forum-indexing"},
+        {"text": "把聊天历史本身命名为 memory、靠检索而非条目维护，可视为用长历史替代提炼记忆的路线", "ref": "gemini#import"},
+        {"text": "12 月 31 日的补丁让长聊天在已存历史或摘要请求过大时继续运行，等于用工程手段淡化窗口上限", "ref": "openclaw#v2026-12-24"}
+      ],
+      "unknown": "长上下文价格与缓存命中率的下降曲线；是否有产品因扩容关闭记忆功能；窗口内全量历史与记忆注入的对照实验。",
+      "revisit": "出现产品以长窗口替换记忆并公布效果不降的数据时改判；若扩容产品同期继续建设记忆线，维持互补判断。"
+    },
+    {
+      "id": "Q05",
+      "title": "多 Agent 协作是否催生共享记忆基础设施",
+      "position": "企业侧已成立：跨代理一致性需求把记忆升为共享基础设施；个体与开发侧仍以隔离为主，成立范围限于多代理规模化的组织。",
+      "change": "较上期补充 12 月 17 日 Orchestrate 让子代理各用独立上下文窗口，作为隔离与共享并存的反证。",
+      "support": [
+        {"text": "12 月 3 日 Agent Memory 成为跨代理共享的受治理记忆，按权限回写新事实与偏好", "ref": "salesforce-agentforce#agent-identity"},
+        {"text": "Work IQ 把数据、记忆、推理做成所有代理共用的智能层，动作按用户作用域执行并留审计", "ref": "microsoft-365-copilot#work-iq"},
+        {"text": "12 月 23 日单人项目记忆上线，对话流展示记忆引用与更新状态", "ref": "workbuddy#changelog"}
+      ],
+      "counter": [
+        {"text": "12 月 17 日的 Orchestrate Beta 让每个子代理运行在严格限定自身任务的独立上下文窗口，共享与隔离按层划分", "ref": "salesforce-agentforce#sf-orchestrate"},
+        {"text": "企业工作伙伴把按人按群物理隔离当卖点，100 人共用一个 Agent 互不串数据", "ref": "feishu-aily#enterprise"},
+        {"text": "12 月 29 日桌面端给出隐身会话，用户可把整段对话排除在记忆、历史与搜索之外", "ref": "claude-cowork#desktop-changelog"}
+      ],
+      "unknown": "共享记忆的过时事实传播率与权限门控的实测数据；跨厂商共享协议是否形成；隔离主张是否因协作召回损失而松动。",
+      "revisit": "共享记忆产品公开暴露过时事实跨代理传播事故，或隔离产品因重复交代问题改推受控共享时改判；接口侧生产接入扩大则加强现判断。"
+    }
+  ]
+}
