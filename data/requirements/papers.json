@@ -5,12 +5,12 @@
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
     "updated_at": "2026-12-31",
     "last_published_at": "2026-12-30",
-    "last_run_at": "2026-12-31T04:18:03.406Z",
+    "last_run_at": "2026-12-31T16:34:03.401Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-30"
     },
-    "total_papers": 180,
+    "total_papers": 184,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,17 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-31T16:34:03.401Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 4,
+        "attached": 3,
+        "created": [],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T04:18:03.406Z",
         "mode": "incremental-llm",
@@ -286,6 +297,19 @@
       "last_published": "2026-12-29",
       "papers": [
         {
+          "arxiv_id": "2612.46553",
+          "title": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
+          "url": "https://arxiv.org/abs/2612.46553",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Abhishek Chauhan",
+            "J. Baktash"
+          ],
+          "local_slug": "2026/12/2612-46553",
+          "role": "core",
+          "note": "用 Vayl 开源记忆层把'替换规则'和'声明 schema'拆开做受控实验，发现代码按 key 覆盖旧值时，schema 不全反而更危险：三个真实提取器下只按名字声明槽位，列表有效项丢失从 6.1%/0.6%/31.7% 恶化到 16.7%/38.3%/82.2%；补上别名和列表标记后降到 0%、0%、1.7%。真实 StaleBench 更正事实上的结果则不一致，说明写时更正的安全性还没定论。"
+        },
+        {
           "arxiv_id": "2612.46500",
           "title": "A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial Results",
           "url": "https://arxiv.org/abs/2612.46500",
@@ -501,6 +525,23 @@
           "local_slug": "2026/12/2612-47304",
           "role": "core",
           "note": "提出 MemProp 攻击：攻击者注入一条优化提示，就能沿着多智能体协作链路多跳传播进目标 Agent 的持久记忆，恶意载荷潜伏到触发条件才激活，全程绕过进出信息的安全监控，在多种场景、通信拓扑、传播距离和 guardrail 下都成功。这是首个把跨 Agent 记忆传播和触发式激活结合起来的攻击，说明防投毒和记忆治理必须覆盖多智能体之间的传播路径，不能只盯着单 Agent 的记忆写入。"
+        },
+        {
+          "arxiv_id": "2612.47006",
+          "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+          "url": "https://arxiv.org/abs/2612.47006",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Jing-Xian Shuai",
+            "Xiao-Bin Tan",
+            "Qi-Rui Chen",
+            "Xu-Fei Su",
+            "Quan Zhou",
+            "Dian-Mo Sheng"
+          ],
+          "local_slug": "2026/12/2612-47006",
+          "role": "core",
+          "note": "这篇提出 MemResidue 测试，专门量化\"源头被藏起来后，风险还留在记忆里传给下一代任务多少\"：在 18 个模型、191 个案例上，保留风险载体会让 Gen2 残留多 12.2/5.8 个百分点，SafePrompt 和记忆筛查能压低残留，还测了 A-MEM、A-MemGuard、Mem0 等实际记忆系统。它把\"删掉源头不等于风险消失\"变成了可配对分支测量的指标，正好补上撤回与遗忘这条线的评测方法。"
         },
         {
           "arxiv_id": "2612.45072",
@@ -1329,6 +1370,22 @@
           "local_slug": "2026/12/2612-47959",
           "role": "core",
           "note": "SparseMem 不调用 LLM，把每轮对话编码成稀疏加权的语义单元：共享单元抓话题间的长程关系、相邻轮的互补单元抓局部关系，查询时靠联想检索加局部上下文匹配，捞回那些跟问题字面不相似的间接证据并按预算组织；在 LoCoMo 和 BEAM 100K 上证据召回平均相对提升 9.4%。它正好补上这条线里'相似度不够、结构信息又要靠 LLM 高成本提取'的缺口。"
+        },
+        {
+          "arxiv_id": "2612.46736",
+          "title": "FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding",
+          "url": "https://arxiv.org/abs/2612.46736",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Heng Wang",
+            "Kartik Balasubramaniam",
+            "Sambit Sahu",
+            "William Campbell",
+            "Yue Wu",
+            "Jia-Wei Han"
+          ],
+          "role": "support",
+          "note": "训练免费的'前后翻读'方法：让模型先写一句'我还缺什么'，用写这句话时检索头的注意力定位证据段落并逐字重读，在六个长文本基准上把 Qwen3-4B/8B 比裸模型提 40%/43%，只花直接回答 1.67 倍时间。它把'查询时多轮找证据'搬进模型内部，用注意力当隐式检索器，和按需读记忆是同一条研究线。"
         },
         {
           "arxiv_id": "2612.45998",
@@ -3279,6 +3336,24 @@
     }
   ],
   "small_papers": [
+    {
+      "arxiv_id": "2612.48363",
+      "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+      "url": "https://arxiv.org/abs/2612.48363",
+      "published_at": "2026-12-30",
+      "authors": [
+        "Xingqun Li",
+        "Can Gao",
+        "Yongqing Wang",
+        "Gang Wang",
+        "Li Liu",
+        "Ze Yan",
+        "Biqing Huang"
+      ],
+      "local_slug": "2026/12/2612-48363",
+      "direction": "application",
+      "plain": "这篇做了 MICAR-bench：1000 条中文车载 Agent 任务，配带 500 个逻辑车控工具、动态车况和持久记忆的模拟器，45000 次运行显示重复执行可靠性很难（最好配置也只有 75.2% 任务五次全对），还发现小模型在保留对话记忆时会复述早前回复、谎称已完成而不实际执行。"
+    },
     {
       "arxiv_id": "2612.46468",
       "title": "Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration",

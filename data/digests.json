@@ -1,5 +1,39 @@
 [
   {
+    "issue": 38,
+    "date": "2027-01-01 00:35",
+    "lead": "本期新增 6 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+        "text": "该工作提出 MemResidue 测试，量化持久记忆中残留的源头风险：首个任务后隐藏原始来源，用保留或移除记忆载体的分支对比二代风险。18 个模型 191 例显示保留载体使 Gen2 残留分别升高 12.2 与 5.8 个百分点，并评估 SafePrompt、A-MEM、A-MemGuard、Mem0 等的记忆传播差异，为记忆安全评测提供可复现基准。",
+        "url": "https://arxiv.org/abs/2612.47006"
+      },
+      {
+        "label": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
+        "text": "论文用开源记忆层 Vayl 实测写入时覆盖规则对 schema 完整性的依赖：仅按名单声明槽位反而比不声明更糟，三个提取器的列表有效条目丢失率最高升至 82.2%；补别名并标记列表槽位后降至 0%–1.7%。结论是记忆层代码化覆盖的安全性由 schema 设计决定，对 Agent 记忆架构设计有直接指导价值。",
+        "url": "https://arxiv.org/abs/2612.46553"
+      },
+      {
+        "label": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+        "text": "该工作识别多租户 Agent 记忆的新失败模式：片段级授权与溯源均正确，跨租户片段组合仍可合成不属于任何单一租户的虚假事件，即片段忠实但事件失真的召回。MnemBound 基准在 14,400 条响应上显示，证据进入上下文后跨边界检索的边界无效回忆达 99.1%，边界保持检索为 0，主张记忆完整性须在事件层评估。",
+        "url": "https://arxiv.org/abs/2612.46914"
+      }
+    ],
+    "points": [
+      "**MemResidue: Measuring Risk Propagation in Evolving Agent Memory** 该工作提出 MemResidue 测试，量化持久记忆中残留的源头风险：首个任务后隐藏原始来源，用保留或移除记忆载体的分支对比二代风险。18 个模型 191 例显示保留载体使 Gen2 残留分别升高 12.2 与 5.8 个百分点，并评估 SafePrompt、A-MEM、A-MemGuard、Mem0 等的记忆传播差异，为记忆安全评测提供可复现基准。",
+      "**The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems** 论文用开源记忆层 Vayl 实测写入时覆盖规则对 schema 完整性的依赖：仅按名单声明槽位反而比不声明更糟，三个提取器的列表有效条目丢失率最高升至 82.2%；补别名并标记列表槽位后降至 0%–1.7%。结论是记忆层代码化覆盖的安全性由 schema 设计决定，对 Agent 记忆架构设计有直接指导价值。",
+      "**MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory** 该工作识别多租户 Agent 记忆的新失败模式：片段级授权与溯源均正确，跨租户片段组合仍可合成不属于任何单一租户的虚假事件，即片段忠实但事件失真的召回。MnemBound 基准在 14,400 条响应上显示，证据进入上下文后跨边界检索的边界无效回忆达 99.1%，边界保持检索为 0，主张记忆完整性须在事件层评估。"
+    ],
+    "counts": {
+      "total": 6,
+      "papers": 5,
+      "repos": 0,
+      "news": 1
+    }
+  },
+  {
     "issue": 37,
     "date": "2026-12-31 12:19",
     "lead": "本期新增 4 条记录。",
@@ -758,23 +792,6 @@
     "counts": {
       "total": 2,
       "papers": 2,
-      "repos": 0,
-      "news": 0
-    }
-  },
-  {
-    "issue": 8,
-    "date": "2026-12-11 12:37",
-    "lead": "本周期Agent记忆研究聚焦可控性与评估：**MemCtrl**首次系统评测用户记忆控制，发现无系统能可靠执行。",
-    "points": [
-      "**MemCtrl**基准首次研究用户可控性（不存、删除、暂时忽略记忆），评测六个SOTA记忆系统及ChatGPT、Claude，均无法可靠执行指令。",
-      "**CATCH**用反事实配对方法评估长程Agent的记忆管理，将状态不可用、读取失败、执行错误三类失败解耦，为记忆系统提供诊断工具。",
-      "记忆构建趋向训练化：**pix2mem-agent**以RL双奖励改写个性化视觉记忆使问答提升12.3%，**OPSDM**用分块on-policy自蒸馏以稠密token级监督替代稀疏奖励的长期RL。",
-      "**post-graph-rag**主张记忆失效发生在索引之后而非检索阶段，在单一PostgreSQL内叠加时间衰减信号、三层概念本体覆盖与自审计机制治理长期记忆。"
-    ],
-    "counts": {
-      "total": 5,
-      "papers": 5,
       "repos": 0,
       "news": 0
     }

@@ -1,6 +1,99 @@
 {
  "records": [
   {
+   "title": "[Bug] NeptuneDriver.delete all indexes returns an unawaited coroutine and deletes no AOSS indices",
+   "url": "https://github.com/getzep/graphiti/issues/2460",
+   "date": "2026-12-31T11:17:31Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description NeptuneDriver.delete all indexes() overrides GraphDriver.delete all indexes() with a synchronous wrapper that r",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug]: query planner silently falls back to vlm — ~50k tokens per search, no warning, no metric",
+   "url": "https://github.com/volcengine/OpenViking/issues/10264",
+   "date": "2026-12-31T11:14:56Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description English Summary : When query planner is not configured in ov.conf , OpenViking silently falls back to vlm for retrieval intent analysis / query expansion. Every search() then runs an LLM call through the main VLM model — with",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "\"Top published score\" claims: please check the published answers before citing them",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/75",
+   "date": "2026-12-31T11:10:30Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。Graphon Labs states in its 2027 benchmark comparison that the top published LongMemEval-S score is its own 96.2, and on its benchmark page that it is \"the most accurate memory system on every benchmark\". Both are wrong, and it takes one look at this issue tracker to see it. All three results below w",
+   "topics": [
+    "记忆评测与基准",
+    "记忆架构"
+   ]
+  },
+  {
+   "title": "[Bug]: Official v0.6.0 Docker image crashes on startup when using pgvector backend (missing psycopg / psycopg pool )",
+   "url": "https://github.com/volcengine/OpenViking/issues/10258",
+   "date": "2026-12-31T10:09:32Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description When upgrading to the official ghcr.io/volcengine/openviking:v0.6.0 Docker image with storage.vectordb.backend set to \"pgvector\" , openviking-server fails during ASGI startup with ImportError / ModuleNotFoundError in openvikin",
+   "topics": [
+    "多模态记忆",
+    "工程与性能"
+   ]
+  },
+  {
+   "title": "[Bug]: Semantic lock-contention requeues are unbounded (failure requeue count never enforced)",
+   "url": "https://github.com/volcengine/OpenViking/issues/10254",
+   "date": "2026-12-31T10:01:35Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment (OpenViking 0.6.0 single-node deployment; verified by code reading against current main @ 30a560b). Bug Description SemanticProcessor. requeue semantic msg after error re-enqueues a semantic message when it fails with a lock-acquisition error",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: ContentWrite/AddResource ack waits indefinitely for sibling semantic works, holding worker slot and path lock",
+   "url": "https://github.com/volcengine/OpenViking/issues/10253",
+   "date": "2026-12-31T10:01:33Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment (OpenViking 0.6.0 single-node deployment, macOS, Ollama local models; verified by code reading against current main @ 30a560b). Bug Description ContentWriteProcessor. on dequeue bound acks a content write only after all sibling works of the s",
+   "topics": []
+  },
+  {
+   "title": "Python SDK: add() raises a bare AttributeError when the messages list contains a non-dict item",
+   "url": "https://github.com/mem0ai/mem0/issues/8524",
+   "date": "2026-12-31T09:05:18Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary Memory.add() and AsyncMemory.add() only validate the top-level type of messages (str / dict / list[dict], mem0/memory/main.py , VALIDATION 003 ). They do not validate the type of the elements of a list, even though the accepted contract is documented as list[",
+   "topics": []
+  },
+  {
+   "title": "[Bug] OpenTelemetryTracer.start span masks application exceptions with RuntimeError",
+   "url": "https://github.com/getzep/graphiti/issues/2458",
+   "date": "2026-12-31T07:39:04Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When an operation inside OpenTelemetryTracer.start span() raises a ValueError , the caller receives a RuntimeEr",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "Telemetry insights: 2026-12-31 — 1.6.3: 11 of 15 new Linux installs never finish setup",
+   "url": "https://github.com/topoteretes/cognee/issues/7496",
+   "date": "2026-12-31T05:42:26Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：telemetry-insights。Simply put | # | Problem | Fix | |---|---|---| | 1 | On one older release, eleven of fifteen new Linux installs never finished first-time setup yesterday, up from about one in five. | Record when setup is interrupted, recommend installing that component in advance, then check that unfinished setups",
+   "topics": []
+  },
+  {
    "title": "[Bug]: chunk by sentence assigns the last sentence of a paragraph to the next paragraph ID",
    "url": "https://github.com/topoteretes/cognee/issues/7495",
    "date": "2026-12-31T04:08:53Z",
@@ -196,6 +289,20 @@
    "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary safe deepcopy config ( mem0/memory/main.py ) clones vector store configs when deepcopy fails (configs holding client instances, locks, or sockets). Its dict-based fallback has two defects: 1. Sensitive fields are redacted to None — but every consumer needs th",
    "topics": [
     "工程与性能"
+   ]
+  },
+  {
+   "title": "inbharatai/UnoOne-Power：Private Model-agnostic personal AI workspace for Windows. Bring your own GGUF. Hardware-aware CPU/GPU inference, Model offloading, encrypted persistent memory, knowledge, reusable skills, private QLoRA learning and verified agentic execution. Local, hybrid or cloud.",
+   "url": "https://github.com/inbharatai/UnoOne-Power",
+   "date": "2026-12-30T07:56:43Z",
+   "type": "product",
+   "project": "UnoOne-Power",
+   "summary": "新建开源仓库，52 星，Rust：Private Model-agnostic personal AI workspace for Windows. Bring your own GGUF. Hardware-aware CPU/GPU inference, Model offloading, encrypted persistent memory, knowledge, reusable skills, private QLoRA learning and verified agentic execution. Local, hybrid or cloud.",
+   "topics": [
+    "参数与潜层记忆",
+    "经验复用与自我改进",
+    "记忆治理与安全",
+    "长期记忆"
    ]
   },
   {
@@ -1108,6 +1215,18 @@
    "topics": []
   },
   {
+   "title": "[Bug]: Interrupted Phase 2 batch can erase completed operations from memory diff.json",
+   "url": "https://github.com/volcengine/OpenViking/issues/9852",
+   "date": "2026-12-24T11:46:41Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment AI-assisted local fault injection using the upstream Python methods in isolation, with simulated storage, model results and progress tracking. No live server or actual process kill. Bug Description During batched session commit, the compresso",
+   "topics": [
+    "记忆治理与安全",
+    "工程与性能"
+   ]
+  },
+  {
    "title": "OpenViking",
    "url": "https://github.com/volcengine/OpenViking/releases/tag/cli%400.5.8",
    "date": "2026-12-24T11:32:00Z",
@@ -1228,6 +1347,18 @@
    "project": "Cognee",
    "summary": "Hacker News 讨论，2 分，0 条评论",
    "topics": []
+  },
+  {
+   "title": "LeonDing319/Mem-Mini：A memory system for voice agents and AI hardware. Write in the background, retrieve in milliseconds, dream at night. One SQLite file, in code that stays readable.",
+   "url": "https://github.com/LeonDing319/Mem-Mini",
+   "date": "2026-12-23T01:39:39Z",
+   "type": "product",
+   "project": "Mem-Mini",
+   "summary": "新建开源仓库，33 星，Python：A memory system for voice agents and AI hardware. Write in the background, retrieve in milliseconds, dream at night. One SQLite file, in code that stays readable.",
+   "topics": [
+    "记忆检索",
+    "记忆架构"
+   ]
   },
   {
    "title": "brooks-fedor61/letta-memgpt：Letta MemGPT is an open-source agent framework for building stateful LLM agents with persistent memory. Supports tiered memory management, self-editing memory blocks and tool calling, with local deployment on Windows.",
@@ -1692,6 +1823,15 @@
    ]
   },
   {
+   "title": "[Feature]: Docs page for using Hopscotch through the existing OpenAI LLM provider",
+   "url": "https://github.com/mem0ai/mem0/issues/8335",
+   "date": "2026-12-16T01:07:10Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python。Component: Python SDK Use Case Hopscotch is a Canadian, OpenAI-compatible LLM router: 500+ models through one API key, billed at each provider's API rate card with no fees added. People running mem0 OSS with Hopscotch can already use it through the existing openai LLM provider by setting openai base",
+   "topics": []
+  },
+  {
    "title": "Cognee v1.6.14 — 4 features, 24 fixes",
    "url": "https://github.com/topoteretes/cognee/releases/tag/v1.6.14",
    "date": "2026-12-16T00:23:02Z",
@@ -1820,6 +1960,15 @@
    "type": "discussion",
    "project": "Supermemory",
    "summary": "已关闭的问题。旧问题近期有更新（2026-12-21）。 /memory-graph sets \"type\": \"module\" and points exports[\".\"].types and exports[\"./mock-data\"].types to ./dist/index.d.ts and ./dist/mock-data.d.ts , whose extensionless relative imports fail to resolve under TypeScript moduleResolution \"node16\" or \"nodenext\" and turn all 33 root exports (",
+   "topics": []
+  },
+  {
+   "title": "Bulk hydration of merged nodes uses only the first episode",
+   "url": "https://github.com/getzep/graphiti/issues/2156",
+   "date": "2026-11-15T03:30:04Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-31）。标签：bug、stale、needs-info。Summary In add episode bulk , attribute and summary hydration after node resolution uses only the first episode of each canonical node. This is true for every merge type: an exact name match, a similarity match, and an identity-property match (#2152, #2153). Result | Case | add episode bulk | Serial",
    "topics": []
   },
   {
@@ -2119,6 +2268,17 @@
    "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Summary edge search() silently drops distinct EntityEdge results when two candidate edges have identical fact text and the cross-encoder reranker is enabled. The cross-encoder path builds a one-to-one mapping: fact to uuid map = {edge.fact: edge.uuid for edge in rrf edges} Later edges overwrite earl",
    "topics": [
     "记忆检索"
+   ]
+  },
+  {
+   "title": "Bug: API key authentication blocks the event loop and performs a full table scan on every request",
+   "url": "https://github.com/mem0ai/mem0/issues/6977",
+   "date": "2026-08-14T13:40:04Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：bug、rest-api。Component REST API Description Problem Two compounding issues affect every API-key authenticated request: 1. Missing index on api keys.key prefix verify auth queries api keys with WHERE key prefix = ? AND revoked at IS NULL on every request. No index exists on key prefix , so PostgreSQL does a full",
+   "topics": [
+    "记忆遗忘与撤销"
    ]
   },
   {

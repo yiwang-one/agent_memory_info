@@ -1,29 +1,239 @@
 {
-  "generatedAt": "2026-12-31T12:20:46+08:00",
+  "generatedAt": "2027-01-01T00:37:27+08:00",
   "windows": {
     "24h": [
-      "req-openviking-storage-unified",
-      "req-openviking-temp-buckets",
+      "req-openviking-compile-pipeline",
       "req-memos-local-plugin-host-compat",
-      "req-memos-project-memory-add-reliability",
-      "req-graphiti-graphiti-scoped-write-reliability"
+      "req-openviking-import-parse",
+      "req-memos-project-memory-decision-consistency",
+      "req-langgraph-orjson-security-migration"
     ],
     "7d": [
+      "paper-2612-46553",
+      "req-openviking-compile-pipeline",
       "req-openviking-storage-unified",
-      "req-openviking-temp-buckets",
       "paper-2612-45291",
-      "req-memos-local-plugin-host-compat",
-      "req-memos-project-memory-add-reliability"
+      "req-memos-local-plugin-host-compat"
     ],
     "30d": [
+      "paper-2612-46553",
       "paper-2612-38570",
+      "req-openviking-compile-pipeline",
       "req-openviking-storage-unified",
-      "req-openviking-temp-buckets",
-      "paper-2612-45291",
-      "paper-2612-25673"
+      "paper-2612-45291"
     ]
   },
   "events": [
+    {
+      "id": "discussion-1ed9518c",
+      "date": "2026-12-31T11:17:31+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] NeptuneDriver.delete all indexes returns an unawaited…",
+      "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description NeptuneDriver.delete all indexes() overrides GraphDriver.delete all indexes() with a synchronous wrapper that r",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] NeptuneDriver.delete all indexes returns an unawaited…",
+          "url": "https://github.com/getzep/graphiti/issues/2460",
+          "date": "2026-12-31T11:17:31+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-bb0e06ce",
+      "date": "2026-12-31T11:14:56+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: query planner silently falls back to vlm — ~50k token…",
+      "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description English Summary : When query planner is not configured in ov.conf , OpenViking silently falls back to vlm for retrieval intent analysis / query expansion. Every search() then runs an LLM call through the main VLM model — with",
+      "topics": [
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: query planner silently falls back to vlm — ~50k token…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10264",
+          "date": "2026-12-31T11:14:56+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-eeb2f829",
+      "date": "2026-12-31T11:10:30+00:00",
+      "type": "discussion",
+      "project": "LongMemEval",
+      "title": "\"Top published score\" claims: please check the published ans…",
+      "summary": "开放中的问题。Graphon Labs states in its 2027 benchmark comparison that the top published LongMemEval-S score is its own 96.2, and on its benchmark page that it is \"the most accurate memory system on every benchmark\". Both are wrong, and it takes one look at this issue tracker to see it. All three results below w",
+      "topics": [
+        "记忆评测与基准",
+        "记忆架构"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "\"Top published score\" claims: please check the published ans…",
+          "url": "https://github.com/xiaowu0162/LongMemEval/issues/75",
+          "date": "2026-12-31T11:10:30+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-4a0ff472",
+      "date": "2026-12-31T10:09:32+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: Official v0.6.0 Docker image crashes on startup when…",
+      "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description When upgrading to the official ghcr.io/volcengine/openviking:v0.6.0 Docker image with storage.vectordb.backend set to \"pgvector\" , openviking-server fails during ASGI startup with ImportError / ModuleNotFoundError in openvikin",
+      "topics": [
+        "多模态记忆",
+        "工程与性能"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: Official v0.6.0 Docker image crashes on startup when…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10258",
+          "date": "2026-12-31T10:09:32+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-79dd02a2",
+      "date": "2026-12-31T10:01:35+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: Semantic lock-contention requeues are unbounded (fail…",
+      "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment (OpenViking 0.6.0 single-node deployment; verified by code reading against current main @ 30a560b). Bug Description SemanticProcessor. requeue semantic msg after error re-enqueues a semantic message when it fails with a lock-acquisition error",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: Semantic lock-contention requeues are unbounded (fail…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10254",
+          "date": "2026-12-31T10:01:35+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-ec654cc1",
+      "date": "2026-12-31T10:01:33+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: ContentWrite/AddResource ack waits indefinitely for s…",
+      "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment (OpenViking 0.6.0 single-node deployment, macOS, Ollama local models; verified by code reading against current main @ 30a560b). Bug Description ContentWriteProcessor. on dequeue bound acks a content write only after all sibling works of the s",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: ContentWrite/AddResource ack waits indefinitely for s…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10253",
+          "date": "2026-12-31T10:01:33+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-98bb60e7",
+      "date": "2026-12-31T09:05:18+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "Python SDK: add() raises a bare AttributeError when the mess…",
+      "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary Memory.add() and AsyncMemory.add() only validate the top-level type of messages (str / dict / list[dict], mem0/memory/main.py , VALIDATION 003 ). They do not validate the type of the elements of a list, even though the accepted contract is documented as list[",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Python SDK: add() raises a bare AttributeError when the mess…",
+          "url": "https://github.com/mem0ai/mem0/issues/8524",
+          "date": "2026-12-31T09:05:18+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-5d5b6896",
+      "date": "2026-12-31T07:39:04+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] OpenTelemetryTracer.start span masks application excep…",
+      "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When an operation inside OpenTelemetryTracer.start span() raises a ValueError , the caller receives a RuntimeEr",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] OpenTelemetryTracer.start span masks application excep…",
+          "url": "https://github.com/getzep/graphiti/issues/2458",
+          "date": "2026-12-31T07:39:04+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-67950d9a",
+      "date": "2026-12-31T05:42:26+00:00",
+      "type": "discussion",
+      "project": "Cognee",
+      "title": "Telemetry insights: 2026-12-31 — 1.6.3: 11 of 15 new Linux i…",
+      "summary": "开放中的问题。标签：telemetry-insights。Simply put | # | Problem | Fix | |---|---|---| | 1 | On one older release, eleven of fifteen new Linux installs never finished first-time setup yesterday, up from about one in five. | Record when setup is interrupted, recommend installing that component in advance, then check that unfinished setups",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Telemetry insights: 2026-12-31 — 1.6.3: 11 of 15 new Linux i…",
+          "url": "https://github.com/topoteretes/cognee/issues/7496",
+          "date": "2026-12-31T05:42:26+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
     {
       "id": "discussion-980fb917",
       "date": "2026-12-31T04:08:53+00:00",
@@ -43,6 +253,990 @@
           "url": "https://github.com/topoteretes/cognee/issues/7495",
           "date": "2026-12-31T04:08:53+00:00",
           "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-compile-pipeline",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "记忆编译收成一条流水线：规则、资源和复杂任务都走 Compile",
+      "summary": "以前编译有好几套入口和各自的 worker 调度，现在统一成“计划 → 分片 → 汇总”，失败能定位、状态不再对不上、旧快照会定时清理。",
+      "topics": [
+        "记忆编译",
+        "Worker 管线",
+        "Run 保留",
+        "状态一致性"
+      ],
+      "stage": "代码已合并",
+      "importance": 84,
+      "reason": "这是一次成体系的架构收敛：把模式分裂、重复劳动、状态不一致和空间无限增长一起解决。PR 规模大、持续多天迭代（#9450 → #9679 → #9078），并且有清晰的前后对比。直接影响使用 Compile 的开发者：任务可观测、可失败隔离、可长期运行。",
+      "audience": "使用 OpenViking Compile 编译记忆、规则和技能的个人与平台开发者。",
+      "action": "建议对照 PR #10128、#9850、#9812、#9679 阅读改动说明与验证方式；边界：规则编译现在已经并入统一 Compile API（见“公开接口做减法”里的破坏性变更）；统一管线目前只覆盖 Compile 相关流程，其他后台任务仍走各自的队列。",
+      "evidence": [
+        {
+          "title": "PR #10128 refactor(compile): store task and run error codes in result.code",
+          "url": "https://github.com/volcengine/OpenViking/pull/10128",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9850 Feat/compile taxonomy",
+          "url": "https://github.com/volcengine/OpenViking/pull/9850",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9812 Fix/compile stable reduce groups",
+          "url": "https://github.com/volcengine/OpenViking/pull/9812",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9679 feat(compile): unify compilation around a planned, validated worker pipeline",
+          "url": "https://github.com/volcengine/OpenViking/pull/9679",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #10033 fix(compile): guide workers after invalid tool reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/10033",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9802 fix(compile): accept stable reduce groups",
+          "url": "https://github.com/volcengine/OpenViking/pull/9802",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9742 fix(compile): keep incremental baselines after model or instruction changes and allow one-time full runs",
+          "url": "https://github.com/volcengine/OpenViking/pull/9742",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9545 fix(compile): keep task and run statuses consistent on failure",
+          "url": "https://github.com/volcengine/OpenViking/pull/9545",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9078 feat(compile): add run retention and snapshot cleanup",
+          "url": "https://github.com/volcengine/OpenViking/pull/9078",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9450 feat(compile): coordinate complex compile workers under one task",
+          "url": "https://github.com/volcengine/OpenViking/pull/9450",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9419 fix(compile): settle runs after Runtime authentication rejection",
+          "url": "https://github.com/volcengine/OpenViking/pull/9419",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        },
+        {
+          "title": "PR #9326 fix(compile): 收紧输出目录命名空间校验与定时字段整数类型校验",
+          "url": "https://github.com/volcengine/OpenViking/pull/9326",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-superagent-runtime",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "OpenViking SuperAgent 运行时与 worker 管理：模型能选对、worker 能配、进程不再莫名挂",
+      "summary": "新实例会先认识 Owner；/runtime 能可靠发现 qoder、agy 等动态模型，也能列出 TraeX 的自定义模型并按各自 provider 运行；/worker 卡片可以切换按任务指定模型；daemon 锁按进程身份判断，安装器按实测速度选源，Windows 下能识别服务启动后才安装的运行时。",
+      "topics": [
+        "运行时与运维",
+        "模型发现",
+        "Daemon 锁",
+        "Owner 引导"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "近一天合入 PR 最多的一组（23 个），集中修 SuperAgent 在多运行时环境下的模型发现、worker 配置和进程稳定性。",
+      "audience": "部署 OpenViking SuperAgent、需要接入多种模型运行时的开发者。",
+      "action": "建议：升级后到 /runtime 与 /worker 卡片确认模型发现和按任务指定模型是否生效。边界：为已合并代码，是否进入发行版以 release 为准。",
+      "evidence": [
+        {
+          "title": "PR #10081 fix(superagent): share a validated timezone for the clock and timers",
+          "url": "https://github.com/volcengine/OpenViking/pull/10081",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #10051 fix(superagent): support legacy OV timer writes with opt-in timestamp CAS",
+          "url": "https://github.com/volcengine/OpenViking/pull/10051",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #10007 fix(superagent): 在 Windows 识别服务启动后安装的 Antigravity 等 Runtime",
+          "url": "https://github.com/volcengine/OpenViking/pull/10007",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9903 fix(superagent): prevent OV timer state loss on reload",
+          "url": "https://github.com/volcengine/OpenViking/pull/9903",
+          "date": "2026-12-26",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9781 fix(superagent): list TraeX's custom models and run each model on its provider",
+          "url": "https://github.com/volcengine/OpenViking/pull/9781",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9604 feat(superagent): discover qoder and agy models reliably on /runtime card",
+          "url": "https://github.com/volcengine/OpenViking/pull/9604",
+          "date": "2026-12-20",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9513 feat(superagent): let the router select owner-approved worker profiles",
+          "url": "https://github.com/volcengine/OpenViking/pull/9513",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9479 feat(superagent): get to know the owner on a new instance",
+          "url": "https://github.com/volcengine/OpenViking/pull/9479",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #10083 fix(superagent): 每日定时任务按指定分钟的第 0 秒排程",
+          "url": "https://github.com/volcengine/OpenViking/pull/10083",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9993 test(superagent): 验证 Windows 控制台退出后仍能完成 PM2 重启",
+          "url": "https://github.com/volcengine/OpenViking/pull/9993",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9832 feat(superagent): let the Soul decide whether the agent may send mail",
+          "url": "https://github.com/volcengine/OpenViking/pull/9832",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9251 feat(superagent): enable release upgrades on native Termux arm64",
+          "url": "https://github.com/volcengine/OpenViking/pull/9251",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9740 fix(superagent): recover upgrades when PM2 deletes an app after the CLI fails",
+          "url": "https://github.com/volcengine/OpenViking/pull/9740",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9730 fix(superagent): give an upgrade the app's stop window, and match its release by real path",
+          "url": "https://github.com/volcengine/OpenViking/pull/9730",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9633 fix(superagent): require agy 1.5.26 or newer, with no upper bound",
+          "url": "https://github.com/volcengine/OpenViking/pull/9633",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9693 fix(superagent): pick the download source by measured speed, and do not let OV block an install",
+          "url": "https://github.com/volcengine/OpenViking/pull/9693",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9602 feat(superagent): allow toggling taskWorkerChoice on /worker card with SQLite persistence",
+          "url": "https://github.com/volcengine/OpenViking/pull/9602",
+          "date": "2026-12-20",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9596 fix(superagent): page long model catalogs on Lark settings cards",
+          "url": "https://github.com/volcengine/OpenViking/pull/9596",
+          "date": "2026-12-20",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9584 fix(superagent): drop the DSH version upper bound and report a host plugin that did not load",
+          "url": "https://github.com/volcengine/OpenViking/pull/9584",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9500 fix(superagent): apply configured explicit model on non-fresh restart for all runtimes",
+          "url": "https://github.com/volcengine/OpenViking/pull/9500",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #8364 feat(superagent): add OpenViking skill support",
+          "url": "https://github.com/volcengine/OpenViking/pull/8364",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9305 fix(superagent): keep the console reachable, and say how it was not",
+          "url": "https://github.com/volcengine/OpenViking/pull/9305",
+          "date": "2026-12-13",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9304 feat(superagent): show each process's facts, and record why a start failed",
+          "url": "https://github.com/volcengine/OpenViking/pull/9304",
+          "date": "2026-12-13",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        },
+        {
+          "title": "PR #9303 fix(superagent): judge the daemon lock by process identity, not by pid",
+          "url": "https://github.com/volcengine/OpenViking/pull/9303",
+          "date": "2026-12-13",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-runtime"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-superagent-console",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "SuperAgent 控制台重做：活动轨迹像聊天一样好读，还能追任务质量",
+      "summary": "控制台把 9 个页面统一到同一套工作区外壳，活动轨迹改成左问右答的配对卡片，新增质量筛选和任务历程，能一眼看出哪一步没做完、哪一步偏了。",
+      "topics": [
+        "控制台",
+        "活动轨迹",
+        "质量筛选",
+        "任务历程"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "这是本轮 SuperAgent 最大的连续投入：十余个 PR、上万行改动围绕“看得懂、追得到”展开。解决了可观测性和质量评估的真实缺口，而不仅是换皮：质量筛选能发现 Router 派发范围之外的遗漏要求。核心改动（#9426、#9437、#9465）与配套修复边界清晰。",
+      "audience": "用 SuperAgent 管理渠道机器人和后台任务的 Owner 与运维。",
+      "action": "建议对照 PR #9677、#9796、#9465、#9437 阅读改动说明与验证方式；边界：质量分析依赖已有对话与执行记录，不会替用户补做未完成的任务；控制台改版分批合入，部分老页面入口和文案仍在持续打磨。",
+      "evidence": [
+        {
+          "title": "PR #9677 feat(console): clarify Router mentions and track compact and legacy tool actions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9677",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9796 fix(superagent): preserve Router inputs and show message memory in task history",
+          "url": "https://github.com/volcengine/OpenViking/pull/9796",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9465 feat(superagent): add quality screening and task history to the Console",
+          "url": "https://github.com/volcengine/OpenViking/pull/9465",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9437 feat(superagent): redesign console activity feed with paired split turn cards",
+          "url": "https://github.com/volcengine/OpenViking/pull/9437",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9426 feat(superagent): redesign console sessions workspace and decision drawer",
+          "url": "https://github.com/volcengine/OpenViking/pull/9426",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #10242 fix(console): 统一下拉、折叠、间距与 Agent 名称",
+          "url": "https://github.com/volcengine/OpenViking/pull/10242",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #10188 fix(frontend): resolve and copy relative and absolute L1 overview links",
+          "url": "https://github.com/volcengine/OpenViking/pull/10188",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #4550 fix(web-studio): hydrate missing file metadata",
+          "url": "https://github.com/volcengine/OpenViking/pull/4550",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9901 fix(superagent): 修复邮箱连接状态与收件统计，区分邮件和微信渠道卡片",
+          "url": "https://github.com/volcengine/OpenViking/pull/9901",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9876 fix(react): close the file tree hover hint when the pointer leaves",
+          "url": "https://github.com/volcengine/OpenViking/pull/9876",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9875 fix(superagent): show held group messages as context only",
+          "url": "https://github.com/volcengine/OpenViking/pull/9875",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9762 fix(frontend): restore FilePreview level tab padding and VikingBot history menu button styles",
+          "url": "https://github.com/volcengine/OpenViking/pull/9762",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9386 refactor(frontend): streamline @openviking/react public APIs, React 19 compatibility, and FileTree performance",
+          "url": "https://github.com/volcengine/OpenViking/pull/9386",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9561 feat(superagent): fold console task history into a wide drawer and quality tab",
+          "url": "https://github.com/volcengine/OpenViking/pull/9561",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9541 fix(superagent): improve console responsive layouts for narrow and embedded viewports",
+          "url": "https://github.com/volcengine/OpenViking/pull/9541",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9077 feat(superagent): report instance token usage",
+          "url": "https://github.com/volcengine/OpenViking/pull/9077",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9477 fix(superagent): streamline activity summary scheduling badge, toolbar, and history pagination",
+          "url": "https://github.com/volcengine/OpenViking/pull/9477",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9480 style(superagent): polish background task detail drawer layout and readability",
+          "url": "https://github.com/volcengine/OpenViking/pull/9480",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9472 feat(superagent): differentiate activity decision statuses and add 60s auto-refresh for tasks & sessions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9472",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9430 feat(superagent): unify console workspace shell and fix channel avatar flicker",
+          "url": "https://github.com/volcengine/OpenViking/pull/9430",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9409 feat(superagent): add 10s activity auto-refresh and redesign task session tool-call UI",
+          "url": "https://github.com/volcengine/OpenViking/pull/9409",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9378 perf(superagent): speed up console list queries and HTTP responses",
+          "url": "https://github.com/volcengine/OpenViking/pull/9378",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        },
+        {
+          "title": "PR #9374 feat(superagent): redesign console activity drawer and human review modal",
+          "url": "https://github.com/volcengine/OpenViking/pull/9374",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-console"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-superagent-channels",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "渠道机器人更能干：QQ、飞书、钉钉的消息都接得住",
+      "summary": "OneBot 机器人拿得到 QQ 群里的真实账号与文件语音，飞书能扛住大消息页并区分“消息被撤回”，钉钉群聊和绑定私聊可以共存，长任务还能主动播报进展。",
+      "topics": [
+        "渠道机器人",
+        "飞书",
+        "钉钉",
+        "任务进展播报"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "每个 PR 都来自真实群里 / 私聊里的翻车现场：答非所问、消息截断、撤回混淆、私聊不可用。覆盖 QQ、飞书、钉钉三个主要渠道，是渠道体验的系统性补齐。核心能力（OneBot 事实、钉钉共存）与大量配套修复共同构成清晰需求。",
+      "audience": "把 SuperAgent 接入 QQ / 飞书 / 钉钉群聊和私聊的 Owner 与团队管理员。",
+      "action": "建议对照 PR #9972、#9622、#9503 阅读改动说明与验证方式；边界：进展播报默认关闭，需要实例配置开启；绑定私聊需要先完成账号绑定，不绑定就拿不到 Owner 权限；不同渠道能力不完全一致（比如钉钉私聊只支持 Markdown）。",
+      "evidence": [
+        {
+          "title": "PR #9972 fix(superagent): preserve delivered Lark card text in OpenViking session history",
+          "url": "https://github.com/volcengine/OpenViking/pull/9972",
+          "date": "2026-12-27",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9622 feat(superagent): give the OneBot agent the facts QQ shows everyone",
+          "url": "https://github.com/volcengine/OpenViking/pull/9622",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9503 feat(dingtalk): allow group chats and bound DMs to coexist",
+          "url": "https://github.com/volcengine/OpenViking/pull/9503",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9965 fix(superagent): 调整任务回复提示词，默认跳过例行确认并按需汇报进展",
+          "url": "https://github.com/volcengine/OpenViking/pull/9965",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #10152 fix(superagent): 允许末尾为非提及消息时前段文字带 @ 提及",
+          "url": "https://github.com/volcengine/OpenViking/pull/10152",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9854 perf(superagent): avoid double-encoding OV history pages in MCP output",
+          "url": "https://github.com/volcengine/OpenViking/pull/9854",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9800 fix(superagent): bound concurrent inline image preparation",
+          "url": "https://github.com/volcengine/OpenViking/pull/9800",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9670 fix(superagent): handle large Lark message pages and add time and sender filters",
+          "url": "https://github.com/volcengine/OpenViking/pull/9670",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9653 fix(superagent): distinguish withdrawn Lark reply targets from uncertain delivery",
+          "url": "https://github.com/volcengine/OpenViking/pull/9653",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9652 fix(superagent): describe schedules and delivery targets in create_timer",
+          "url": "https://github.com/volcengine/OpenViking/pull/9652",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9558 feat(superagent): default to current OV history and support searching past sessions",
+          "url": "https://github.com/volcengine/OpenViking/pull/9558",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9299 feat(superagent): add opt-in worker task progress replies",
+          "url": "https://github.com/volcengine/OpenViking/pull/9299",
+          "date": "2026-12-20",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9563 fix(superagent): normalize Lark event timestamps and repair stored card callbacks",
+          "url": "https://github.com/volcengine/OpenViking/pull/9563",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9272 fix(superagent): allow interim sticker deliveries",
+          "url": "https://github.com/volcengine/OpenViking/pull/9272",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        },
+        {
+          "title": "PR #9353 feat(superagent): resume fresh sessions from SQLite and switch OpenViking from now on",
+          "url": "https://github.com/volcengine/OpenViking/pull/9353",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/superagent-channels"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-models-vectordb",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "模型与向量库更稳更省：连接池、缓存、限流和统一 VikingDB",
+      "summary": "PostgreSQL 连接池默认 32 并复用连接，embedding 账号客户端按配置变化精确失效，离线记忆 / 训练接入 AIMD 限流，三套 VikingDB 客户端合并成一套。",
+      "topics": [
+        "模型与向量库",
+        "PostgreSQL 连接池",
+        "Embedding 缓存"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "每个 PR 都对应真实部署中的稳定性或成本问题：连接抖动、缓存失效、后台挤占、协议漂移。多个组件（PostgreSQL、pgvector、embedding、VikingDB、AIMD）围绕“模型与向量库可靠运行”形成一组。包含量化收益和破坏性兼容处理，值得作为独立需求跟进。",
+      "audience": "接入自建 / 云上模型与向量库（VikingDB、pgvector、PostgreSQL、OpenAI 兼容端点）的部署者。",
+      "action": "建议对照 PR #9795、#9778、#9765、#9724 阅读改动说明与验证方式；边界：连接池默认值变了，已有显式配置仍生效；VikingDB 合并保持配置兼容但内部类和错误类型有调整；AIMD 只覆盖走离线模型队列的阶段，外部直连模型不受影响。",
+      "evidence": [
+        {
+          "title": "PR #9795 perf(pgvector): optimize sparse postings write path",
+          "url": "https://github.com/volcengine/OpenViking/pull/9795",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9778 perf(pgvector): use psycopg 3 async pools and native async reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/9778",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9765 perf(pgvector): reduce async dense hot queries to one SELECT",
+          "url": "https://github.com/volcengine/OpenViking/pull/9765",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9724 perf(storage): use native async I/O for pgvector dense queries",
+          "url": "https://github.com/volcengine/OpenViking/pull/9724",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9719 perf(embedding): invalidate cached account clients on config changes",
+          "url": "https://github.com/volcengine/OpenViking/pull/9719",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9685 perf(storage): retain PostgreSQL pool connections and default to 32",
+          "url": "https://github.com/volcengine/OpenViking/pull/9685",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9649 feat(models): 为离线记忆与训练接入 AIMD",
+          "url": "https://github.com/volcengine/OpenViking/pull/9649",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9886 fix(docker): include pgvector extra in official Docker image",
+          "url": "https://github.com/volcengine/OpenViking/pull/9886",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9689 fix(storage): preserve smaller PostgreSQL pool configurations",
+          "url": "https://github.com/volcengine/OpenViking/pull/9689",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9235 refactor(vectordb): 合并三套 VikingDB 客户端与 Adapter 实现",
+          "url": "https://github.com/volcengine/OpenViking/pull/9235",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9456 feat(embedding): support messages request format for OpenAI dense embeddings",
+          "url": "https://github.com/volcengine/OpenViking/pull/9456",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #7927 feat(pgvector): add split-field connection mode",
+          "url": "https://github.com/volcengine/OpenViking/pull/7927",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        },
+        {
+          "title": "PR #9331 feat(metrics): 按模型请求刷新 AIMD 窗口并区分模型类型",
+          "url": "https://github.com/volcengine/OpenViking/pull/9331",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/models-vectordb"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-import-parse",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "文档导入更靠谱：解析好的 ZIP 直接入库，PDF 中文不再缺字",
+      "summary": "支持 parse_mode=none 导入已解析的 ZIP；修复 Chrome 打印 PDF 的部首码点、Markdown 相对链接和图片路径；空文件与 Understanding 账号归属也补齐了。",
+      "topics": [
+        "导入解析",
+        "PDF 中文",
+        "Markdown 链接"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "覆盖导入链路的高频真实问题：重复解析、中文 PDF 搜不到、Markdown 链接坏掉、账号用错。同一修复同时回合到发布分支（#9519 / #9643 / #9569），说明是线上需要的能力而不只是实验特性。改动跨越解析、入库、reindex、账号归属，形成完整的“导入可靠性”需求。",
+      "audience": "批量导入文档、使用中文 PDF 或已有解析产物的用户，以及共享集群部署的管理员。",
+      "action": "建议对照 PR #9851、#9844、#9338 阅读改动说明与验证方式；边界：只处理新入库链路，不改存量文档或底层字面读写；解析模式仍受各 parser 支持范围限制，Understanding 需要单独的解析服务。",
+      "evidence": [
+        {
+          "title": "PR #9851 feat(parse): 飞书人员提及显示姓名和邮箱",
+          "url": "https://github.com/volcengine/OpenViking/pull/9851",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9844 fix(parse): restore CJK text and align font headings in local PDFs",
+          "url": "https://github.com/volcengine/OpenViking/pull/9844",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9338 feat(resources): import parsed ZIP artifacts with parse_mode=none",
+          "url": "https://github.com/volcengine/OpenViking/pull/9338",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #10217 fix(ingest): 跳过飞书空父页文档并直接使用单标题摘要",
+          "url": "https://github.com/volcengine/OpenViking/pull/10217",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #10193 fix(parse): 飞书文件夹定时同步未传 source_name 时使用显示名",
+          "url": "https://github.com/volcengine/OpenViking/pull/10193",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9769 fix(resources): align shared upload parsing with local uploads",
+          "url": "https://github.com/volcengine/OpenViking/pull/9769",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9662 fix(parse): 折叠本地 PDF 解析中的 CJK 部首码点为常用汉字",
+          "url": "https://github.com/volcengine/OpenViking/pull/9662",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9656 fix(parse): 用单遍括号扫描替换 Markdown 相对链接正则",
+          "url": "https://github.com/volcengine/OpenViking/pull/9656",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9643 fix(resources): reject empty prepared sources (#9347)",
+          "url": "https://github.com/volcengine/OpenViking/pull/9643",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9569 fix(parse): bind Understanding resource attribution to account context",
+          "url": "https://github.com/volcengine/OpenViking/pull/9569",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9568 fix(parse): bind Understanding resource attribution to account context",
+          "url": "https://github.com/volcengine/OpenViking/pull/9568",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9499 fix(reindex): align inventory and summary handling with add_resource",
+          "url": "https://github.com/volcengine/OpenViking/pull/9499",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9519 feat(resources): import parsed ZIP artifacts with parse_mode=none (#9…",
+          "url": "https://github.com/volcengine/OpenViking/pull/9519",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9492 fix(parse): 图片 URI 重写复用 markdown_safe_viking_uri",
+          "url": "https://github.com/volcengine/OpenViking/pull/9492",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9487 fix(parse): 回退图片 URI 编码并统一入库侧空格转下划线",
+          "url": "https://github.com/volcengine/OpenViking/pull/9487",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9363 feat: 内容理解大模型支持基于instruction解析",
+          "url": "https://github.com/volcengine/OpenViking/pull/9363",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        },
+        {
+          "title": "PR #9347 fix(resources): reject empty prepared sources",
+          "url": "https://github.com/volcengine/OpenViking/pull/9347",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/import-parse"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-local-plugin-host-compat",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "本地插件接上更多宿主：Codex、DeepSeek Harness 与 ChatGPT 登录",
+      "summary": "MemOS Local 插件可以跟着 Codex 和 DeepSeek Harness 的新版本走，还能用 ChatGPT 账号登录并在本地选模型。",
+      "topics": [
+        "本地插件",
+        "ChatGPT 登录"
+      ],
+      "stage": "代码已合并",
+      "importance": 81,
+      "reason": "插件兼容与本地登录是 MemOS 除项目记忆外另一条集中的改动线，有多个上千行 PR。PR 描述直接对应本地用户遇到的安装失败、模型切换召回异常和 API key 门槛。核心适配加后续修复、发布前构建调整，能讲清支持范围和回退边界。",
+      "audience": "在本地配合编程 Agent 使用 MemOS 的开发者，尤其是 Codex 与 DeepSeek Harness 用户。",
+      "action": "建议对照 PR #2863、#2860、#2802、#2750 阅读改动说明与验证方式；边界：针对 DSH 的适配只声明并测试已列出的候选版本，不自动接纳未测试的后续预览版；ChatGPT 登录失败或无额度时会回退到配置好的兼容接口。",
+      "evidence": [
+        {
+          "title": "PR #2863 fix：Compatibility issues with the Codex event protocol and missed rounds caused by unknown Extensions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2863",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2860 fix(project-memory): restore DeepSeek Harness search and improve recall guidance",
+          "url": "https://github.com/MemTensor/MemOS/pull/2860",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2802 fix: improve Grok Build MCP routing, agent memory retrieval, and ZCode session identity validation",
+          "url": "https://github.com/MemTensor/MemOS/pull/2802",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2750 Fix: Improve Memory Retrieval, Upload Reliability, and Agent Concurrency Handling",
+          "url": "https://github.com/MemTensor/MemOS/pull/2750",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2632 feat(plugin): support DSH 0.2.2 and 0.3.0 RCs, ChatGPT sign-in and model selection",
+          "url": "https://github.com/MemTensor/MemOS/pull/2632",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2703 feat: Compatible with Codex and DSH",
+          "url": "https://github.com/MemTensor/MemOS/pull/2703",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2818 fix(project-memory): align Codex live capture and history backfill",
+          "url": "https://github.com/MemTensor/MemOS/pull/2818",
+          "date": "2026-12-26",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2765 fix: prevent uninstalled agents from restarting the service and simplify the user guide",
+          "url": "https://github.com/MemTensor/MemOS/pull/2765",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2715 fix(plugin): support DeepSeek Harness 0.3.0-rc.1 and rc.2",
+          "url": "https://github.com/MemTensor/MemOS/pull/2715",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2708 Codex/chatgpt login model picker",
+          "url": "https://github.com/MemTensor/MemOS/pull/2708",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        },
+        {
+          "title": "PR #2617 feat(plugin): add \"Sign in with ChatGPT\" LLM provider",
+          "url": "https://github.com/MemTensor/MemOS/pull/2617",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/memos/local-plugin-host-compat"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-console-persona-editor",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "控制台直接改人设和群聊设置：表单、SOUL 原文随便切，保存后自动热加载",
+      "summary": "实例设置新增「人设与群聊」编辑页，能在表单和 SOUL 原文之间切换、批量粘贴常驻规则，daemon 校验保存后等 Router 空闲热加载，还能指定旁听判定模型。",
+      "topics": [
+        "控制台",
+        "人设编辑",
+        "群聊设置",
+        "热加载",
+        "旁听判定模型"
+      ],
+      "stage": "代码已合并",
+      "importance": 78,
+      "reason": "单个 PR 改动 +4006/-84、覆盖 43 个文件，规模远超常规 attach 的门槛；用户价值独立完整：编辑、校验、保存、热加载一条链，讲得清「在控制台改人设不再折腾」；和已有 superagent-console 需求（活动轨迹、任务质量）讲的不是同一件事，属于设置编辑这条新线",
+      "audience": "SuperAgent 的部署者和运营者：要给机器人换人设、调群聊参与方式、挑旁听判定模型的人",
+      "action": "建议对照 PR #9957 阅读改动说明与验证方式；边界：飞书群委派权限单独在 #10141 处理，这次不包含；保存后要等 Router 空闲才加载新人设和判定模型，不是瞬时生效。",
+      "evidence": [
+        {
+          "title": "PR #9957 feat(superagent): 支持在控制台编辑人设与群聊设置并热加载判定模型",
+          "url": "https://github.com/volcengine/OpenViking/pull/9957",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/console-persona-editor"
+        },
+        {
+          "title": "PR #10244 fix(superagent): 在人设表单中单独编辑回复与沟通策略",
+          "url": "https://github.com/volcengine/OpenViking/pull/10244",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/console-persona-editor"
         }
       ]
     },
@@ -236,6 +1430,360 @@
       ]
     },
     {
+      "id": "req-openviking-perf-io",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "I/O 大扫除：检索、鉴权、会话、快照少做无用功",
+      "summary": "一组不改变对外接口的性能 PR：去掉重复的 ACL 查询、合并零碎 I/O、把会话提交的重复计算移出事件循环，并给 VikingFS 加了可选的本地正文缓存。",
+      "topics": [
+        "性能与 I/O",
+        "I/O 优化",
+        "VikingFS 缓存"
+      ],
+      "stage": "代码已合并",
+      "importance": 74,
+      "reason": "多项独立性能修复指向同一件事：同样的功能，部署在真实存储上时别被重复 I/O 拖慢。每个 PR 都给出了优化前后的机制或数据，收益可验证。不改变用户使用方式，属于“用户无感但体验变快”的底层需求。",
+      "audience": "在 NAS、云向量库或大规模数据上部署 OpenViking 的团队。",
+      "action": "建议对照 PR #10211、#10182、#10151、#10110 阅读改动说明与验证方式；边界：大多是对内优化，不改公开 API（除了删除 /stats/memories 和 grep 的调整）；VikingFS 内容缓存默认关闭，需要按部署自行评估内存与一致性。",
+      "evidence": [
+        {
+          "title": "PR #10211 fix(snapshot): 移除快照提交的目录 PathLock 并补齐无锁并发容错",
+          "url": "https://github.com/volcengine/OpenViking/pull/10211",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10182 perf(pathlock): add async release binding",
+          "url": "https://github.com/volcengine/OpenViking/pull/10182",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10151 fix(pathlock): 内部目录扫描避免逐文件 metadata 查询",
+          "url": "https://github.com/volcengine/OpenViking/pull/10151",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10110 perf(superagent[console]): [100x faster] index Router batches and page timelines",
+          "url": "https://github.com/volcengine/OpenViking/pull/10110",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10108 perf(superagent[router]): [100x faster] index quotes and pending group messages",
+          "url": "https://github.com/volcengine/OpenViking/pull/10108",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10107 perf(superagent[ov-sync]): [100x faster] avoid full journal scans when idle",
+          "url": "https://github.com/volcengine/OpenViking/pull/10107",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10105 perf(storage): prune redundant roots for scoped resource reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/10105",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9775 perf: scan indexed grep candidates concurrently",
+          "url": "https://github.com/volcengine/OpenViking/pull/9775",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9865 perf(queuefs): make idle polling configurable and pace retries",
+          "url": "https://github.com/volcengine/OpenViking/pull/9865",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9856 perf(grep): defer file metadata lookups and make ignore probing configurable",
+          "url": "https://github.com/volcengine/OpenViking/pull/9856",
+          "date": "2026-12-25",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9680 perf(skills,mcp): 收敛 Skills 与 MCP 链路冗余文件 I/O、VDB 扇出及长锁阻塞",
+          "url": "https://github.com/volcengine/OpenViking/pull/9680",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9665 perf(console,tasks,watches): 优化 UsageAudit 攒批裁剪与 Tasks/Watches 高频 SQL 路径",
+          "url": "https://github.com/volcengine/OpenViking/pull/9665",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9471 perf: 优化 Search、Content、Resources 与 Sessions 链路 I/O",
+          "url": "https://github.com/volcengine/OpenViking/pull/9471",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9159 perf(acl): 消除关闭 ACL 物化与跨层重复 ACL 查询",
+          "url": "https://github.com/volcengine/OpenViking/pull/9159",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10109 perf(superagent[tasks]): [100x faster] filter candidates before scoring hints",
+          "url": "https://github.com/volcengine/OpenViking/pull/10109",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #10037 Backport/v0.5.9 shared upload queuefs indexed grep",
+          "url": "https://github.com/volcengine/OpenViking/pull/10037",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9673 perf(localfs): batch directory metadata reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/9673",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9657 perf!: 优化 Snapshot 与 Admin 链路 I/O 并移除 /stats/memories",
+          "url": "https://github.com/volcengine/OpenViking/pull/9657",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #7454 perf(vikingfs): add opt-in instance-local content cache",
+          "url": "https://github.com/volcengine/OpenViking/pull/7454",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9455 perf(locomo): 复用 VikingBot 答题进程，每题独立创建会话",
+          "url": "https://github.com/volcengine/OpenViking/pull/9455",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        },
+        {
+          "title": "PR #9286 fix(session): 消除 Phase 1 与上下文裁剪的二次复杂度及事件循环阻塞",
+          "url": "https://github.com/volcengine/OpenViking/pull/9286",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/perf-io"
+        }
+      ]
+    },
+    {
+      "id": "req-langgraph-orjson-security-migration",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "换掉有严重漏洞的 orjson：SDK、检查点存储与 CLI 一起迁移",
+      "summary": "orjson 被披露未修补的严重漏洞后，LangGraph 把 Python SDK、SQLite/Postgres 检查点和 CLI 本地开发服务统一切到 meteorjson，并把旧依赖从锁文件里清出去。",
+      "topics": [
+        "安全与依赖",
+        "安全",
+        "依赖迁移"
+      ],
+      "stage": "代码已合并",
+      "importance": 74,
+      "reason": "同一安全公告触发了 SDK、store、CLI、锁文件和多包发布的一整条迁移链。PR 描述明确写出了漏洞来源、版本下限和升级时必须一起换的组件。影响所有安装 LangGraph 的 Python 用户，属于必须成体系处理的安全需求。",
+      "audience": "维护 LangGraph 部署、升级依赖或做供应链安全审计的工程团队。",
+      "action": "建议对照 PR #10113、#10107、#10101 阅读改动说明与验证方式；边界：meteorjson 保留短期原生 API 兼容，自定义 Postgres JSON loader 如果返回 orjson.Fragment，需要改回 meteorjson.Fragment 或原始字节；部分版本同时要求 Python 3.11+。",
+      "evidence": [
+        {
+          "title": "PR #10113 fix(cli): require langgraph-api 0.20.1 or newer in the inmem extra",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10113",
+          "date": "2026-12-11",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10107 fix(langgraph): require langgraph-sdk 0.4.16 or newer",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10107",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10101 fix(deps): replace orjson with meteorjson in the Python SDK and stores",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10101",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10376 chore(deps): bump minimatch from 11.0.10 to 11.0.25 in /libs/cli/js-examples",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10376",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10364 chore(deps): bump minimatch from 11.0.10 to 11.0.31 in /libs/cli/js-monorepo-example",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10364",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10178 fix(cli): patch minimatch in JavaScript examples",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10178",
+          "date": "2026-12-14",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10116 chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10116",
+          "date": "2026-12-11",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10114 release(cli): 0.5.1",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10114",
+          "date": "2026-12-11",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10105 release(checkpoint-postgres): 3.3.0",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10105",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10104 release(checkpoint-sqlite): 3.2.0",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10104",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        },
+        {
+          "title": "PR #10103 release(sdk-py): 0.4.16",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10103",
+          "date": "2026-12-10",
+          "type": "pr",
+          "local": "/requirements/repos/langgraph/orjson-security-migration"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-step-3d-preview",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "前端内置 STEP 3D 预览：Rust/WASM 内核，CAD 模型开箱即渲染",
+      "summary": ".step / .stp 工程模型在文件预览里直接转着看：内核和 Worker 随包内置、按需懒加载，宿主零配置、免装 Rust 工具链。",
+      "topics": [
+        "控制台",
+        "STEP 预览",
+        "3D 渲染"
+      ],
+      "stage": "代码已合并",
+      "importance": 72,
+      "reason": "新增 20785 行、删 1734 行、动 97 个文件，是内核、预构建产物和前端加载链路一起交付的完整新能力；解决的是『工程 CAD 文件在浏览器里看不了』这个独立问题，和控制台活动轨迹那条改进线不是一回事；对宿主是零配置的开箱新功能，值得单独一条需求讲清楚",
+      "audience": "用 web-studio 或 @openviking/react 搭应用的开发者，以及需要在浏览器里直接看工程三维模型的用户",
+      "action": "建议对照 PR #10240 阅读改动说明与验证方式；边界：内核与预构建 Worker 收敛在 frontend/packages/agentic-ui 内部，不暴露外部 STEP 注册出口；显式指定 fileType（如 'text'）时仍按宿主声明的优先级；无 WebGL 环境只能降级、无法渲染。",
+      "evidence": [
+        {
+          "title": "PR #10240 feat(frontend): add built-in STEP (ISO 10303) 3D preview with Rust/WASM kernel",
+          "url": "https://github.com/volcengine/OpenViking/pull/10240",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/step-3d-preview"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-compile-utc-schedule",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Compile 定时任务改按 UTC 排程：海外时区不再跑错时间点",
+      "summary": "每天、每周的定时编译触发时间统一按 UTC 计算和展示，老任务自动换算、原执行时刻不挪窝。",
+      "topics": [
+        "记忆编译",
+        "定时调度",
+        "时区换算",
+        "破坏性变更"
+      ],
+      "stage": "代码已合并",
+      "importance": 72,
+      "reason": "一次改了 27 个文件、合计约 220 行，横跨调度器和配置 API 两层，规模足够独立成条。解决的是\"定时任务在错误时间点执行\"这个独立的用户问题，和已有的 hourly 档位、最近运行状态展示不是一条线。带明确的兼容性要求和迁移提示，需要单独向用户说明。",
+      "audience": "在非 UTC+8 时区部署或使用 Compile 定时编译的用户，以及自己写客户端对接定时任务接口的开发者。",
+      "action": "建议对照 PR #10238、#10213 阅读改动说明与验证方式；边界：带破坏性变更：客户端如果发的是本地时钟时间，需要自己把小时（每周任务还包括星期几）换算成 UTC；重新启用一个已停用的定时任务必须显式调 update_schedule，因为存档里没有下次触发时间可以推算时差。",
+      "evidence": [
+        {
+          "title": "PR #10238 feat(frontend): display compile schedules in local time and transmit in UTC",
+          "url": "https://github.com/volcengine/OpenViking/pull/10238",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-utc-schedule"
+        },
+        {
+          "title": "PR #10213 feat(compile): use UTC for scheduled runs and preserve existing trigger times",
+          "url": "https://github.com/volcengine/OpenViking/pull/10213",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-utc-schedule"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-bilingual-skill-examples",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "示例技能双语成套：新增文献库 Skill，中英文触发词各归其位",
+      "summary": "新增 literature-library 文献库示例技能，并把全部内置示例按 en / zh 两套语言包整理，触发词保持各自语言。",
+      "topics": [
+        "Agent 接入",
+        "示例技能",
+        "双语",
+        "触发词"
+      ],
+      "stage": "代码已合并",
+      "importance": 72,
+      "reason": "单条 PR 同时交付新文献库示例和全量双语化整理，构成同一条「示例技能可用性」改进线。改动 3324 行、99 个文件，规模足够独立讲清用户价值。与已有 codebase-wiki-skill 是不同技能、不同用途，不适合并入。",
+      "audience": "想照官方样例开发或安装技能的用户，尤其是中文用户和用 OpenViking 管理论文文献的 Agent 用户。",
+      "action": "建议对照 PR #10237 阅读改动说明与验证方式；边界：纯示例内容和目录整理，不改任何服务端 API 与默认配置；旧 ov-add-paper 示例被删除，还在引用它的流程要改走新路径。",
+      "evidence": [
+        {
+          "title": "PR #10237 feat(examples): add literature-library and organize bilingual skills",
+          "url": "https://github.com/volcengine/OpenViking/pull/10237",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/bilingual-skill-examples"
+        }
+      ]
+    },
+    {
       "id": "req-openviking-fs-async-dataplane",
       "date": "2026-12-31",
       "type": "pr",
@@ -267,6 +1815,85 @@
           "date": "2026-12-30",
           "type": "pr",
           "local": "/requirements/repos/openviking/fs-async-dataplane"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-recall-ranking-rebalance",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "召回结果重新配平：文本命中对齐语义匹配，多 Space 决策保位",
+      "summary": "检索排序把强文本命中和语义匹配放到同一把尺子上校准，多 Space 搜索给有竞争力的活跃决策留一个结果名额，候选诊断默认关闭、开启后走后台静默写。",
+      "topics": [
+        "检索",
+        "召回排序",
+        "语义匹配",
+        "多 Space",
+        "活跃决策"
+      ],
+      "stage": "代码已合并",
+      "importance": 70,
+      "reason": "改动约 791+ 行、集中在检索排序链路，围绕同一个问题：召回配平与决策保位；文本/语义校准、多 Space 决策保位、候选诊断三件事共同服务'搜出来的结果更靠谱'这一个目标；已有检索需求只覆盖等待上限与超时兜底，排序质量这条线之前没有着落",
+      "audience": "依赖项目记忆搜索的开发者，尤其是多 Space 环境下要靠决策卡命中关键结论的团队",
+      "action": "建议对照 PR #2858、#2843、#2834 阅读改动说明与验证方式；边界：候选追踪默认不开启；诊断写入是尽力而为，不保证必达；排序和截断的具体行为以新增回归测试覆盖的范围为准。",
+      "evidence": [
+        {
+          "title": "PR #2858 fix(project-memory): rank message hits by distinct query keywords",
+          "url": "https://github.com/MemTensor/MemOS/pull/2858",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+        },
+        {
+          "title": "PR #2843 fix: rank unfiled project entries and scale their candidate limit",
+          "url": "https://github.com/MemTensor/MemOS/pull/2843",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+        },
+        {
+          "title": "PR #2834 fix: rebalance project recall and protect multi-space decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2834",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+        },
+        {
+          "title": "PR #2864 fix(project-memory): scale message keyword limits with query size",
+          "url": "https://github.com/MemTensor/MemOS/pull/2864",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/memos/recall-ranking-rebalance"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-memos-cli-rename-autosetup",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "插件改名 memos-cli：一条安装命令自动部署服务并配好默认 Agent",
+      "summary": "npm 全局安装 memos-cli 就自动部署本地服务、配置检测到的默认 Agent 并打开 Viewer，Codex 采集的稳定性也顺手加固了。",
+      "topics": [
+        "本地插件",
+        "npm 安装",
+        "自动部署",
+        "Codex 采集",
+        "重命名"
+      ],
+      "stage": "代码已合并",
+      "importance": 66,
+      "reason": "改包名、装完自动部署、默认配置、打开 Viewer 都指向同一个目标：装完即用，是一条完整的安装体验改进线；PR 规模够大（新增 1223 行、482 个文件变更），改名加自动安装能独立讲清用户价值，不必依附现有的宿主兼容需求；Codex 采集可靠性、上传去重、轮次恢复等改进都打包在同一 PR 里",
+      "audience": "想在本地机器一键装好 MemOS 插件、采集 Agent 对话的开发者和重度用户",
+      "action": "建议对照 PR #2865 阅读改动说明与验证方式；边界：这是破坏性变更：升级前要先停掉旧服务并卸载全局旧包；482 个改动文件大部分是目录搬移，改名和文档更新集中在单独提交（20c86d83）里，方便回看差异。",
+      "evidence": [
+        {
+          "title": "PR #2865 feat: rename the Project Memory plugin to memos-cli and improve capture reliability",
+          "url": "https://github.com/MemTensor/MemOS/pull/2865",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/memos/memos-cli-rename-autosetup"
         }
       ]
     },
@@ -342,30 +1969,175 @@
       ]
     },
     {
-      "id": "req-openviking-compile-utc-schedule",
+      "id": "req-openviking-gateway-management-key",
       "date": "2026-12-31",
       "type": "pr",
       "project": "OpenViking",
-      "title": "Compile 定时任务改按 UTC 排程：海外时区不再跑错时间点",
-      "summary": "每天、每周的定时编译触发时间统一按 UTC 计算和展示，老任务自动换算、原执行时刻不挪窝。",
+      "title": "改网关上游和记忆配置必须用管理密钥：普通用户动不了全账号配置",
+      "summary": "没配管理密钥时，上游和 context profiles 的增删改、连接测试、模型列表和 VLM 导入对所有人 403，只有本地 dev 模式例外。",
       "topics": [
-        "记忆编译",
-        "定时调度",
-        "时区换算",
+        "权限与隔离",
+        "管理密钥",
+        "网关",
+        "上游配置",
+        "权限门槛"
+      ],
+      "stage": "代码已合并",
+      "importance": 62,
+      "reason": "单个 PR 改动约 1036 行、69 个文件，远超新需求的规模门槛；是带行为对照表的破坏性安全修复，能独立讲清'谁能改共享配置'的用户价值；和已有 privacy-isolation 的'数据不串'不是同一件事：这条线讲的是管理操作的权限门槛",
+      "audience": "自建多用户网关的部署管理员、负责 Context API 上游和记忆配置的运维",
+      "action": "建议对照 PR #10132 阅读改动说明与验证方式；边界：这是破坏性变更：以前不需要密钥就能改的管理接口现在会被 403 拒绝，多用户部署必须先配好管理密钥才能继续改上游和 profiles。",
+      "evidence": [
+        {
+          "title": "PR #10132 fix(gateway)!: require the management key to change upstreams and profiles",
+          "url": "https://github.com/volcengine/OpenViking/pull/10132",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/gateway-management-key"
+        },
+        {
+          "title": "PR #9897 fix(studio): distinguish connection and management API keys",
+          "url": "https://github.com/volcengine/OpenViking/pull/9897",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/gateway-management-key"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-channel-naming-identification",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "附加渠道命名与账号识别：同名邮箱的消息也能看出是谁发的",
+      "summary": "附加渠道可以自定义名字、按账号或名称查找，消息按账号识别来源，改名不用重启实例，历史消息和路由照旧。",
+      "topics": [
+        "渠道机器人",
+        "渠道命名",
+        "账号识别",
+        "渠道目录",
+        "同名邮箱"
+      ],
+      "stage": "代码已合并",
+      "importance": 60,
+      "reason": "改动约 1050 行、30 个文件，远超独立成需求的规模门槛；解决的是\"多账号渠道身份识别\"这一独立用户问题，与已有的渠道消息接收需求侧重点不同；命名、账号识别、目录筛选、查询缓存优化打包成一个完整可用的能力",
+      "audience": "给 SuperAgent 接了多个邮箱或多个同类型渠道、需要分清消息来自哪个账号的用户",
+      "action": "建议对照 PR #10049 阅读改动说明与验证方式；边界：改名只改显示名，渠道 ID 不变；测试覆盖了 Telegram、QQ、OneBot 缺字段和 4 个邮箱的场景，其他渠道组合的实际表现还需要自己验证。",
+      "evidence": [
+        {
+          "title": "PR #10049 feat(superagent): 支持附加渠道命名、账号识别与渠道目录筛选",
+          "url": "https://github.com/volcengine/OpenViking/pull/10049",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/channel-naming-identification"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-studio-key-handover",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Studio 发新密钥不越界：管理员只交接密钥，不再被悄悄登成别人",
+      "summary": "建用户或换密钥后的弹窗默认只给「复制」，明确确认是自己才登录并保存密钥，操作者身份不再被悄悄换成别人。",
+      "topics": [
+        "控制台",
+        "密钥交接",
+        "登录身份"
+      ],
+      "stage": "代码已合并",
+      "importance": 59,
+      "reason": "单个 PR 改了 18 个文件、300 多行，并带着「别人的密钥 / 自己的密钥 / 轮换自己密钥」三种场景的完整行为对照，能独立讲清用户价值；它解决的是管理员发密钥时被静默换身份的问题",
+      "audience": "负责给团队成员开账号、发密钥的 Studio 管理员和 Root 用户",
+      "action": "建议对照 PR #10113 阅读改动说明与验证方式；边界：交接给别人的密钥现在只有复制这条路，不会自动登录或保存；只有明确确认「这是我自己的用户」才会登录并保存密钥，轮换自己密钥的自动应用行为保留。",
+      "evidence": [
+        {
+          "title": "PR #10113 fix(studio): hand over new user keys instead of signing in as the user",
+          "url": "https://github.com/volcengine/OpenViking/pull/10113",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/studio-key-handover"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-ragfs-zero-copy-write",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "RAGFS 写入零拷贝：Python 字节直接进 Rust，少拷一次更快更省内存",
+      "summary": "write_async 支持 Python bytes 零拷贝传入，SQLFS / S3FS / MemFS / KVFS 四种存储的载荷全程保持 bytes::Bytes，不再一层层反复拷贝。",
+      "topics": [
+        "性能与 I/O",
+        "零拷贝",
+        "写入性能"
+      ],
+      "stage": "代码已合并",
+      "importance": 59,
+      "reason": "改动 277 行新增、66 行删除、涉及 10 个文件，规模超过单条小修的门槛；解决的是独立的性能问题（多余内存拷贝），与已有的文件系统异步化改造主题不同，可以单独讲清价值；有完整独立的验证记录，四类存储后端一次性收口，是一条完整可交付的改进",
+      "audience": "用 SDK / Python 客户端高频写大数据的集成方，以及关心服务内存占用的部署运维",
+      "action": "建议对照 PR #10234 阅读改动说明与验证方式；边界：可变缓冲（bytearray / memoryview）仍需一次拷贝来保证快照语义；对外写入接口不变，收益集中在写入路径的速度和内存占用上。",
+      "evidence": [
+        {
+          "title": "PR #10234 perf(ragfs): zero-copy write path from Python bytes",
+          "url": "https://github.com/volcengine/OpenViking/pull/10234",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/ragfs-zero-copy-write"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-ragfs-native-append",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "追加写入走原生通道：RAGFS append 绑定落地，S3FS 支持追加",
+      "summary": "给 RAGFS 加原生 append_async 绑定和 VikingFS.append_file_bytes，字节零拷贝追加，S3FS 也补上追加支持，为会话消息只写增量铺路。",
+      "topics": [
+        "性能与 I/O",
+        "零拷贝",
+        "会话写入"
+      ],
+      "stage": "代码已合并",
+      "importance": 56,
+      "reason": "新增 556 行、覆盖 10 个文件，规模远超小改门槛；PR 自述是 append-only 会话写入系列的基础设施（PR1），后续还有 PR 切换调用方，适合标 iterating；用户价值独立能讲清：原生追加通道加 S3FS 追加支持，和已收尾的零拷贝写入是不同的能力",
+      "audience": "用 OpenViking 存会话、日志这类只增不改的数据的开发者，以及把存储后端跑在 S3 上的部署运维。",
+      "action": "建议对照 PR #10247 阅读改动说明与验证方式；边界：这只是 append-only 会话写入系列的第一段（PR1）：还没有任何生产调用切到新 append 路径，会话 add_message 和现有 VikingFS.append_file 行为完全不变；除全局策略外的其他写钩子只会收到追加的片段而不是完整文档。",
+      "evidence": [
+        {
+          "title": "PR #10247 perf(ragfs): add native append binding and S3FS append support",
+          "url": "https://github.com/volcengine/OpenViking/pull/10247",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/ragfs-native-append"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-ragfs-backend-slim",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "RAGFS 存储后端做减法：只留 LocalFS 和 S3FS，旧同步绑定一并下线",
+      "summary": "没人用的 KVFS、SQLFS、MemFS 后端和一摞被异步替代的同步绑定共三千多行代码删掉了，生产可选的存储后端收敛成 LocalFS / S3FS。",
+      "topics": [
+        "存储",
+        "存储后端",
         "破坏性变更"
       ],
       "stage": "代码已合并",
-      "importance": 58,
-      "reason": "一次改了 27 个文件、合计约 220 行，横跨调度器和配置 API 两层，规模足够独立成条。解决的是\"定时任务在错误时间点执行\"这个独立的用户问题，和已有的 hourly 档位、最近运行状态展示不是一条线。带明确的兼容性要求和迁移提示，需要单独向用户说明。",
-      "audience": "在非 UTC+8 时区部署或使用 Compile 定时编译的用户，以及自己写客户端对接定时任务接口的开发者。",
-      "action": "建议对照 PR #10213 阅读改动说明与验证方式；边界：带破坏性变更：客户端如果发的是本地时钟时间，需要自己把小时（每周任务还包括星期几）换算成 UTC；重新启用一个已停用的定时任务必须显式调 update_schedule，因为存档里没有下次触发时间可以推算时差。",
+      "importance": 51,
+      "reason": "删 3008 行、改 34 个文件，规模远超一般清理，单独成篇才讲得清；移除了用户可见的配置项 storage.agfs.backend=\"memory\"，属于破坏性变更，需要明确告知；后端收敛、MemFS 限测试构建、同步绑定清理是同一件事：把 RAGFS 的生产面收窄，不适合拆散塞进别的需求",
+      "audience": "自己部署 OpenViking、需要配置 AGFS / RAGFS 存储后端的运维和集成开发者",
+      "action": "建议对照 PR #10241 阅读改动说明与验证方式；边界：这是破坏性变更：配置里写 storage.agfs.backend=\"memory\" 的部署必须改掉，Git 后端继承特殊处理也一并移除；继续用 LocalFS / S3FS 的部署不受影响。",
       "evidence": [
         {
-          "title": "PR #10213 feat(compile): use UTC for scheduled runs and preserve existing trigger times",
-          "url": "https://github.com/volcengine/OpenViking/pull/10213",
+          "title": "PR #10241 refactor(ragfs): remove legacy KVFS/SQLFS/MemFS backends and unused sync bindings",
+          "url": "https://github.com/volcengine/OpenViking/pull/10241",
           "date": "2026-12-31",
           "type": "pr",
-          "local": "/requirements/repos/openviking/compile-utc-schedule"
+          "local": "/requirements/repos/openviking/ragfs-backend-slim"
         }
       ]
     },
@@ -423,6 +2195,57 @@
       ]
     },
     {
+      "id": "pr-openviking-10249",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Studio 管理后台的请求日志页在深色主题下，选中的日志类型、当前页码和表头还是亮色底看不清",
+      "summary": "Studio 管理后台的请求日志页在深色主题下，选中的日志类型、当前页码和表头还是亮色底看不清；改用管理主题的深色配色并给选中项描边，查询按钮两套主题下文字都清晰，悬停和键盘焦点也有反馈。",
+      "topics": [
+        "控制台",
+        "合并 PR"
+      ],
+      "stage": "代码已合并",
+      "importance": 36,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10249 fix(web-studio): keep request-log selected states readable in dark theme",
+          "url": "https://github.com/volcengine/OpenViking/pull/10249",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10232",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "手动发布 Magpie 的 npm 包时只跑 Magpie 自己的发布任务",
+      "summary": "手动发布 Magpie 的 npm 包时只跑 Magpie 自己的发布任务，不再连带把 OpenCode 等无关插件包也发新版本；只改 CI 配置的推送也不会再触发发布，中英文发布指南同步更新。",
+      "topics": [
+        "文档与社区",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 36,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10232 fix(ci): isolate manual Magpie npm releases",
+          "url": "https://github.com/volcengine/OpenViking/pull/10232",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
       "id": "pr-openviking-10118",
       "date": "2026-12-31",
       "type": "pr",
@@ -473,6 +2296,87 @@
           "date": "2026-12-31",
           "type": "commit",
           "local": "/news/2026/12/7c3f0b3b59"
+        }
+      ]
+    },
+    {
+      "id": "commit-getzep-graphiti-f406e928",
+      "date": "2026-12-31",
+      "type": "commit",
+      "project": "Graphiti",
+      "title": "Graphiti 合入 11 个 commit：Preserve distinct entity identities and…",
+      "summary": "Graphiti 本批合入聚焦时序知识图谱记忆的构建与检索质量：避免不同实体身份丢失区分，保证事实来源与日期跨摄取路径保留，跨 group 检索结果去重并应用 episode 限额，并整合 MCP 端 reranker 与时间边界配置。对图谱型 Agent 长期记忆的准确性与可追溯性是实质修复。",
+      "topics": [
+        "端侧与低成本",
+        "检索与利用",
+        "写入治理与安全",
+        "代码提交",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 31,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "getzep/graphiti 合入 11 个 commit",
+          "url": "https://github.com/getzep/graphiti/commit/f406e9281278a8ee75cdd4b59c73b07d2ec9484a",
+          "date": "2026-12-31",
+          "type": "commit",
+          "local": "/news/2026/12/a7b606119b"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10262",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "博客站的 VikingBot 聊天挂件重新上线",
+      "summary": "博客站的 VikingBot 聊天挂件重新上线，脚本改从 studio.openviking.ai 加载（旧地址已不再返回脚本），并把聊天次级文字对比度调到达标。",
+      "topics": [
+        "文档与社区",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10262 docs(blog): restore the VikingBot chat widget",
+          "url": "https://github.com/volcengine/OpenViking/pull/10262",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10261",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "文档站的 VikingBot 聊天挂件重新上线，回答改由会查文档的助手给出",
+      "summary": "文档站的 VikingBot 聊天挂件重新上线，回答改由会查文档的助手给出，顺带修了中等窗口宽度下顶部菜单盖住 logo 的问题。",
+      "topics": [
+        "文档与社区",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10261 docs: restore the VikingBot chat widget",
+          "url": "https://github.com/volcengine/OpenViking/pull/10261",
+          "date": "2026-12-31",
+          "type": "pr"
         }
       ]
     },
@@ -967,6 +2871,33 @@
       ]
     },
     {
+      "id": "product-8e41eef7",
+      "date": "2026-12-30T07:56:43+00:00",
+      "type": "product",
+      "project": "UnoOne-Power",
+      "title": "inbharatai/UnoOne-Power",
+      "summary": "新建开源仓库，52 星，Rust：Private Model-agnostic personal AI workspace for Windows. Bring your own GGUF. Hardware-aware CPU/GPU inference, Model offloading, encrypted persistent memory, knowledge, reusable skills, private QLoRA learning and verified agentic execution. Local, hybrid or cloud.",
+      "topics": [
+        "参数与潜层记忆",
+        "经验复用与自我改进",
+        "记忆治理与安全",
+        "长期记忆"
+      ],
+      "stage": "产品动态",
+      "importance": 55,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "inbharatai/UnoOne-Power",
+          "url": "https://github.com/inbharatai/UnoOne-Power",
+          "date": "2026-12-30T07:56:43+00:00",
+          "type": "product"
+        }
+      ]
+    },
+    {
       "id": "release-nevamind-ai-memu-memu-cli-v0-11-0",
       "date": "2026-12-30T07:43:05+00:00",
       "type": "release",
@@ -1377,181 +3308,6 @@
       ]
     },
     {
-      "id": "req-openviking-superagent-console",
-      "date": "2026-12-30",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "SuperAgent 控制台重做：活动轨迹像聊天一样好读，还能追任务质量",
-      "summary": "控制台把 9 个页面统一到同一套工作区外壳，活动轨迹改成左问右答的配对卡片，新增质量筛选和任务历程，能一眼看出哪一步没做完、哪一步偏了。",
-      "topics": [
-        "控制台",
-        "活动轨迹",
-        "质量筛选",
-        "任务历程"
-      ],
-      "stage": "代码已合并",
-      "importance": 81,
-      "reason": "这是本轮 SuperAgent 最大的连续投入：十余个 PR、上万行改动围绕“看得懂、追得到”展开。解决了可观测性和质量评估的真实缺口，而不仅是换皮：质量筛选能发现 Router 派发范围之外的遗漏要求。核心改动（#9426、#9437、#9465）与配套修复边界清晰。",
-      "audience": "用 SuperAgent 管理渠道机器人和后台任务的 Owner 与运维。",
-      "action": "建议对照 PR #9677、#9796、#9465、#9437 阅读改动说明与验证方式；边界：质量分析依赖已有对话与执行记录，不会替用户补做未完成的任务；控制台改版分批合入，部分老页面入口和文案仍在持续打磨。",
-      "evidence": [
-        {
-          "title": "PR #9677 feat(console): clarify Router mentions and track compact and legacy tool actions",
-          "url": "https://github.com/volcengine/OpenViking/pull/9677",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9796 fix(superagent): preserve Router inputs and show message memory in task history",
-          "url": "https://github.com/volcengine/OpenViking/pull/9796",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9465 feat(superagent): add quality screening and task history to the Console",
-          "url": "https://github.com/volcengine/OpenViking/pull/9465",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9437 feat(superagent): redesign console activity feed with paired split turn cards",
-          "url": "https://github.com/volcengine/OpenViking/pull/9437",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9426 feat(superagent): redesign console sessions workspace and decision drawer",
-          "url": "https://github.com/volcengine/OpenViking/pull/9426",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #10188 fix(frontend): resolve and copy relative and absolute L1 overview links",
-          "url": "https://github.com/volcengine/OpenViking/pull/10188",
-          "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #4550 fix(web-studio): hydrate missing file metadata",
-          "url": "https://github.com/volcengine/OpenViking/pull/4550",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9901 fix(superagent): 修复邮箱连接状态与收件统计，区分邮件和微信渠道卡片",
-          "url": "https://github.com/volcengine/OpenViking/pull/9901",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9876 fix(react): close the file tree hover hint when the pointer leaves",
-          "url": "https://github.com/volcengine/OpenViking/pull/9876",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9875 fix(superagent): show held group messages as context only",
-          "url": "https://github.com/volcengine/OpenViking/pull/9875",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9762 fix(frontend): restore FilePreview level tab padding and VikingBot history menu button styles",
-          "url": "https://github.com/volcengine/OpenViking/pull/9762",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9386 refactor(frontend): streamline @openviking/react public APIs, React 19 compatibility, and FileTree performance",
-          "url": "https://github.com/volcengine/OpenViking/pull/9386",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9561 feat(superagent): fold console task history into a wide drawer and quality tab",
-          "url": "https://github.com/volcengine/OpenViking/pull/9561",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9541 fix(superagent): improve console responsive layouts for narrow and embedded viewports",
-          "url": "https://github.com/volcengine/OpenViking/pull/9541",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9077 feat(superagent): report instance token usage",
-          "url": "https://github.com/volcengine/OpenViking/pull/9077",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9477 fix(superagent): streamline activity summary scheduling badge, toolbar, and history pagination",
-          "url": "https://github.com/volcengine/OpenViking/pull/9477",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9480 style(superagent): polish background task detail drawer layout and readability",
-          "url": "https://github.com/volcengine/OpenViking/pull/9480",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9472 feat(superagent): differentiate activity decision statuses and add 60s auto-refresh for tasks & sessions",
-          "url": "https://github.com/volcengine/OpenViking/pull/9472",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9430 feat(superagent): unify console workspace shell and fix channel avatar flicker",
-          "url": "https://github.com/volcengine/OpenViking/pull/9430",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9409 feat(superagent): add 10s activity auto-refresh and redesign task session tool-call UI",
-          "url": "https://github.com/volcengine/OpenViking/pull/9409",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9378 perf(superagent): speed up console list queries and HTTP responses",
-          "url": "https://github.com/volcengine/OpenViking/pull/9378",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        },
-        {
-          "title": "PR #9374 feat(superagent): redesign console activity drawer and human review modal",
-          "url": "https://github.com/volcengine/OpenViking/pull/9374",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-console"
-        }
-      ]
-    },
-    {
       "id": "req-openviking-ovpack-backup",
       "date": "2026-12-30",
       "type": "pr",
@@ -1674,138 +3430,6 @@
           "date": "2026-12-14",
           "type": "pr",
           "local": "/requirements/repos/openviking/ovpack-backup"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-import-parse",
-      "date": "2026-12-30",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "文档导入更靠谱：解析好的 ZIP 直接入库，PDF 中文不再缺字",
-      "summary": "支持 parse_mode=none 导入已解析的 ZIP；修复 Chrome 打印 PDF 的部首码点、Markdown 相对链接和图片路径；空文件与 Understanding 账号归属也补齐了。",
-      "topics": [
-        "导入解析",
-        "PDF 中文",
-        "Markdown 链接"
-      ],
-      "stage": "代码已合并",
-      "importance": 81,
-      "reason": "覆盖导入链路的高频真实问题：重复解析、中文 PDF 搜不到、Markdown 链接坏掉、账号用错。同一修复同时回合到发布分支（#9519 / #9643 / #9569），说明是线上需要的能力而不只是实验特性。改动跨越解析、入库、reindex、账号归属，形成完整的“导入可靠性”需求。",
-      "audience": "批量导入文档、使用中文 PDF 或已有解析产物的用户，以及共享集群部署的管理员。",
-      "action": "建议对照 PR #9851、#9844、#9338 阅读改动说明与验证方式；边界：只处理新入库链路，不改存量文档或底层字面读写；解析模式仍受各 parser 支持范围限制，Understanding 需要单独的解析服务。",
-      "evidence": [
-        {
-          "title": "PR #9851 feat(parse): 飞书人员提及显示姓名和邮箱",
-          "url": "https://github.com/volcengine/OpenViking/pull/9851",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9844 fix(parse): restore CJK text and align font headings in local PDFs",
-          "url": "https://github.com/volcengine/OpenViking/pull/9844",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9338 feat(resources): import parsed ZIP artifacts with parse_mode=none",
-          "url": "https://github.com/volcengine/OpenViking/pull/9338",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #10193 fix(parse): 飞书文件夹定时同步未传 source_name 时使用显示名",
-          "url": "https://github.com/volcengine/OpenViking/pull/10193",
-          "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9769 fix(resources): align shared upload parsing with local uploads",
-          "url": "https://github.com/volcengine/OpenViking/pull/9769",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9662 fix(parse): 折叠本地 PDF 解析中的 CJK 部首码点为常用汉字",
-          "url": "https://github.com/volcengine/OpenViking/pull/9662",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9656 fix(parse): 用单遍括号扫描替换 Markdown 相对链接正则",
-          "url": "https://github.com/volcengine/OpenViking/pull/9656",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9643 fix(resources): reject empty prepared sources (#9347)",
-          "url": "https://github.com/volcengine/OpenViking/pull/9643",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9569 fix(parse): bind Understanding resource attribution to account context",
-          "url": "https://github.com/volcengine/OpenViking/pull/9569",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9568 fix(parse): bind Understanding resource attribution to account context",
-          "url": "https://github.com/volcengine/OpenViking/pull/9568",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9499 fix(reindex): align inventory and summary handling with add_resource",
-          "url": "https://github.com/volcengine/OpenViking/pull/9499",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9519 feat(resources): import parsed ZIP artifacts with parse_mode=none (#9…",
-          "url": "https://github.com/volcengine/OpenViking/pull/9519",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9492 fix(parse): 图片 URI 重写复用 markdown_safe_viking_uri",
-          "url": "https://github.com/volcengine/OpenViking/pull/9492",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9487 fix(parse): 回退图片 URI 编码并统一入库侧空格转下划线",
-          "url": "https://github.com/volcengine/OpenViking/pull/9487",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9363 feat: 内容理解大模型支持基于instruction解析",
-          "url": "https://github.com/volcengine/OpenViking/pull/9363",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
-        },
-        {
-          "title": "PR #9347 fix(resources): reject empty prepared sources",
-          "url": "https://github.com/volcengine/OpenViking/pull/9347",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/import-parse"
         }
       ]
     },
@@ -2217,95 +3841,6 @@
       ]
     },
     {
-      "id": "req-memos-local-plugin-host-compat",
-      "date": "2026-12-30",
-      "type": "pr",
-      "project": "MemOS",
-      "title": "本地插件接上更多宿主：Codex、DeepSeek Harness 与 ChatGPT 登录",
-      "summary": "MemOS Local 插件可以跟着 Codex 和 DeepSeek Harness 的新版本走，还能用 ChatGPT 账号登录并在本地选模型。",
-      "topics": [
-        "本地插件",
-        "ChatGPT 登录"
-      ],
-      "stage": "代码已合并",
-      "importance": 81,
-      "reason": "插件兼容与本地登录是 MemOS 除项目记忆外另一条集中的改动线，有多个上千行 PR。PR 描述直接对应本地用户遇到的安装失败、模型切换召回异常和 API key 门槛。核心适配加后续修复、发布前构建调整，能讲清支持范围和回退边界。",
-      "audience": "在本地配合编程 Agent 使用 MemOS 的开发者，尤其是 Codex 与 DeepSeek Harness 用户。",
-      "action": "建议对照 PR #2860、#2802、#2750、#2632 阅读改动说明与验证方式；边界：针对 DSH 的适配只声明并测试已列出的候选版本，不自动接纳未测试的后续预览版；ChatGPT 登录失败或无额度时会回退到配置好的兼容接口。",
-      "evidence": [
-        {
-          "title": "PR #2860 fix(project-memory): restore DeepSeek Harness search and improve recall guidance",
-          "url": "https://github.com/MemTensor/MemOS/pull/2860",
-          "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2802 fix: improve Grok Build MCP routing, agent memory retrieval, and ZCode session identity validation",
-          "url": "https://github.com/MemTensor/MemOS/pull/2802",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2750 Fix: Improve Memory Retrieval, Upload Reliability, and Agent Concurrency Handling",
-          "url": "https://github.com/MemTensor/MemOS/pull/2750",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2632 feat(plugin): support DSH 0.2.2 and 0.3.0 RCs, ChatGPT sign-in and model selection",
-          "url": "https://github.com/MemTensor/MemOS/pull/2632",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2703 feat: Compatible with Codex and DSH",
-          "url": "https://github.com/MemTensor/MemOS/pull/2703",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2818 fix(project-memory): align Codex live capture and history backfill",
-          "url": "https://github.com/MemTensor/MemOS/pull/2818",
-          "date": "2026-12-26",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2765 fix: prevent uninstalled agents from restarting the service and simplify the user guide",
-          "url": "https://github.com/MemTensor/MemOS/pull/2765",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2715 fix(plugin): support DeepSeek Harness 0.3.0-rc.1 and rc.2",
-          "url": "https://github.com/MemTensor/MemOS/pull/2715",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2708 Codex/chatgpt login model picker",
-          "url": "https://github.com/MemTensor/MemOS/pull/2708",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        },
-        {
-          "title": "PR #2617 feat(plugin): add \"Sign in with ChatGPT\" LLM provider",
-          "url": "https://github.com/MemTensor/MemOS/pull/2617",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/memos/local-plugin-host-compat"
-        }
-      ]
-    },
-    {
       "id": "req-openviking-codebase-wiki-skill",
       "date": "2026-12-30",
       "type": "pr",
@@ -2460,256 +3995,6 @@
       ]
     },
     {
-      "id": "req-openviking-perf-io",
-      "date": "2026-12-30",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "I/O 大扫除：检索、鉴权、会话、快照少做无用功",
-      "summary": "一组不改变对外接口的性能 PR：去掉重复的 ACL 查询、合并零碎 I/O、把会话提交的重复计算移出事件循环，并给 VikingFS 加了可选的本地正文缓存。",
-      "topics": [
-        "性能与 I/O",
-        "I/O 优化",
-        "VikingFS 缓存"
-      ],
-      "stage": "代码已合并",
-      "importance": 74,
-      "reason": "多项独立性能修复指向同一件事：同样的功能，部署在真实存储上时别被重复 I/O 拖慢。每个 PR 都给出了优化前后的机制或数据，收益可验证。不改变用户使用方式，属于“用户无感但体验变快”的底层需求。",
-      "audience": "在 NAS、云向量库或大规模数据上部署 OpenViking 的团队。",
-      "action": "建议对照 PR #10182、#10151、#10110、#10108 阅读改动说明与验证方式；边界：大多是对内优化，不改公开 API（除了删除 /stats/memories 和 grep 的调整）；VikingFS 内容缓存默认关闭，需要按部署自行评估内存与一致性。",
-      "evidence": [
-        {
-          "title": "PR #10182 perf(pathlock): add async release binding",
-          "url": "https://github.com/volcengine/OpenViking/pull/10182",
-          "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10151 fix(pathlock): 内部目录扫描避免逐文件 metadata 查询",
-          "url": "https://github.com/volcengine/OpenViking/pull/10151",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10110 perf(superagent[console]): [100x faster] index Router batches and page timelines",
-          "url": "https://github.com/volcengine/OpenViking/pull/10110",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10108 perf(superagent[router]): [100x faster] index quotes and pending group messages",
-          "url": "https://github.com/volcengine/OpenViking/pull/10108",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10107 perf(superagent[ov-sync]): [100x faster] avoid full journal scans when idle",
-          "url": "https://github.com/volcengine/OpenViking/pull/10107",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10105 perf(storage): prune redundant roots for scoped resource reads",
-          "url": "https://github.com/volcengine/OpenViking/pull/10105",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9775 perf: scan indexed grep candidates concurrently",
-          "url": "https://github.com/volcengine/OpenViking/pull/9775",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9865 perf(queuefs): make idle polling configurable and pace retries",
-          "url": "https://github.com/volcengine/OpenViking/pull/9865",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9856 perf(grep): defer file metadata lookups and make ignore probing configurable",
-          "url": "https://github.com/volcengine/OpenViking/pull/9856",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9680 perf(skills,mcp): 收敛 Skills 与 MCP 链路冗余文件 I/O、VDB 扇出及长锁阻塞",
-          "url": "https://github.com/volcengine/OpenViking/pull/9680",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9665 perf(console,tasks,watches): 优化 UsageAudit 攒批裁剪与 Tasks/Watches 高频 SQL 路径",
-          "url": "https://github.com/volcengine/OpenViking/pull/9665",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9471 perf: 优化 Search、Content、Resources 与 Sessions 链路 I/O",
-          "url": "https://github.com/volcengine/OpenViking/pull/9471",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9159 perf(acl): 消除关闭 ACL 物化与跨层重复 ACL 查询",
-          "url": "https://github.com/volcengine/OpenViking/pull/9159",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10109 perf(superagent[tasks]): [100x faster] filter candidates before scoring hints",
-          "url": "https://github.com/volcengine/OpenViking/pull/10109",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #10037 Backport/v0.5.9 shared upload queuefs indexed grep",
-          "url": "https://github.com/volcengine/OpenViking/pull/10037",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9673 perf(localfs): batch directory metadata reads",
-          "url": "https://github.com/volcengine/OpenViking/pull/9673",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9657 perf!: 优化 Snapshot 与 Admin 链路 I/O 并移除 /stats/memories",
-          "url": "https://github.com/volcengine/OpenViking/pull/9657",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #7454 perf(vikingfs): add opt-in instance-local content cache",
-          "url": "https://github.com/volcengine/OpenViking/pull/7454",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9455 perf(locomo): 复用 VikingBot 答题进程，每题独立创建会话",
-          "url": "https://github.com/volcengine/OpenViking/pull/9455",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        },
-        {
-          "title": "PR #9286 fix(session): 消除 Phase 1 与上下文裁剪的二次复杂度及事件循环阻塞",
-          "url": "https://github.com/volcengine/OpenViking/pull/9286",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/perf-io"
-        }
-      ]
-    },
-    {
-      "id": "req-langgraph-orjson-security-migration",
-      "date": "2026-12-30",
-      "type": "pr",
-      "project": "LangGraph",
-      "title": "换掉有严重漏洞的 orjson：SDK、检查点存储与 CLI 一起迁移",
-      "summary": "orjson 被披露未修补的严重漏洞后，LangGraph 把 Python SDK、SQLite/Postgres 检查点和 CLI 本地开发服务统一切到 meteorjson，并把旧依赖从锁文件里清出去。",
-      "topics": [
-        "安全与依赖",
-        "安全",
-        "依赖迁移"
-      ],
-      "stage": "代码已合并",
-      "importance": 74,
-      "reason": "同一安全公告触发了 SDK、store、CLI、锁文件和多包发布的一整条迁移链。PR 描述明确写出了漏洞来源、版本下限和升级时必须一起换的组件。影响所有安装 LangGraph 的 Python 用户，属于必须成体系处理的安全需求。",
-      "audience": "维护 LangGraph 部署、升级依赖或做供应链安全审计的工程团队。",
-      "action": "建议对照 PR #10113、#10107、#10101 阅读改动说明与验证方式；边界：meteorjson 保留短期原生 API 兼容，自定义 Postgres JSON loader 如果返回 orjson.Fragment，需要改回 meteorjson.Fragment 或原始字节；部分版本同时要求 Python 3.11+。",
-      "evidence": [
-        {
-          "title": "PR #10113 fix(cli): require langgraph-api 0.20.1 or newer in the inmem extra",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10113",
-          "date": "2026-12-11",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10107 fix(langgraph): require langgraph-sdk 0.4.16 or newer",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10107",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10101 fix(deps): replace orjson with meteorjson in the Python SDK and stores",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10101",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10364 chore(deps): bump minimatch from 11.0.10 to 11.0.31 in /libs/cli/js-monorepo-example",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10364",
-          "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10178 fix(cli): patch minimatch in JavaScript examples",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10178",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10116 chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10116",
-          "date": "2026-12-11",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10114 release(cli): 0.5.1",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10114",
-          "date": "2026-12-11",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10105 release(checkpoint-postgres): 3.3.0",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10105",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10104 release(checkpoint-sqlite): 3.2.0",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10104",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        },
-        {
-          "title": "PR #10103 release(sdk-py): 0.4.16",
-          "url": "https://github.com/langchain-ai/langgraph/pull/10103",
-          "date": "2026-12-10",
-          "type": "pr",
-          "local": "/requirements/repos/langgraph/orjson-security-migration"
-        }
-      ]
-    },
-    {
       "id": "paper-2612-47959",
       "date": "2026-12-30",
       "type": "paper",
@@ -2732,49 +4017,6 @@
           "date": "2026-12-30",
           "type": "paper",
           "local": "/papers/2026/12/2612-47959"
-        }
-      ]
-    },
-    {
-      "id": "req-memos-recall-ranking-rebalance",
-      "date": "2026-12-30",
-      "type": "pr",
-      "project": "MemOS",
-      "title": "召回结果重新配平：文本命中对齐语义匹配，多 Space 决策保位",
-      "summary": "检索排序把强文本命中和语义匹配放到同一把尺子上校准，多 Space 搜索给有竞争力的活跃决策留一个结果名额，候选诊断默认关闭、开启后走后台静默写。",
-      "topics": [
-        "检索",
-        "召回排序",
-        "语义匹配",
-        "多 Space",
-        "活跃决策"
-      ],
-      "stage": "代码已合并",
-      "importance": 70,
-      "reason": "改动约 791+ 行、集中在检索排序链路，围绕同一个问题：召回配平与决策保位；文本/语义校准、多 Space 决策保位、候选诊断三件事共同服务'搜出来的结果更靠谱'这一个目标；已有检索需求只覆盖等待上限与超时兜底，排序质量这条线之前没有着落",
-      "audience": "依赖项目记忆搜索的开发者，尤其是多 Space 环境下要靠决策卡命中关键结论的团队",
-      "action": "建议对照 PR #2858、#2843、#2834 阅读改动说明与验证方式；边界：候选追踪默认不开启；诊断写入是尽力而为，不保证必达；排序和截断的具体行为以新增回归测试覆盖的范围为准。",
-      "evidence": [
-        {
-          "title": "PR #2858 fix(project-memory): rank message hits by distinct query keywords",
-          "url": "https://github.com/MemTensor/MemOS/pull/2858",
-          "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/memos/recall-ranking-rebalance"
-        },
-        {
-          "title": "PR #2843 fix: rank unfiled project entries and scale their candidate limit",
-          "url": "https://github.com/MemTensor/MemOS/pull/2843",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/memos/recall-ranking-rebalance"
-        },
-        {
-          "title": "PR #2834 fix: rebalance project recall and protect multi-space decisions",
-          "url": "https://github.com/MemTensor/MemOS/pull/2834",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/memos/recall-ranking-rebalance"
         }
       ]
     },
@@ -2953,6 +4195,12 @@
           "date": "2026-12-12",
           "type": "paper",
           "local": "/papers/2026/12/2612-20088"
+        },
+        {
+          "title": "FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding",
+          "url": "https://arxiv.org/abs/2612.46736",
+          "date": "2026-12-29",
+          "type": "paper"
         },
         {
           "title": "Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs",
@@ -3164,6 +4412,32 @@
           "date": "2026-12-30",
           "type": "pr",
           "local": "/requirements/repos/graphiti/distinct-search-results-across-groups"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-48363",
+      "date": "2026-12-30",
+      "type": "benchmark",
+      "project": "MICAR-bench",
+      "title": "MICAR-bench 是面向智能座舱 Agent 的中文推理基准",
+      "summary": "MICAR-bench 是面向智能座舱 Agent 的中文推理基准，以五个虚构用户画像、生活事件时间线和 300 次模拟行程构建 1000 个任务，模拟器含 500 个车辆工具目录、动态车态与持久记忆，评测工具选择、安全约束及用长期记忆补全缺失细节的能力。45000 次运行显示重复执行可靠性不足，最佳配置仅 75.2% 任务五次全成功。",
+      "topics": [
+        "评测基准",
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 56,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+          "url": "https://arxiv.org/abs/2612.48363",
+          "date": "2026-12-30",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-48363"
         }
       ]
     },
@@ -4235,401 +5509,28 @@
       ]
     },
     {
-      "id": "req-openviking-compile-pipeline",
+      "id": "paper-2612-46553",
       "date": "2026-12-29",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "记忆编译收成一条流水线：规则、资源和复杂任务都走 Compile",
-      "summary": "以前编译有好几套入口和各自的 worker 调度，现在统一成“计划 → 分片 → 汇总”，失败能定位、状态不再对不上、旧快照会定时清理。",
+      "type": "paper",
+      "project": "Vayl",
+      "title": "论文实测：不完整 schema 会令记忆层写入覆盖误删有效条目",
+      "summary": "论文用开源记忆层 Vayl 实测写入时覆盖规则对 schema 完整性的依赖：仅按名单声明槽位反而比不声明更糟，三个提取器的列表有效条目丢失率最高升至 82.2%；补别名并标记列表槽位后降至 0%–1.7%。结论是记忆层代码化覆盖的安全性由 schema 设计决定，对 Agent 记忆架构设计有直接指导价值。",
       "topics": [
-        "记忆编译",
-        "Worker 管线",
-        "Run 保留",
-        "状态一致性"
+        "长期记忆",
+        "记忆架构与表示"
       ],
-      "stage": "代码已合并",
-      "importance": 84,
-      "reason": "这是一次成体系的架构收敛：把模式分裂、重复劳动、状态不一致和空间无限增长一起解决。PR 规模大、持续多天迭代（#9450 → #9679 → #9078），并且有清晰的前后对比。直接影响使用 Compile 的开发者：任务可观测、可失败隔离、可长期运行。",
-      "audience": "使用 OpenViking Compile 编译记忆、规则和技能的个人与平台开发者。",
-      "action": "建议对照 PR #10128、#9850、#9812、#9679 阅读改动说明与验证方式；边界：规则编译现在已经并入统一 Compile API（见“公开接口做减法”里的破坏性变更）；统一管线目前只覆盖 Compile 相关流程，其他后台任务仍走各自的队列。",
+      "stage": "研究观点",
+      "importance": 85,
+      "reason": "对照基准为不声明槽位与完整 schema（别名+列表标记）两类配置；合成实验 22,266 次调用结论一致，但 StaleBench 真实事实下三个模型表现分化，收益并非普适，且为作者自报结果。",
+      "audience": "设计 Agent 记忆写入策略与记忆架构的工程师和研究者。",
+      "action": "可按论文做法为自有记忆层的覆盖键补充别名并将集合型槽位显式声明为列表，再在自家提取器上复测丢失率；但 StaleBench 真实变化事实下结果分化，迁移收益需按所用模型逐项验证。",
       "evidence": [
         {
-          "title": "PR #10128 refactor(compile): store task and run error codes in result.code",
-          "url": "https://github.com/volcengine/OpenViking/pull/10128",
+          "title": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
+          "url": "https://arxiv.org/abs/2612.46553",
           "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9850 Feat/compile taxonomy",
-          "url": "https://github.com/volcengine/OpenViking/pull/9850",
-          "date": "2026-12-25",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9812 Fix/compile stable reduce groups",
-          "url": "https://github.com/volcengine/OpenViking/pull/9812",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9679 feat(compile): unify compilation around a planned, validated worker pipeline",
-          "url": "https://github.com/volcengine/OpenViking/pull/9679",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9802 fix(compile): accept stable reduce groups",
-          "url": "https://github.com/volcengine/OpenViking/pull/9802",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9742 fix(compile): keep incremental baselines after model or instruction changes and allow one-time full runs",
-          "url": "https://github.com/volcengine/OpenViking/pull/9742",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9545 fix(compile): keep task and run statuses consistent on failure",
-          "url": "https://github.com/volcengine/OpenViking/pull/9545",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9078 feat(compile): add run retention and snapshot cleanup",
-          "url": "https://github.com/volcengine/OpenViking/pull/9078",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9450 feat(compile): coordinate complex compile workers under one task",
-          "url": "https://github.com/volcengine/OpenViking/pull/9450",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9419 fix(compile): settle runs after Runtime authentication rejection",
-          "url": "https://github.com/volcengine/OpenViking/pull/9419",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        },
-        {
-          "title": "PR #9326 fix(compile): 收紧输出目录命名空间校验与定时字段整数类型校验",
-          "url": "https://github.com/volcengine/OpenViking/pull/9326",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/compile-pipeline"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-superagent-runtime",
-      "date": "2026-12-29",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "OpenViking SuperAgent 运行时与 worker 管理：模型能选对、worker 能配、进程不再莫名挂",
-      "summary": "新实例会先认识 Owner；/runtime 能可靠发现 qoder、agy 等动态模型，也能列出 TraeX 的自定义模型并按各自 provider 运行；/worker 卡片可以切换按任务指定模型；daemon 锁按进程身份判断，安装器按实测速度选源，Windows 下能识别服务启动后才安装的运行时。",
-      "topics": [
-        "运行时与运维",
-        "模型发现",
-        "Daemon 锁",
-        "Owner 引导"
-      ],
-      "stage": "代码已合并",
-      "importance": 81,
-      "reason": "近一天合入 PR 最多的一组（23 个），集中修 SuperAgent 在多运行时环境下的模型发现、worker 配置和进程稳定性。",
-      "audience": "部署 OpenViking SuperAgent、需要接入多种模型运行时的开发者。",
-      "action": "建议：升级后到 /runtime 与 /worker 卡片确认模型发现和按任务指定模型是否生效。边界：为已合并代码，是否进入发行版以 release 为准。",
-      "evidence": [
-        {
-          "title": "PR #10051 fix(superagent): support legacy OV timer writes with opt-in timestamp CAS",
-          "url": "https://github.com/volcengine/OpenViking/pull/10051",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #10007 fix(superagent): 在 Windows 识别服务启动后安装的 Antigravity 等 Runtime",
-          "url": "https://github.com/volcengine/OpenViking/pull/10007",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9903 fix(superagent): prevent OV timer state loss on reload",
-          "url": "https://github.com/volcengine/OpenViking/pull/9903",
-          "date": "2026-12-26",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9781 fix(superagent): list TraeX's custom models and run each model on its provider",
-          "url": "https://github.com/volcengine/OpenViking/pull/9781",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9604 feat(superagent): discover qoder and agy models reliably on /runtime card",
-          "url": "https://github.com/volcengine/OpenViking/pull/9604",
-          "date": "2026-12-20",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9513 feat(superagent): let the router select owner-approved worker profiles",
-          "url": "https://github.com/volcengine/OpenViking/pull/9513",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9479 feat(superagent): get to know the owner on a new instance",
-          "url": "https://github.com/volcengine/OpenViking/pull/9479",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #10083 fix(superagent): 每日定时任务按指定分钟的第 0 秒排程",
-          "url": "https://github.com/volcengine/OpenViking/pull/10083",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9993 test(superagent): 验证 Windows 控制台退出后仍能完成 PM2 重启",
-          "url": "https://github.com/volcengine/OpenViking/pull/9993",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9832 feat(superagent): let the Soul decide whether the agent may send mail",
-          "url": "https://github.com/volcengine/OpenViking/pull/9832",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9251 feat(superagent): enable release upgrades on native Termux arm64",
-          "url": "https://github.com/volcengine/OpenViking/pull/9251",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9740 fix(superagent): recover upgrades when PM2 deletes an app after the CLI fails",
-          "url": "https://github.com/volcengine/OpenViking/pull/9740",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9730 fix(superagent): give an upgrade the app's stop window, and match its release by real path",
-          "url": "https://github.com/volcengine/OpenViking/pull/9730",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9633 fix(superagent): require agy 1.5.26 or newer, with no upper bound",
-          "url": "https://github.com/volcengine/OpenViking/pull/9633",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9693 fix(superagent): pick the download source by measured speed, and do not let OV block an install",
-          "url": "https://github.com/volcengine/OpenViking/pull/9693",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9602 feat(superagent): allow toggling taskWorkerChoice on /worker card with SQLite persistence",
-          "url": "https://github.com/volcengine/OpenViking/pull/9602",
-          "date": "2026-12-20",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9596 fix(superagent): page long model catalogs on Lark settings cards",
-          "url": "https://github.com/volcengine/OpenViking/pull/9596",
-          "date": "2026-12-20",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9584 fix(superagent): drop the DSH version upper bound and report a host plugin that did not load",
-          "url": "https://github.com/volcengine/OpenViking/pull/9584",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9500 fix(superagent): apply configured explicit model on non-fresh restart for all runtimes",
-          "url": "https://github.com/volcengine/OpenViking/pull/9500",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #8364 feat(superagent): add OpenViking skill support",
-          "url": "https://github.com/volcengine/OpenViking/pull/8364",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9305 fix(superagent): keep the console reachable, and say how it was not",
-          "url": "https://github.com/volcengine/OpenViking/pull/9305",
-          "date": "2026-12-13",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9304 feat(superagent): show each process's facts, and record why a start failed",
-          "url": "https://github.com/volcengine/OpenViking/pull/9304",
-          "date": "2026-12-13",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        },
-        {
-          "title": "PR #9303 fix(superagent): judge the daemon lock by process identity, not by pid",
-          "url": "https://github.com/volcengine/OpenViking/pull/9303",
-          "date": "2026-12-13",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-runtime"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-superagent-channels",
-      "date": "2026-12-29",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "渠道机器人更能干：QQ、飞书、钉钉的消息都接得住",
-      "summary": "OneBot 机器人拿得到 QQ 群里的真实账号与文件语音，飞书能扛住大消息页并区分“消息被撤回”，钉钉群聊和绑定私聊可以共存，长任务还能主动播报进展。",
-      "topics": [
-        "渠道机器人",
-        "飞书",
-        "钉钉",
-        "任务进展播报"
-      ],
-      "stage": "代码已合并",
-      "importance": 81,
-      "reason": "每个 PR 都来自真实群里 / 私聊里的翻车现场：答非所问、消息截断、撤回混淆、私聊不可用。覆盖 QQ、飞书、钉钉三个主要渠道，是渠道体验的系统性补齐。核心能力（OneBot 事实、钉钉共存）与大量配套修复共同构成清晰需求。",
-      "audience": "把 SuperAgent 接入 QQ / 飞书 / 钉钉群聊和私聊的 Owner 与团队管理员。",
-      "action": "建议对照 PR #9972、#9622、#9503 阅读改动说明与验证方式；边界：进展播报默认关闭，需要实例配置开启；绑定私聊需要先完成账号绑定，不绑定就拿不到 Owner 权限；不同渠道能力不完全一致（比如钉钉私聊只支持 Markdown）。",
-      "evidence": [
-        {
-          "title": "PR #9972 fix(superagent): preserve delivered Lark card text in OpenViking session history",
-          "url": "https://github.com/volcengine/OpenViking/pull/9972",
-          "date": "2026-12-27",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9622 feat(superagent): give the OneBot agent the facts QQ shows everyone",
-          "url": "https://github.com/volcengine/OpenViking/pull/9622",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9503 feat(dingtalk): allow group chats and bound DMs to coexist",
-          "url": "https://github.com/volcengine/OpenViking/pull/9503",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #10152 fix(superagent): 允许末尾为非提及消息时前段文字带 @ 提及",
-          "url": "https://github.com/volcengine/OpenViking/pull/10152",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9854 perf(superagent): avoid double-encoding OV history pages in MCP output",
-          "url": "https://github.com/volcengine/OpenViking/pull/9854",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9800 fix(superagent): bound concurrent inline image preparation",
-          "url": "https://github.com/volcengine/OpenViking/pull/9800",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9670 fix(superagent): handle large Lark message pages and add time and sender filters",
-          "url": "https://github.com/volcengine/OpenViking/pull/9670",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9653 fix(superagent): distinguish withdrawn Lark reply targets from uncertain delivery",
-          "url": "https://github.com/volcengine/OpenViking/pull/9653",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9652 fix(superagent): describe schedules and delivery targets in create_timer",
-          "url": "https://github.com/volcengine/OpenViking/pull/9652",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9558 feat(superagent): default to current OV history and support searching past sessions",
-          "url": "https://github.com/volcengine/OpenViking/pull/9558",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9299 feat(superagent): add opt-in worker task progress replies",
-          "url": "https://github.com/volcengine/OpenViking/pull/9299",
-          "date": "2026-12-20",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9563 fix(superagent): normalize Lark event timestamps and repair stored card callbacks",
-          "url": "https://github.com/volcengine/OpenViking/pull/9563",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9272 fix(superagent): allow interim sticker deliveries",
-          "url": "https://github.com/volcengine/OpenViking/pull/9272",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
-        },
-        {
-          "title": "PR #9353 feat(superagent): resume fresh sessions from SQLite and switch OpenViking from now on",
-          "url": "https://github.com/volcengine/OpenViking/pull/9353",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/superagent-channels"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-46553"
         }
       ]
     },
@@ -4856,6 +5757,67 @@
       ]
     },
     {
+      "id": "paper-2612-47006",
+      "date": "2026-12-29",
+      "type": "paper",
+      "project": "MemResidue",
+      "title": "MemResidue 测试量化 Agent 记忆残留风险的跨任务传播",
+      "summary": "该工作提出 MemResidue 测试，量化持久记忆中残留的源头风险：首个任务后隐藏原始来源，用保留或移除记忆载体的分支对比二代风险。18 个模型 191 例显示保留载体使 Gen2 残留分别升高 12.2 与 5.8 个百分点，并评估 SafePrompt、A-MEM、A-MemGuard、Mem0 等的记忆传播差异，为记忆安全评测提供可复现基准。",
+      "topics": [
+        "长期记忆",
+        "写入治理与安全",
+        "评测方法"
+      ],
+      "stage": "研究观点",
+      "importance": 77,
+      "reason": "该测试将记忆残留风险量化为可复现指标，在 18 个模型 191 例上给出基线并验证 A-MEM、Mem0 等实际系统；防御效果限于被测配置且为论文自报，尚需独立复现。",
+      "audience": "构建持久记忆 Agent 的安全与记忆架构设计者、评测者。",
+      "action": "可在自有记忆管线上复跑 Answer/Execution 双轨测试，对比保留与移除记忆载体的 Gen2 残留差异以定位风险链路；注意指标与真实攻击面存在差距，需结合人工重构验证。",
+      "evidence": [
+        {
+          "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+          "url": "https://arxiv.org/abs/2612.47006",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-47006"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46914",
+      "date": "2026-12-29",
+      "type": "benchmark",
+      "project": "MnemBound",
+      "title": "MnemBound 基准揭示多租户记忆的组合式跨界召回失败",
+      "summary": "该工作识别多租户 Agent 记忆的新失败模式：片段级授权与溯源均正确，跨租户片段组合仍可合成不属于任何单一租户的虚假事件，即片段忠实但事件失真的召回。MnemBound 基准在 14,400 条响应上显示，证据进入上下文后跨边界检索的边界无效回忆达 99.1%，边界保持检索为 0，主张记忆完整性须在事件层评估。",
+      "topics": [
+        "写入治理与安全",
+        "评测基准",
+        "检索与利用"
+      ],
+      "stage": "研究观点",
+      "importance": 77,
+      "reason": "作者自建的受控基准，非生产系统实测：99.1% 的失败率以跨租户证据已进入上下文为条件，不能推断部署环境的暴露频率，但表明片段级访问控制与溯源不足以保证事件级租户隔离。",
+      "audience": "构建多租户 Agent 记忆与检索隔离的平台工程师、安全评测者",
+      "action": "在多租户记忆方案中复现该基准，检查检索层是否允许跨租户证据同现于上下文，并评估事件级边界校验机制；注意结论以受控暴露为前提，对片段已严格隔离的部署不直接适用。",
+      "evidence": [
+        {
+          "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+          "url": "https://arxiv.org/abs/2612.46914",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-46914"
+        },
+        {
+          "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+          "url": "https://huggingface.co/papers/2612.46914",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/news/2026/12/d9e447a95f"
+        }
+      ]
+    },
+    {
       "id": "paper-2612-46241",
       "date": "2026-12-29",
       "type": "paper",
@@ -4934,6 +5896,13 @@
           "date": "2026-12-29",
           "type": "paper",
           "local": "/papers/2026/12/2612-47304"
+        },
+        {
+          "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+          "url": "https://arxiv.org/abs/2612.47006",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-47006"
         },
         {
           "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
@@ -5044,6 +6013,104 @@
           "date": "2026-12-08",
           "type": "paper",
           "local": "/papers/2026/12/2612-13381"
+        }
+      ]
+    },
+    {
+      "id": "research-reliable-memory-conflict",
+      "date": "2026-12-29",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "记忆冲突与更正后还能答得对",
+      "summary": "几篇论文都在处理同一个尴尬：旧记忆和新说法打架、事实只改了一半、或者根本没有唯一正确答案时，Agent 怎样别硬答。",
+      "topics": [
+        "记忆可靠与遗忘",
+        "记忆冲突",
+        "事实更正",
+        "不确定回答",
+        "实体消歧"
+      ],
+      "stage": "研究观点",
+      "importance": 76,
+      "reason": "五篇论文都在回答同一个问题：记忆有冲突、更正或不唯一时如何避免自信地答错。分别覆盖理论机制（CertMem）、评测暴露的漏改问题（LangState）、读时复核（DGMA）、写入与版本维护（SOMem）和实体消歧，互为补充。每篇都给出了可复用的机制或可复核的量化结果，不只是提出概念。",
+      "audience": "做长期记忆系统、对话助理或需要处理事实更正/多来源冲突的研发和评测人员。",
+      "action": "建议对照 论文 2612.46553（The Cost of Incomplete Schemas: Write-Ti）、2612.36217（BeliefGraph: Query-Independent Conflict ）、2612.34037（T-MEM: Version-Aware Evidence Retrieval ） 阅读改动说明与验证方式；边界：这些工作大多集中在事实型记忆和特定基准/模型上：CertMem 给出的是理论保证，需要记忆里记录约束与依赖才有用；LangState、DGMA 和指称基准测的是特定数据集，换成开放长对话或更复杂的多跳推理还需要再验证。",
+      "evidence": [
+        {
+          "title": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
+          "url": "https://arxiv.org/abs/2612.46553",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-46553"
+        },
+        {
+          "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+          "url": "https://arxiv.org/abs/2612.36217",
+          "date": "2026-12-22",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-36217"
+        },
+        {
+          "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+          "url": "https://arxiv.org/abs/2612.34037",
+          "date": "2026-12-21",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-34037"
+        },
+        {
+          "title": "Remembering What Still Holds: Deploying Versioned Memory for Advertiser Support",
+          "url": "https://arxiv.org/abs/2612.30884",
+          "date": "2026-12-18",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-30884"
+        },
+        {
+          "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+          "url": "https://arxiv.org/abs/2612.24625",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-24625"
+        },
+        {
+          "title": "A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial Results",
+          "url": "https://arxiv.org/abs/2612.46500",
+          "date": "2026-12-29",
+          "type": "paper"
+        },
+        {
+          "title": "MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay",
+          "url": "https://arxiv.org/abs/2612.30181",
+          "date": "2026-12-18",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-30181"
+        },
+        {
+          "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.25673",
+          "date": "2026-12-16",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-25673"
+        },
+        {
+          "title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
+          "url": "https://arxiv.org/abs/2612.21999",
+          "date": "2026-12-14",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-21999"
+        },
+        {
+          "title": "LangState: Evaluating What Multilingual Agent Memory Keeps After a Correction",
+          "url": "https://arxiv.org/abs/2612.21429",
+          "date": "2026-12-14",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-21429"
+        },
+        {
+          "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents",
+          "url": "https://arxiv.org/abs/2612.12580",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-12580"
         }
       ]
     },
@@ -5457,97 +6524,6 @@
       ]
     },
     {
-      "id": "research-reliable-memory-conflict",
-      "date": "2026-12-29",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "记忆冲突与更正后还能答得对",
-      "summary": "几篇论文都在处理同一个尴尬：旧记忆和新说法打架、事实只改了一半、或者根本没有唯一正确答案时，Agent 怎样别硬答。",
-      "topics": [
-        "记忆可靠与遗忘",
-        "记忆冲突",
-        "事实更正",
-        "不确定回答",
-        "实体消歧"
-      ],
-      "stage": "研究观点",
-      "importance": 67,
-      "reason": "五篇论文都在回答同一个问题：记忆有冲突、更正或不唯一时如何避免自信地答错。分别覆盖理论机制（CertMem）、评测暴露的漏改问题（LangState）、读时复核（DGMA）、写入与版本维护（SOMem）和实体消歧，互为补充。每篇都给出了可复用的机制或可复核的量化结果，不只是提出概念。",
-      "audience": "做长期记忆系统、对话助理或需要处理事实更正/多来源冲突的研发和评测人员。",
-      "action": "建议对照 论文 2612.36217（BeliefGraph: Query-Independent Conflict ）、2612.34037（T-MEM: Version-Aware Evidence Retrieval ）、2612.30884（Remembering What Still Holds: Deploying ） 阅读改动说明与验证方式；边界：这些工作大多集中在事实型记忆和特定基准/模型上：CertMem 给出的是理论保证，需要记忆里记录约束与依赖才有用；LangState、DGMA 和指称基准测的是特定数据集，换成开放长对话或更复杂的多跳推理还需要再验证。",
-      "evidence": [
-        {
-          "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
-          "url": "https://arxiv.org/abs/2612.36217",
-          "date": "2026-12-22",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-36217"
-        },
-        {
-          "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
-          "url": "https://arxiv.org/abs/2612.34037",
-          "date": "2026-12-21",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-34037"
-        },
-        {
-          "title": "Remembering What Still Holds: Deploying Versioned Memory for Advertiser Support",
-          "url": "https://arxiv.org/abs/2612.30884",
-          "date": "2026-12-18",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-30884"
-        },
-        {
-          "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
-          "url": "https://arxiv.org/abs/2612.24625",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-24625"
-        },
-        {
-          "title": "A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial Results",
-          "url": "https://arxiv.org/abs/2612.46500",
-          "date": "2026-12-29",
-          "type": "paper"
-        },
-        {
-          "title": "MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay",
-          "url": "https://arxiv.org/abs/2612.30181",
-          "date": "2026-12-18",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-30181"
-        },
-        {
-          "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
-          "url": "https://arxiv.org/abs/2612.25673",
-          "date": "2026-12-16",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-25673"
-        },
-        {
-          "title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
-          "url": "https://arxiv.org/abs/2612.21999",
-          "date": "2026-12-14",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-21999"
-        },
-        {
-          "title": "LangState: Evaluating What Multilingual Agent Memory Keeps After a Correction",
-          "url": "https://arxiv.org/abs/2612.21429",
-          "date": "2026-12-14",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-21429"
-        },
-        {
-          "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents",
-          "url": "https://arxiv.org/abs/2612.12580",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-12580"
-        }
-      ]
-    },
-    {
       "id": "research-parametric-kv-memory",
       "date": "2026-12-29",
       "type": "paper",
@@ -5863,35 +6839,6 @@
       ]
     },
     {
-      "id": "req-openviking-gateway-management-key",
-      "date": "2026-12-29",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "改网关上游和记忆配置必须用管理密钥：普通用户动不了全账号配置",
-      "summary": "没配管理密钥时，上游和 context profiles 的增删改、连接测试、模型列表和 VLM 导入对所有人 403，只有本地 dev 模式例外。",
-      "topics": [
-        "权限与隔离",
-        "管理密钥",
-        "网关",
-        "上游配置",
-        "权限门槛"
-      ],
-      "stage": "代码已合并",
-      "importance": 59,
-      "reason": "单个 PR 改动约 1036 行、69 个文件，远超新需求的规模门槛；是带行为对照表的破坏性安全修复，能独立讲清'谁能改共享配置'的用户价值；和已有 privacy-isolation 的'数据不串'不是同一件事：这条线讲的是管理操作的权限门槛",
-      "audience": "自建多用户网关的部署管理员、负责 Context API 上游和记忆配置的运维",
-      "action": "建议对照 PR #10132 阅读改动说明与验证方式；边界：这是破坏性变更：以前不需要密钥就能改的管理接口现在会被 403 拒绝，多用户部署必须先配好管理密钥才能继续改上游和 profiles。",
-      "evidence": [
-        {
-          "title": "PR #10132 fix(gateway)!: require the management key to change upstreams and profiles",
-          "url": "https://github.com/volcengine/OpenViking/pull/10132",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/gateway-management-key"
-        }
-      ]
-    },
-    {
       "id": "req-memos-plugin-hook-labels-host-status",
       "date": "2026-12-29",
       "type": "pr",
@@ -5945,32 +6892,6 @@
           "date": "2026-12-29",
           "type": "pr",
           "local": "/requirements/repos/openviking/cli-riscv-platform"
-        }
-      ]
-    },
-    {
-      "id": "paper-2612-46914",
-      "date": "2026-12-29",
-      "type": "paper",
-      "project": "MnemBound",
-      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
-      "summary": "该文针对多租户 Agent 记忆系统提出新安全属性“片段真实、事件失真召回”：即使访问控制有效且每个检索片段都有指向某租户真实记录的合法溯源，Agent 将片段组合后的召回仍可能生成不对应任一租户内单一事件的事实，跨越机密边界。作者指出该问题是组合性的，片段级隔离不足以保证事件级机密性，为记忆隔离与安全评测提供了新的问题定义。",
-      "topics": [
-        "长期记忆",
-        "写入治理与安全"
-      ],
-      "stage": "研究观点",
-      "importance": 49,
-      "reason": "",
-      "audience": "",
-      "action": "",
-      "evidence": [
-        {
-          "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
-          "url": "https://huggingface.co/papers/2612.46914",
-          "date": "2026-12-29",
-          "type": "paper",
-          "local": "/news/2026/12/d9e447a95f"
         }
       ]
     },
@@ -6407,7 +7328,7 @@
         "日常维护"
       ],
       "stage": "版本已发布",
-      "importance": 52,
+      "importance": 50,
       "reason": "",
       "audience": "正在使用 Cognee 的开发者与运维",
       "action": "建议升级前先读 Cognee v1.6.20 的发布说明，核对不兼容变更与升级步骤；本条只确认 v1.6.20 已发布，未核对随版 PR",
@@ -6431,7 +7352,7 @@
         "知识图谱记忆"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6453,7 +7374,7 @@
       "summary": "开放中的问题。标签：documentation、sdk-python。Summary After Memory.delete(memory id) returns {\"message\": \"Memory deleted successfully!\"} , the full text of the memory is still stored in the SQLite history database and is still returned by Memory.history(memory id) . get all() and search() return nothing, so from the caller's side the memory loo",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6477,7 +7398,7 @@
         "记忆检索"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6503,7 +7424,7 @@
         "记忆架构"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6527,7 +7448,7 @@
         "记忆检索"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6551,7 +7472,7 @@
         "工程与性能"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6575,7 +7496,7 @@
         "多智能体与共享记忆"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6597,7 +7518,7 @@
       "summary": "开放中的问题。08f4fc43 asks how many days passed between two church services. Gold: \"30 days. 31 days (including the last day) is also acceptable.\" We gave gpt-4o-2024-08-06 five answers, ten times each, with the official temporal-reasoning template at temperature 0: | Answer | Accepted | |---|---:| | 30 days | 1",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6622,7 +7543,7 @@
         "长期记忆"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6644,7 +7565,7 @@
       "summary": "开放中的问题。What happens The MCP server rechecks an OAuth token's grant against /session once a minute. If that recheck fails with a 5xx or a timeout, a grant confirmed in the last 5 minutes stays admitted and the next check waits 15 seconds ( settleGrantCheck in apps/mcp/src/server/auth/index.ts ). A 429 skips",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6668,7 +7589,7 @@
         "记忆评测与基准"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7025,6 +7946,32 @@
           "date": "2026-12-28",
           "type": "paper",
           "local": "/papers/2026/12/2612-44151"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-44876",
+      "date": "2026-12-28",
+      "type": "benchmark",
+      "project": "OrgLaw",
+      "title": "OrgLaw：论文构建 OrgGrid 基准（84 个组织世界、2688 个任务、5 种上下文表示）并…",
+      "summary": "论文构建 OrgGrid 基准（84 个组织世界、2688 个任务、5 种上下文表示）并评测十个模型，拟合出组织情境缩放律：成功率与成本可由可测上下文维度预测（R²=0.842/0.993），且无单一表示普遍最优；条件感知选择在 85% 未见情境命中最优表示，平均 +3.45pp 成功率、最高省 30.9% token。它把上下文表示选择量化为可预测决策，为 Agent 记忆与上下文管理的表示设计提供实证依据。",
+      "topics": [
+        "上下文与缓存",
+        "评测基准"
+      ],
+      "stage": "研究观点",
+      "importance": 68,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
+          "url": "https://arxiv.org/abs/2612.44876",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44876"
         }
       ]
     },
@@ -8869,6 +9816,33 @@
       ]
     },
     {
+      "id": "paper-2612-42782",
+      "date": "2026-12-26",
+      "type": "paper",
+      "project": "Cyrene",
+      "title": "Cyrene 用规则外置与执行修复上下文压缩后的合规缺口",
+      "summary": "该论文针对上下文压缩导致的 Agent 工具调用违规问题做机制分析：压缩后模型对摘要中规则关注下降、更早调用工具，且参数生成阶段隐藏状态跨任务近乎正交偏移，限制 steering 迁移。据此提出免训练框架 Cyrene，通过规则逐字外置、溯源索引记忆编译和参数级策略执行来保障合规，对记忆压缩后的行为保持研究有直接价值。",
+      "topics": [
+        "上下文与缓存",
+        "工程与基础设施",
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 50,
+      "reason": "论文指出压缩后规则遵守下降并给出免训练缓解方案，属作者自报结论，缺独立实测与基准对比，需复现验证。",
+      "audience": "Agent 框架与记忆压缩机制的开发者及安全合规工程师。",
+      "action": "可在自有压缩流水线上复测规则违反率与参数合规性，验证溯源索引记忆对权限判定的收益；注意其免训练与规则可外置假设的适用边界。",
+      "evidence": [
+        {
+          "title": "Cyrene: Policy Compliance under Agent Context Compaction via Rule Externalization and Enforcement",
+          "url": "https://arxiv.org/abs/2612.42782",
+          "date": "2026-12-26",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-42782"
+        }
+      ]
+    },
+    {
       "id": "paper-2612-42491",
       "date": "2026-12-26",
       "type": "paper",
@@ -9659,6 +10633,32 @@
       ]
     },
     {
+      "id": "paper-2612-41901",
+      "date": "2026-12-25",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "这是一篇多模态大模型个性化的综述，围绕个性化目标、能力与实现机制三个问题整合分散文献",
+      "summary": "这是一篇多模态大模型个性化的综述，围绕个性化目标、能力与实现机制三个问题整合分散文献。它将用户概念、偏好、交互历史与经验的存储调用纳入个性化框架，并首次覆盖助手级个性化，为 Agent 长期记忆中用户记忆方向提供了结构化的文献基础。",
+      "topics": [
+        "个性化与用户记忆",
+        "多模态与具身"
+      ],
+      "stage": "研究观点",
+      "importance": 47,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Personalizing Multimodal Large Language Models: Targets, Capabilities, and Mechanisms",
+          "url": "https://arxiv.org/abs/2612.41901",
+          "date": "2026-12-25",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-41901"
+        }
+      ]
+    },
+    {
       "id": "pr-openviking-9735",
       "date": "2026-12-25",
       "type": "pr",
@@ -9816,7 +10816,7 @@
       "summary": "已关闭的问题。Issue Origin Inferred by an AI agent and not observed or reproduced Your Question For a new Codex user who wants to look up and save selected decisions without automatic turn capture, would you recommend direct HTTP /mcp or the Codex plugin with hooks left off? Context I maintain Agentic AI For Good",
       "topics": [],
       "stage": "讨论中",
-      "importance": 23,
+      "importance": 21,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9840,7 +10840,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 50,
+      "importance": 48,
       "reason": "预发布版本。Windows x64 preview of OpenViking SuperAgent",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking openviking-superagent-windows@0.6.0-windows-preview-b8340cc3dbd1 的发布说明，核对不兼容变更与升级步骤；本条只确认 openviking-superagent-windows@0.6.0-windows-preview-b8340cc3dbd1 已发布，未核对随版 PR",
@@ -9850,6 +10850,31 @@
           "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent-windows%400.6.0-windows-preview-b8340cc3dbd1",
           "date": "2026-12-24T11:57:42+00:00",
           "type": "release"
+        }
+      ]
+    },
+    {
+      "id": "discussion-61abefde",
+      "date": "2026-12-24T11:46:41+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: Interrupted Phase 2 batch can erase completed operati…",
+      "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment AI-assisted local fault injection using the upstream Python methods in isolation, with simulated storage, model results and progress tracking. No live server or actual process kill. Bug Description During batched session commit, the compresso",
+      "topics": [
+        "记忆治理与安全",
+        "工程与性能"
+      ],
+      "stage": "讨论中",
+      "importance": 21,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: Interrupted Phase 2 batch can erase completed operati…",
+          "url": "https://github.com/volcengine/OpenViking/issues/9852",
+          "date": "2026-12-24T11:46:41+00:00",
+          "type": "discussion"
         }
       ]
     },
@@ -9864,7 +10889,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 50,
+      "importance": 48,
       "reason": "官方未提供发布说明（版本 ）",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking cli@0.5.8 的发布说明，核对不兼容变更与升级步骤；本条只确认 cli@0.5.8 已发布，未核对随版 PR",
@@ -9888,7 +10913,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 50,
+      "importance": 48,
       "reason": "官方未提供发布说明（版本 ）",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking python-sdk@0.1.26 的发布说明，核对不兼容变更与升级步骤；本条只确认 python-sdk@0.1.26 已发布，未核对随版 PR",
@@ -9913,7 +10938,7 @@
         "记忆检索"
       ],
       "stage": "讨论中",
-      "importance": 23,
+      "importance": 21,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9935,7 +10960,7 @@
       "summary": "开放中的问题。标签：enhancement。Issue Origin Observed or reproduced in a real environment Observed in a shared team-assistant SuperAgent deployment (0.5.8) and verified on main ( 3953c7d0a075265cf7102db228a2c4c9fd2de3b2 , SuperAgent 0.6.0). Problem Statement In SuperAgent, creating, listing, and cancelling scheduled timers are cur",
       "topics": [],
       "stage": "讨论中",
-      "importance": 23,
+      "importance": 21,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9959,7 +10984,7 @@
         "记忆评测与基准"
       ],
       "stage": "讨论中",
-      "importance": 23,
+      "importance": 21,
       "reason": "",
       "audience": "",
       "action": "",
@@ -10375,6 +11400,31 @@
           "date": "2026-12-24",
           "type": "paper",
           "local": "/papers/2026/12/2612-41207"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-41569",
+      "date": "2026-12-24",
+      "type": "paper",
+      "project": "MemLoop",
+      "title": "MemLoop 以循环式多模态记忆积累改进长视频理解",
+      "summary": "MemLoop 面向长视频理解提出循环式智能体记忆框架：交替执行抽帧与写入，把问题相关视觉证据记录到主动的外部多模态记忆，循环间仅保留记忆、清空帧，以最小上下文增长扩大视频覆盖。配套构建 MemLoop-Traj-60K 做 SFT 冷启动、MemLoop-97K 做 RL 训练，并提出按循环分组分配信用的 LA-GRPO，为智能体记忆写入与训练范式提供参考。",
+      "topics": [
+        "多模态与具身"
+      ],
+      "stage": "研究观点",
+      "importance": 57,
+      "reason": "相较文本检索易丢视觉证据、抽帧检索覆盖不足的两类基线，该方法用记忆累积兼顾覆盖与证据保留；训练数据自建、属作者自报方案，摘要未给出实验数字，实际增益需看论文实测。",
+      "audience": "多模态智能体与长视频问答系统工程师、RL 训练研究者",
+      "action": "可关注其记忆轮写入策略与 LA-GRPO 按循环分组的奖励设计，评估'记忆保留、帧清空'机制向长程智能体任务迁移的可行性；摘要结果部分被截断，最终指标以论文实验为准再决定是否跟进复现。",
+      "evidence": [
+        {
+          "title": "MemLoop: Agentic Long-Video Understanding with Active Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.41569",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-41569"
         }
       ]
     },
@@ -11029,110 +12079,6 @@
           "date": "2026-12-23",
           "type": "paper",
           "local": "/papers/2026/12/2612-39690"
-        }
-      ]
-    },
-    {
-      "id": "req-openviking-models-vectordb",
-      "date": "2026-12-23",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "模型与向量库更稳更省：连接池、缓存、限流和统一 VikingDB",
-      "summary": "PostgreSQL 连接池默认 32 并复用连接，embedding 账号客户端按配置变化精确失效，离线记忆 / 训练接入 AIMD 限流，三套 VikingDB 客户端合并成一套。",
-      "topics": [
-        "模型与向量库",
-        "PostgreSQL 连接池",
-        "Embedding 缓存"
-      ],
-      "stage": "代码已合并",
-      "importance": 77,
-      "reason": "每个 PR 都对应真实部署中的稳定性或成本问题：连接抖动、缓存失效、后台挤占、协议漂移。多个组件（PostgreSQL、pgvector、embedding、VikingDB、AIMD）围绕“模型与向量库可靠运行”形成一组。包含量化收益和破坏性兼容处理，值得作为独立需求跟进。",
-      "audience": "接入自建 / 云上模型与向量库（VikingDB、pgvector、PostgreSQL、OpenAI 兼容端点）的部署者。",
-      "action": "建议对照 PR #9795、#9778、#9765、#9724 阅读改动说明与验证方式；边界：连接池默认值变了，已有显式配置仍生效；VikingDB 合并保持配置兼容但内部类和错误类型有调整；AIMD 只覆盖走离线模型队列的阶段，外部直连模型不受影响。",
-      "evidence": [
-        {
-          "title": "PR #9795 perf(pgvector): optimize sparse postings write path",
-          "url": "https://github.com/volcengine/OpenViking/pull/9795",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9778 perf(pgvector): use psycopg 3 async pools and native async reads",
-          "url": "https://github.com/volcengine/OpenViking/pull/9778",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9765 perf(pgvector): reduce async dense hot queries to one SELECT",
-          "url": "https://github.com/volcengine/OpenViking/pull/9765",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9724 perf(storage): use native async I/O for pgvector dense queries",
-          "url": "https://github.com/volcengine/OpenViking/pull/9724",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9719 perf(embedding): invalidate cached account clients on config changes",
-          "url": "https://github.com/volcengine/OpenViking/pull/9719",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9685 perf(storage): retain PostgreSQL pool connections and default to 32",
-          "url": "https://github.com/volcengine/OpenViking/pull/9685",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9649 feat(models): 为离线记忆与训练接入 AIMD",
-          "url": "https://github.com/volcengine/OpenViking/pull/9649",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9689 fix(storage): preserve smaller PostgreSQL pool configurations",
-          "url": "https://github.com/volcengine/OpenViking/pull/9689",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9235 refactor(vectordb): 合并三套 VikingDB 客户端与 Adapter 实现",
-          "url": "https://github.com/volcengine/OpenViking/pull/9235",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9456 feat(embedding): support messages request format for OpenAI dense embeddings",
-          "url": "https://github.com/volcengine/OpenViking/pull/9456",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #7927 feat(pgvector): add split-field connection mode",
-          "url": "https://github.com/volcengine/OpenViking/pull/7927",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
-        },
-        {
-          "title": "PR #9331 feat(metrics): 按模型请求刷新 AIMD 窗口并区分模型类型",
-          "url": "https://github.com/volcengine/OpenViking/pull/9331",
-          "date": "2026-12-14",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/models-vectordb"
         }
       ]
     },
@@ -11792,6 +12738,31 @@
           "url": "https://github.com/volcengine/OpenViking/pull/9777",
           "date": "2026-12-23",
           "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "product-1366794c",
+      "date": "2026-12-23T01:39:39+00:00",
+      "type": "product",
+      "project": "Mem-Mini",
+      "title": "LeonDing319/Mem-Mini：A memory system for voice agents and AI…",
+      "summary": "新建开源仓库，33 星，Python：A memory system for voice agents and AI hardware. Write in the background, retrieve in milliseconds, dream at night. One SQLite file, in code that stays readable.",
+      "topics": [
+        "记忆检索",
+        "记忆架构"
+      ],
+      "stage": "产品动态",
+      "importance": 51,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "LeonDing319/Mem-Mini：A memory system for voice agents and AI…",
+          "url": "https://github.com/LeonDing319/Mem-Mini",
+          "date": "2026-12-23T01:39:39+00:00",
+          "type": "product"
         }
       ]
     },
@@ -15671,6 +16642,28 @@
           "title": "[Bug]: TaskTracker cleanup loop aborts with AGFSNotADirector…",
           "url": "https://github.com/volcengine/OpenViking/issues/9432",
           "date": "2026-12-16T02:17:30+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-7cc8336a",
+      "date": "2026-12-16T01:07:10+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "[Feature]: Docs page for using Hopscotch through the existin…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python。Component: Python SDK Use Case Hopscotch is a Canadian, OpenAI-compatible LLM router: 500+ models through one API key, billed at each provider's API rate card with no fees added. People running mem0 OSS with Hopscotch can already use it through the existing openai LLM provider by setting openai base",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 19,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Feature]: Docs page for using Hopscotch through the existin…",
+          "url": "https://github.com/mem0ai/mem0/issues/8335",
+          "date": "2026-12-16T01:07:10+00:00",
           "type": "discussion"
         }
       ]
@@ -19820,6 +20813,28 @@
       ]
     },
     {
+      "id": "discussion-41d52832",
+      "date": "2026-11-15T03:30:04+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "Bulk hydration of merged nodes uses only the first episode",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-31）。标签：bug、stale、needs-info。Summary In add episode bulk , attribute and summary hydration after node resolution uses only the first episode of each canonical node. This is true for every merge type: an exact name match, a similarity match, and an identity-property match (#2152, #2153). Result | Case | add episode bulk | Serial",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 17,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Bulk hydration of merged nodes uses only the first episode",
+          "url": "https://github.com/getzep/graphiti/issues/2156",
+          "date": "2026-11-15T03:30:04+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-8a0b82ee",
       "date": "2026-11-10T20:45:07+00:00",
       "type": "discussion",
@@ -20531,6 +21546,30 @@
           "title": "[Bug] Edge cross-encoder reranking drops distinct edges with…",
           "url": "https://github.com/getzep/graphiti/issues/1816",
           "date": "2026-09-01T08:31:24+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-97d9bce3",
+      "date": "2026-08-14T13:40:04+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "Bug: API key authentication blocks the event loop and perfor…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：bug、rest-api。Component REST API Description Problem Two compounding issues affect every API-key authenticated request: 1. Missing index on api keys.key prefix verify auth queries api keys with WHERE key prefix = ? AND revoked at IS NULL on every request. No index exists on key prefix , so PostgreSQL does a full",
+      "topics": [
+        "记忆遗忘与撤销"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Bug: API key authentication blocks the event loop and perfor…",
+          "url": "https://github.com/mem0ai/mem0/issues/6977",
+          "date": "2026-08-14T13:40:04+00:00",
           "type": "discussion"
         }
       ]

@@ -8,12 +8,12 @@
     "order": 2,
     "updated_at": "2026-12-31",
     "last_merged_at": "2026-12-31",
-    "last_run_at": "2026-12-31T04:10:21.448Z",
+    "last_run_at": "2026-12-31T16:31:38.125Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-31"
     },
-    "total_merged": 121,
+    "total_merged": 124,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,19 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-31T16:31:38.125Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 3,
+        "attached": 2,
+        "created": [
+          "memos-cli-rename-autosetup"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T04:10:21.448Z",
         "mode": "incremental-llm",
@@ -1307,8 +1320,22 @@
         "ChatGPT 登录"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 2863,
+          "title": "fix：Compatibility issues with the Codex event protocol and missed rounds caused by unknown Extensions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2863",
+          "merged_at": "2026-12-31",
+          "author": "whipser030",
+          "additions": 21844,
+          "deletions": 5678,
+          "changed_files": 308,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "修复插件对 Codex 事件协议的兼容问题，遇到未知 Extensions 时不再漏掉对话轮次，保证 Codex 侧采集的对话完整不缺轮。"
+        },
         {
           "number": 2860,
           "title": "fix(project-memory): restore DeepSeek Harness search and improve recall guidance",
@@ -2301,8 +2328,22 @@
         "候选诊断"
       ],
       "first_merged": "2026-12-28",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 2864,
+          "title": "fix(project-memory): scale message keyword limits with query size",
+          "url": "https://github.com/MemTensor/MemOS/pull/2864",
+          "merged_at": "2026-12-31",
+          "author": "hijzy",
+          "additions": 90,
+          "deletions": 112,
+          "changed_files": 8,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "消息命中的关键词上限跟着查询长度伸缩：最多保留 16 个不同词，查询更长时每多 4 个词多留 1 个、封顶 24，并去掉 SQL 候选和最终排序里按关键词额外加分，保住原始相关性和来源权重。"
+        },
         {
           "number": 2858,
           "title": "fix(project-memory): rank message hits by distinct query keywords",
@@ -2440,6 +2481,55 @@
           "type_label": "新功能",
           "role": "core",
           "note": "Topic 描述渲染 Markdown、Bind Existing Space 默认选中，并移除上传状态卡与暂停/恢复控件，老安装升级后自动恢复上传"
+        }
+      ]
+    },
+    {
+      "id": "memos-cli-rename-autosetup",
+      "module": "plugin",
+      "icon": "terminal",
+      "stage": "shipped",
+      "title": "插件改名 memos-cli：一条安装命令自动部署服务并配好默认 Agent",
+      "one_liner": "npm 全局安装 memos-cli 就自动部署本地服务、配置检测到的默认 Agent 并打开 Viewer，Codex 采集的稳定性也顺手加固了。",
+      "want": "我想装 MemOS 本地插件时一步到位：npm 装完服务就起来、常用的 Agent 自动配好、Viewer 直接打开，马上能开始采集本地对话，不想自己一步步手动配置。",
+      "problem": "原来装完 npm 包只是完成第一步，还得手动部署本地服务、逐个配置 Agent、再打开 Viewer，步骤多容易漏；插件包名沿用 Project Memory plugin，也不够直观好认。",
+      "delivered": [
+        "插件目录挪到 apps/memos-cli，npm 包改名为 memos-cli，可执行文件仍叫 memos，本地服务健康标识不变，已装客户端照样能认出它",
+        "非 CI 环境下全局 npm 安装会自动部署本地服务、配置检测到的默认 Agent 并打开 Viewer，装完就能开始本地对话采集",
+        "想跳过自动设置可以用 --ignore-scripts 安装；中英文安装说明同步更新，clean-install 测试会检查包名、压缩包文件名和可执行文件",
+        "Codex 上下文过滤和不完整 Agent 轮次的恢复做了改进，SQLite 争用时保留待上传结果，避免已经完成的上传被重复执行",
+        "项目名发现会在文件 I/O 有余量时从下一个 Agent 继续，Codex 源数据轮询改用覆盖索引，查询更省力"
+      ],
+      "boundary": "这是破坏性变更：升级前要先停掉旧服务并卸载全局旧包；482 个改动文件大部分是目录搬移，改名和文档更新集中在单独提交（20c86d83）里，方便回看差异。",
+      "why": [
+        "改包名、装完自动部署、默认配置、打开 Viewer 都指向同一个目标：装完即用，是一条完整的安装体验改进线",
+        "PR 规模够大（新增 1223 行、482 个文件变更），改名加自动安装能独立讲清用户价值，不必依附现有的宿主兼容需求",
+        "Codex 采集可靠性、上传去重、轮次恢复等改进都打包在同一 PR 里，围绕 memos-cli 新包形态的日常可用性一起交付"
+      ],
+      "audience": "想在本地机器一键装好 MemOS 插件、采集 Agent 对话的开发者和重度用户",
+      "tags": [
+        "memos-cli",
+        "npm 安装",
+        "自动部署",
+        "Codex 采集",
+        "重命名"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 2865,
+          "title": "feat: rename the Project Memory plugin to memos-cli and improve capture reliability",
+          "url": "https://github.com/MemTensor/MemOS/pull/2865",
+          "merged_at": "2026-12-31",
+          "author": "whipser030",
+          "additions": 1223,
+          "deletions": 137,
+          "changed_files": 482,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "把插件改名为 memos-cli 并实现装完即自动部署服务、配置默认 Agent、打开 Viewer，同时加固 Codex 采集可靠性并更新安装文档与测试。"
         }
       ]
     }

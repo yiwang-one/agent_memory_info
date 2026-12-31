@@ -8,12 +8,12 @@
     "order": 5,
     "updated_at": "2026-12-31",
     "last_merged_at": "2026-12-31",
-    "last_run_at": "2026-12-31T04:15:30.618Z",
+    "last_run_at": "2026-12-31T16:31:55.637Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-31"
     },
-    "total_merged": 72,
+    "total_merged": 73,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -54,6 +54,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-31T16:31:55.637Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T04:15:30.618Z",
         "mode": "incremental-llm",
@@ -560,8 +571,22 @@
         "依赖迁移"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10376,
+          "title": "chore(deps): bump minimatch from 11.0.10 to 11.0.25 in /libs/cli/js-examples",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10376",
+          "merged_at": "2026-12-31",
+          "author": "robin-agent[bot]",
+          "additions": 16,
+          "deletions": 16,
+          "changed_files": 2,
+          "type": "chore",
+          "type_label": "杂项",
+          "role": "support",
+          "note": "把 CLI JavaScript 示例（libs/cli/js-examples）里的 minimatch 从 11.0.10 升到 11.0.25，补上示例目录的依赖安全升级，和主库已有的 minimatch 补丁（如 #10364、#10178）保持同一条安全清理线。"
+        },
         {
           "number": 10364,
           "title": "chore(deps): bump minimatch from 11.0.10 to 11.0.31 in /libs/cli/js-monorepo-example",

@@ -5,12 +5,12 @@
     "repo_url": "https://github.com/volcengine/OpenViking",
     "updated_at": "2026-12-31",
     "last_merged_at": "2026-12-31",
-    "last_run_at": "2026-12-31T04:09:54.924Z",
+    "last_run_at": "2026-12-31T16:29:53.023Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-31"
     },
-    "total_merged": 318,
+    "total_merged": 340,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,26 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-31T16:29:53.023Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 22,
+        "attached": 10,
+        "created": [
+          "console-persona-editor",
+          "channel-naming-identification",
+          "studio-key-handover",
+          "ragfs-zero-copy-write",
+          "bilingual-skill-examples",
+          "step-3d-preview",
+          "ragfs-backend-slim",
+          "ragfs-native-append"
+        ],
+        "small": 4,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T04:09:54.924Z",
         "mode": "incremental-llm",
@@ -439,8 +459,22 @@
         "状态一致性"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10033,
+          "title": "fix(compile): guide workers after invalid tool reads",
+          "url": "https://github.com/volcengine/OpenViking/pull/10033",
+          "merged_at": "2026-12-31",
+          "author": "Zlongyang",
+          "additions": 56,
+          "deletions": 10,
+          "changed_files": 4,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Compile 的 Map worker 传错参数读文件时，错误提示不再干巴巴：直接告诉它该读哪个分片、有效的行范围是多少、什么时候该换 openviking_multi_read，worker 能自己纠正继续跑，失败也更好定位。"
+        },
         {
           "number": 10128,
           "title": "refactor(compile): store task and run error codes in result.code",
@@ -1279,8 +1313,22 @@
         "VikingFS 缓存"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10211,
+          "title": "fix(snapshot): 移除快照提交的目录 PathLock 并补齐无锁并发容错",
+          "url": "https://github.com/volcengine/OpenViking/pull/10211",
+          "merged_at": "2026-12-31",
+          "author": "qin-ctx",
+          "additions": 250,
+          "deletions": 369,
+          "changed_files": 22,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "快照提交（含 compile 启动给输入目录打的快照）不再给业务目录加排他 PathLock，大目录打快照期间 ov write 等写入不再被卡住；并发提交靠底层 Git ref CAS 加 Rust 侧删除容错兜底，compile 输出目录、restore 写回和 ov write 的锁保持不变。"
+        },
         {
           "number": 10182,
           "title": "perf(pathlock): add async release binding",
@@ -1592,8 +1640,22 @@
         "Understanding"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10217,
+          "title": "fix(ingest): 跳过飞书空父页文档并直接使用单标题摘要",
+          "url": "https://github.com/volcengine/OpenViking/pull/10217",
+          "merged_at": "2026-12-31",
+          "author": "hezhang-1216",
+          "additions": 110,
+          "deletions": 16,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "飞书 Wiki 递归导入时正文为空的父页不再额外生成一份空文档（目录和子页保留）；只有一个标题的 Markdown 直接拿标题当摘要、跳过摘要模型调用，避免模型扩写出原文没有的内容在 find 里抢到 top1。"
+        },
         {
           "number": 10193,
           "title": "fix(parse): 飞书文件夹定时同步未传 source_name 时使用显示名",
@@ -1850,8 +1912,22 @@
         "任务历程"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10242,
+          "title": "fix(console): 统一下拉、折叠、间距与 Agent 名称",
+          "url": "https://github.com/volcengine/OpenViking/pull/10242",
+          "merged_at": "2026-12-31",
+          "author": "ZaynJarvis",
+          "additions": 472,
+          "deletions": 329,
+          "changed_files": 15,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "控制台继续做统一化：9 处原生下拉框换成自带组件（弹窗里不被裁掉、支持方向键和 Escape），折叠箭头、间距排版全站归一，机器人名称不再写死 Vika 而是显示平台昵称，并加了防回归测试。"
+        },
         {
           "number": 10188,
           "title": "fix(frontend): resolve and copy relative and absolute L1 overview links",
@@ -2192,8 +2268,22 @@
         "任务进展播报"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 9965,
+          "title": "fix(superagent): 调整任务回复提示词，默认跳过例行确认并按需汇报进展",
+          "url": "https://github.com/volcengine/OpenViking/pull/9965",
+          "merged_at": "2026-12-31",
+          "author": "axiomoth",
+          "additions": 59,
+          "deletions": 26,
+          "changed_files": 15,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "调整任务回复提示词：简单问题直接回答，排队和连续补充信息时默认跳过「收到」「正在处理」式例行确认，耗时任务按需用临时 OnIt 表情，渠道不支持表情或添加失败时不再自动补发文字，只保留用户要求的进展和有实际价值的阶段性结果。"
+        },
         {
           "number": 10152,
           "title": "fix(superagent): 允许末尾为非提及消息时前段文字带 @ 提及",
@@ -2422,8 +2512,22 @@
         "Owner 引导"
       ],
       "first_merged": "2026-12-13",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10081,
+          "title": "fix(superagent): share a validated timezone for the clock and timers",
+          "url": "https://github.com/volcengine/OpenViking/pull/10081",
+          "merged_at": "2026-12-31",
+          "author": "axiomoth",
+          "additions": 366,
+          "deletions": 99,
+          "changed_files": 10,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "给 get_time 和定时任务换上共用的一套默认时区解析：Windows 上 TZ=+08 不再解析成 Etc/Unknown，Linux 不再悄悄回退宿主机时区，纽约宿主机上东八区 09:30 的任务不会再被排到 22:30；解析不了时明确报错，而不是写错定时任务。"
+        },
         {
           "number": 10083,
           "title": "fix(superagent): 每日定时任务按指定分钟的第 0 秒排程",
@@ -2882,8 +2986,22 @@
         "pgvector"
       ],
       "first_merged": "2026-12-14",
-      "last_merged": "2026-12-23",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 9886,
+          "title": "fix(docker): include pgvector extra in official Docker image",
+          "url": "https://github.com/volcengine/OpenViking/pull/9886",
+          "merged_at": "2026-12-31",
+          "author": "first-rhineo",
+          "additions": 13,
+          "deletions": 1,
+          "changed_files": 2,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "pgvector 后端从 psycopg2 迁到 psycopg 3 后，官方 Docker 镜像漏装了 pgvector 依赖包，自部署用户配 pgvector 启动就报 ModuleNotFoundError；这条在 Dockerfile 的 uv sync 里补上 --extra pgvector，并在构建期验证 psycopg / psycopg_pool 能导入。"
+        },
         {
           "number": 9795,
           "title": "perf(pgvector): optimize sparse postings write path",
@@ -5021,8 +5139,22 @@
         "破坏性变更"
       ],
       "first_merged": "2026-12-29",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 9897,
+          "title": "fix(studio): distinguish connection and management API keys",
+          "url": "https://github.com/volcengine/OpenViking/pull/9897",
+          "merged_at": "2026-12-31",
+          "author": "cixing5g",
+          "additions": 70,
+          "deletions": 32,
+          "changed_files": 13,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "Studio 连接设置页把两个输入框明确标成 Connection API key 和 Management API key（可选），中英文都补上说明：哪把钥匙能看个人数据、什么时候才需要另填管理员或 Root 密钥，避免用户填错或漏填。"
+        },
         {
           "number": 10132,
           "title": "fix(gateway)!: require the management key to change upstreams and profiles",
@@ -5342,6 +5474,20 @@
       "last_merged": "2026-12-31",
       "prs": [
         {
+          "number": 10238,
+          "title": "feat(frontend): display compile schedules in local time and transmit in UTC",
+          "url": "https://github.com/volcengine/OpenViking/pull/10238",
+          "merged_at": "2026-12-31",
+          "author": "LaamGinghong",
+          "additions": 1161,
+          "deletions": 282,
+          "changed_files": 22,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "编译定时计划不用再手动换算时区：FileBrowser 和控制台 HITL 的调度表单改回按浏览器本地时间显示和填写（标注当前 UTC±X），保存时才自动换算成 UTC 提交，跨日跨周和 UTC+5:45 这类非整点时区都算得对。"
+        },
+        {
           "number": 10213,
           "title": "feat(compile): use UTC for scheduled runs and preserve existing trigger times",
           "url": "https://github.com/volcengine/OpenViking/pull/10213",
@@ -5356,9 +5502,453 @@
           "note": "调度器和配置 API 改用 UTC 计算与返回触发时间，老任务按原时刻自动换算，重试复用原提交键。"
         }
       ]
+    },
+    {
+      "id": "console-persona-editor",
+      "module": "console",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "控制台直接改人设和群聊设置：表单、SOUL 原文随便切，保存后自动热加载",
+      "one_liner": "实例设置新增「人设与群聊」编辑页，能在表单和 SOUL 原文之间切换、批量粘贴常驻规则，daemon 校验保存后等 Router 空闲热加载，还能指定旁听判定模型。",
+      "want": "我想给机器人调整人设、改群聊参与方式，或者换一个旁听判定模型，希望直接在控制台里点几下就改好，不用上服务器手改文件、再琢磨配置什么时候生效。",
+      "problem": "以前人设和群聊设置只能直接改 SOUL 原文，没有表单化入口；改完何时生效心里没数，多人同时改还会互相覆盖，切换来源时还容易误报。",
+      "delivered": [
+        "「实例设置 → 人设与群聊」里能编辑人设、群聊参与方式和旁听判定模型",
+        "表单和 SOUL 原文随时切换，常驻规则支持批量粘贴",
+        "切换 SOUL 来源后不再误报，遇到并发修改会保留本地草稿不丢",
+        "daemon 统一负责校验和保存配置、调用旁听判定模型，保存人设后等 Router 空闲再热加载",
+        "Windows 953 项、Linux 961 项测试通过，并适配 #10049 的渠道目录"
+      ],
+      "boundary": "飞书群委派权限单独在 #10141 处理，这次不包含；保存后要等 Router 空闲才加载新人设和判定模型，不是瞬时生效。",
+      "why": [
+        "单个 PR 改动 +4006/-84、覆盖 43 个文件，规模远超常规 attach 的门槛",
+        "用户价值独立完整：编辑、校验、保存、热加载一条链，讲得清「在控制台改人设不再折腾」",
+        "和已有 superagent-console 需求（活动轨迹、任务质量）讲的不是同一件事，属于设置编辑这条新线"
+      ],
+      "audience": "SuperAgent 的部署者和运营者：要给机器人换人设、调群聊参与方式、挑旁听判定模型的人",
+      "tags": [
+        "人设编辑",
+        "SOUL",
+        "群聊设置",
+        "热加载",
+        "旁听判定模型"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10244,
+          "title": "fix(superagent): 在人设表单中单独编辑回复与沟通策略",
+          "url": "https://github.com/volcengine/OpenViking/pull/10244",
+          "merged_at": "2026-12-31",
+          "author": "axiomoth",
+          "additions": 323,
+          "deletions": 43,
+          "changed_files": 8,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "人设表单里把回复与沟通策略单独拆出私聊、群聊、通用原则三个多行输入框，只改角色或风格时保留策略原文，不再把整段策略读成风格标签或因单行输入破坏 SOUL 章节。"
+        },
+        {
+          "number": 9957,
+          "title": "feat(superagent): 支持在控制台编辑人设与群聊设置并热加载判定模型",
+          "url": "https://github.com/volcengine/OpenViking/pull/9957",
+          "merged_at": "2026-12-31",
+          "author": "axiomoth",
+          "additions": 4006,
+          "deletions": 84,
+          "changed_files": 43,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "控制台新增「人设与群聊」设置编辑：表单与 SOUL 原文切换、批量粘贴常驻规则、并发修改保留草稿，daemon 校验保存并等 Router 空闲热加载人设与旁听判定模型"
+        }
+      ]
+    },
+    {
+      "id": "channel-naming-identification",
+      "module": "channel",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "附加渠道命名与账号识别：同名邮箱的消息也能看出是谁发的",
+      "one_liner": "附加渠道可以自定义名字、按账号或名称查找，消息按账号识别来源，改名不用重启实例，历史消息和路由照旧。",
+      "want": "我给同一个机器人接了好几个邮箱账号，名字还都一样，看消息根本分不清是哪个账号收到的。我想给每个渠道起个好认的名字，一眼看出消息来源，还能按账号或名称快速找到某个渠道。",
+      "problem": "以前附加渠道没法命名，几个同名邮箱混在一起，消息来自哪个账号全靠猜；渠道信息查询也很重，刷新一次要打开几百次备用库、同步读几百次邮箱配置。",
+      "delivered": [
+        "附加渠道可以起名字，渠道目录支持按账号或名称查找筛选",
+        "改名不重启实例，历史消息和路由仍用原来的渠道 ID，归属不乱",
+        "渠道缺昵称等信息时，短暂复用已查到的显示信息，配置或数据库变化后重新读取",
+        "查询开销大幅下降：模拟 4 个邮箱连续刷新 200 次，备用库打开从 600 次降到 3 次，邮箱配置从 800 次同步读取降到 4 次异步读取"
+      ],
+      "boundary": "改名只改显示名，渠道 ID 不变；测试覆盖了 Telegram、QQ、OneBot 缺字段和 4 个邮箱的场景，其他渠道组合的实际表现还需要自己验证。",
+      "why": [
+        "改动约 1050 行、30 个文件，远超独立成需求的规模门槛",
+        "解决的是\"多账号渠道身份识别\"这一独立用户问题，与已有的渠道消息接收需求侧重点不同",
+        "命名、账号识别、目录筛选、查询缓存优化打包成一个完整可用的能力"
+      ],
+      "audience": "给 SuperAgent 接了多个邮箱或多个同类型渠道、需要分清消息来自哪个账号的用户",
+      "tags": [
+        "渠道命名",
+        "账号识别",
+        "渠道目录",
+        "同名邮箱",
+        "渠道 ID"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10049,
+          "title": "feat(superagent): 支持附加渠道命名、账号识别与渠道目录筛选",
+          "url": "https://github.com/volcengine/OpenViking/pull/10049",
+          "merged_at": "2026-12-31",
+          "author": "axiomoth",
+          "additions": 941,
+          "deletions": 109,
+          "changed_files": 30,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "实现附加渠道命名、按账号/名称筛选和账号识别，配合显示信息复用与查询次数优化，改名不重启实例。"
+        }
+      ]
+    },
+    {
+      "id": "studio-key-handover",
+      "module": "console",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "Studio 发新密钥不越界：管理员只交接密钥，不再被悄悄登成别人",
+      "one_liner": "建用户或换密钥后的弹窗默认只给「复制」，明确确认是自己才登录并保存密钥，操作者身份不再被悄悄换成别人。",
+      "want": "我是管理员，给同事建了账号或帮他换了密钥，我想把密钥交给他就行，而不是点一下主按钮就把自己登成他的账号，还把他的密钥存进我的浏览器。",
+      "problem": "以前 New API key 弹窗的主按钮是 Open workbench，点下去会把操作者登录成那个用户并保存对方密钥；Root 甚至在没主动选择的情况下就被登进去，密钥交接和身份边界全糊了。",
+      "delivered": [
+        "新密钥属于别人时：主按钮从 Open workbench 改成 Copy，旁边只有 Dismiss，不再替操作者登录、什么都不保存",
+        "新密钥属于操作者自己（比如 Root 给自己配置）时：按钮下多一行小链接，明确写「这是我自己的用户：登录并把这把密钥保存到本浏览器」",
+        "轮换自己当前用户的密钥仍自动应用；万一自动应用失败，主按钮变成 Use new key，操作者留在原页面",
+        "顺手修掉浏览器实测在 v0.6.0 复现的相关问题：Root 会在没主动选择的情况下被登进去"
+      ],
+      "boundary": "交接给别人的密钥现在只有复制这条路，不会自动登录或保存；只有明确确认「这是我自己的用户」才会登录并保存密钥，轮换自己密钥的自动应用行为保留。",
+      "why": [
+        "单个 PR 改了 18 个文件、300 多行，并带着「别人的密钥 / 自己的密钥 / 轮换自己密钥」三种场景的完整行为对照，能独立讲清用户价值",
+        "它解决的是管理员发密钥时被静默换身份的问题，和已有的 studio-user-key-cleanup（401 密钥清理）、studio-user-delete-cleanup（删户清理）不是同一条线"
+      ],
+      "audience": "负责给团队成员开账号、发密钥的 Studio 管理员和 Root 用户",
+      "tags": [
+        "Studio",
+        "密钥交接",
+        "登录身份",
+        "Root",
+        "New API key"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10113,
+          "title": "fix(studio): hand over new user keys instead of signing in as the user",
+          "url": "https://github.com/volcengine/OpenViking/pull/10113",
+          "merged_at": "2026-12-31",
+          "author": "mdwsk88",
+          "additions": 244,
+          "deletions": 62,
+          "changed_files": 18,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "重做 New API key 弹窗：别人的密钥只给复制、不保存，明确「这是我自己的用户」才提供登录并保存的入口，并修复 Root 被静默登录的问题。"
+        }
+      ]
+    },
+    {
+      "id": "ragfs-zero-copy-write",
+      "module": "perf",
+      "icon": "zap",
+      "stage": "shipped",
+      "title": "RAGFS 写入零拷贝：Python 字节直接进 Rust，少拷一次更快更省内存",
+      "one_liner": "write_async 支持 Python bytes 零拷贝传入，SQLFS / S3FS / MemFS / KVFS 四种存储的载荷全程保持 bytes::Bytes，不再一层层反复拷贝。",
+      "want": "我通过 Python 客户端往 OpenViking 里写大块内容（导入大文件、写长正文）时，希望写入又快又稳，进程内存不要因为数据来回拷贝而飙高。",
+      "problem": "以前 Python 侧传下来的字节数据在绑定层要拷一份进 Vec<u8>，S3 上传、内存盘、KV 存储各自还要再拷，写大块数据又慢又占内存。",
+      "delivered": [
+        "write_async 新增 Python bytes 零拷贝输入，用 PyBytesOwner 直接把引用交给 Rust 侧，不再先拷一份",
+        "SQLFS、S3FS、MemFS、KVFS 补齐 write_owned 实现，载荷全程保持 bytes::Bytes",
+        "S3 客户端 put 接口直接把 bytes::Bytes 转进 ByteStream 上传，省掉中间拷贝",
+        "bytearray / memoryview 这类可变缓冲保留快照语义，提取时拷贝保证写入结果不被中途改内容影响；追加和部分偏移写入按需用写时复制",
+        "验证充分：agfs/pyagfs 测试 158 通过 32 跳过、存储写相关回归 92 通过，另跑 30 次 512KB 取消 + GC 压力测试确认字节生命周期安全"
+      ],
+      "boundary": "可变缓冲（bytearray / memoryview）仍需一次拷贝来保证快照语义；对外写入接口不变，收益集中在写入路径的速度和内存占用上。",
+      "why": [
+        "改动 277 行新增、66 行删除、涉及 10 个文件，规模超过单条小修的门槛",
+        "解决的是独立的性能问题（多余内存拷贝），与已有的文件系统异步化改造主题不同，可以单独讲清价值",
+        "有完整独立的验证记录，四类存储后端一次性收口，是一条完整可交付的改进"
+      ],
+      "audience": "用 SDK / Python 客户端高频写大数据的集成方，以及关心服务内存占用的部署运维",
+      "tags": [
+        "零拷贝",
+        "RAGFS",
+        "pyagfs",
+        "bytes::Bytes",
+        "写入性能"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10234,
+          "title": "perf(ragfs): zero-copy write path from Python bytes",
+          "url": "https://github.com/volcengine/OpenViking/pull/10234",
+          "merged_at": "2026-12-31",
+          "author": "zhanglistar",
+          "additions": 277,
+          "deletions": 66,
+          "changed_files": 10,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "为 RAGFS 写入路径实现 Python bytes 零拷贝与全链路 bytes::Bytes，补齐 SQLFS / S3FS / MemFS / KVFS 的 write_owned，可变缓冲保留快照语义"
+        }
+      ]
+    },
+    {
+      "id": "bilingual-skill-examples",
+      "module": "ecosystem",
+      "icon": "sparkles",
+      "stage": "shipped",
+      "title": "示例技能双语成套：新增文献库 Skill，中英文触发词各归其位",
+      "one_liner": "新增 literature-library 文献库示例技能，并把全部内置示例按 en / zh 两套语言包整理，触发词保持各自语言。",
+      "want": "我想照着官方示例写或装自己的技能：中文环境就想要一套中文触发词的成套示例，不用对着英文样例自己翻译；要帮 Agent 管理论文文献时，希望有个能直接抄的完整样板，而不是从零摸索。",
+      "problem": "内置示例技能混在一个目录里不分语言，中文用户拿到的也是英文触发词的示例；想管理文献库又没有官方样板，旧的 ov-add-paper 示例已经过时还被单独维护。",
+      "delivered": [
+        "新增 literature-library v3.2.4 示例（中英各一套）：作用域文献库、自动匹配库、公共/私有默认值、ov add-resource 前查重和版本检查、来源溯源、表格导入、主题整理与恢复，还带一个可选的只读计划检查器。",
+        "全部内置示例移到 examples/skills/en/ 和 zh/ 下，每种语言 11 个技能、31 个文件，英文触发词保持英文、中文触发词保持中文。",
+        "移除过时的 ov-add-paper 示例。",
+        "插件同步、文档、测试和 web-studio 安装命令全部指向新目录结构，英文插件副本从 en/ 重新生成。",
+        "22 个技能目录全部通过 ov skills validate --strict 校验。"
+      ],
+      "boundary": "纯示例内容和目录整理，不改任何服务端 API 与默认配置；旧 ov-add-paper 示例被删除，还在引用它的流程要改走新路径。",
+      "why": [
+        "单条 PR 同时交付新文献库示例和全量双语化整理，构成同一条「示例技能可用性」改进线。",
+        "改动 3324 行、99 个文件，规模足够独立讲清用户价值。",
+        "与已有 codebase-wiki-skill 是不同技能、不同用途，不适合并入。"
+      ],
+      "audience": "想照官方样例开发或安装技能的用户，尤其是中文用户和用 OpenViking 管理论文文献的 Agent 用户。",
+      "tags": [
+        "示例技能",
+        "literature-library",
+        "双语",
+        "触发词",
+        "ov add-resource"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10237,
+          "title": "feat(examples): add literature-library and organize bilingual skills",
+          "url": "https://github.com/volcengine/OpenViking/pull/10237",
+          "merged_at": "2026-12-31",
+          "author": "MaojiaSheng",
+          "additions": 3324,
+          "deletions": 555,
+          "changed_files": 99,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "新增文献库示例技能，并把全部内置示例按 en/zh 双语成套整理，移除过时的 ov-add-paper。"
+        }
+      ]
+    },
+    {
+      "id": "step-3d-preview",
+      "module": "console",
+      "icon": "file",
+      "stage": "shipped",
+      "title": "前端内置 STEP 3D 预览：Rust/WASM 内核，CAD 模型开箱即渲染",
+      "one_liner": ".step / .stp 工程模型在文件预览里直接转着看：内核和 Worker 随包内置、按需懒加载，宿主零配置、免装 Rust 工具链。",
+      "want": "我在浏览器里收到同事发来的 .step / .stp 三维模型文件，不想先下载再装一套 CAD 软件，也不想自己在应用里集成渲染内核，希望预览面板里就能看装配、材质，转着看细节。",
+      "problem": "原来前端预览认不了 STEP 这类工程格式，只能下载后用专门软件打开；就算想自己接渲染，也得装 Rust 工具链、手动调 enableStepPreview() / registerStep() 这类外部开关。",
+      "delivered": [
+        "内置自研 STEP（ISO 10303-21 / AP203 / AP214 / AP242）Rust/WebAssembly 预览内核，预构建单文件 Worker（step/prebuilt/ov-cad.js + manifest.json）随包托管，verify.mjs 可离线解码内嵌 WASM 并校验 SHA-256",
+        "@openviking/react、web-studio 和商业侧宿主零配置开箱渲染，不新增 npm 包、不用装 Rust 工具链",
+        "Worker 和 STEP 渲染按需懒加载，不进 @openviking/react 顶层同步入口；外部 enableStepPreview() / registerStep() 开关彻底移除",
+        "补齐 FilePreview 的 3D 视图与工具栏样式、three 依赖声明与 web-studio 单实例 dedupe，无 WebGL 环境 webgl-unavailable 优雅降级",
+        "补齐客户端二进制流下载与容量上限防护"
+      ],
+      "boundary": "内核与预构建 Worker 收敛在 frontend/packages/agentic-ui 内部，不暴露外部 STEP 注册出口；显式指定 fileType（如 'text'）时仍按宿主声明的优先级；无 WebGL 环境只能降级、无法渲染。",
+      "why": [
+        "新增 20785 行、删 1734 行、动 97 个文件，是内核、预构建产物和前端加载链路一起交付的完整新能力",
+        "解决的是『工程 CAD 文件在浏览器里看不了』这个独立问题，和控制台活动轨迹那条改进线不是一回事",
+        "对宿主是零配置的开箱新功能，值得单独一条需求讲清楚"
+      ],
+      "audience": "用 web-studio 或 @openviking/react 搭应用的开发者，以及需要在浏览器里直接看工程三维模型的用户",
+      "tags": [
+        "STEP 预览",
+        "ISO 10303",
+        "WebAssembly",
+        "FilePreview",
+        "3D 渲染"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10240,
+          "title": "feat(frontend): add built-in STEP (ISO 10303) 3D preview with Rust/WASM kernel",
+          "url": "https://github.com/volcengine/OpenViking/pull/10240",
+          "merged_at": "2026-12-31",
+          "author": "LaamGinghong",
+          "additions": 20785,
+          "deletions": 1734,
+          "changed_files": 97,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "在 agentic-ui 内置 Rust/WASM STEP 预览内核与预构建单文件 Worker，拆分 StepFileViewer / ThreeDViewerCanvas / step-worker-client，补齐前端加载链路、样式与降级防护"
+        }
+      ]
+    },
+    {
+      "id": "ragfs-backend-slim",
+      "module": "storage",
+      "icon": "layers",
+      "stage": "shipped",
+      "title": "RAGFS 存储后端做减法：只留 LocalFS 和 S3FS，旧同步绑定一并下线",
+      "one_liner": "没人用的 KVFS、SQLFS、MemFS 后端和一摞被异步替代的同步绑定共三千多行代码删掉了，生产可选的存储后端收敛成 LocalFS / S3FS。",
+      "want": "我配置 RAGFS 存储后端时，希望可选列表干净明白，别再有压根没人用、生产环境也不被加密发布校验接受的后端躺在配置里误导人。",
+      "problem": "原来 KVFS、SQLFS、MemFS 三套后端还在插件注册表和配置 schema 里，MemFS 生产环境也能配但没有实际价值；异步绑定落地后留下一堆没人调的同步方法和包装层，谁也不敢删。",
+      "delivered": [
+        "删掉没人用的 KVFS 和 SQLFS 插件约 2.5k 行，插件注册表和 list_plugins / capability 条目同步清理",
+        "MemFS 只保留在 test / test-utils 构建里：生产构建不再编译注册，storage.agfs.backend=\"memory\" 配置项及其映射、文档、schema 引用全部移除",
+        "加密发布校验在生产环境只接受 LocalFS 和 S3FS，MemFS 仅测试构建可用",
+        "删掉 create / chmod / touch / digest 等同步绑定，六个旧 pathlock_acquire_* 绑定、同步 pathlock_release 和无人引用的 pathlock_release_selected 一并下线，迁移测试改用 pathlock_acquire_batch_async"
+      ],
+      "boundary": "这是破坏性变更：配置里写 storage.agfs.backend=\"memory\" 的部署必须改掉，Git 后端继承特殊处理也一并移除；继续用 LocalFS / S3FS 的部署不受影响。",
+      "why": [
+        "删 3008 行、改 34 个文件，规模远超一般清理，单独成篇才讲得清",
+        "移除了用户可见的配置项 storage.agfs.backend=\"memory\"，属于破坏性变更，需要明确告知",
+        "后端收敛、MemFS 限测试构建、同步绑定清理是同一件事：把 RAGFS 的生产面收窄，不适合拆散塞进别的需求"
+      ],
+      "audience": "自己部署 OpenViking、需要配置 AGFS / RAGFS 存储后端的运维和集成开发者",
+      "tags": [
+        "RAGFS",
+        "存储后端",
+        "KVFS",
+        "SQLFS",
+        "破坏性变更"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10241,
+          "title": "refactor(ragfs): remove legacy KVFS/SQLFS/MemFS backends and unused sync bindings",
+          "url": "https://github.com/volcengine/OpenViking/pull/10241",
+          "merged_at": "2026-12-31",
+          "author": "zhanglistar",
+          "additions": 52,
+          "deletions": 3008,
+          "changed_files": 34,
+          "type": "refactor",
+          "type_label": "重构",
+          "role": "core",
+          "note": "删除 KVFS/SQLFS 插件与 MemFS 生产注册，移除 memory 后端配置和一批旧同步绑定，RAGFS 生产面收敛到 LocalFS / S3FS"
+        }
+      ]
+    },
+    {
+      "id": "ragfs-native-append",
+      "module": "perf",
+      "icon": "zap",
+      "stage": "iterating",
+      "title": "追加写入走原生通道：RAGFS append 绑定落地，S3FS 支持追加",
+      "one_liner": "给 RAGFS 加原生 append_async 绑定和 VikingFS.append_file_bytes，字节零拷贝追加，S3FS 也补上追加支持，为会话消息只写增量铺路。",
+      "want": "我往会话里存消息时，多数时候只是往文件末尾加一条，希望像写日志一样追加一下就行，不用每加一条就把整个文件读出来重写一遍。",
+      "problem": "原来没有原生追加通道：想追加只能整文件读出来改完再写回去，文件越大越慢越费；底层 S3FS 压根不支持追加操作。",
+      "delivered": [
+        "新增原生 Rust 绑定 RAGFSBindingClient.append_async：不可变 bytes 零拷贝传入，bytearray / memoryview 按调用时快照处理",
+        "上层封装 AsyncAGFSClient.append、AGFSSyncClientProtocol.append_async 和 VikingFS.append_file_bytes 全部就位",
+        "append 只认已有文件，目标不存在各后端返回 NotFound，不会悄悄新建文件",
+        "S3FS 存储后端补上了 append 支持",
+        "保留路径 GLOBAL_POLICY.md 明确拒绝追加，全局策略必须整份合并后用完整写入重写"
+      ],
+      "boundary": "这只是 append-only 会话写入系列的第一段（PR1）：还没有任何生产调用切到新 append 路径，会话 add_message 和现有 VikingFS.append_file 行为完全不变；除全局策略外的其他写钩子只会收到追加的片段而不是完整文档。",
+      "why": [
+        "新增 556 行、覆盖 10 个文件，规模远超小改门槛",
+        "PR 自述是 append-only 会话写入系列的基础设施（PR1），后续还有 PR 切换调用方，适合标 iterating",
+        "用户价值独立能讲清：原生追加通道加 S3FS 追加支持，和已收尾的零拷贝写入是不同的能力"
+      ],
+      "audience": "用 OpenViking 存会话、日志这类只增不改的数据的开发者，以及把存储后端跑在 S3 上的部署运维。",
+      "tags": [
+        "append_async",
+        "S3FS",
+        "零拷贝",
+        "pyagfs",
+        "会话写入"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10247,
+          "title": "perf(ragfs): add native append binding and S3FS append support",
+          "url": "https://github.com/volcengine/OpenViking/pull/10247",
+          "merged_at": "2026-12-31",
+          "author": "zhanglistar",
+          "additions": 556,
+          "deletions": 2,
+          "changed_files": 10,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "新增原生 append 绑定与 VikingFS.append_file_bytes 等上层封装，S3FS 支持追加，保留路径拒绝追加，为会话消息增量写入铺路"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10262,
+      "title": "docs(blog): restore the VikingBot chat widget",
+      "url": "https://github.com/volcengine/OpenViking/pull/10262",
+      "merged_at": "2026-12-31",
+      "author": "ZaynJarvis",
+      "additions": 7,
+      "deletions": 6,
+      "changed_files": 4,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客站的 VikingBot 聊天挂件重新上线，脚本改从 studio.openviking.ai 加载（旧地址已不再返回脚本），并把聊天次级文字对比度调到达标。"
+    },
+    {
+      "number": 10261,
+      "title": "docs: restore the VikingBot chat widget",
+      "url": "https://github.com/volcengine/OpenViking/pull/10261",
+      "merged_at": "2026-12-31",
+      "author": "ZaynJarvis",
+      "additions": 21,
+      "deletions": 2,
+      "changed_files": 3,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站的 VikingBot 聊天挂件重新上线，回答改由会查文档的助手给出，顺带修了中等窗口宽度下顶部菜单盖住 logo 的问题。"
+    },
+    {
+      "number": 10249,
+      "title": "fix(web-studio): keep request-log selected states readable in dark theme",
+      "url": "https://github.com/volcengine/OpenViking/pull/10249",
+      "merged_at": "2026-12-31",
+      "author": "LIEGU0317",
+      "additions": 55,
+      "deletions": 43,
+      "changed_files": 1,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "console",
+      "plain": "Studio 管理后台的请求日志页在深色主题下，选中的日志类型、当前页码和表头还是亮色底看不清；改用管理主题的深色配色并给选中项描边，查询按钮两套主题下文字都清晰，悬停和键盘焦点也有反馈。"
+    },
     {
       "number": 10233,
       "title": "docs: refresh WeChat group QR code",
@@ -5372,6 +5962,20 @@
       "type_label": "文档",
       "module": "docs",
       "plain": "文档里的微信群二维码过期了，换成新的“技术交流 6 群”二维码（有效期到 2027-01-07），只替换一张图片，社区入口照旧能扫。"
+    },
+    {
+      "number": 10232,
+      "title": "fix(ci): isolate manual Magpie npm releases",
+      "url": "https://github.com/volcengine/OpenViking/pull/10232",
+      "merged_at": "2026-12-31",
+      "author": "yufeng201",
+      "additions": 14,
+      "deletions": 15,
+      "changed_files": 3,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "docs",
+      "plain": "手动发布 Magpie 的 npm 包时只跑 Magpie 自己的发布任务，不再连带把 OpenCode 等无关插件包也发新版本；只改 CI 配置的推送也不会再触发发布，中英文发布指南同步更新。"
     },
     {
       "number": 10216,
