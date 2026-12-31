@@ -5,10 +5,10 @@
   "category": "常驻型",
   "updated": "2026-12-31",
   "verifiedThrough": "2026-12-31",
-  "version": "v1.1.0",
+  "version": "v1.1.2",
   "summary": "记忆是两份有字符上限的小文件，装不下就报错让代理自己腾地方。会话存 SQLite 可全文检索，压缩改为提前在后台写摘要，技能按需分层加载。",
   "architecture": "核心理念是自我改进的闭环：记忆由代理自己整理且不自动压缩，技能由代理从经验中写成 Markdown 并可修改，过去对话靠全文索引找回。提示词在会话开始时固定以保住前缀缓存，中途变化通过附在下一条消息上的说明传达。运行形态是本机 CLI 加一个连到各聊天平台的 gateway，也可托管到 Hermes Cloud。",
-  "coverage": "正式发行说明核到 2026-12-23 的 v1.1.0，12 月 24 日至 31 日未见新的正式版本。GitHub 发行页另有 canary 预发布，命名与正式标签不一致，未逐一核对。源码按主分支在 2026-12-31 读取了 5 个文件，未锁定提交，也未在本机运行。压缩的具体阈值与保留比例在源码中未读到数字。外部记忆提供方的实现与计费未读。",
+  "coverage": "正式发行说明核到 2026-12-27 的 v1.1.2（汇总 v1.1.1 以来 343 个 PR），12 月 28 日至 31 日只有 canary 预发布。该版把逐条改动留到 v1.2.0，本轮据发行页说明登记记忆相关项，未逐条追到 PR。源码按主分支在 2026-12-31 读取了 5 个文件，未锁定提交，也未在本机运行。记忆文档写明 MEMORY.md 与 USER.md 的字符上限与会话开始的冻结快照，但压缩的具体阈值与保留比例未读到数字。外部记忆提供方的实现与计费未读。",
   "overviewTrend": "12 月的两个大版本把压缩从阻塞变成提前准备，把存储收口到统一接口，并把 ByteRover 与 RetainDB 移出核心成为插件。",
   "sources": [
     {"id": "docs", "title": "官方文档首页", "label": "Docs", "url": "https://hermes-agent.nousresearch.com/docs"},
@@ -16,6 +16,7 @@
     {"id": "providers", "title": "记忆提供方", "label": "Providers", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers"},
     {"id": "sessions", "title": "会话", "label": "Sessions", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/sessions"},
     {"id": "skills", "title": "技能系统", "label": "Skills", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"},
+    {"id": "v1-1-2", "title": "v1.1.2 发行说明（12-27）", "label": "v1.1.2", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"},
     {"id": "v1-1-0", "title": "v1.1.0 发行说明", "label": "v1.1.0", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"},
     {"id": "v1-0-0", "title": "v1.0.0 发行说明", "label": "v1.0.0", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0"},
     {"id": "repo", "title": "仓库首页", "label": "Repo", "url": "https://github.com/NousResearch/hermes-agent"},
@@ -107,6 +108,15 @@
   ],
   "events": [
     {
+      "id": "v1-1-2",
+      "date": "2026-12-27",
+      "version": "v1.1.2",
+      "title": "记忆变更先审核再落地",
+      "summary": "补丁版汇总 343 个 PR，加入待处理记忆变更的审核对话框、桌面端文件版本历史与跨机群聊。",
+      "body": "官方把该版定位为汇总发布，逐条改动与完整说明留到 v1.2.0，因此具体 PR 与生效条件未逐条核到。记忆侧最相关的是待处理记忆变更需要审核后才生效，与既有的有界文件（MEMORY.md 2,200 字符、USER.md 1,375 字符、会话开始冻结快照、写入超限直接报错）配合，等于在自动写入之外加了人工关口。同批还包含桌面端文件版本历史的预览、比较与还原，属同一发布范围内的能力。",
+      "refs": ["v1-1-2", "memory"]
+    },
+    {
       "id": "v1-1-0",
       "date": "2026-12-23",
       "version": "v1.1.0",
@@ -136,19 +146,19 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）未发现新的正式版本或 canary。最后一个正式版本是 12 月 23 日的 v1.1.0。",
+      "summary": "昨日（12 月 30 日）无新正式版本，最新稳定版是 12 月 27 日的 v1.1.2，其后只有 canary 预发布。",
       "events": [],
-      "refs": ["releases"]
+      "refs": ["releases", "v1-1-2"]
     },
     "month": {
-      "summary": "近 30 天有 v1.0.0 和 v1.1.0 两个正式版本。与记忆相关的变化有三处：存储收口为统一接口，两个记忆提供方移出核心，压缩改为提前准备并保留压缩期间到达的消息。",
-      "events": ["v1-0-0", "v1-1-0"],
-      "refs": ["v1-0-0", "v1-1-0"]
+      "summary": "近 30 天有 v1.0.0、v1.1.0、v1.1.2 三个正式版本。与记忆相关的变化四处：存储收口为统一接口，两个记忆提供方移出核心，压缩改为提前准备并保留压缩期间到达的消息，12 月 27 日的补丁版加入待处理记忆变更的审核对话框。",
+      "events": ["v1-0-0", "v1-1-0", "v1-1-2"],
+      "refs": ["v1-0-0", "v1-1-0", "v1-1-2"]
     },
     "half": {
-      "summary": "仓库标签从 8 月的 v2026.8.x 到 9 月的 v2026.9.24，再到 12 月的 v1.0.0 与 v1.1.0，命名方式中途改变。12 月前的标签只核到名字，未读对应说明，半年趋势暂以 12 月两版为依据，更早的演进是缺口。",
-      "events": ["v1-0-0", "v1-1-0"],
-      "refs": ["releases"]
+      "summary": "仓库标签从 8 月的 v2026.8.x 到 9 月的 v2026.9.24，再到 12 月的 v1.0.0、v1.1.0 与 v1.1.2，命名方式中途改变。12 月前的标签只核到名字，未读对应说明，半年趋势暂以 12 月三版为依据，更早的演进是缺口。",
+      "events": ["v1-0-0", "v1-1-0", "v1-1-2"],
+      "refs": ["releases", "v1-1-2"]
     }
   },
   "topics": [

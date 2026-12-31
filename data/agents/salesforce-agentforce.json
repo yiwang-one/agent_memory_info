@@ -4,16 +4,17 @@
   "company": "Salesforce",
   "category": "企业业务",
   "updated": "2026-12-31",
-  "verifiedThrough": "2026-12-15",
+  "verifiedThrough": "2026-12-16",
   "version": "Winter '27（公开文档与官方博客）",
   "summary": "记忆走平台化路线：context.memory 块由推理引擎托管，12 月起成为基于 Data 360 的跨代理共享受治理记忆并开放给第三方助手。取舍是用确定性脚本划死 LLM 边界，换可审计与成本。",
   "architecture": "作者层 Agent Script 编译成 Agent Graph，Atlas 推理引擎按状态机遍历，只在带提示指令的节点调 LLM。数据与记忆在 Data 360，Context Assembly 按代理身份与权限组装上下文；全托管运行，同一代理覆盖网页、语音、短信等多渠道。",
-  "coverage": "Help 发行说明逐条未核，事件日期以官方博客与架构文档为准。Agentforce Memory 的默认开关、保留期、管理员能否审计记忆内容未核实；Koa 推理模型只核到“GA 预计 Winter 2026”，长程代理 11 月 GA 仅见 Dreamforce 博客预告，未见后续确认；共享记忆对第三方助手的权限粒度、知识图谱刷新频率未核实。",
+  "coverage": "Help 发行说明逐条未核，事件日期以官方博客与架构文档为准。12 月 16 日核到年度回顾原文，其中 Agent Memory 的效果数字为内部自报；12 月 17 日与 22 日的开发者博客未逐篇核实原文，未计入动态。Agentforce Memory 的默认开关、保留期、管理员能否审计记忆内容未核实；Koa 推理模型只核到“GA 预计 Winter 2026”，长程代理 11 月 GA 仅见 Dreamforce 博客预告，未见后续确认；共享记忆对第三方助手的权限粒度、知识图谱刷新频率未核实。",
   "overviewTrend": "12 月 Agent Memory 把记忆变成跨代理共享基础设施并开放给第三方助手，记忆治理从单产品功能升到平台层。",
   "sources": [
     {"id": "hybrid-reasoning", "title": "新 Agentforce Builder 与 Agent Script 的混合推理", "label": "Hybrid Reasoning 架构文档", "url": "https://architect.salesforce.com/docs/architect/fundamentals/guide/hybrid-reasoning-agentforce-builder-agent-script"},
     {"id": "ascript-winter27", "title": "Winter '27 Agent Script 新特性", "label": "Winter '27 开发者博客", "url": "https://developer.salesforce.com/blogs/2026/12/whats-new-in-agent-script-for-winter-27"},
     {"id": "agent-identity", "title": "Salesforce 给 AI 代理独立身份与共享业务上下文", "label": "Agent Identity 与 Memory 新闻稿", "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/"},
+    {"id": "recap-2026", "title": "Salesforce 平台 2026 回顾（12-16）", "label": "2026 回顾", "url": "https://www.salesforce.com/blog/salesforce-platform-2026-product-recap/"},
     {"id": "memory-update", "title": "Agentforce Memory 更新内幕", "label": "记忆策略研究博客", "url": "https://www.salesforce.com/blog/agentforce-memory-update/"},
     {"id": "memory-eng", "title": "AI 代理需要记忆：为 Agentforce 构建持久记忆", "label": "记忆工程访谈", "url": "https://engineering.salesforce.com/ai-agents-need-memory-building-persistent-memory-for-agentforce/"},
     {"id": "reasoning-eng", "title": "重建 Agentforce 的大脑：新一代推理引擎", "label": "推理引擎工程访谈", "url": "https://engineering.salesforce.com/rebuilding-the-brain-of-agentforce-inside-its-next-generation-ai-reasoning-engine/"},
@@ -100,6 +101,15 @@
   ],
   "events": [
     {
+      "id": "recap-agent-memory",
+      "date": "2026-12-16",
+      "version": "公开文档",
+      "title": "年度回顾给出记忆的内部效果数字",
+      "summary": "官方回顾称 Agent Memory 已带来任务成功率提升 32%、成本节省 22%，均为内部数字。",
+      "body": "该文重申 Agent Memory 以 Data 360 为基础，给代理一份随每次交互增长、按权限治理的业务与客户理解，并经 API、SDK、MCP 供 Claude、ChatGPT、Copilot、Gemini 等自建与伙伴代理取用。32% 与 22% 是内部自报，没有评测集、样本量与方法说明，与此前 8 万次会话的口径也不同，只能当作厂商声明；同文还指出到今天仍有一半代理在各自孤岛里运行。",
+      "refs": ["recap-2026", "agent-identity"]
+    },
+    {
       "id": "ascript-winter27",
       "date": "2026-12-15",
       "version": "Winter '27",
@@ -174,19 +184,19 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）未见带日期的官方条目。最近核到的是 12 月 15 日的 Agent Script 更新与 12 月 14 日的工程复盘，其后有无变化未核实。",
+      "summary": "昨日（12 月 30 日）未见带日期的官方条目。最近核到的是 12 月 16 日的年度回顾与 12 月 15 日的 Agent Script 更新，其后有无变化未核实。",
       "events": [],
-      "refs": ["ascript-winter27", "reasoning-eng"]
+      "refs": ["recap-2026", "ascript-winter27"]
     },
     "month": {
-      "summary": "12 月三连发把记忆与身份推到中心：共享 Agent Memory 与 Agent Identity GA、统一推理引擎的持久执行路线、Winter '27 Agent Script 的生产控制。记忆从单代理功能升级为企业共享基础设施，生产侧补上可调安全分类与检索直连取回器。",
-      "events": ["ascript-winter27", "reasoning-unified", "agent-identity-memory"],
-      "refs": ["agent-identity", "reasoning-eng", "ascript-winter27"]
+      "summary": "12 月三连发把记忆与身份推到中心：共享 Agent Memory 与 Agent Identity GA、统一推理引擎的持久执行路线、Winter '27 Agent Script 的生产控制；12 月 16 日的年度回顾补上内部效果口径（任务成功率 +32%、成本 -22%，均为自报）。记忆从单代理功能升级为企业共享基础设施，生产侧补上可调安全分类与检索直连取回器。",
+      "events": ["recap-agent-memory", "ascript-winter27", "reasoning-unified", "agent-identity-memory"],
+      "refs": ["agent-identity", "recap-2026", "reasoning-eng"]
     },
     "half": {
-      "summary": "近半年分三个阶段：9 月底 Dreamforce 发布 Coworker 与长程代理，记忆随 Winter '27 GA；10 到 11 月记忆进 Reasoner、策略更新使召回翻倍；12 月共享记忆与代理身份成为平台基础设施，Agent Script 补上生产控制。新 Agentforce 混合推理 GA 在 2 月、早于窗口起点，只作历史保留。",
-      "events": ["dreamforce-2026", "memory-into-reasoner", "memory-policy", "agent-identity-memory", "ascript-winter27"],
-      "refs": ["dreamforce", "memory-eng", "agent-identity"]
+      "summary": "近半年分三个阶段：9 月底 Dreamforce 发布 Coworker 与长程代理，记忆随 Winter '27 GA；10 到 11 月记忆进 Reasoner、策略更新使召回翻倍；12 月共享记忆与代理身份成为平台基础设施，Agent Script 补上生产控制，年度回顾给出自报的效果数字。新 Agentforce 混合推理 GA 在 2 月、早于窗口起点，只作历史保留。",
+      "events": ["dreamforce-2026", "memory-into-reasoner", "memory-policy", "agent-identity-memory", "ascript-winter27", "recap-agent-memory"],
+      "refs": ["dreamforce", "memory-eng", "agent-identity", "recap-2026"]
     }
   },
   "topics": [

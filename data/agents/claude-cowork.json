@@ -4,12 +4,12 @@
   "company": "Anthropic",
   "category": "Work",
   "updated": "2026-12-31",
-  "verifiedThrough": "2026-12-22",
+  "verifiedThrough": "2026-12-29",
   "version": "公开文档",
   "summary": "记忆是账号级主题笔记，聊天与云端任务共享；项目记忆单独一层，本机运行的会话不使用与聊天共享的跨会话记忆。",
   "architecture": "核心是云端优先：任务在 Anthropic 隔离环境执行，会话与文件随账号走，桌面应用只是触达本机文件夹和浏览器的桥梁。指令、记忆、技能都从 claude.ai 账号同步，不读本机 Claude Code 配置，知识与执行边界统一在云端。",
-  "coverage": "官方 changelog 本轮最新核到 12 月 22 日，12 月 23 日至 30 日未核到带日期条目。项目记忆的存储位置与结构未公开；云端沙箱的文件保留细节、Cowork 与 Claude Duet 的架构关系未见文档；1 月预览至 4 月 GA 之间的中间步骤未逐一核对。",
-  "overviewTrend": "12 月项目间可互发消息、浏览器任务补上凭证保护，Cowork 正从单任务执行走向多项目协作与开放网络的凭证治理。",
+  "coverage": "本轮核到两条官方更新线：产品 changelog 最新为 2026-12-22，桌面端更新日志到 2026-12-29 的 v20.10192.1，12 月 30 日至 31 日未见新条目。项目记忆的存储位置与结构未公开；云端沙箱的文件保留细节、Cowork 与 Claude Duet 的架构关系未见文档；隐身会话与预制项目在个人计划上的默认值和灰度范围未核实；1 月预览至 4 月 GA 之间的中间步骤未逐一核对。",
+  "overviewTrend": "12 月下旬记忆边界一扩一收：项目外的聊天也带记忆，同时新增默认关闭的隐身会话把整段对话排除在记忆、历史与搜索之外。",
   "sources": [
     {"id": "preview", "title": "Introducing Cowork 研究预览", "label": "Preview", "url": "https://website.claude.com/blog/cowork-research-preview"},
     {"id": "enterprise", "title": "Making Claude Cowork ready for enterprise", "label": "Enterprise", "url": "https://websitemain.claude.com/blog/cowork-for-enterprise"},
@@ -19,6 +19,7 @@
     {"id": "projects", "title": "Cowork 项目文档", "label": "Projects", "url": "https://claude.com/docs/cowork/guide/projects"},
     {"id": "memory", "title": "聊天搜索与记忆机制", "label": "Memory", "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"},
     {"id": "changelog", "title": "Claude 官方更新日志", "label": "Changelog", "url": "https://claude.com/changelog"},
+    {"id": "desktop-changelog", "title": "Claude 桌面端更新日志", "label": "Desktop changelog", "url": "https://claude.com/docs/cowork/changelog"},
     {"id": "proj-msg", "title": "项目互发消息（12-22）", "label": "Project messaging", "url": "https://claude.com/changelog/projects-can-message-each-other"},
     {"id": "verify-code", "title": "浏览器任务查找验证码（12-18）", "label": "Verification codes", "url": "https://claude.com/changelog/claude-finds-verification-codes"},
     {"id": "saved-logins", "title": "浏览器任务保存登录（12-18）", "label": "Saved logins", "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"},
@@ -42,9 +43,9 @@
       "term": "Generate memory from chats、项目记忆",
       "brief": "随聊按主题保存，聊天与云端任务共享一份",
       "question": "一次交代过的背景怎样不进下一次任务的开头？",
-      "how": "Claude 在对话中自行把值得记的写成一个个主题条目，也可明说 remember this。云端 Cowork 任务与聊天、Duet 共用同一份记忆，任务里出现的信息会带回聊天。每个项目另有自己的记忆库。",
-      "tradeoff": "本机运行的 Cowork 会话不使用与聊天共享的跨会话记忆，任务中产生的记忆只留在该任务。敏感话题默认不存，证件号等类别永不保存。重置记忆不可撤销，删除会话不会删掉由它生成的记忆条目。",
-      "refs": ["memory", "get-started"],
+      "how": "Claude 在对话中自行把值得记的写成一个个主题条目，也可明说 remember this。云端 Cowork 任务与聊天、Duet 共用同一份记忆，任务里出现的信息会带回聊天。每个项目另有自己的记忆库。桌面端 12 月 24 日把记忆扩到项目之外的聊天，12 月 29 日又加默认关闭的隐身会话，把整段对话排除在记忆、历史与搜索之外。",
+      "tradeoff": "本机运行的 Cowork 会话不使用与聊天共享的跨会话记忆，任务中产生的记忆只留在该任务。敏感话题默认不存，证件号等类别永不保存。重置记忆不可撤销，删除会话不会删掉由它生成的记忆条目。隐身会话只保证不写入，退出或崩溃重启后在本机删除，内容仍会发给模型提供方；管理员可在 Setup 整体关闭记忆或禁用内置 mcp__memory 工具。",
+      "refs": ["memory", "get-started", "desktop-changelog"],
       "topic": "memory-layers"
     },
     {
@@ -104,6 +105,24 @@
     }
   ],
   "events": [
+    {
+      "id": "incognito-chats",
+      "date": "2026-12-29",
+      "version": "v20.10192.0",
+      "title": "隐身会话不进记忆与搜索",
+      "summary": "桌面端新增默认关闭的隐身会话，开启后该对话不进历史、记忆、搜索与遥测。",
+      "body": "官方写明隐身会话在用户退出或崩溃重启时于本机删除，模型提供方仍会收到发送的内容。同一版本加入 managedProjects：预制项目连同指令按人各复制一份，管理员后续改动只到达未被人修改过的副本。影响是记忆的排除粒度从单条记忆细化到整段会话，但只覆盖写入与留存，不改变服务端已收到的内容。",
+      "refs": ["desktop-changelog"]
+    },
+    {
+      "id": "memory-outside-projects",
+      "date": "2026-12-24",
+      "version": "v20.3155.1",
+      "title": "记忆扩到项目外的聊天",
+      "summary": "项目之外的聊天也带记忆，包括此前已开始的聊天，政府版除外。",
+      "body": "用户可在设置或新聊天的加号菜单关闭，管理员可在 Setup 里整体关闭记忆，或把内置 mcp__memory 工具列入禁用清单。影响是账号记忆覆盖面从项目内扩到全部会话，同时把记忆开关下放到个人与组织两级；该版本文档未说明默认值与灰度范围。",
+      "refs": ["desktop-changelog"]
+    },
     {
       "id": "proj-messaging",
       "date": "2026-12-22",
@@ -170,19 +189,19 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）在本轮打开的官方 changelog 中无条目，最新为 12 月 22 日，无法判断有无变化，不代表没有更新。",
+      "summary": "昨日（12 月 30 日）产品 changelog 无条目，桌面端更新日志最新为 12 月 29 日的 v20.10192.1，当日无新版本，无法判断有无变化。",
       "events": [],
-      "refs": ["changelog"]
+      "refs": ["changelog", "desktop-changelog"]
     },
     "month": {
-      "summary": "近 30 天可核的变化集中在两条线：浏览器任务的凭证治理（验证码代填、安全表单、保存登录）和项目间协作（互发消息 beta）。Cowork 的能力半径正从单个会话扩到多项目与真实登录态，风险面同步扩大，治理先行。",
-      "events": ["proj-messaging", "browser-credentials", "files-connector-ga"],
-      "refs": ["changelog", "verify-code", "proj-msg"]
+      "summary": "近 30 天先补浏览器凭证治理与项目间协作，12 月下旬转向记忆边界：12 月 24 日记忆扩到项目外聊天并把开关下放到个人与管理员两级，12 月 29 日可用隐身会话把整段对话排除在记忆与搜索外。覆盖面扩大的同时提供更细的排除粒度，代价是用户要判断哪类对话该隐身。",
+      "events": ["incognito-chats", "memory-outside-projects", "proj-messaging", "browser-credentials", "files-connector-ga"],
+      "refs": ["changelog", "desktop-changelog", "proj-msg"]
     },
     "half": {
-      "summary": "近半年从独立工作台走向统一入口：9 月 16 日 Cowork 与聊天合并，10 至 11 月企业版和 Team 跟进 GA；同期记忆与聊天搜索在新组织默认开启，12 月起补上凭证与跨项目机制。产品重心从能不能代理执行转向记忆共享与组织治理下的可控性。",
-      "events": ["unified-claude", "memory-defaults", "proj-messaging", "browser-credentials"],
-      "refs": ["unified", "memory", "changelog"]
+      "summary": "近半年从独立工作台走向统一入口：9 月 16 日 Cowork 与聊天合并，10 至 11 月企业版和 Team 跟进 GA；同期记忆与聊天搜索在新组织默认开启，12 月起补上凭证与跨项目机制，下旬又把记忆扩到项目外并给出隐身会话。产品重心从能不能代理执行转向记忆共享与组织治理下的可控性。",
+      "events": ["unified-claude", "memory-defaults", "incognito-chats", "memory-outside-projects", "proj-messaging", "browser-credentials"],
+      "refs": ["unified", "memory", "changelog", "desktop-changelog"]
     }
   },
   "topics": [
@@ -207,9 +226,13 @@
         {
           "title": "记忆之外的历史检索",
           "text": "聊天搜索是另一条通道：RAG 工具调用检索历史对话，项目内只搜本项目。它与记忆独立开关，新组织默认开。一次任务不带记忆可用加号菜单关掉，但该设置开任务即定死。"
+        },
+        {
+          "title": "项目外的记忆与隐身通道",
+          "text": "12 月 24 日桌面端把记忆扩到项目之外的聊天，含此前已开始的聊天（政府版除外），个人可在设置或新聊天加号菜单关闭，管理员可在 Setup 整体关闭或禁用内置 mcp__memory 工具。12 月 29 日加入默认关闭的隐身会话，该对话不进历史、记忆、搜索与遥测，并在退出或崩溃重启时于本机删除，模型提供方仍收到内容。两者合起来说明记忆的开关粒度从单条记忆细化到整段会话，但隐身只作用于写入与留存，不改变已发送内容的服务端处理。"
         }
       ],
-      "refs": ["memory", "projects", "get-started"]
+      "refs": ["memory", "projects", "get-started", "desktop-changelog"]
     },
     {
       "id": "cloud-vs-local",

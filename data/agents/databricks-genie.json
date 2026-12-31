@@ -8,7 +8,7 @@
   "version": "公开文档（2026-12-23 更新）",
   "summary": "Genie 的知识分三层：作者写在知识库和指令里的口径、Ontology 自动抽取的业务片段、按用户私有的记忆。企业语义靠治理资产，个人偏好靠 MemCurrent 记忆，两者在冲突时建模知识优先。",
   "architecture": "Genie One 是面向业务用户的 AI 同事，Genie Agents 是作者策展的领域代理，二者共享 Genie Ontology 上下文层。回答从 Unity Catalog 元数据、知识库、Ontology 片段、记忆和当前对话中组装上下文，生成的 SQL 在 SQL 仓库上只读运行。会话与记忆存放在工作区的 Lakebase，由离线管线提炼。",
-  "coverage": "发行说明页面在 11 月 12 日处被截断，6 月至 11 月初只核到 6 月 11 日、6 月 16 日、7 月 15 日、9 月 29 日、10 月 5 日、10 月 16 日、10 月 20 日的条目，其余未核。12 月 19 日至 30 日未见条目。MemCurrent 在 Genie One 中哪些记忆自动写入、记忆条目是否受 Unity Catalog 权限门控、记忆与会话的保留期、Ontology 学习片段的刷新频率均未核实。12 月 14 日 Memory 页面上线（浏览、搜索、删除）核到发行说明原文；记忆来源标签字样 You asked / Genie inferred 与回答下 Memories used 的栏目名，个性化页与发行说明均未见原文，属产品界面观察描述。",
+  "coverage": "发行说明页面在 11 月 12 日处被截断，6 月至 11 月初只核到 6 月 11 日、6 月 16 日、7 月 15 日、9 月 29 日、10 月 5 日、10 月 16 日、10 月 20 日的条目，其余未核。12 月 19 日至 31 日未见条目，页面标注最后更新于 12 月 23 日。MemCurrent 在 Genie One 中哪些记忆自动写入、记忆条目是否受 Unity Catalog 权限门控、记忆与会话的保留期、Ontology 学习片段的刷新频率均未核实。本轮在个性化页（页面更新于 2026-12-23）读到原文：记忆私有不与他人共享、来源区分 You asked 与 Genie inferred、回答下列出 Memories used 并可点头像评分、历史对话默认可用并附引用、个性化起始问题为 Beta 且只用资产元数据；据此修正上一轮「来源标签未见文档原文」的判断。",
   "overviewTrend": "12 月的更新给 Genie One 记忆补上浏览、搜索和删除入口，Genie Agents 可以互为子代理。记忆正从 10 月公开的研究成果变成可管理的产品面。",
   "sources": [
     {"id": "genie-one-chat", "title": "在 Genie One 中对话", "label": "Chat in Genie One", "url": "https://docs.databricks.com/aws/en/genie-one/chat"},
@@ -197,7 +197,7 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）在本轮打开的发行说明中没有条目。页面最近更新于 12 月 23 日，无法判断 12 月 19 日至 30 日之间有无变化。",
+      "summary": "昨日（12 月 30 日）发行说明无新条目，12 月 19 日至 31 日均未见条目，页面最后更新于 12 月 23 日，无法判断其间有无未刊载变化。",
       "events": [],
       "refs": ["release-notes", "release-notes-learn"]
     },

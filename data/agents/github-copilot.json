@@ -4,11 +4,11 @@
   "company": "GitHub",
   "category": "Coding",
   "updated": "2026-12-31",
-  "verifiedThrough": "2026-12-21",
+  "verifiedThrough": "2026-12-26",
   "version": "平台无统一版本；Copilot CLI v1.0.129",
   "summary": "记忆放在 GitHub 服务端托管库而非仓库文件：仓库事实与个人偏好两类，自动投票、90 天过期；必须稳定的约定仍建议写自定义指令文件。",
   "architecture": "Copilot 的上下文分三层：随仓库提交的自定义指令管硬约束，服务端 Copilot Memory 跨十个入口共享软经验，Dreaming 后台整理记忆并把指令改动以 PR 提案。云端代理跑在 GitHub Actions 临时环境，代码和记忆都以平台数据形态存在，本机 CLI 另有沙箱策略，执行边界由平台鉴权而非本地目录决定。",
-  "coverage": "官方 changelog 本轮核到 12 月 21 日（GPT-6.1 私有预览仅见标题），12 月 22 日至 30 日未逐条核对。Copilot CLI 更新日志核到 1.0.129（12 月 18 日），之后是否有新版未核。Memory 公开预览的 93% 与 42% 提升数字为官方自报、未见方法细节。Dreaming 的触发频率与积分消耗量未见文档。GitHub 文档称云端代理记忆仍标公开预览，与 10 月 28 日 GA 公告的口径差异未核实原因。",
+  "coverage": "官方 changelog 核到 12 月 26 日：12 月 22 日至 26 日为安全扫描与 Copilot for JetBrains 条目，12 月 27 日至 31 日无条目。12 月 24 日的 JetBrains 条目提到未接受的改动随对话迁移、可把旧会话载入当前项目历史、共享远端会话在 IDE 重启后可续接，属会话延续而非记忆条目，未计入动态。Copilot CLI 更新日志与 npm 上的最新版本仍为 1.0.129（12 月 18 日）。Memory 公开预览的 93% 与 42% 提升数字为官方自报、未见方法细节。Dreaming 的触发频率与积分消耗量未见文档。GitHub 文档称云端代理记忆仍标公开预览，与 10 月 28 日 GA 公告的口径差异未核实原因。",
   "overviewTrend": "12 月中旬云端沙箱向人开放文件、终端、端口转发和 Tailscale 私网，代理会话从黑盒变成可进入的工作环境。",
   "sources": [
     {"id": "memory-docs", "title": "About GitHub Copilot Memory", "label": "Memory", "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory"},
@@ -142,7 +142,7 @@
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 30 日）官方 changelog 列表未见 Copilot 新条目，最近一条核到 12 月 21 日 GPT-6.1 私有预览标题，无法判断当日有无变化。",
+      "summary": "昨日（12 月 30 日）官方 changelog 无 Copilot 条目，最近一条核到 12 月 26 日（安全扫描），Copilot for JetBrains 的 12 月 24 日条目属会话延续，无法判断当日有无变化。",
       "events": [],
       "refs": ["changelog-sandbox"]
     },

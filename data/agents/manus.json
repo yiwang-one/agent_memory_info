@@ -8,7 +8,7 @@
   "version": "Manus 2.0（2026-09-28 发布）",
   "summary": "记忆走显式确认路线：Project 更新要审批，知识条目据称经用户接受才写入（流程待核官方原文）；沙箱随任务擦除，跨会话延续全靠文件、知识、Project 与 Cloud Computer。",
   "architecture": "每个任务在云端隔离沙箱 VM 里跑模型无关的代理循环，靠上下文工程（KV 缓存、追加式上下文、todo 复述、可还原压缩）撑长任务。2.0 的 Cascade 引擎按需加载专业能力；Project 承载跨任务指令与文件，持久负载交给 Cloud Computer 与 Cue。",
-  "coverage": "官方博客最新带日期条目核到 10 月 30 日，11 月至 12 月未见官方更新记录；第三方站点的 12 月条目（Research 垂直检索、Creations 视图、Persistent Mode）未获官方证实。Manus 2.0 帮助文章约 12 月中旬有更新但无精确日期。Cascade 实现细节、知识条目过期机制、Cue 代理间的记忆隔离、2.0 定价均未核实。知识条目「先弹窗建议、用户接受才写入」的流程与创始人设计动机本轮未核到官方帮助或文档原文，条目上限（Pro 100、Free 50）与质量警告核到帮助中心，Project 更新须批准核到官方博客。",
+  "coverage": "官方博客本轮复核最新带日期条目仍为 10 月 30 日，11 月 1 日至 12 月 31 日未见官方带日期更新；帮助中心的 Manus 2.0 文章只有相对时间（一周以上），无法定为 12 月中旬。第三方站点的 12 月条目（Research 垂直检索、Creations 视图）仅见二手，未获官方原文；本轮检索 Persistent Mode 的结果全部指向 OpenAI Codex，未见任何 Manus 出处，已从观察面撤下，不再引用。Cascade 实现细节、知识条目过期机制、Cue 代理间的记忆隔离、2.0 定价均未核实。知识条目「先弹窗建议、用户接受才写入」的流程与创始人设计动机本轮未核到官方帮助或文档原文，条目上限（Pro 100、Free 50）与质量警告核到帮助中心，Project 更新须批准核到官方博客。",
   "overviewTrend": "9 月底的 2.0 把“只加载项目需要的能力”立为架构主线，Cue 又把常驻代理推到带邮箱钱包的身份层。",
   "sources": [
     {"id": "context-eng", "title": "AI 代理的上下文工程：构建 Manus 的经验", "label": "上下文工程博客", "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"},
