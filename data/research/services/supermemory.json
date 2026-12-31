@@ -1,0 +1,131 @@
+{
+  "slug": "supermemory",
+  "name": "Supermemory",
+  "vendor": "Supermemory（旧金山，创始人 Dhravya Shah，前身 Cloudflare AI 基础设施工程师）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "托管记忆与上下文 API，从对话和文档抽取可更新、可派生、会遗忘的事实图并维护用户画像，让任意模型跨会话记住用户。",
+  "verdict": "Supermemory 自报十万级组织与月万亿 token 规模，但全部为厂商口径、无法交叉核验；12 月 22 日 Learner-1 显示自训小模型成为成本抓手。引擎闭源、缺具名生产案例，star 与跑分证明不了落地深度。",
+  "yesterday": "12 月 30 日无可核实的新发布或公告；开源仓库最后推送为 2026-12-10，站内可见的最新官方动作是 12 月 22 日的 Learner-1 发布页。",
+  "month": "12 月主线是自研模型与企业上下文：12 月 22 日发布 Learner-1 梦境模型（Prasanna AP、Dhravya Shah 署名），用于离线整理记忆与画像，自报 94.3% 准确率、以远低于前沿模型的成本达到记忆基准 SOTA，并称已在 Cloud 上线一个多月、日新增记忆数十万条；API changelog 显示 Company Brain 聚合 Granola、PostHog、Linear、GitHub、Sentry、Gmail、Notion、Plain 及多个 MCP 来源的企业上下文，具体上线日期未核。定价与融资无新变化，客户数与收入未披露。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "SDK 或 API 把对话轮、文档与文件送入抽取管线，生成彼此更新、扩展、派生的事实节点，过期事实被遗忘，同时为每个用户维护持续演进的结构化画像。",
+      "label": "About supermemory",
+      "url": "https://supermemory.ai/about/"
+    },
+    {
+      "stage": "离线维护",
+      "text": "dreamer 模型（Learner-1）异步重排与重写已存记忆、更新画像，训练使用模型行为数据，定位是在质量与成本前沿上替代实时大模型整理；厂商称其决定哪些上下文重要、何时遗忘。",
+      "label": "Introducing Learner-1, the frontier model for dreaming",
+      "url": "https://supermemory.ai/learner-1/"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "事实组织为图，加用户画像与文档索引（SuperRAG），客户无需自运维向量库；本地形态是单一自托管二进制，数据落在一个 ./.supermemory 目录，嵌入默认走本地模型，可配 Ollama 完全离线。",
+      "label": "supermemoryai/supermemory 仓库",
+      "url": "https://github.com/supermemoryai/supermemory"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "每次模型调用前检索相关记忆并作为上下文注入；入口为 TypeScript 与 Python SDK、REST API、MCP 服务器、面向 Claude Code、Cursor、Codex、OpenCode、OpenClaw、Hermes 的插件，连接器覆盖 Google Drive、Gmail、Notion、OneDrive、GitHub、S3。",
+      "label": "supermemory 官网首页",
+      "url": "https://supermemory.ai/"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "OpenClaw",
+      "agentSlug": "openclaw",
+      "level": "第三方插件",
+      "use": "supermemoryai/openclaw-supermemory 插件（前身面向 Clawdbot）给 OpenClaw 网关提供长期记忆：每轮 AI 回复前自动召回注入、运行后自动留存并构建用户画像，需 Supermemory Pro 及以上订阅；插件由 Supermemory 侧维护，OpenClaw 官方文档未列为内置引擎。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "supermemoryai/openclaw-supermemory",
+      "url": "https://github.com/supermemoryai/openclaw-supermemory"
+    },
+    {
+      "agent": "Claude Code",
+      "agentSlug": "claude-code",
+      "level": "第三方插件",
+      "use": "Supermemory 官网编码 Agent 页提供 Claude Code 插件，跨会话持久化项目与用户记忆，配合 MCP 服务器也可接入其他 MCP 客户端；集成由 Supermemory 侧提供，Anthropic 官方支持未核。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Supermemory coding agents plugins",
+      "url": "https://supermemory.ai/coding-agents/"
+    },
+    {
+      "agent": "Hermes Agent",
+      "agentSlug": "hermes-agent",
+      "level": "官方可选",
+      "use": "Hermes 官方文档 Memory Providers 目录把 Supermemory 列为可安装的记忆提供方（hermes plugins install supermemory，经 hermes memory setup 选用），与 Honcho、Hindsight、Mem0、OpenViking 并列；官方 About 页兼容列表亦列 Hermes 插件。使用方官方文档可证，非默认内置。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Hermes Agent 官方文档 Memory Providers",
+      "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "产品规模",
+      "value": "10 万+ 组织、数千万终端用户、月 1 万亿+ token",
+      "scope": "厂商 About 页（页面自注 2026-11-06 复核）自报，口径未细分付费与免费，无独立审计；Learner-1 博客 2026-12-22 补充称 Cloud 日新增记忆数十万条，同为自报。",
+      "label": "About supermemory",
+      "url": "https://supermemory.ai/about/"
+    },
+    {
+      "type": "开发者关注",
+      "value": "32162 stars",
+      "scope": "supermemoryai/supermemory 仓库，GitHub API 2026-12-31 读取；最后推送 2026-12-10，star 为关注度口径，不代表用量。",
+      "label": "supermemoryai/supermemory 仓库",
+      "url": "https://github.com/supermemoryai/supermemory"
+    },
+    {
+      "type": "商业披露",
+      "value": "300 万美元融资（媒体报道 260 万美元）",
+      "scope": "官方博客 2025-10 自报 300 万美元（Susa Ventures、Browder Capital、SF1.vc 参与，天使含 Jeff Dean、Dane Knecht 等）；TechCrunch 2025-10-06 报道为 260 万美元种子轮，两口径不一致，本轮未核到新轮次。",
+      "label": "Supermemory raises $3 million",
+      "url": "https://supermemory.ai/blog/supermemory-raises-3-million-and-building-the-best-memory-engine-for-llms/"
+    },
+    {
+      "type": "基准测试",
+      "value": "94.3% 准确率（Learner-1 自报）",
+      "scope": "官方博客 2026-12-22 自报，口径为配合 Supermemory 管线在记忆基准上的结果，未给独立复现；官网另引 SWE-ContextBench 论文作者的对比称综合最优，亦为厂商挑选的对照。",
+      "label": "Introducing Learner-1",
+      "url": "https://supermemory.ai/learner-1/"
+    }
+  ],
+  "business": "官方定价页 2026-12-31 核验为 Free（0 美元，月 100 万 token 处理加 1 万次检索）、Pro 19 美元（200 万 token 加 10 万次）、Scale 399 美元（8000 万 token 加 2000 万次）、Enterprise 定制，Pro 与 Scale 超量按每千 token 0.01 美元、每千次检索 0.10 美元计；About 页 FAQ 口径为 Free 每月含 5 美元额度、各档同价；SOC 2 Type II 认证，Scale 与 Enterprise 提供 HIPAA BAA，GDPR 合规。开源范围是主仓库、MCP 服务器与插件（MIT）及 SDK（Apache-2.0），记忆引擎闭源，只能跑在官方云、免费本地二进制（上限 1 万存储文档）或 Scale/Enterprise 的自有云与气隙部署。前身是 2024 年夏的消费级第二大脑应用（曾超 5 万用户），后退役转型为引擎。竞争 Mem0、Zep、Hindsight 与模型厂商内置记忆。风险：规模数字全自报且组织数口径可能含历史与免费用户；引擎闭源削弱自托管退路；19 岁创始团队的公开报道带来关注度也放大核验压力。",
+  "opportunities": [
+    {
+      "title": "dreamer 式离线整理的成本收益验证",
+      "hypothesis": "若小模型异步重排记忆能替代大部分实时大模型抽取，高 token 量平台（AI 邮件客户端、陪伴应用、客服机器人）会为成本切换。目标客户是月 token 量巨大但记忆质量要求中等的消费级产品，负载为高频写入加低频画像重建。成立条件是离线整理后召回质量不降。",
+      "test": "同一对话流分组跑实时大模型抽取与 Learner-1 式离线整理，比较事实准确率、画像更新延迟与每百万 token 端到端成本，固定评测集。失效条件：离线延迟导致快速变化偏好场景答错，或质量差距超过 5 个百分点。"
+    },
+    {
+      "title": "本地二进制单机记忆画像",
+      "hypothesis": "supermemory local 以本地嵌入加自带 LLM key 离线运行，适合隐私敏感的个人开发者与边缘设备；若单台 ARM 迷你主机可承载个人多 Agent 日常记忆负载，本地路线就有真实需求面。",
+      "test": "在 ARM 小主机部署二进制，模拟每日 100 会话各 30 轮的摄取与检索，记录磁盘增长、召回延迟、CPU 占用与画像更新时效，对比官方 Cloud API 同负载。失效条件：本地检索质量明显低于云端，或摄取任务阻塞交互主流程。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "TechCrunch：A 19-year-old nabs backing from Google execs for his AI memory startup, Supermemory",
+      "url": "https://techcrunch.com/2025-10-06/a-19-year-old-nabs-backing-from-google-execs-for-his-ai-memory-startup-supermemory/"
+    },
+    {
+      "label": "supermemory API changelog",
+      "url": "https://supermemory.ai/changelog/api/"
+    },
+    {
+      "label": "OpenClaw 集成文档",
+      "url": "https://supermemory.ai/docs/integrations/openclaw"
+    },
+    {
+      "label": "supermemory 产品页",
+      "url": "https://supermemory.ai/product/"
+    }
+  ],
+  "limits": "10 万+ 组织与月万亿 token 的口径未细分（免费、试用与付费占比不明），未找到任何具名生产客户案例页；Company Brain 的连接源清单与上线日期需逐条核 changelog；Learner-1 的模型规模、权重与训练细节未披露；本地二进制与开源仓库的代码关系需源码对照；融资 300 万与 260 万美元差异待公司口径确认；定价页与 Hermes 官方目录本轮已核实（Hermes 收录属实，接入关系升级为官方可选），OpenClaw 官方文档是否收录其插件、状态页与 Company Brain 上线日期待下轮核。"
+}

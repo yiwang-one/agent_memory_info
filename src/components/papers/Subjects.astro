@@ -1,0 +1,27 @@
+---
+import { libraryHref, type subjectSections } from './links';
+
+interface Props {
+  sections: ReturnType<typeof subjectSections>;
+  library?: boolean;
+}
+
+const { sections, library = false } = Astro.props;
+const total = sections.reduce((count, section) => count + section.items.length, 0);
+---
+
+<nav class="pr-subjects" aria-label="研究方向">
+  <div class="pr-index-heading">
+    <h2>研究方向</h2>
+    <a href={libraryHref()} data-filter="">{library ? '全部' : '论文库'} <span>{total}</span></a>
+  </div>
+  <div class="pr-index">
+    {sections.map(({ id, label, items }) => (
+      <a data-filter={id} href={libraryHref(id)}>
+        <span class="pr-id">{id !== 'pending' ? id : '—'}</span>
+        {label}
+        <span class="pr-count">{items.length}</span>
+      </a>
+    ))}
+  </div>
+</nav>

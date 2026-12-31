@@ -1,0 +1,141 @@
+{
+  "slug": "openviking",
+  "name": "OpenViking",
+  "vendor": "火山引擎 Volcengine（字节跳动）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "面向AI Agent的上下文数据库，把记忆资源技能统一为viking://虚拟文件系统，差异是目录分层检索与可检视可编辑。",
+  "verdict": "文件系统范式把黑盒记忆变成可ls可改的目录树，学术线VLDB与ICDE论文背书，火山方舟Agent Plan已把它做成托管记忆底座；但DolphinBench成绩为厂商自报且官方榜待合并，真实客户名单未公开。",
+  "yesterday": "2026-12-30无可核实的官方发布。最新正式版v0.6.0发布于2026-12-24，12-30无新增版本或公告，昨日变化无法确认。",
+  "month": "近30天主线为v0.6.0（2026-12-24）：SuperAgent合入主仓库并接飞书、Slack、Telegram、微信渠道，新增viking://buckets命名空间与会话图片持久化到记忆，Compile统一为规划加校验的Map-Shuffle-Reduce流水线，网关更名上下文API并改/context前缀，批量移除旧接口，pgvector改用psycopg 3异步连接池并走原生异步读路径。背景（窗口外）：Understanding API按4.8元每百万token计费上线。缺口：托管服务实例数与调用量无公开数据。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "会话提交即归档对话并抽取记忆为Markdown文件，可按用户身份写入viking://~/空间；导入资源触发语义处理生成目录级L0摘要与L1概览。v0.6.0起导入reason不再写入记忆，一次性请求不再误存为长期偏好。代价是抽取走LLM异步处理，写入后短时查不到属预期。",
+      "label": "OpenViking README 会话与抽取说明",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "双层存储：VikingFS把viking://URI映射与层级访问落在AGFS文件内容层，语义检索走向量索引层；资源、记忆、技能、规则统一为带URI的上下文对象，目录结构本身是检索作用域。主仓库Rust实现的RAGFS以Apache 2.0开放。",
+      "label": "OpenViking 架构与存储文档",
+      "url": "https://docs.openviking.ai/zh/concepts/architecture"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "目录递归检索：find直接查询、search按会话规划，检索范围限定在项目或记忆子树而非全库扫平铺向量；Agent先读L0摘要与L1概览判相关再取L2原文，配ls、tree、grep等文件式工具。学术对应TrieHI目录解析已集成。",
+      "label": "OpenViking README 检索与分层加载",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "stage": "治理与多租户",
+      "text": "服务端支持账号与用户隔离、opt-in资源ACL（读、写、管理三级，目录授权向下继承、restricted切断继承），root key不可读写记忆；过期事件与会话由外部触发的directory_expire任务清理。自部署无激活码，商业版BYOC需license key。",
+      "label": "OpenViking 多租户与访问控制文档",
+      "url": "https://docs.openviking.ai/en/concepts/multi-tenant-and-access"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "火山方舟 Agent Plan",
+      "agentSlug": "",
+      "level": "默认内置",
+      "use": "火山引擎官方文档载明OpenViking Context为Agent Plan企业版Harness层提供Agent记忆服务，基于开源内核的全托管云服务，个人版文档同步给出会话写入与提交记忆的接入步骤；属同厂商产品线内置，非外部具名客户上线披露。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "火山方舟文档 Agent 记忆（企业版）",
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-enterprise-openviking-memory?lang=zh"
+    },
+    {
+      "agent": "Hermes Agent",
+      "agentSlug": "hermes-agent",
+      "level": "官方可选",
+      "use": "Hermes官方文档把OpenViking列入Memory Providers插件目录并给出marketplace安装页（hermes plugins install openviking加hermes memory setup openviking），标注自托管存储与结构化浏览定位；使用方官方文档可证，未见默认内置声明。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Hermes Agent 官方文档 Memory Providers",
+      "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers"
+    },
+    {
+      "agent": "OpenClaw",
+      "agentSlug": "openclaw",
+      "level": "第三方插件",
+      "use": "官方README将OpenClaw列为Context engine集成，仓库examples/openclaw-plugin经openclaw gateway restart加载并打印registered context-engine；插件由OpenViking侧维护，OpenClaw官方文档是否收录未核实。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "OpenViking README 集成表与安装文档",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "agent": "TRAE",
+      "agentSlug": "trae",
+      "level": "第三方插件",
+      "use": "OpenViking插件安装器覆盖TRAE与TraeCode CLI（Hooks加MCP方式，每轮提示前召回、每回合捕获入记忆），文档由OpenViking侧提供；TRAE官方渠道未核实到对该插件的内置或推荐声明。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "OpenViking README 编码Agent集成章节",
+      "url": "https://github.com/volcengine/OpenViking"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "开发者关注",
+      "value": "43,484 GitHub stars、3,666 forks",
+      "scope": "GitHub API 2026-12-31快照，仓库创建于2026-01-05，约一年达成；star不代表采用量",
+      "label": "GitHub API volcengine/OpenViking 仓库数据",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "type": "基准测试",
+      "value": "DolphinBench 475/600（79.2%），对比Mem0开源424、Hindsight 417、Honcho 411、Hermes内置394、Supermemory 355",
+      "scope": "厂商自报：Hermes Agent 0.21.0加GPT 5.6 Luna同配置仅换记忆层，600个办公任务，中位33.6秒；OpenViking成绩以PR提交官方榜待合并，其余取自mem0ai仓库公开运行记录",
+      "label": "OpenViking README DolphinBench 章节",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "type": "产品规模",
+      "value": "托管服务实例数与调用量未披露",
+      "scope": "火山引擎与BytePlus托管页2026-12-31核验均无规模数字，仅个人版与企业版分档；核查范围为两家云产品页与方舟文档",
+      "label": "火山引擎 OpenViking 产品页",
+      "url": "https://www.volcengine.com/product/openviking-service"
+    },
+    {
+      "type": "商业披露",
+      "value": "Understanding API定价4.8元每百万token，支持43种格式",
+      "scope": "官方README 2026-12-31核验，为托管解析服务计费口径，非记忆服务收入",
+      "label": "OpenViking README 商业版本章节",
+      "url": "https://github.com/volcengine/OpenViking"
+    }
+  ],
+  "business": "主项目（服务端、前端、VikingBot）AGPLv3且自部署无激活码，SDK、CLI、RAGFS、插件Apache 2.0，分层许可便于生态接入同时保护服务端。商业化三档：火山引擎全托管SaaS（个人版与企业版，前50个文件免费）、BytePlus亚太托管、BYOC自管版加license与官方支持，另有按量计费的Understanding多模态解析API。采用路径靠编码Agent安装器批量接入加方舟产品线内置。竞争来自Mem0、TencentDB Agent Memory等记忆服务；风险是AGPLv3对二次分发限制严（官方声明禁止整体改写后重开源）、深度绑定火山生态、企业客户案例未公开。",
+  "opportunities": [
+    {
+      "title": "可审计文件系统记忆切入合规敏感企业",
+      "hypothesis": "记忆以Markdown目录树存在、可人工检视编辑与ACL管控，目标客户是需向审计解释Agent为何记住某事的金融、医疗与政企BYOC用户，痛点是向量黑盒无法举证与定点删除；成立条件是文件系统范式在审计演练中定位与撤销记忆的成本低于向量方案。",
+      "test": "对照组为扁平向量记忆服务；固定同一敏感信息集，指标为按用户完成举证、定点删除与权限回收的人工步骤数与耗时、误删率；失效条件为目录组织维护成本超过收益或检索准确率明显落后。"
+    },
+    {
+      "title": "目录作用域检索在ARM服务器上的多租户I/O优势",
+      "hypothesis": "检索限定在子树而非全库扫描，若成立，多租户托管商与私有集群可在ARM服务器加pgvector后端上以更少I/O与token获得同质量召回，痛点是平铺向量池的规模成本；成立条件是子树检索在目录深度不均衡的真实负载下召回不降且吞吐随租户数线性扩展。",
+      "test": "基线为同数据集平铺向量检索；在ARM节点用v0.6.0异步连接池配置压多租户并发，指标为每查询读放大字节数、p99延迟、召回准确率、单核QPS；失效条件为深目录递归规划开销抵消剪枝收益或连接池默认值引发数据库饱和。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenViking 官方README（范式、集成、基准、许可）",
+      "url": "https://github.com/volcengine/OpenViking"
+    },
+    {
+      "label": "OpenViking v0.6.0 Release（2026-12-24变更与迁移）",
+      "url": "https://github.com/volcengine/OpenViking/releases/tag/v0.6.0"
+    },
+    {
+      "label": "OpenViking 架构与存储文档",
+      "url": "https://docs.openviking.ai/zh/concepts/architecture"
+    },
+    {
+      "label": "VikingMem论文 arXiv:2605.29640（VLDB 2026）",
+      "url": "https://arxiv.org/abs/2605.29640"
+    }
+  ],
+  "limits": "火山方舟Agent Plan采用OpenViking Context为同厂商产品链披露，外部具名大客户未公开；DolphinBench自报成绩尚未合并进官方榜，跨层对比需等榜单收录；v0.6.0移除旧接口对存量部署的实际破坏面未评估；桌面版v1.0.47与SuperAgent的真实使用量无数据。下轮核DolphinBench官方榜收录状态、BytePlus与火山托管的计费细则和可引用的企业案例。"
+}

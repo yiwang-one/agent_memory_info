@@ -1,6 +1,7 @@
 ---
 import Learning from '../../../layouts/Learning.astro';
 import StudyNote from '../../../components/StudyNote.astro';
+import { readHref, reviewFor, samePaper } from '../../../components/papers/links';
 import { concepts } from '../../../lib/curriculum';
 import { learn, readingList } from '../../../lib/study';
 import { getByType, hrefOf } from '../../../lib/content';
@@ -13,8 +14,11 @@ interface Props {
 const { g } = Astro.props;
 const { sheet, article } = g;
 const paperId = article?.data.paper ?? sheet?.paper;
-const paper = (await getByType('paper')).find((it) => it.id === paperId || it.data.url === article?.data.url);
+const paper = (await getByType('paper')).find((it) =>
+  it.id === paperId || samePaper(it.data.url, article?.data.url ?? sheet?.source)
+);
 const original = article?.data.url ?? paper?.data.url ?? sheet?.source;
+const review = original ? reviewFor(original) : undefined;
 const alternate =
   'https://arxiv.org/search/?searchtype=title&query=' + encodeURIComponent(sheet?.name ?? g.title);
 const others = (await readingList())
@@ -38,6 +42,7 @@ const others = (await readingList())
         <h1>{g.title}</h1>
         {sheet && <p>{sheet.prompt}</p>}
         <div class="terms">
+          {review && <a class="plainlink" href={readHref(review.id)}>对比导读</a>}
           {paper && (
             <a class="plainlink" href={hrefOf(paper)}>
               站内论文资料

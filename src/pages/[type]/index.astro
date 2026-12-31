@@ -9,17 +9,16 @@ import {
   type ItemType,
 } from '../../lib/content';
 
-/** 分页路由：/papers 第 1 页，/papers/page/2 起为后续页 */
+/** 资讯和仓库列表。论文研究首页在 /papers/index.astro。 */
 export function getStaticPaths() {
   return [
-    { params: { type: 'papers' }, props: { kind: 'paper' } },
     { params: { type: 'news' }, props: { kind: 'news' } },
     { params: { type: 'repos' }, props: { kind: 'repo' } },
   ];
 }
 
 interface Props {
-  kind: ItemType;
+  kind: Exclude<ItemType, 'paper'>;
 }
 
 const { kind } = Astro.props;
@@ -31,8 +30,7 @@ const tagCount = new Map<string, number>();
 for (const it of all) for (const t of it.data.tags ?? []) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
 const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 
-const DESC: Record<ItemType, string> = {
-  paper: '来自 arXiv 的记忆相关论文，按收录时间倒序',
+const DESC: Record<Props['kind'], string> = {
   news: '来自 RSS 的行业资讯与论文速递',
   repo: '值得长期跟踪的 Agent 记忆开源项目',
 };
@@ -43,7 +41,6 @@ const DESC: Record<ItemType, string> = {
     <div class="page-head">
       <h1>{TYPE_LABEL[kind]}<span class="count">{all.length} 条</span></h1>
       <p>{DESC[kind]}</p>
-      {kind==='paper' && <a class="srclink" href={withBase('/learn/guides/')}>进入论文研读 →</a>}
     </div>
 
     {

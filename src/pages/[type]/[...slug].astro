@@ -15,6 +15,8 @@ import {
 } from '../../lib/content';
 import { entityDescription } from '../../lib/entities';
 import { learn, readingList } from '../../lib/study';
+import { libraryHref, readHref, reviewFor, studyFor } from '../../components/papers/links';
+import { subjects, subjectLabels } from '../../lib/research';
 import { OPT_COLOR, getOptimizations, optHref, optimizationsForRepo } from '../../lib/optimizations';
 
 export async function getStaticPaths() {
@@ -31,9 +33,9 @@ const { Content } = await render(item);
 const entities = entitiesOf(item);
 const tags = item.data.tags ?? [];
 const d = item.data;
-const guide = d.type==='paper' ? (await readingList()).find(g =>
-  g.article?.data.paper===item.id || g.article?.data.url===d.url || g.sheet?.paper===item.id
-) : undefined;
+const guide = d.type === 'paper' ? studyFor(await readingList(), d.url, item.id) : undefined;
+const review = d.type === 'paper' ? reviewFor(d.url) : undefined;
+const subject = d.type === 'paper' ? subjects.classes[item.id] : undefined;
 const hasBody = Boolean(d.bullets?.length);
 
 // 相关条目：与本文共享实体的其他条目
@@ -46,8 +48,8 @@ const related = all
   .slice(0, 4)
   .map((r) => r.item);
 
-const backHref = withBase(`/${item.collection}`);
-const backLabel = `‹ 返回${TYPE_LABEL[d.type]}列表`;
+const backHref = d.type === 'paper' ? libraryHref() : withBase(`/${item.collection}`);
+const backLabel = d.type === 'paper' ? '‹ 返回论文库' : `‹ 返回${TYPE_LABEL[d.type]}列表`;
 
 // 仓库详情页：挂上该仓库的优化点
 const repoOpts = d.type === 'repo' ? optimizationsForRepo(await getOptimizations(), d.url) : [];
@@ -55,11 +57,13 @@ const repoOpts = d.type === 'repo' ? optimizationsForRepo(await getOptimizations
 
 <Base title={d.title} description={d.summary}>
   <div class="wrap">
-    <article class="article">
+    <article class:list={['article', { 'paper-original': d.type === 'paper' }]}>
       <a class="back" href={backHref}>{backLabel}</a>
+      {d.type === 'paper' && <a class="back" href={withBase('/papers/')}>论文研究</a>}
 
       <div class="eyebrow">
-        {TYPE_LABEL[d.type]} · <b>{fmtDate(d.date)}</b>
+        {subject ? <a href={libraryHref(subject)}>{subject} · {subjectLabels[subject]}</a> : TYPE_LABEL[d.type]}
+        {' · '}<b>{fmtDate(d.date)}{d.type === 'paper' && ' 收录'}</b>
         {d.version && ` · ${d.version}`}
       </div>
 
@@ -70,6 +74,7 @@ const repoOpts = d.type === 'repo' ? optimizationsForRepo(await getOptimizations
       )}
 
       <div class="meta-row">
+        {review && <a class="srclink" href={readHref(review.id)}>对比导读 →</a>}
         {guide && <a class="srclink" href={learn('guides/'+guide.id)}>{guide.label} →</a>}
         <a class="srclink" href={d.url} target="_blank" rel="noreferrer">{sourceAction(item)}</a>
         {d.stars !== undefined && <span class="chip">★ {d.stars >= 1000 ? `${(d.stars / 1000).toFixed(1)}k` : d.stars}</span>}
@@ -132,3 +137,15 @@ const repoOpts = d.type === 'repo' ? optimizationsForRepo(await getOptimizations
     </article>
   </div>
 </Base>
+
+<style>
+  .paper-original {
+    --card: light-dark(#fff, #252827);
+    --border: var(--rule);
+    --faint: var(--muted);
+    padding-bottom: 46px;
+    overflow-wrap: anywhere;
+  }
+  .paper-original .back + .back { margin-left: 20px; }
+  .paper-original .eyebrow a:hover { text-decoration: underline; }
+</style>

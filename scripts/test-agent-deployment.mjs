@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifyDeployment } from './verify-agent-deployment.mjs';
+import { researchModules, verifyDeployment } from './verify-agent-deployment.mjs';
 
 const sha = 'b'.repeat(64);
 const date = '2026-12-31';
@@ -29,4 +29,32 @@ test('不接受错误期次、坏链接和未完成的部署', async () => {
   }
   await assert.rejects(verifyDeployment(sha, '2026-02-30'), /出刊日/);
   await assert.rejects(verifyDeployment('HEAD', date), /提交号/);
+});
+
+test('只回读所选研究首页，同时核对提交和出刊日', async () => {
+  const base = '/agent_memory_info/';
+  for (const modules of [['services'], ['papers'], ['services', 'papers']]) {
+    const checked = [];
+    await verifyDeployment(sha, date, { ...mock, modules, request: async url => {
+      checked.push(url.pathname);
+      return new Response(url.pathname.endsWith('catalog/') ? directory : page);
+    }});
+    assert.deepEqual(checked, ['agents/', 'agents/catalog/', 'agents/observe/' + date + '/',
+      ...modules.map(name => name + '/')].map(path => base + path));
+  }
+  for (const name of ['services', 'papers']) {
+    for (const stale of [page.replace(sha, 'a'.repeat(64)), page.replace(date, '2026-12-30')]) {
+      await assert.rejects(verifyDeployment(sha, date, { ...mock, modules: ['services', 'papers'],
+        request: async url => new Response(url.pathname === base + name + '/' ? stale :
+          url.pathname.endsWith('catalog/') ? directory : page) }), /部署尚未确认/);
+    }
+  }
+});
+
+test('复查参数仅允许指定模块各一次', async () => {
+  assert.deepEqual(researchModules(['--papers', '--services']), ['papers', 'services']);
+  for (const flags of [['--all'], ['papers'], ['--services', '--services']]) {
+    assert.throws(() => researchModules(flags), /模块参数/);
+  }
+  await assert.rejects(verifyDeployment(sha, date, { ...mock, modules: ['../other'], request: assert.fail }), /模块参数/);
 });

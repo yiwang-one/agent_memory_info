@@ -1,0 +1,18 @@
+---
+import { serviceLink } from '../../lib/research';
+import '../../styles/services.css';
+interface Props { current?: string; date: string }
+const { current, date } = Astro.props;
+const links = [['', '服务观察', '观察'], ['adoptions', '接入与规模', '接入与规模'], ['compare', '产品对比', '对比'], ['#bets','技术与商业机会', '机会'], ['#directory', '产品档案', '档案']];
+---
+<header class="svc-nav">
+  <nav aria-label="核心记忆服务">
+    {links.map(([path, title, short]) => (
+      <a aria-current={current === path ? 'page' : undefined}
+         href={path.startsWith('#') ? serviceLink() + path : serviceLink(path)} aria-label={title}>
+        <span>{title}</span><span class="compact">{short}</span>
+      </a>
+    ))}
+  </nav>
+  <time datetime={date}>核验于 {date.replaceAll('-', '.')}</time>
+</header>

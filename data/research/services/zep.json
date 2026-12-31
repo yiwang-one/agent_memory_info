@@ -1,0 +1,131 @@
+{
+  "slug": "zep",
+  "name": "Zep",
+  "vendor": "Zep（Getzep, Inc.，YC 2024，法律实体名本轮未核）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "企业级 Agent 上下文与记忆平台，核心是双时间轴时序知识图谱，解决 Agent 业务上下文分散、过时与权限治理问题。",
+  "verdict": "Zep 已从单品记忆转向企业上下文层，自报亚秒级检索与每用户图隔离。具名案例真实存在但数字均为厂商发布，Konig 数据面闭源，效果与规模缺独立核验。",
+  "yesterday": "12 月 30 日 Graphiti 开源仓库集中合入一批 PR：批量抽取时间戳绑定源事实（#2391）、跨图存储 BFS 节点先去重再截断（#2433）、retrieve_episodes 的 group 与 source 过滤分离（#2418）等，站内需求雷达当日记录 10 余个 PR；Zep Cloud 侧无可核实新发布。",
+  "month": "12 月主线是开源与云产品化收口：12 月 17 日公告 Graphiti 1.0 稳定 API、并发摄取与类型层级；12 月 27 日 PR #2399 合入 MCP Server 2.0.0 发布准备（固定搭配 graphiti-core 1.0.1）；12 月 8 日上线 Setup Agent 从数据源与任务描述自动构建上下文图；12 月 1 日新增内容策略阻止敏感内容进入持久事实；12 月 7 日公布 2027 年 Q2 前迁移 NIST 后量子加密的计划。11 月 24 日 Smart Query 多跳检索在窗口外，仅作背景。客户数与收入无披露。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "对话、文档与业务数据按 episode 写入时序知识图谱，LLM 抽取实体、关系与事实后增量合并，无需离线重建；Graphiti 1.0 收敛为单一稳定 API，支持并发摄取与实体类型层级。",
+      "label": "Graphiti 1.0: a stable API for temporal knowledge graphs",
+      "url": "https://www.getzep.com/blog/graphiti-release-announcement/"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "每条事实记录有效时间与入图时间两条时间轴，过期事实标记失效而非删除；底层 Konig 是自建图数据库服务，每用户、团队或项目一图，热图驻留内存、闲图逐出到对象存储，节点与边带 ABAC 权限与客户自管密钥。",
+      "label": "Why we built a graph database service for agent memory",
+      "url": "https://blog.getzep.com/why-we-built-a-graph-database-service-for-agent-memory/"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "单条查询融合向量、全文、图与模式信号统一排序，厂商自报千图到千万图规模下 p95 检索低于 100 毫秒、端到端低于 200 毫秒；v4 Context API 面向会自己调用的 Agent，支持按节点度、邻居与有界子图导航，错误返回可机读的稳定代码，v3 停用定于 2027 年 4 月 13 日。",
+      "label": "Zep v4: the Context API for agents",
+      "url": "https://www.getzep.com/blog/zep-api-for-agents/"
+    },
+    {
+      "stage": "维护与治理",
+      "text": "内容策略在事实持久化前过滤用户提供的敏感内容；Setup Agent 按数据源与任务描述生成建图配置，每个 Zep 账号免费可用；治理策略决定每个用户与 Agent 可读范围，请求全部留审计日志。",
+      "label": "How to keep sensitive data out of your agent's context",
+      "url": "https://www.getzep.com/blog/sensitive-data-agent-context/"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "Athena Intelligence",
+      "agentSlug": "",
+      "level": "生产使用",
+      "use": "Athena Intelligence 用 Zep 构建对话式自动化助手 Tia，跨会话保持用户偏好与上下文；官网案例页发布，创始人 Brendon Geils 与平台工程师具名，页面无日期。厂商口径称集成到生产上线约两周，Athena 内部评测显示上下文响应准确率提升 97%、重复用户输入减少 91%，无独立实测。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Zep Case Study: Athena Intelligence",
+      "url": "https://www.getzep.com/customers/athena-intelligence/"
+    },
+    {
+      "agent": "FlockX",
+      "agentSlug": "",
+      "level": "生产使用",
+      "use": "FlockX 在基于位置的社交网络产品中使用 Zep 为 AI sidekick 维护用户偏好、社交关系与群组共享图（Group Graphs），属官网具名案例；页面无日期，为厂商发布，案例页未给出量化效果数字。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Zep Case Study: FlockX",
+      "url": "https://www.getzep.com/customers/flockx/"
+    },
+    {
+      "agent": "LiveKit 语音 Agent",
+      "agentSlug": "",
+      "level": "第三方插件",
+      "use": "Zep 发布 zep-livekit 包，包装 LiveKit 的 Agent 类：完成的对话轮写入 Zep，每次回复前注入检索上下文，可选用户线程记忆或结构化知识图；由 Zep 侧维护，LiveKit 官方支持未核。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "LiveKit integration | Zep Documentation",
+      "url": "https://help.getzep.com/livekit-memory"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "开发者关注",
+      "value": "33975 stars",
+      "scope": "getzep/graphiti 仓库，站内 2026-12-27 记录；2026-12-31 直连 GitHub API 返回 20375 stars 与 2025-11 的 pushed_at，但同仓库 commits API 显示提交持续到 2026-12-21，API 元数据疑为缓存滞后，数值口径待下轮复核。",
+      "label": "getzep/graphiti 仓库",
+      "url": "https://github.com/getzep/graphiti"
+    },
+    {
+      "type": "商业披露",
+      "value": "累计融资 740 万美元（一说 280 万美元）",
+      "scope": "451Research 2026-04-10 报告称 2024 年入 YC 后扩展至 740 万美元；PitchBook 仅记录 2023-12-27 种子轮与 2024-01 五十万美元孵化、合计 230 万美元。两口径冲突且均非公司官方公告，本轮未核到新轮次。",
+      "label": "Coverage Initiation: Zep（451Research 报告，Zep 官网转载）",
+      "url": "https://www.getzep.com/downloads/451Research_Reprint_ZepSoftware_10APR2026.pdf"
+    },
+    {
+      "type": "基准测试",
+      "value": "p95 检索低于 100 毫秒、端到端低于 200 毫秒（厂商自报）",
+      "scope": "Konig 工程博客 2026-08-27 自报，口径为千图到千万图规模下的云检索链路，无第三方复测。",
+      "label": "Why we built a graph database service for agent memory",
+      "url": "https://blog.getzep.com/why-we-built-a-graph-database-service-for-agent-memory/"
+    },
+    {
+      "type": "商业披露",
+      "value": "官方定价页现为 Free then Metered：每月 1 万条消息免费、超出每千条 1.25 美元；业务数据 5MB 免费、超出每 MB 2.5 美元；Enterprise 定制",
+      "scope": "2026-12-31 直读官方定价页核验；第三方 2026-12-13 转述的 Free/Flex/Flex Plus credits 档（125 美元 5 万、375 美元 20 万）与现行页面不符，Emerging 页仍提及 Flex/Flex Plus 存量计划，疑为老套餐口径，待下轮核 changelog。",
+      "label": "Zep 官方定价页",
+      "url": "https://www.getzep.com/pricing"
+    }
+  ],
+  "business": "官方定价页当前为 Free then Metered 加 Enterprise 两段：消息与业务数据按量计费、不另收存储费，另有初创 5000 美元抵扣计划；Enterprise 支持客户 VPC 内 BYOC 与 AWS KMS BYOK、SOC 2 Type II；面向 100 万至 1000 万美元融资阶段公司的 Emerging 计划年约 1.3 万美元（页面仍提及 Flex、Flex Plus 存量档）。开源 Graphiti 为 Apache-2.0，可跑在 Neo4j、FalkorDB 等图数据库上。BYOC 交付借助 Omnistrate 控制面加 PrivateLink 单向连接，厂商称部署时间缩短 80%。定位从 Agent 记忆扩展到企业上下文层（Context Lake、Agent Skills），与 Mem0、Hindsight、Letta 及模型厂商内置记忆竞争。定价、客户数与效果数字均为厂商或第三方口径，无审计数据。",
+  "opportunities": [
+    {
+      "title": "受监管行业垂直 Agent 的上下文合规验证",
+      "hypothesis": "法律、金融、医疗团队做面向客户的 Agent 时需要按客户隔离数据、控制每个 Agent 可读范围并留审计。目标客户是已过 SOC 2 门槛的 AI 应用公司，负载为多租户图加策略过滤。机会成立条件是治理与双时间轴失效处理确实是采购理由，且客户愿按 credits 持续付费。",
+      "test": "同一任务集分组跑开启内容策略与 ABAC 的 Zep 与未开治理配置的默认图，比较敏感信息泄漏率、错误率与千次调用端到端延迟和成本。失效条件：通用 RAG 加权限中间层以明显更低成本达到同等合规水平。"
+    },
+    {
+      "title": "每用户百万级图的冷热分层自托管成本实验",
+      "hypothesis": "Konig 宣称热图进内存、闲图逐出对象存储，成本随活跃而非容量。若该设计可在开源栈复现，自建 Graphiti 加 FalkorDB 在十万级每用户图规模下内存成本应只随活跃图比例增长。用 ARM 或 x86 单机即可测。",
+      "test": "用 Graphiti 1.0 固定九成一闲的活跃比例，记录 RSS、对象存储量、p95 检索延迟与摄取吞吐，对比全常驻内存基线。失效条件：逐出与重载使 p95 超过 1 秒，或内存占用仍随总图数线性增长。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Zep 官网首页（Context Lake、Agent Skills、集成清单）",
+      "url": "https://www.getzep.com/"
+    },
+    {
+      "label": "Zep AI Cuts BYOC Deployment Time by 80% with Omnistrate",
+      "url": "https://omnistrate.com/blog/zep-ai-reduces-enterprise-byoc-deployment-time-by-80-percent-with-omnistrate-and-aws"
+    },
+    {
+      "label": "Zep for Emerging Companies（年约 1.3 万美元计划）",
+      "url": "https://www.getzep.com/emerging/"
+    },
+    {
+      "label": "Zep Customer Stories 案例列表页",
+      "url": "https://www.getzep.com/customers/"
+    }
+  ],
+  "limits": "客户墙与 Select Customers 为图片，名单未读全；Zep Cloud 总客户数、调用量与收入未披露；融资额 740 万与 230 万美元口径冲突，需查公司官方或权威报道；Graphiti star 数因 API 缓存不一致待下轮复核；官网称 OpenClaw、Claude Code、Cursor 等可经 MCP 接入，但未见使用方仓库或文档佐证，未计入接入关系；官方定价页本轮已直读核实并改写为 Free then Metered 口径；FlockX 案例页本轮复读未含互动提升 85%、响应加快 60% 数字，已删除。changelog 页本轮抓取最新条目仅到 2026-10-01，Setup Agent（12-08）与后量子迁移计划（12-07）未能复读，待下轮核；Omnistrate 博客另称 Graphiti「逾 26000 星」，与站内 33975、API 20375 第三种口径，star 数需下轮统一复核；Konig 与云版关系说明待抓。"
+}

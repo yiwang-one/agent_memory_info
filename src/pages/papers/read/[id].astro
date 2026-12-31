@@ -1,0 +1,115 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/agents/Icon.astro';
+import { libraryHref, readHref, samePaper, studyFor } from '../../../components/papers/links';
+import { getByType, hrefOf, withBase } from '../../../lib/content';
+import { papers, services, subjectLabels, type Paper } from '../../../lib/research';
+import { learn, readingList } from '../../../lib/study';
+import '../../../styles/papers.css';
+
+export function getStaticPaths() {
+  return papers.papers.map((paper) => ({ params: { id: paper.id }, props: { paper } }));
+}
+
+interface Props { paper: Paper }
+const { paper } = Astro.props;
+const original = (await getByType('paper')).find((entry) => samePaper(paper.url, entry.data.url));
+const study = studyFor(await readingList(), paper.url, original?.id);
+const relatedServices = services.filter((s) => paper.services.includes(s.slug));
+const citedIn = ['month', 'half'].flatMap((period) =>
+  papers.trends.filter((trend) => trend.period === period)
+    .map((trend, i) => ({ ...trend, hash: period + '-' + (i + 1) }))
+    .filter((trend) => trend.papers.includes(paper.id))
+);
+const relatedPapers = papers.papers.filter((other) =>
+  other.id !== paper.id && citedIn.some((trend) => trend.papers.includes(other.id))
+);
+---
+
+<Base title={paper.name + ' · 论文导读'} description={paper.reason}>
+  <div class="pr" data-issue={papers.date}>
+    <nav class="pr-breadcrumb" aria-label="论文导航">
+      <a href={withBase('/papers/')}><Icon name="back" />论文研究</a>
+      <a href={withBase('/papers/#guides')}>全部导读</a>
+      <a href={libraryHref(paper.subject)}>{paper.subject} · {subjectLabels[paper.subject]}</a>
+    </nav>
+    <div class="pr-reading">
+      <article>
+        <header>
+          <div class="pr-dateline">
+            <b>对比导读</b>
+            <time datetime={paper.published}>{paper.published} 首次公开</time>
+          </div>
+          <h1>{paper.name}</h1>
+          <p class="pr-title"><a href={paper.url} target="_blank" rel="noreferrer">{paper.title} <Icon name="up" /></a></p>
+          <p class="pr-authors">{paper.authors}</p>
+          <p class="pr-reason"><strong>为什么读</strong>{paper.reason}</p>
+        </header>
+
+        <section>
+          <h2>研究问题</h2>
+          <p>{paper.problem}</p>
+          <h2>与已有方法相比</h2>
+          <p>{paper.novelty}</p>
+        </section>
+        <section>
+          <h2>实验结果</h2>
+          <p>{paper.result}</p>
+          <h2>适用边界与代价</h2>
+          <p>{paper.limit}</p>
+        </section>
+        <section>
+          <h2>开源与应用进展</h2>
+          <p>{paper.landing}</p>
+          {relatedServices.length > 0 && (
+            <ul class="pr-cites">
+              {relatedServices.map((service) => (
+                <li><a href={withBase('/services/' + service.slug + '/')}>{service.name} 服务档案 <Icon name="arrow" /></a></li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <section class="pr-practice">
+          <h2>设计一次对照实验</h2>
+          <p>{paper.exercise}</p>
+          {study && <a class="pr-more" href={learn('guides/' + study.id)}>{study.label} · {study.title} <Icon name="arrow" /></a>}
+        </section>
+      </article>
+
+      <aside>
+        <section>
+          <h2>原始资料</h2>
+          <ul>
+            <li><a href={paper.url} target="_blank" rel="noreferrer">论文原文 <Icon name="up" /></a></li>
+            {paper.code && <li><a href={paper.code} target="_blank" rel="noreferrer">代码仓库 <Icon name="up" /></a></li>}
+            {paper.product && <li><a href={paper.product} target="_blank" rel="noreferrer">产品应用资料 <Icon name="up" /></a></li>}
+            {original && <li><a href={hrefOf(original)}>论文库摘要 <Icon name="arrow" /></a></li>}
+            {study && <li><a href={learn('guides/' + study.id)}>学习中心 · {study.label} <Icon name="arrow" /></a></li>}
+          </ul>
+        </section>
+        {citedIn.length > 0 && (
+          <section>
+            <h2>相关趋势</h2>
+            <ul>
+              {citedIn.map((trend) => (
+                <li>
+                  <span>{trend.period === 'month' ? '近 30 天' : '近半年'}</span>
+                  <a href={withBase('/papers/#' + trend.hash)}>{trend.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {relatedPapers.length > 0 && (
+          <section>
+            <h2>对照阅读</h2>
+            <ul>
+              {relatedPapers.map((other) => <li><a href={readHref(other.id)}>{other.name}</a></li>)}
+            </ul>
+          </section>
+        )}
+        <a class="pr-more" href={libraryHref(paper.subject)}>同方向论文 <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </div>
+</Base>

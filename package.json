@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-agents.mjs && node scripts/import-observations.mjs --check && astro build && node scripts/check-agent-pages.mjs && node scripts/check-observation-pages.mjs && node scripts/check-intel.mjs && node scripts/check-learning.mjs && node scripts/check-requirements.mjs && pagefind --site dist",
+    "build": "node scripts/check-agents.mjs && node scripts/import-observations.mjs --check && node scripts/import-research.mjs --check && astro build && node scripts/check-agent-pages.mjs && node scripts/check-observation-pages.mjs && node scripts/check-research-pages.mjs && node scripts/check-intel.mjs && node scripts/check-learning.mjs && node scripts/check-requirements.mjs && pagefind --site dist",
+    "test:research": "node scripts/test-research.mjs",
     "test:agents": "node scripts/test-agents.mjs && node scripts/test-import-agents.mjs && node scripts/test-observations.mjs && node scripts/test-import-observations.mjs",
     "test:publish": "node scripts/test-agent-deployment.mjs && node scripts/test-publish-agent-edition.mjs",
     "preview": "astro preview",

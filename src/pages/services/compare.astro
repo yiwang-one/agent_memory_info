@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/services/Nav.astro';
+import { services, overview, serviceLink } from '../../lib/research';
+const sections = [
+  ['intro','产品定位'], ['adoptions','接入与规模'], ['metrics','产品指标'], ['business','商业路径'],
+  ['architecture','技术架构'], ['month','近 30 天'], ['opportunities','可验证的机会'], ['limits','证据边界'],
+] as const;
+---
+<Base title="产品对比 · 核心记忆服务" description="并排核对两款记忆服务的使用方、产品指标、商业路径和架构取舍。">
+  <div class="svc" data-pagefind-ignore>
+    <Nav current="compare" date={overview.date} />
+    <div class="svc-sub">
+      <h1>产品对比</h1>
+      <p>不同服务的用户、记忆条数和调用次数不能直接换算。请先看记录范围和核验日期。</p>
+    </div>
+    <div class="svc-pair svc-pickers">
+      {['left','right'].map((key, i) => (
+        <select aria-label={i ? '右侧产品' : '左侧产品'} name={key}>
+          {services.map((s,j) => <option value={s.slug} selected={i === j}>{s.name}</option>)}
+        </select>
+      ))}
+    </div>
+    {sections.map(([key, title]) =>
+      <section class="svc-compare">
+        <h2>{title}</h2>
+        <div class="svc-pair">
+          {services.map((s, i) => (
+            <div data-product={s.slug} hidden={i > 1}>
+              {key === 'intro' && <><h3><a href={serviceLink(s.slug)}>{s.name} →</a></h3><small>{s.kind} · {s.date}</small>
+                <p>{s.intro}</p><p>{s.verdict}</p></>}
+              {key === 'adoptions' && (s.adoptions.length ? s.adoptions.map(a =>
+                <div class="svc-mini">
+                  <b class="svc-level" data-level={a.level}>{a.level}</b>
+                  <a href={a.url} target="_blank" rel="noreferrer">{a.agent} ↗</a>
+                  <p>接入规模　{a.scaleUrl ? <a class="svc-link" href={a.scaleUrl} target="_blank" rel="noreferrer">{a.scale} ↗</a> : a.scale}</p>
+                </div>) : <p>暂无可核记录</p>)}
+              {key === 'metrics' && s.metrics.map(m =>
+                <div class="svc-mini"><small>{m.type}</small><h3>{m.value}</h3><p>{m.scope}</p>
+                <a class="svc-cite" href={m.url} target="_blank" rel="noreferrer">{m.label} ↗</a></div>)}
+              {key === 'architecture' && s.architecture.map(a =>
+                <div class="svc-mini"><h3>{a.stage}</h3><p>{a.text}</p>
+                <a class="svc-cite" href={a.url} target="_blank" rel="noreferrer">{a.label} ↗</a></div>)}
+              {key === 'opportunities' && s.opportunities.map(o =>
+                <div class="svc-mini"><h3>{o.title}</h3><p>{o.hypothesis}</p><p>{o.test}</p></div>)}
+              {(key === 'business' || key === 'month' || key === 'limits') && <p>{s[key]}</p>}
+              {key === 'limits' && <a class="svc-link" href={serviceLink(s.slug) + '#sources'}>查看 {s.name} 依据 →</a>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+<script>
+  const pickers = Array.from(document.querySelectorAll<HTMLSelectElement>('.svc-pickers select'));
+  const entries = document.querySelectorAll<HTMLElement>('[data-product]');
+  function show(save = false) {
+    const keys = pickers.map(p => p.value);
+    for (const entry of entries) {
+      const n = keys.indexOf(entry.dataset.product!);
+      entry.hidden = n === -1;
+      entry.style.order = String(n);
+    }
+    const url = new URL(location.href);
+    pickers.forEach((p, i) => {
+      for (const option of p.options) option.disabled = option.value === keys[1 - i];
+      url.searchParams.set(p.name, p.value);
+    });
+    if (save) history.replaceState(null, '', url);
+  }
+  function restorePair() {
+    const params = new URLSearchParams(location.search);
+    pickers.forEach((p, i) => {
+      p.value = params.get(p.name) || '';
+      if (p.selectedIndex < 0) p.selectedIndex = i;
+    });
+    if (pickers[0].value === pickers[1].value) pickers[1].selectedIndex = pickers[0].selectedIndex ? 0 : 1;
+    show();
+  }
+  for (const p of pickers) p.addEventListener('change', () => show(true));
+  window.addEventListener('popstate', restorePair);
+  window.addEventListener('pageshow', restorePair);
+  restorePair();
+</script>

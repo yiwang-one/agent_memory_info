@@ -7,13 +7,15 @@ import {
 } from 'node:fs';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { researchModules, verifyDeployment } from './verify-agent-deployment.mjs';
 
 const target = 'https://github.com/yiwang-one/agent_memory_info.git';
 const main = 'refs/heads/main';
 const catalog = 'data/agent-catalog.json';
-const scope = [catalog, 'data/agents', 'data/agent-observations'];
+const scope = [catalog, 'data/agents', 'data/agent-observations', 'data/research'];
 const parts = ['brief', 'month', 'quarter', 'half', 'questions'];
-const usage = '用法：node scripts/publish-agent-edition.mjs [--dry-run] YYYY-MM-DD [slug ...]';
+const services = ['mem0', 'memos', 'openviking', 'tdb-memory', 'zep', 'letta', 'hindsight', 'supermemory'];
+const usage = '用法：node scripts/publish-agent-edition.mjs [--dry-run] YYYY-MM-DD [--services] [--papers] [slug ...]';
 const beijing = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 const stat = file => lstatSync(file, { throwIfNoEntry: false });
 
@@ -30,7 +32,7 @@ function bytes(path) {
   return readFileSync(path);
 }
 
-function allowedPaths(root, date, slugs) {
+function allowedPaths(root, date, slugs, modules) {
   const data = folder(join(root, 'data'));
   folder(join(data, 'agents'));
   const dir = 'data/agent-observations/' + date;
@@ -39,16 +41,35 @@ function allowedPaths(root, date, slugs) {
   const products = JSON.parse(bytes(join(root, catalog)).toString('utf8').replace(/^\uFEFF/, ''));
   const allowed = new Set(products.map(item => item.slug));
   ensure(slugs.every(slug => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && allowed.has(slug)), '未列入清单的产品');
-  return [...parts.map(key => dir + '/' + key + '.json'), ...new Set(slugs.map(slug => 'data/agents/' + slug + '.json'))];
+  const paths = [...parts.map(key => dir + '/' + key + '.json'), ...new Set(slugs.map(slug => 'data/agents/' + slug + '.json'))];
+  if (modules.length) folder(join(data, 'research'));
+  if (modules.includes('services')) {
+    folder(join(data, 'research', 'services'));
+    paths.push('data/research/services.json', ...services.map(slug => 'data/research/services/' + slug + '.json'));
+  }
+  if (modules.includes('papers')) paths.push('data/research/papers.json', 'data/research/subjects.json');
+  return paths;
 }
 
 // 独立于正文校验，拦截常见的粘贴错误，日志只报文件名。
-function publicFile(root, path) {
+function publicFile(root, path, date) {
   const raw = bytes(join(root, path));
   const text = raw.toString('utf8');
   const key = /(?:\bgh[pousr]_\w{22,}|\bgithub_pat_\w{20,}|\bsk-[a-z\d_-]{20,}|\bAKIA[A-Z\d]{16}|-----BEGIN [\w ]*PRIVATE KEY|https?:\/\/[^/\s]+:[^/\s]+@|(?:api[_-]?key|access[_-]?token|client_secret|password)["']?\s*[:=]\s*["']?[\w./+-]{8,})/i;
   const local = /(?:file:\/\/\/|\b[a-z]:[\\/]+(?:users|project|software|documents and settings)[\\/]+|(?:^|["'\s(])\/(?:Users|home)\/[\w.-]+\/|https?:\/\/(?:localhost|127\.0\.0\.1)(?=[/:]))/i;
   ensure(!key.test(text) && !local.test(text), '疑似凭据或本机路径，停止发布：' + path);
+  if (path.startsWith('data/research/')) {
+    let issue;
+    try {
+      issue = JSON.parse(text.replace(/^\uFEFF/, ''))?.date;
+    } catch {
+      throw Error('研究资料 JSON 不合法：' + path);
+    }
+    const detail = path.startsWith('data/research/services/');
+    ensure(typeof issue === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(issue) &&
+      Number.isFinite(Date.parse(issue)) && new Date(issue).toISOString().slice(0, 10) === issue &&
+      (detail ? issue <= date : issue === date), '研究资料日期不符：' + path);
+  }
   return raw;
 }
 
@@ -73,8 +94,10 @@ function buildSite(root) {
 // 第三个参数只供隔离测试注入临时 bare 仓库、日期与构建桩。命令行固定目标。
 export function publishAgentEdition(root, args, { remote = target, today, build = buildSite } = {}) {
   const dry = args[0] === '--dry-run';
-  const [date, ...slugs] = args.slice(dry ? 1 : 0);
+  const [date, ...options] = args.slice(dry ? 1 : 0);
   ensure(/^\d{4}-\d{2}-\d{2}$/.test(date) && date === (today ?? beijing()), usage + '，只允许北京时间今天');
+  const modules = researchModules(options.filter(option => option.startsWith('--')));
+  const slugs = options.filter(option => !option.startsWith('--'));
   ensure(!process.env.GIT_DIR && !process.env.GIT_WORK_TREE && !process.env.GIT_INDEX_FILE, '不允许外部 Git 工作区或索引覆盖');
   const state = ['.state', 'agents', 'publish'].reduce((path, dir) => folder(join(path, dir), true), folder(root));
   const id = date + '-' + randomUUID();
@@ -94,16 +117,23 @@ export function publishAgentEdition(root, args, { remote = target, today, build 
       ensure(git('remote', 'get-url', '--all', 'origin') === remote &&
         git('remote', 'get-url', '--push', '--all', 'origin') === remote, 'origin 与指定目标不符');
       ensure(git('ls-remote', '--exit-code', 'origin', main) === parent + '\t' + main, '远端 main 与本地基线不一致');
-      ensure(!git('diff', '--cached', '--name-only', '-z', parent, '--', ...scope), '核心 Agent 正式文件已有暂存，请先核对');
+      ensure(!git('diff', '--cached', '--name-only', '-z', parent, '--', ...scope), '正式文件已有暂存，请先核对');
     }
     function snapshot() {
-      const paths = allowedPaths(root, date, slugs);
+      // 原文由另一项采集任务发布。分类不能引用只在本机存在的文章。
+      if (modules.includes('papers')) {
+        const library = 'src/content/papers';
+        ensure(!git('diff', '--name-only', '-z', parent, '--', library) &&
+          !git('ls-files', '--others', '-z', '--', library),
+          '论文库尚有未发布的变更，请待主库发布后再核对分类');
+      }
+      const paths = allowedPaths(root, date, slugs, modules);
       const changes = [
         git('diff', '--no-renames', '--name-only', '-z', parent, '--', ...scope),
         git('ls-files', '--others', '-z', '--', ...scope),
       ].join('').split('\0').filter(Boolean);
-      ensure(changes.every(path => paths.includes(path)), '存在未授权的核心 Agent 文件变动');
-      return new Map(paths.map(path => [path, publicFile(root, path)]));
+      ensure(changes.every(path => paths.includes(path)), '存在未授权的核心 Agent 或研究资料变动');
+      return new Map(paths.map(path => [path, publicFile(root, path, date)]));
     }
     baseline();
     const before = snapshot();
@@ -124,7 +154,8 @@ export function publishAgentEdition(root, args, { remote = target, today, build 
     let sha = parent;
     let status = dry ? 'dry-run' : 'unchanged';
     if (!dry && tree !== git('rev-parse', parent + '^{tree}')) {
-      sha = git('commit-tree', tree, '-p', parent, '-m', '忆术：更新核心 Agent 技术观察 ' + date);
+      const sections = ['核心 Agent 技术观察', ...modules.map(name => name === 'services' ? '记忆服务' : '论文')];
+      sha = git('commit-tree', tree, '-p', parent, '-m', '忆术：更新' + sections.join('、') + ' ' + date);
       record('pushing ' + sha);
       // 只推确切提交。拒绝非快进，远端拒绝时本地分支及暂存区仍原样。
       try {
@@ -147,7 +178,7 @@ export function publishAgentEdition(root, args, { remote = target, today, build 
       status = 'published';
     }
     record(status + ' ' + sha);
-    return { status, sha, log };
+    return { status, sha, log, modules };
   } catch (error) {
     record('failed ' + (error instanceof SyntaxError ? '清单 JSON 不合法' : error.message));
     throw error;
@@ -161,14 +192,13 @@ export function publishAgentEdition(root, args, { remote = target, today, build 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2);
-    const { status, sha, log } = publishAgentEdition(fileURLToPath(new URL('../', import.meta.url)), args);
+    const { status, sha, log, modules } = publishAgentEdition(fileURLToPath(new URL('../', import.meta.url)), args);
     console.log(status, sha, log);
     if (status !== 'dry-run') {
       const date = args[0];
-      const retry = 'node scripts/verify-agent-deployment.mjs ' + sha + ' ' + date;
+      const retry = ['node scripts/verify-agent-deployment.mjs', sha, date, ...modules.map(name => '--' + name)].join(' ');
       try {
-        const { verifyDeployment } = await import('./verify-agent-deployment.mjs');
-        await verifyDeployment(sha, date);
+        await verifyDeployment(sha, date, { modules });
         appendFileSync(log, new Date().toISOString() + ' verified ' + sha + '\n');
       } catch (error) {
         appendFileSync(log, new Date().toISOString() + ' unconfirmed, retry ' + retry + '\n');

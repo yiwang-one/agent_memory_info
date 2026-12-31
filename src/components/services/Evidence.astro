@@ -1,0 +1,25 @@
+---
+import type { Adoption, Service } from '../../lib/research';
+import { serviceLink } from '../../lib/research';
+import { withBase } from '../../lib/content';
+interface Props { service: Service; item: Adoption; standalone?: boolean }
+const { service, item, standalone } = Astro.props;
+---
+<article class="svc-evidence" data-relation={service.slug} data-level={item.level}
+  data-scale={item.scaleUrl ? 'yes' : 'no'} data-agent={item.agent} data-name={service.name} data-slug={item.agentSlug}>
+  <div>
+    <h3>{item.agentSlug ? <a href={withBase('/agents/' + item.agentSlug + '/')}>{item.agent} →</a> : item.agent}</h3>
+    {standalone && <a class="svc-link" href={serviceLink(service.slug)}>{service.name}</a>}
+    <small>{service.date}</small>
+  </div>
+  <div>
+    <b class="svc-level" data-level={item.level}>{item.level}</b>
+    <p>{item.use}</p>
+    <a class="svc-cite" href={item.url} target="_blank" rel="noreferrer">{item.label} ↗</a>
+  </div>
+  <div class="svc-scale">
+    <small>接入规模</small>
+    <p>{item.scale}</p>
+    {item.scaleUrl && <a class="svc-cite" href={item.scaleUrl} target="_blank" rel="noreferrer">用量出处 ↗</a>}
+  </div>
+</article>

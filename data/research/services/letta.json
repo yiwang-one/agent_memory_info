@@ -1,0 +1,121 @@
+{
+  "slug": "letta",
+  "name": "Letta",
+  "vendor": "Letta（前身 MemGPT，UC Berkeley Sky Computing Lab 团队创立）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "有状态 Agent 平台，把上下文当作 Agent 可自主读写的分层记忆：核心记忆块、召回记忆与档案记忆，支撑跨会话长期运行。",
+  "verdict": "Letta 以研究叙事带动产品，记忆块与上下文仓库设计影响面广。但服务器开源仓库 2026-10-18 后无提交，开发重心转向自家 Letta Code；具名案例真实，数字均为厂商发布，云端规模未披露。",
+  "yesterday": "12 月 30 日无可核实的官方发布或公告。letta-ai/letta 主仓库最后推送为 2026-10-18，Letta Code 最近一个经 GitHub Releases 确认的标签是 v0.34.108（2026-12-18）。",
+  "month": "12 月主线是 Letta Code 的高频迭代：v0.34.108 修复子 Agent 分叉上下文排序并把分叉简报上限提到 5000 字符；第三方监测页记录 12 月 22 日有 v0.34.111 三笔改动（分叉子会话标记、后台刷新过期缓存密钥、遥测裁剪、Memory 读取显示 UTC 编辑时间），本轮 GitHub latest release 接口未见该版本，待核。服务器与云产品侧本月无新版本或公告；Conversations API（2026-01-21）、Context Repositories（2026-02-12）、Context Constitution（2026-04-02）为更早背景。客户数与收入无披露。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "Agent 通过 append 与 replace 工具自主编辑核心记忆块，对话轮自动进入召回记忆，长期事实写入档案记忆；可用强模型在批处理与后台任务中把非结构化数据整理进共享记忆块，实时推理再交给更快更便宜的模型。",
+      "label": "Memory Blocks: The Key to Agentic Context Management",
+      "url": "https://www.letta.com/blog/memory-blocks/"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "记忆分三层：常驻上下文的核心记忆块、会话历史的召回记忆、向量化的档案记忆；Letta Filesystem 让 Agent 组织并引用 PDF 等文档内容；Context Repositories 用 git 版本化编码 Agent 的上下文，配合程序化上下文管理。",
+      "label": "Introducing Context Repositories: Git-based Memory for Coding Agents",
+      "url": "https://www.letta.com/blog/context-repositories"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "核心块常驻提示词，Agent 用工具检索档案与召回记忆补全上下文；TypeScript Agents SDK 把身份、长期经验与记忆作为 Agent 一等状态，可跨机器迁移不丢状态；Conversations API 支持并行会话共享同一份记忆。",
+      "label": "Letta Agents SDK: An SDK for Stateful Agents",
+      "url": "https://www.letta.com/blog/introducing-the-letta-agent-sdk/"
+    },
+    {
+      "stage": "部署与治理",
+      "text": "Apache-2.0 服务器可自托管，或用 Letta Cloud 托管沙箱；0.16.8 把沙箱到服务器的工具结果传输从 pickle 改为 JSON，消除反序列化攻击面；工具规则约束 Agent 可调用的行为路径。",
+      "label": "letta-ai/letta v0.16.8 release",
+      "url": "https://github.com/letta-ai/letta/releases/tag/0.16.8"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "Bilt",
+      "agentSlug": "",
+      "level": "生产使用",
+      "use": "Bilt（房租积分与社区商业平台）用 Letta 记忆块做个性化推荐：先试微调失败，改为 Anthropic 批处理让记忆 Agent 把交易与互动数据写入共享块，再用快模型做实时推荐；架构历经每权益每用户单 Agent、多 Agent、监督者加品类 Agent 加重排器多轮重构。案例由 Letta 官网发布，CTO Kosta Krauth 与主程 Andrew Fitz 具名引述，页面无日期，自称超百万个按权益定制的推荐 Agent 在运行、峰值达数千万 Agent 实例。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "How Bilt Built a Million-Agent Recommendation System with Letta",
+      "url": "https://www.letta.com/case-studies/bilt/"
+    },
+    {
+      "agent": "11x",
+      "agentSlug": "",
+      "level": "生产使用",
+      "use": "11x 的 B2B 销售自动化平台在 Letta 上构建 Alice Deep Research Agent，检索 Pinecone 知识库并向客户展示每步推理以解决信任问题；团队原计划只在 ADE 里原型，后直接带着 Letta Cloud 上生产。案例由 Letta 官网发布，无日期，自报该 opt-in 功能使用客户从 3 家增至 85 家，无第三方复核。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "How 11x Built Deep Research Agents with Letta",
+      "url": "https://www.letta.com/case-studies/11x/"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "开发者关注",
+      "value": "25701 stars",
+      "scope": "letta-ai/letta 仓库，GitHub API 2026-12-31 读取；最后推送 2026-10-18、最新 release 0.16.8（2026-05-14），主仓库处于低活跃，社区热度已部分转移到 letta-code 仓库。",
+      "label": "letta-ai/letta 仓库",
+      "url": "https://github.com/letta-ai/letta"
+    },
+    {
+      "type": "产品规模",
+      "value": "Letta Code v0.34.108",
+      "scope": "GitHub Releases 2026-12-18 发布，为经 API latest 确认的版本；第三方监测记录 12-22 有 v0.34.111，本轮未确认。版本号只反映迭代节奏，不代表用户量。",
+      "label": "letta-ai/letta-code releases",
+      "url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.108"
+    },
+    {
+      "type": "商业披露",
+      "value": "1000 万美元种子轮",
+      "scope": "TechCrunch 2024-09-23 报道 Letta 出隐身并获 1000 万美元种子轮；本轮未核到后续轮次，官网仅列个人与机构支持者名单。",
+      "label": "Letta, one of UC Berkeley's most anticipated AI startups, has just come out of stealth",
+      "url": "https://techcrunch.com/2024-09-23/letta-one-of-uc-berkeleys-most-anticipated-ai-startups-has-just-come-out-of-stealth/"
+    },
+    {
+      "type": "基准测试",
+      "value": "Terminal-Bench 模型无关开源 Agent 第一（厂商自报）",
+      "scope": "官方博客 2025-12-16 发布 Letta Code 时自报口径；本轮未对照独立榜单复核，且属编码 Agent 跑分，不是记忆服务吞吐实测。",
+      "label": "Letta 博客列表（Letta Code: A Memory-First Coding Agent）",
+      "url": "https://www.letta.com/blog/"
+    }
+  ],
+  "business": "云订阅分 Free（3 个有状态 Agent）、Pro 20 美元每月含 20 美元额度、Teams Pro 每席 20 美元、Enterprise 定制，托管沙箱按小时计费（第三方 2026-12-22 复核称未变，本轮未直接抓定价页）。开源服务器 Apache-2.0 可自托管。采用路径靠具名案例（Bilt、11x、Kognitos、Hunt Club）与研究输出（sleep-time compute、Context-Bench、FrontierMemory）。风险：主服务器仓库停更逾两个月，产品重心转向自家编码 Agent Letta Code，与通用编码 Agent 边界模糊；记忆 API 业务面临模型厂商内置记忆与 Mem0、Zep、Hindsight 的挤压。",
+  "opportunities": [
+    {
+      "title": "百万级每用户记忆的成本结构验证",
+      "hypothesis": "Bilt 式每用户 Agent 推荐若可复制，消费应用会采用强模型批处理整理记忆块、快模型实时推理的分层。目标客户是需要个性化但不接受微调成本的 App，负载为高频读低频写的小文本块。成立条件是记忆块方案在质量与成本上同时优于微调和纯 RAG。",
+      "test": "同一交易数据集分组跑 Letta 记忆块架构、微调模型与向量 RAG，固定评测集与模型版本，比较推荐质量、每千次推理成本与更新延迟。失效条件：质量差距小于 2 个百分点且成本优势低于 30%。"
+    },
+    {
+      "title": "ARM 单机记忆块工作负载画像",
+      "hypothesis": "大量 Agent 共享一台 Letta 服务器时，记忆块读写以小文本更新加向量检索为主，瓶颈可能在嵌入推理而非存储；若嵌入可换本地小模型，ARM 迷你主机即可承载万级 Agent 的记忆层。",
+      "test": "在 ARM 机器部署 0.16.8 加 Postgres，模拟一万个 Agent 每日各写 10 个记忆块并随机检索，记录 QPS、p95 写入延迟、CPU 与嵌入进程占比，对比嵌入走远端 API 的基线。失效条件：单机吞吐撑不住万级 Agent，或写入延迟由数据库锁主导。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Letta 官网首页（研究、产品、案例与新闻索引）",
+      "url": "https://www.letta.com/"
+    },
+    {
+      "label": "Letta Code 产品页",
+      "url": "https://www.letta.com/agent/"
+    },
+    {
+      "label": "Context Constitution 发布页",
+      "url": "https://www.letta.com/blog/context-constitution"
+    },
+    {
+      "label": "WIRED 关于 sleep-time compute 的报道",
+      "url": "https://www.wired.com/story/sleeptime-compute-chatbots-memory/"
+    }
+  ],
+  "limits": "Letta Cloud 客户总数、托管 Agent 数与收入未披露；Bilt 案例数千万 Agent 无时间点与口径定义（2026-12-31 复读案例页确认超百万 Agent 与数千万实例两处原话）；Kognitos 与 Hunt Club 案例经官网索引确认存在、正文未逐篇阅读核实；v0.34.111 及 12 月 22 日改动仅见第三方监测，需在 GitHub 标签与提交核实；主仓库沉寂是迁移到新仓库还是维护放缓，需查发布说明与贡献者流向；定价数字待直接抓官方文档页复核。"
+}

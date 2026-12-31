@@ -1,0 +1,151 @@
+{
+  "slug": "mem0",
+  "name": "Mem0",
+  "vendor": "Mem0 Inc.（mem0ai，Y Combinator S24）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "面向个性化AI应用与客服助手的记忆层，多级用户与会话作用域加混合召回，差异是托管平台宣称单遍检索低token。",
+  "verdict": "接入面最小的通用记忆层，2026年4月改单遍ADD抽取与多信号召回；但高分基准只测托管平台闭源优化，开源侧近30天无带日期发布，真实平台用量仅厂商自报。",
+  "yesterday": "2026-12-30无可核实的官方发布或公告。GitHub releases最新为2026-09-25的Python SDK 2.2.1与Node SDK 3.3.1，平台changelog页面未见12月条目，无法确认昨日有实质变化。",
+  "month": "近30天（2026-12-02至12-31）无带日期的OSS发布，主线仍是9月23至25日插件群统一检索策略（PR 7420，OpenClaw 1.2.1、OpenCode 0.4.1、Pi 0.3.2、DeepSeek 0.3.2）与此前定价改为Free加Custom两段式；官方定价页当前确认为该结构。观察缺口：平台侧功能更新不逐条带日期，30天窗口内平台变化无法核实。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "2026年4月新算法为单遍LLM抽取、仅ADD不覆写，记忆累积保留历史，Agent确认的动作与用户陈述同权入库；OSS add()在向量库拒写时不再虚报成功，全部插入失败抛VectorStoreError。代价是每次add依赖一次LLM调用，抽取质量决定后续召回上限。",
+      "label": "Mem0 README 新记忆算法与修复说明",
+      "url": "https://github.com/mem0ai/mem0"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "记忆按User、Session、Agent三级作用域存为条目并挂实体链接，实体跨记忆抽取、嵌入与关联；底层向量库可插拔，OSS默认OpenAI嵌入，BM25混合检索需装spaCy NLP扩展。图记忆与用户画像等高级结构在托管平台Custom档。",
+      "label": "Mem0 README 作用域与NLP检索说明",
+      "url": "https://github.com/mem0ai/mem0"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "检索为语义、BM25关键词、实体匹配并行打分融合，加时间感知排序，单遍调用按top_k预算返回；官网称每次检索约6900 token对比全上下文25000以上。该数字来自托管平台含闭源优化，开源SDK自报方向性接近但数值不同。",
+      "label": "Mem0 官网检索机制与token口径",
+      "url": "https://mem0.ai/"
+    },
+    {
+      "stage": "维护与治理",
+      "text": "事实变更保留历史、检索返回当前值；记忆整理Dream为Custom档功能，含SSO、审计日志与私有部署。合规面自报SOC 2 Type I、HIPAA支持、GDPR区域驻留与删除请求。",
+      "label": "Mem0 定价页与官网合规段落",
+      "url": "https://mem0.ai/pricing"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "Sunflower（戒瘾AI陪伴应用）",
+      "agentSlug": "",
+      "level": "生产使用",
+      "use": "Sunflower将Mem0接入其AI陪伴做跨会话用户记忆，CEO Koby Conrad具名披露一天完成集成，属厂商联合发布的具名客户案例；案例自报该应用8万+用户、AI陪伴日处理2万+条消息、token降约七成（2025-05发布、页面2026-10-05更新），均为应用全量与收益口径，非Mem0接入量。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Mem0 官方博客 Sunflower 案例",
+      "url": "https://mem0.ai/blog/how-sunflower-scaled-personalized-recovery-support-to-80-000-users-with-mem0"
+    },
+    {
+      "agent": "AWS Strands Agents SDK",
+      "agentSlug": "",
+      "level": "官方可选",
+      "use": "mem0-strands包以原生MemoryStore挂入Strands Agent循环，自动召回与写入；Strands官方迁移文档把已弃用的strands_tools.mem0_memory指向mem0-strands的Mem0MemoryStore，属SDK官方集成，非终端客户。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Strands Agents 官方文档 mem0-strands 迁移说明",
+      "url": "https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/"
+    },
+    {
+      "agent": "OpenClaw",
+      "agentSlug": "openclaw",
+      "level": "第三方插件",
+      "use": "Mem0官方发布OpenClaw插件（v1.2.1，2026-09-23），支持smart、always、manual三种召回策略；插件由Mem0维护，未见OpenClaw官方文档将其列为内置项。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Mem0 GitHub Releases OpenClaw Plugin v1.2.1",
+      "url": "https://github.com/mem0ai/mem0/releases"
+    },
+    {
+      "agent": "Hermes Agent",
+      "agentSlug": "hermes-agent",
+      "level": "官方可选",
+      "use": "Hermes官方文档把Mem0列入Memory Providers插件目录（hermes plugins install mem0，经hermes memory setup选用），与Honcho、Hindsight、Supermemory、OpenViking并列，同一时刻仅一个外部提供方生效；使用方官方文档可证，非默认内置。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Hermes Agent 官方文档 Memory Providers",
+      "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers"
+    },
+    {
+      "agent": "Claude Code",
+      "agentSlug": "claude-code",
+      "level": "示例适配",
+      "use": "Mem0提供Agent Skills（npx skills add方式）与Agent自助注册流程（mem0 init --agent --agent-caller claude-code），均为Mem0侧文档与工具，Claude Code官方仓库未列Mem0。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Mem0 README Agent Skills 与 agent 注册章节",
+      "url": "https://github.com/mem0ai/mem0"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "产品规模",
+      "value": "1B+ API调用、250K+开发者（厂商自报）",
+      "scope": "mem0.ai首页2026-12-31核验值，无时间区间与计费口径拆分，不能当作某一Agent接入规模",
+      "label": "Mem0 官网首页指标",
+      "url": "https://mem0.ai/"
+    },
+    {
+      "type": "开发者关注",
+      "value": "70K+ GitHub stars（厂商自报）",
+      "scope": "首页2026-12-31核验；第三方2026-10-16记录约67.3K；GitHub API当次返回36.6K且push时间停在2025-07，判定为缓存异常不采信",
+      "label": "Mem0 官网首页与第三方记录",
+      "url": "https://mem0.ai/"
+    },
+    {
+      "type": "基准测试",
+      "value": "LoCoMo 92.5、LongMemEval 94.4、BEAM 1M 64.1、BEAM 10M 48.6",
+      "scope": "2026-04厂商自报，仅托管平台含闭源优化，单遍检索top_200预算，开源SDK不保证同分",
+      "label": "Mem0 README 基准表",
+      "url": "https://github.com/mem0ai/mem0"
+    },
+    {
+      "type": "商业披露",
+      "value": "融资2400万美元（种子390万加A轮2000万）",
+      "scope": "2025-10媒体报道口径，投资方为Basis Set、Peak XV、GitHub Fund，本轮后未核实新融资",
+      "label": "第三方产品页汇总引用TechCrunch报道",
+      "url": "https://tomrochette.com/agents/memory/mem0/"
+    }
+  ],
+  "business": "OSS为Apache 2.0，托管平台现行Free与Custom两档（官方定价页核实）：Free首30天1万adds、自带LLM key 5万adds，Custom按量谈定并解锁图记忆、Dream、SSO、私有部署。合规自报SOC 2 Type I、HIPAA、GDPR。采用路径以开发者自助与Agent自助注册为主，具名客户以厂商博客披露为主（如Sunflower），企业侧调用量未公开。竞争来自Zep、Supermemory、各云厂商托管记忆服务及Agent内置记忆；风险是高分数字依赖闭源平台优化、开源与托管体验割裂，且AWS生态内已有DynamoDB存储等原生替代方案。",
+  "opportunities": [
+    {
+      "title": "面向常驻个人Agent的零摩擦记忆注册",
+      "hypothesis": "个人与小团队Agent开发者不愿走邮箱注册和控制台，Mem0的Agent自助发key加CLI四步接入若成立，目标负载是单用户长周期陪伴与客服类会话，痛点是首日留存与个性化；成立条件是自助注册转化率与7日记忆召回质量显著优于需人工开通的方案。",
+      "test": "对照组为需人工注册的同类记忆服务；固定同一Agent harness与模型，指标为接入完成率、7日召回命中准确率、每轮增量token成本；失效条件为记忆污染导致任务成功率下降或密钥滥用引发安全事件。"
+    },
+    {
+      "title": "自托管服务器在ARM/CPU上的抽取成本优势",
+      "hypothesis": "中小规模生产团队在自有基础设施跑Mem0自托管server加本地向量库，若单遍ADD抽取在CPU嵌入模型下延迟与质量可接受，机会是替代全上下文重放、按token付费的托管账单；成立条件是LoCoMo类长会话负载上质量不低于托管平台可接受幅度且单位请求成本更低。",
+      "test": "基线为全上下文重放与托管平台各一组；在ARM服务器固定模型栈，测add与search的p50延迟、每任务token消耗、召回准确率；失效条件为开源侧准确率明显落后托管平台或延迟超出交互预算。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Mem0 官方README（算法、基准、插件、许可）",
+      "url": "https://github.com/mem0ai/mem0"
+    },
+    {
+      "label": "Mem0 官方定价页（Free与Custom档）",
+      "url": "https://mem0.ai/pricing"
+    },
+    {
+      "label": "Mem0 GitHub Releases（SDK与插件发布时间线）",
+      "url": "https://github.com/mem0ai/mem0/releases"
+    },
+    {
+      "label": "Mem0 官网首页（客户案例与合规声明）",
+      "url": "https://mem0.ai/"
+    }
+  ],
+  "limits": "平台真实客户数、分时段API调用与营收未公开，1B+仅为首页自报；2026-10-26定价改制只有第三方页面佐证，旧档停售细节未回读官方存档；AWS独家记忆供应商说法未在AWS侧文档核实，Strands侧仅证实存在集成；开源用户与托管平台的准确率差值无公开对照实验。下轮查平台changelog增量、Sunflower之外的具名上线案例（首页客户墙另有Michael Tong、Abhi Co-founder两条证言但公司为图片标识未读全）和AWS官方立场。"
+}

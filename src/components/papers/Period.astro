@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  options: { id: string; label: string }[];
+}
+const { title, options } = Astro.props;
+---
+
+<div class="pr-section-head">
+  <h2>{title}</h2>
+  <div role="group" aria-label={title} class="pr-selector" hidden>
+    {options.map(({ id, label }) => (
+      <button type="button" aria-controls={id} data-period={id}>{label}</button>
+    ))}
+  </div>
+</div>
+
+<script>
+  // 用锚点记录每个栏目的当前视图，未加载脚本时各段仍可访问。
+  for (const selector of document.querySelectorAll<HTMLElement>('.pr-selector')) {
+    const buttons = Array.from(selector.querySelectorAll<HTMLButtonElement>('button'));
+    const activate = (active: HTMLButtonElement) => {
+      for (const button of buttons) {
+        const panel = document.getElementById(button.dataset.period!)!;
+        panel.hidden = button !== active;
+        button.setAttribute('aria-pressed', String(button === active));
+      }
+    };
+    const followAnchor = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const current = buttons.find((b) => document.getElementById(b.dataset.period!)?.contains(target));
+      if (current) activate(current);
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        activate(button);
+        history.replaceState(history.state, '', '#' + button.dataset.period);
+      });
+    }
+    activate(buttons[0]);
+    followAnchor();
+    window.addEventListener('hashchange', followAnchor);
+    selector.hidden = false;
+  }
+</script>

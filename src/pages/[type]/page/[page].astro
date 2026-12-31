@@ -9,7 +9,7 @@ import {
   type ItemType,
 } from '../../../lib/content';
 
-/** 分页路由：/papers/page/2 及以后 */
+/** 论文首页独立后，原论文列表第一页放在 /papers/page/1/。 */
 export async function getStaticPaths() {
   const all = await getPublished();
   const paths = [];
@@ -21,7 +21,7 @@ export async function getStaticPaths() {
   ] as const) {
     const list = all.filter((i) => i.data.type === kind);
     const totalPages = Math.ceil(list.length / PAGE_SIZE);
-    for (let page = 2; page <= totalPages; page++) {
+    for (let page = kind === 'paper' ? 1 : 2; page <= totalPages; page++) {
       paths.push({
         params: { type, page: String(page) },
         props: { kind, page },
@@ -44,8 +44,9 @@ const items = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 ---
 
 <Base title={`${TYPE_LABEL[kind]} · 第 ${page} 页`}>
-  <div class="wrap">
+  <div class:list={['wrap', { 'paper-pages': kind === 'paper' }]}>
     <div class="page-head">
+      {kind === 'paper' && <a class="back" href={withBase('/papers/library/')}>‹ 返回论文库</a>}
       <h1>{TYPE_LABEL[kind]}<span class="count">{all.length} 条</span></h1>
       <p>第 {page} / {totalPages} 页</p>
     </div>
@@ -55,14 +56,25 @@ const items = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
     </div>
 
     <nav class="pgn">
-      <a href={withBase(`/${type}`)}>‹</a>
+      <a aria-label="返回栏目首页" href={withBase(`/${type}`)}>‹</a>
       {Array.from({ length: totalPages }, (_, i) =>
         i + 1 === page ? (
           <span class="cur">{i + 1}</span>
         ) : (
-          <a href={i === 0 ? withBase(`/${type}`) : withBase(`/${type}/page/${i + 1}`)}>{i + 1}</a>
+          <a href={i === 0 && kind !== 'paper' ? withBase(`/${type}`) : withBase(`/${type}/page/${i + 1}`)}>{i + 1}</a>
         ),
       )}
     </nav>
   </div>
 </Base>
+
+<style>
+  .paper-pages {
+    --card: light-dark(#fff, #252827);
+    --card-hover: light-dark(#fafafa, #303331);
+    --border: var(--rule);
+    padding-bottom: 40px;
+  }
+  .paper-pages .pgn { flex-wrap: wrap; }
+  .paper-pages .pgn .cur { color: var(--bg); }
+</style>

@@ -1,0 +1,149 @@
+{
+  "slug": "memos",
+  "name": "MemOS",
+  "vendor": "记忆张量 MemTensor（上海）科技有限公司",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "面向LLM与Agent的记忆操作系统，统一图结构记忆的存检索改删，差异是本地插件加记忆原生模型MemT同栈。",
+  "verdict": "四形态交付覆盖云端到端侧，插件线绑定OpenClaw、Hermes、DeepSeek Harness迭代最活跃；但基准与月调用量均为厂商自报，具名落地仅上市公司签约与自家案例，独立复现证据缺位。",
+  "yesterday": "2026-12-30无可核实的官方发布。GitHub最新为2026-12-19的memos-local-plugin v2.0.22，核心包最新v2.0.36为11-09，昨日无新增版本或公告，无法确认有实质变化。",
+  "month": "近30天主线是本地插件线与商业化：v2.0.22（2026-12-19）新增Viewer内ChatGPT登录与模型选择、修复无答案时事实召回保留与DSH桌面安装校验；12-08记忆张量与火山引擎宣布就MemT记忆原生模型商业化达成合作意向（接入火山模型服务体系、与火山记忆产品做联合方案）；12-15前后媒体集中报道与仙乐健康的AI配方研发产业案例。背景（窗口外）：核心v2.0.36（11-09）对齐PostgreSQL图存储并加每模型限流，MemT-1.0系列10-20开源（Flash 288B、Nano 36B），11月与英伟达联合开源MemT-1.0-Pro（媒体报道总参数554B、11项记忆评测均分53.08）。缺口：MemOS云服务无公开changelog，调用量与客户数只有媒体转述的厂商口径。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "统一API做add，经MemScheduler异步摄取以毫秒级接口延迟支撑高并发，调度走Redis Streams；支持自然语言反馈对已有记忆修正、补充或替换。代价是异步链路引入最终一致窗口，摄取积压需监控。",
+      "label": "MemOS README 关键特性与自托管说明",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "记忆组织为图结构、设计为可检视可编辑而非黑盒向量库，自托管栈依赖Neo4j加Qdrant；多模态原生支持文本、图像、工具轨迹与persona，知识库以Memory Cube分用户项目隔离并受控共享；本地插件用SQLite本地优先存储。",
+      "label": "MemOS README 统一记忆API与多模态说明",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "检索为混合式：本地插件FTS5关键词加向量，云端图检索；插件在每轮任务前自动召回、成功回合后回写，DeepSeek Harness云插件声明故障开放、记忆服务不可用不打断当前任务。",
+      "label": "MemOS README 插件召回与fail-open说明",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "stage": "维护与演进",
+      "text": "本地插件按L1轨迹、L2策略、L3世界模型分层演进并结晶为Skill，检索受反馈驱动；v2.0.36起知识记忆与图边关系解耦，降低图结构对摄取失败的影响。分层演进规则由厂商实现定义，未见第三方独立评测。",
+      "label": "MemOS README 本地插件分层与Release说明",
+      "url": "https://github.com/MemTensor/MemOS/releases"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "仙乐健康 AI 配方研发中枢",
+      "agentSlug": "",
+      "level": "生产使用",
+      "use": "上市公司仙乐健康2025-07-28与记忆张量签约，基于MemOS构建AI研发中枢、GMP规范私有化算力集群与MemVault知识中枢；2026-12-15记忆张量官网发布产业案例。上线深度与运行规模以双方公告为准，属签约加厂商披露案例。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "东方财富网转载仙乐健康合作公告",
+      "url": "https://finance.eastmoney.com/a/202507293470142266.html"
+    },
+    {
+      "agent": "OpenClaw",
+      "agentSlug": "openclaw",
+      "level": "第三方插件",
+      "use": "MemTensor自2026-03起为OpenClaw提供Cloud与Local两版官方命名的记忆插件，经openclaw plugins install安装，每轮运行前召回、结束后回写；由服务商维护，不等于OpenClaw官方内置。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "MemOS README OpenClaw 插件章节",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "agent": "Hermes Agent",
+      "agentSlug": "hermes-agent",
+      "level": "第三方插件",
+      "use": "memos-local-plugin 2.0（2026-05-09宣布）支持Hermes本地记忆，FTS5加向量混合检索、去重与分层技能演进，100%本地无云依赖；v2.0.22继续加固Hermes安装可靠性。插件由MemTensor维护。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "MemOS README News 与本地插件说明",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "agent": "DeepSeek Harness",
+      "agentSlug": "",
+      "level": "第三方插件",
+      "use": "2026-08-17起MemOS经DSH原生插件机制接入，云插件在首个模型步骤前召回、成功回合后写回，本地插件以out-of-tree bundle安装；v2.0.22补充DSH桌面端安装校验。插件由MemTensor维护，未见DSH官方文档内置声明。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "MemOS README DeepSeek Harness 接入章节",
+      "url": "https://github.com/MemTensor/MemOS"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "产品规模",
+      "value": "云服务月调用量超5000万次、服务500余家企业客户、签约规模数千万元（厂商自报）",
+      "scope": "2026-10-08张通社专访披露口径，无第三方审计，500家含签约客户与试用边界未拆分；虎嗅2026-12-15专访更新为每天200多万次调用、一半来自企业客户、2026年商业化规模同比翻倍、收入约七成标准化产品加FDE三成API，同为自报",
+      "label": "搜狐·张通社专访记忆张量",
+      "url": "https://www.sohu.com/a/1085079415_546816"
+    },
+    {
+      "type": "开发者关注",
+      "value": "12,625 GitHub stars",
+      "scope": "GitHub API 2026-12-31快照，仓库创建于2025-07-06；厂商自报破万口径一致",
+      "label": "GitHub API MemTensor/MemOS 仓库数据",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "type": "基准测试",
+      "value": "LoCoMo 88.83、LongMemEval 89.20、BEAM-10M 56.75、OpenClaw任务完成36.63%提升至50.87%",
+      "scope": "2026-07-02厂商自报，经自家OmniMemEval框架评测14款商业记忆产品，OpenClaw数字为5项任务均值，未见独立复现",
+      "label": "MemOS README Performance 与 News",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "type": "商业披露",
+      "value": "Pre-A轮近亿元（2026-07）加Pre-A+轮（2026-09）",
+      "scope": "Pre-A投资方华为哈勃、荣耀战投、商汤国香、深创投、和玉资本，Pre-A+东方富海领投孚腾跟投；金额为公司披露口径",
+      "label": "凤凰网与搜狐报道",
+      "url": "https://www.sohu.com/a/1085079415_546816"
+    }
+  ],
+  "business": "核心Apache 2.0开源，商业面为MemOS Cloud托管API（mpg-前缀key）、企业级平台MemMate与个人记忆中枢Memmy（官网标注基于MemOS构建）。客户路径靠产业签约（仙乐健康等）与OpenClaw、Hermes、DeepSeek Harness插件生态获客，融资引入华为哈勃与荣耀等产业方。与同厂MemT记忆原生模型绑定形成模型加系统叙事，2026-11-23与英伟达联合开源MemT-1.0-Pro。风险：调用量与客户数全为自报，评测框架OmniMemEval为自家出品；开源主体插件依赖Neo4j加Qdrant的重栈抬高自托管门槛；记忆原生模型路线与传统外挂记忆层的兼容性尚未被第三方验证。",
+  "opportunities": [
+    {
+      "title": "记忆原生模型与外挂记忆层的同负载对照",
+      "hypothesis": "若MemT把记忆融入模型计算确实优于通用模型外挂MemOS，目标客户是愿为长周期个性化换基模的终端厂商（智能座舱、AI游戏NPC为官网重点场景），痛点是外挂层的召回延迟与token账单；成立条件是同任务集上记忆原生路线在准确率持平下显著省token或省延迟。",
+      "test": "对照组为同尺寸非记忆原生基模加MemOS外挂；固定任务集（PersonaMem类长交互加NPC续档场景），指标为任务成功率、每轮token、召回p50延迟；失效条件为外挂层调优后追平或MemT生态成本（微调、部署）抵消收益。"
+    },
+    {
+      "title": "端侧本地插件在ARM设备上的零云记忆",
+      "hypothesis": "memos-local-plugin为SQLite本地优先、FTS5加向量混合检索，适合ARM盒子、车机、离线终端等不便回传记忆的设备；机会是给这些负载提供无云依赖的长期记忆，成立条件是端侧算力下抽取与演进任务不拖慢交互且存储可控。",
+      "test": "在ARM开发板跑同一OpenClaw类负载，对照无记忆与云API记忆两组；指标为每轮附加延迟、存储增长、断电恢复后记忆完整率、任务成功率；失效条件为本地LLM抽取质量过低或演进后台任务挤占前台延迟预算。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "MemOS 官方README（形态、插件、基准、引用）",
+      "url": "https://github.com/MemTensor/MemOS"
+    },
+    {
+      "label": "MemOS GitHub Releases（v2.0.36与本地插件线）",
+      "url": "https://github.com/MemTensor/MemOS/releases"
+    },
+    {
+      "label": "记忆张量官网（产品矩阵与产业案例）",
+      "url": "https://memtensor.com/"
+    },
+    {
+      "label": "MemOS论文 arXiv:2507.03724",
+      "url": "https://arxiv.org/abs/2507.03724"
+    },
+    {
+      "label": "虎嗅AI 100专访熊飞宇（腾讯新闻转载，2026-12-15）",
+      "url": "https://news.qq.com/rain/a/20261215A0AIXC00"
+    },
+    {
+      "label": "亿欧：记忆张量牵手火山引擎（2026-12-14）",
+      "url": "https://www.iyiou.com/news/202612141149102"
+    }
+  ],
+  "limits": "云服务5000万月调用、500家客户、数千万元签约均无独立来源；仙乐健康合作为签约公告（2025-07-28世界人工智能大会宣布），实际部署范围与上线状态未见使用方技术细节，本轮官网案例页未直接复读、官网客户墙为图片标识；OmniMemEval对14款产品的对比为自家框架，需第三方复现；MemT-1.0-Pro与英伟达联合研发程度未核实到联合署名原文，开源日期虎嗅称11-23、亿欧称11-22两口径并存；Pre-A近亿元金额出自凤凰网标题口径，搜狐正文未写金额；v2.0.22（12-19）与v2.0.36（11-09）发布日期本轮只核到内容属实。下轮查MemOS Cloud定价页、仙乐健康后续公告与MemT技术报告的合作方署名。"
+}

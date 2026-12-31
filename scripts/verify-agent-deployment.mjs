@@ -7,11 +7,20 @@ import { setTimeout as wait } from 'node:timers/promises';
 const site = 'https://yiwang-one.github.io/agent_memory_info/agents/';
 const validSha = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 
-export async function verifyDeployment(sha, date, { request = fetch, sleep = wait, log = console.log, attempts = 24 } = {}) {
+const sections = ['services', 'papers'];
+export function researchModules(flags) {
+  if (new Set(flags).size !== flags.length || flags.some(flag => !sections.some(name => flag === '--' + name))) {
+    throw Error('研究模块参数仅支持 --services 和 --papers，各限一次');
+  }
+  return flags.map(flag => flag.slice(2));
+}
+
+export async function verifyDeployment(sha, date, { request = fetch, sleep = wait, log = console.log, attempts = 24, modules = [] } = {}) {
   if (!validSha.test(sha) || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
       !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date) {
     throw Error('需要完整的提交号和有效出刊日 YYYY-MM-DD');
   }
+  const selected = researchModules(modules.map(name => '--' + name));
   if (request === fetch && typeof tls.setDefaultCACertificates === 'function') {
     tls.setDefaultCACertificates([...new Set([...tls.getCACertificates('default'), ...tls.getCACertificates('system')])]);
   }
@@ -32,8 +41,9 @@ export async function verifyDeployment(sha, date, { request = fetch, sleep = wai
       await Promise.all([
         check('catalog/', 'id="agent-catalog"', i),
         check('observe/' + date + '/', 'data-issue="' + date + '"', i),
+        ...selected.map(name => check('../' + name + '/', 'data-issue="' + date + '"', i)),
       ]);
-      log('verified ' + sha + ' ' + date + ' ' + site);
+      log(['verified', sha, date, site, ...selected].join(' '));
       return;
     } catch (error) {
       const reason = error.cause?.code ?? error.message;
@@ -46,7 +56,7 @@ export async function verifyDeployment(sha, date, { request = fetch, sleep = wai
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    await verifyDeployment(process.argv[2], process.argv[3]);
+    await verifyDeployment(process.argv[2], process.argv[3], { modules: researchModules(process.argv.slice(4)) });
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

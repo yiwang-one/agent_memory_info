@@ -26,6 +26,7 @@ const title = '技术观察 · 核心 Agent' + (current ? '' : ' · ' + displayD
       <nav class="obs-jump" aria-label="本期导航">
         <a href="#trends">记忆技术趋势</a>
         <a href="#questions">长期问题</a>
+        {current && <a href={withBase('/services/adoptions/#core')}>记忆服务接入</a>}
       </nav>
     </AgentNav>
     <div class="obs-edition" data-pagefind-ignore>

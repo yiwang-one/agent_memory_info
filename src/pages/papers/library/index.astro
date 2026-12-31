@@ -1,0 +1,155 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/agents/Icon.astro';
+import Subjects from '../../../components/papers/Subjects.astro';
+import { libraryHref, readHref, reviewFor, studyFor, subjectSections } from '../../../components/papers/links';
+import { fmtDate, getByType, hrefOf, withBase } from '../../../lib/content';
+import { subjects } from '../../../lib/research';
+import { learn, readingList } from '../../../lib/study';
+import '../../../styles/papers.css';
+
+const items = await getByType('paper');
+const sections = subjectSections(items);
+const studies = await readingList();
+---
+
+<Base title="论文库" description="按研究方向查找 Agent 记忆领域论文、原文、对比导读和练习。">
+  <div class="pr" id="top" data-issue={subjects.date}>
+    <header class="pr-mast">
+      <h1>论文库</h1>
+      <nav aria-label="论文导航">
+        <a href={withBase('/papers/')}>研究趋势</a>
+        <a href={withBase('/papers/#guides')}>全部导读</a>
+        <a href={learn('guides')}>学习中心 <Icon name="arrow" /></a>
+      </nav>
+    </header>
+
+    <div class="pr-shelf">
+      <aside>
+        <Subjects sections={sections} library />
+        <a class="pr-more" href={withBase('/papers/page/1/')}>按收录日期翻页 <Icon name="arrow" /></a>
+      </aside>
+      <section aria-label="论文列表">
+        <form class="pr-search" role="search" action={libraryHref()} hidden>
+          <label><Icon name="search" />
+            <input name="q" type="search" aria-label="检索论文" placeholder="搜索标题、作者、摘要、标签或 arXiv 编号" />
+          </label>
+          <button type="reset">清除筛选</button>
+        </form>
+        <div class="pr-result-bar">
+          <span role="status" aria-live="polite" id="paper-count">全部 {items.length} 篇</span>
+          <span>各方向按收录日期倒序</span>
+        </div>
+        <p class="pr-no-results" hidden>没有匹配的论文。试试更短的关键词，或选择全部方向。</p>
+        {sections.filter((section) => section.items.length).map(({ id, label, items: entries }) => (
+          <section class="pr-group" data-subject={id}>
+            <h2>{id !== 'pending' && <span class="pr-id">{id}</span>}{label}</h2>
+            {entries.map((item) => {
+              const d = item.data;
+              const review = reviewFor(d.url);
+              const study = studyFor(studies, d.url, item.id);
+              const keywords = [d.url, ...d.tags, ...(d.authors ?? []), review?.name, id, label].join(' ');
+              return (
+                <article class="pr-entry" data-keywords={keywords}>
+                  <div class="pr-byline">
+                    <time datetime={fmtDate(d.date)}>{fmtDate(d.date)} 收录</time>
+                    {review && <a href={readHref(review.id)}>对比导读</a>}
+                    {study && <a href={learn('guides/' + study.id)}>{study.label}</a>}
+                    <a href={d.url} rel="noreferrer" target="_blank">原文 <Icon name="up" /></a>
+                  </div>
+                  <h3><a href={hrefOf(item)}>{d.title}</a></h3>
+                  {d.summary && <p>{d.summary}</p>}
+                </article>
+              );
+            })}
+          </section>
+        ))}
+        <a class="pr-more" href="#top">回到顶部 ↑</a>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.pr-search')!;
+  const input = form.querySelector('input')!;
+  const filters = document.querySelectorAll<HTMLAnchorElement>('[data-filter]');
+  const count = document.getElementById('paper-count')!;
+  const empty = document.querySelector<HTMLElement>('.pr-no-results')!;
+  const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.pr-group'), (section) => ({
+    section,
+    rows: Array.from(section.querySelectorAll<HTMLElement>('.pr-entry'), (row) => ({
+      row,
+      text: normalize([row.dataset.keywords, row.querySelector('h3')?.textContent, row.querySelector('p')?.textContent].join(' ')),
+    })),
+  }));
+  let subject = '';
+
+  function showMatches() {
+    const words = normalize(input.value).split(/\s+/).filter(Boolean);
+    let hits = 0;
+    for (const { section, rows } of groups) {
+      if (subject && section.dataset.subject !== subject) {
+        section.hidden = true;
+        continue;
+      }
+      const before = hits;
+      for (const { row, text } of rows) {
+        row.hidden = !words.every((term) => text.includes(term));
+        if (!row.hidden) hits++;
+      }
+      section.hidden = hits === before;
+    }
+    for (const a of filters) {
+      if (a.dataset.filter === subject) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+    empty.hidden = hits > 0;
+    count.textContent = (subject || words.length ? '匹配 ' : '全部 ') + hits + ' 篇';
+  }
+
+  function readFilters() {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('subject');
+    subject = Array.from(filters).find((a) => a.dataset.filter === id)?.dataset.filter ?? '';
+    input.value = params.get('q') ?? '';
+    showMatches();
+  }
+
+  function update(push = false) {
+    const url = new URL(location.href);
+    url.hash = '';
+    for (const [key, value] of [['subject', subject], ['q', input.value.trim()]]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) {
+      if (push) history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+    }
+    showMatches();
+  }
+
+  for (const a of filters) {
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      subject = a.dataset.filter ?? '';
+      update(true);
+      if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+    });
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); update(); });
+  form.addEventListener('reset', (e) => {
+    e.preventDefault();
+    subject = '';
+    input.value = '';
+    update(true);
+    input.focus();
+  });
+  input.addEventListener('input', () => update());
+  window.addEventListener('popstate', readFilters);
+  readFilters();
+  form.hidden = false;
+</script>

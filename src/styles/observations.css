@@ -60,6 +60,10 @@
 .news-spread aside { border-left: 1px solid var(--rule); padding-left: clamp(22px, 2.75vw, 40px); }
 .news-spread aside h3 { font-size: 17px; margin: 0 0 9px; }
 .obs-jump { display:flex; gap:24px; padding-bottom:16px; color:var(--text-2); font-size:13px; }
+@media(max-width: 820px) {
+  .obs-jump { gap: 14px; }
+  .obs-jump a:last-child:nth-child(3) { display: none; }
+}
 .news-spread aside .recent-title { font-size: 14px; color: var(--forest); margin-bottom: 8px; }
 .obs-topic { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 15px; font-weight: 550; }
 .obs-topic .ic { color: var(--muted); width: 15px; }

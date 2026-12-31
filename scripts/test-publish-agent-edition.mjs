@@ -16,6 +16,10 @@ const beta = 'data/agents/beta.json';
 const files = date => ['brief', 'month', 'quarter', 'half', 'questions']
   .map(part => 'data/agent-observations/' + date + '/' + part + '.json');
 const [brief] = files(today);
+const overview = 'data/research/services.json';
+const details = ['mem0', 'memos', 'openviking', 'tdb-memory', 'zep', 'letta', 'hindsight', 'supermemory']
+  .map(name => 'data/research/services/' + name + '.json');
+const papers = ['data/research/papers.json', 'data/research/subjects.json'];
 
 function fixture(t) {
   const parent = realpathSync(tmpdir());
@@ -176,4 +180,67 @@ test('错误目标、非 main 分支及远端有新提交时拒绝覆盖', t => 
   assert.throws(() => run());
   assert.equal(live(), other);
   assert.equal(head(), base);
+});
+
+test('按参数发布服务、论文或两者，允许沿用较早的服务详情，保留旧命令', t => {
+  const { write, run, unchanged, upstream, base, live } = fixture(t);
+  write('.state/research/draft.json', { private: true });
+  write(overview, { date: today });
+  details.forEach(file => write(file, { date: previous }));
+  assert.throws(() => run(), /未授权/);
+  assert.equal(run(['--dry-run', today, '--services']).status, 'dry-run');
+  unchanged();
+  const first = run([today, '--services']);
+  assert.deepEqual(first.modules, ['services']);
+  assert.deepEqual(upstream('diff', '--name-only', base, first.sha).split('\n').sort(),
+    [...files(today), overview, ...details].sort());
+  papers.forEach(file => write(file, { date: today }));
+  assert.throws(() => run([today, '--services']), /未授权/);
+  const second = run([today, '--papers']);
+  assert.deepEqual(second.modules, ['papers']);
+  assert.deepEqual(upstream('diff', '--name-only', first.sha, second.sha).split('\n'), papers);
+  write(alpha, { revision: 2 });
+  write(details[0], { date: today });
+  write(papers[0], { date: today, revision: 2 });
+  assert.throws(() => run([today, '--papers', 'alpha']), /未授权/);
+  const third = run([today, '--papers', 'alpha', '--services']);
+  assert.deepEqual(third.modules, ['papers', 'services']);
+  assert.deepEqual(upstream('diff', '--name-only', second.sha, third.sha).split('\n').sort(),
+    [alpha, details[0], papers[0]].sort());
+  assert.equal(run().status, 'unchanged');
+  assert.equal(live(), third.sha);
+});
+
+test('拒绝研究模块缺稿、错误期次、额外文件、已暂存改动和发布中途删除', t => {
+  const { root, write, git, run, unchanged } = fixture(t);
+  const both = [today, '--services', '--papers'];
+  assert.throws(() => run([...both, '--services']), /模块参数/);
+  for (const file of [overview, ...details, ...papers]) write(file, { date: today });
+  for (const file of [overview, ...papers]) {
+    write(file, { date: previous });
+    assert.throws(() => run(both), /日期不符/);
+    write(file, { date: today });
+  }
+  for (const date of ['2027-01-02', '2026-02-30', undefined]) {
+    write(details[0], { date });
+    assert.throws(() => run(both), /日期不符/);
+  }
+  write(details[0], { date: today });
+  const extra = 'data/research/services/extra.json';
+  write(extra, { date: today });
+  assert.throws(() => run(both), /未授权/);
+  unlinkSync(join(root, extra));
+  unlinkSync(join(root, papers[1]));
+  assert.throws(() => run(both), /文件缺失/);
+  write(papers[1], { date: today });
+  assert.throws(() => run(both, () => unlinkSync(join(root, details[0]))), /文件缺失/);
+  write(details[0], { date: today });
+  const pending = 'src/content/papers/2027/01/only-local.md';
+  assert.throws(() => run(both, () => write(pending, 'sample')), /论文库/);
+  assert.throws(() => run(both), /论文库/);
+  unlinkSync(join(root, pending));
+  git('add', '--', details[0]);
+  assert.throws(() => run(both), /暂存/);
+  assert.equal(git('diff', '--cached', '--name-only'), details[0]);
+  unchanged();
 });

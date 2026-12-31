@@ -13,7 +13,8 @@ const {
   description = '面向 Agent 记忆从业者，查阅核心 Agent 的记忆架构与演进，跟踪论文、开源项目、产品与工程实践。',
 } = Astro.props;
 const title = pageTitle.endsWith(' · 忆术') ? pageTitle : pageTitle + ' · 忆术';
-const agentSite = (Astro.url.pathname + '/').startsWith(withBase('/agents/'));
+const agentSite = ['/agents/', '/services/', '/papers/'].some(route =>
+  (Astro.url.pathname + '/').startsWith(withBase(route)));
 const revision = process.env.GITHUB_SHA ?? '';
 const showRevision = agentSite && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(revision);
 ---

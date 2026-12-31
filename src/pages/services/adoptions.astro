@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/services/Nav.astro';
+import Evidence from '../../components/services/Evidence.astro';
+import { catalog, pageLink } from '../../lib/agents';
+import { serviceLink, services, overview, levels, levelNotes, relations } from '../../lib/research';
+---
+<Base title="接入与规模 · 核心记忆服务" description="按使用方核对 Agent 的记忆服务接入方式、生产部署、公开用量与原始资料。">
+  <div class="svc" data-issue={overview.date}>
+    <Nav current="adoptions" date={overview.date} />
+    <div class="svc-sub">
+      <h1>接入与规模</h1>
+      <p>一条记录对应一组接入方与记忆服务。只在有直接出处时列出该接入的规模。</p>
+      <details class="svc-note">
+        <summary>五种接入关系如何区分</summary>
+        {levels.map(level => <div class="svc-period"><b>{level}</b><p>{levelNotes[level]}</p></div>)}
+      </details>
+    </div>
+    <details class="svc-map" id="core">
+      <summary>按 {catalog.length} 款核心 Agent 查接入情况</summary>
+      <p>这里只列本站有公开出处的对应关系。没有记录的产品仍可能存在其他接入方式。</p>
+      {catalog.map(product => {
+        const items = relations.filter(r => r.item.agentSlug === product.slug);
+        return <div class="svc-map-row">
+          {product.agent ? <a href={pageLink(product.agent)}>{product.name} →</a> : <b>{product.name}</b>}
+          <div>{items.length ? items.map(({service,item}) =>
+            <a href={serviceLink('adoptions') + '?agent=' + product.slug + '&service=' + service.slug}>
+              <strong>{service.name}</strong> · {item.level}
+            </a>) : <small>本期暂无记录</small>}</div>
+        </div>;
+      })}
+    </details>
+    <form id="relations" role="search" data-pagefind-ignore>
+      <div class="svc-filters">
+        <input name="q" type="search" aria-label="搜索接入方或服务" placeholder="搜索 Agent、客户或记忆服务" />
+        <select name="agent" aria-label="核心 Agent">
+          <option value="">全部接入方</option>
+          {catalog.map(p => <option value={p.slug}>{p.name}</option>)}
+        </select>
+        <select name="service" aria-label="记忆服务">
+          <option value="">全部记忆服务</option>
+          {services.map(s => <option value={s.slug}>{s.name}</option>)}
+        </select>
+        <label><input type="checkbox" name="scale" value="yes" /> 仅看已披露规模</label>
+        <button type="reset">重置</button>
+      </div>
+      <div class="svc-levels">
+        {['', ...levels].map(level => (
+          <label><input type="radio" name="level" value={level} checked={!level}/>
+            <span>{level || '全部'} <output>{relations.filter(r => !level || r.item.level === level).length}</output></span>
+          </label>
+        ))}
+      </div>
+      <p id="svc-count" role="status"></p>
+    </form>
+    <section aria-label="接入记录">
+      {relations.map(r => <Evidence {...r} standalone />)}
+    </section>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#relations')!;
+  const search = form.querySelector<HTMLInputElement>('[name=q]')!;
+  const product = form.querySelector<HTMLSelectElement>('[name=service]')!;
+  const agent = form.querySelector<HTMLSelectElement>('[name=agent]')!;
+  const scale = form.querySelector<HTMLInputElement>('[name=scale]')!;
+  const levels = Array.from(form.querySelectorAll<HTMLInputElement>('[name=level]'));
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-relation]'));
+  const count = document.getElementById('svc-count')!;
+  const core = document.querySelector<HTMLDetailsElement>('#core')!;
+  function revealMap() {
+    if (location.hash === '#core') core.open = true;
+  }
+  window.addEventListener('hashchange', revealMap);
+  revealMap();
+  function filter(save = true) {
+    const q = search.value.trim().toLowerCase();
+    const level = levels.find(el => el.checked)?.value ?? '';
+    const visible = entries.filter(({ dataset: d }) => (!product.value || product.value === d.relation) &&
+      (!agent.value || agent.value === d.slug) &&
+      (!scale.checked || d.scale === 'yes') && [d.name, d.agent, d.relation].some(value => value?.toLowerCase().includes(q)));
+    levels.forEach(el => {
+      el.parentElement!.querySelector('output')!.value = String(visible.filter(row =>
+        !el.value || row.dataset.level === el.value).length);
+    });
+    let n = 0;
+    for (const row of entries) {
+      row.hidden = !visible.includes(row) || !!level && row.dataset.level !== level;
+      if (!row.hidden) n++;
+    }
+    count.textContent = n ? '显示 ' + n + ' 条记录' + (!level ? '，生产使用优先展示' : '') :
+      '未查到符合条件的接入记录。可以重置筛选或查看其他关系。';
+    if (!save) return;
+    const url = new URL(location.href);
+    url.hash = '';
+    for (const [key, value] of Object.entries({ q: search.value.trim(), service: product.value, agent: agent.value, level, scale: scale.checked ? 'yes' : '' })) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, '', url);
+  }
+  function load() {
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q') || '';
+    product.value = params.get('service') || '';
+    if (product.selectedIndex < 0) product.selectedIndex = 0;
+    agent.value = params.get('agent') || '';
+    if (agent.selectedIndex < 0) agent.selectedIndex = 0;
+    scale.checked = params.get('scale') === 'yes';
+    (levels.find(el => el.value === params.get('level')) || levels[0]).checked = true;
+    filter(false);
+  }
+  form.addEventListener('input', () => filter());
+  form.addEventListener('submit', e => { e.preventDefault(); filter(); });
+  form.addEventListener('reset', () => setTimeout(() => filter(), 0));
+  window.addEventListener('pageshow', load);
+  window.addEventListener('popstate', load);
+  load();
+</script>

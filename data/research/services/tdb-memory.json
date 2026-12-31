@@ -1,0 +1,134 @@
+{
+  "slug": "tdb-memory",
+  "name": "TencentDB Agent Memory",
+  "vendor": "腾讯云数据库团队（GitHub组织TencentCloud）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "面向Agent团队的分层记忆引擎，对话文档代码沉淀为四类可治理记忆资产，差异是Proxy零改造接入与团队面板。",
+  "verdict": "把记忆做成带归属版本与ACL的团队资产是明确差异，L0到L3逐层蒸馏加BM25向量RRF回捞，官方适配覆盖九类编码Agent；但具名生产客户未公开，PersonaMem提升为厂商自报，v3团队版仍在默认开发分支未发版。",
+  "yesterday": "2026-12-30无可核实的官方发布。最新正式版v2.0.4发布于2026-11-18，仓库最近推送记录为2026-12-10，昨日无新增版本、公告或腾讯云产品页变更可确认。",
+  "month": "近30天（2026-12-02至12-31）无正式版本发布，主线在默认分支feat/server_team的v3服务器与团队版：Memory Core、Memory Hub、Proxy三件套，v3 API文档、v2到v3迁移工具与团队ACL已在分支成形，腾讯云托管版文档同步出现Memory Hub条目。窗口外背景：v2.0.4（11-18）加技能压缩包批量导入与可替换式自定义提示词，10-09宣布支持DeepSeek Harness桌面端。缺口：分支与正式版的差异何时发版无时间表。",
+  "architecture": [
+    {
+      "stage": "写入",
+      "text": "原始对话先存L0，异步流水线逐层蒸馏为L1原子事实、L2场景块、L3核心画像；技能从对话与工具调用抽取，文档与代码异步转Wiki与CodeGraph。自定义L1至L3抽取提示词v2.0.4起可替换内置段落，但输出格式与长度上限仍由系统锁定。代价是蒸馏依赖LLM批处理，场景整理积压时改分批续跑。",
+      "label": "TencentDB Agent Memory README 分层蒸馏说明",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "四类记忆资产Chat Memory、Skill、LLM-Wiki、CodeGraph统一注册，带Owner、版本、状态、可见性与Agent绑定；Wiki为带链接图的结构化页面，CodeGraph索引符号、文件、调用与影响路径。默认本地存储，MongoDB后端标注实验性且默认关闭。",
+      "label": "GitHub 仓库描述与 README 记忆资产章节",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "stage": "召回与使用",
+      "text": "生成与召回都分层：常态用L2与L3快速引导上下文，需要具体事实时BM25加向量加RRF回捞L1与L0，结果按条数、字符预算与超时封顶防记忆淹没窗口；知识经/v3/tools/list与tools/call按需调用而非整体注入。",
+      "label": "TencentDB Agent Memory README 技术实现章节",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "stage": "接入与治理",
+      "text": "Proxy模式不改协议：把Agent的base URL指向Proxy并配User Key即零代码接入，多数客户端无需插件、hook或MCP；Memory Hub面板管理团队与Agent、按private、team、restricted、agent四级可见性做固定绑定加ACL，全局管理员与团队角色分层。",
+      "label": "TencentDB Agent Memory README Proxy与权限章节",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "Claude Code",
+      "agentSlug": "claude-code",
+      "level": "第三方插件",
+      "use": "官方仓库agents/claude-code目录提供Proxy接入配置与本地资产导入脚本，INSTALL.md给出逐步说明；由腾讯云侧维护，Claude Code官方文档未列该服务，属可用适配而非上线证明。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "TencentDB Agent Memory README Agent适配表",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "agent": "WorkBuddy",
+      "agentSlug": "workbuddy",
+      "level": "第三方插件",
+      "use": "官方仓库agents/workbuddy目录提供接入配置，与Claude Code、Codex、CodeBuddy、Hermes、OpenClaw、DeepSeek Harness、OpenCode、Pi并列在适配清单；证据为厂商仓库侧，未见WorkBuddy官方文档声明内置。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "TencentDB Agent Memory README Agent适配表",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "agent": "OpenClaw",
+      "agentSlug": "openclaw",
+      "level": "第三方插件",
+      "use": "仓库topics含openclaw-plugin并提供agents/openclaw适配；腾讯云产品页的PersonaMem评测即以OpenClaw 3.7框架加Kimi-K2.5模型为运行环境，说明其与OpenClaw生态联测，但非OpenClaw官方内置声明。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "腾讯云 Agent 记忆服务产品页",
+      "url": "https://cloud.tencent.com/product/agm"
+    },
+    {
+      "agent": "CodeBuddy",
+      "agentSlug": "",
+      "level": "第三方插件",
+      "use": "官方仓库agents/codebuddy目录提供Proxy接入配置并列入适配表；腾讯云实践教程另给出CodeBuddy经.codebuddy/skills目录或Skill Hub安装数据库诊断Skill的方式（属TencentDB Agent家族能力而非记忆引擎主线）；CodeBuddy与本产品同属腾讯生态，但使用方侧上线与默认集成未核实。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "TencentDB Agent Memory README Agent适配表",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "开发者关注",
+      "value": "31,441 GitHub stars、3,090 forks",
+      "scope": "GitHub API 2026-12-31快照；仓库创建于2026-04-07，2026-05-14官宣全球开源，约八个月达成；star不代表采用量",
+      "label": "GitHub API TencentCloud/TencentDB-Agent-Memory 仓库数据",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "type": "基准测试",
+      "value": "PersonaMem总准确率47.85%提升至76.10%，事实召回率29.63%提升至79.07%",
+      "scope": "腾讯云产品页2026-12-31核验的厂商自报，运行环境为OpenClaw 3.7加Kimi-K2.5，20个独立画像、6462条上下文、589道题；README另给48%到76%同口径约数，未见第三方复现",
+      "label": "腾讯云 Agent 记忆服务产品页效果对比",
+      "url": "https://cloud.tencent.com/product/agm"
+    },
+    {
+      "type": "产品规模",
+      "value": "托管版实例数、客户数与调用量未披露",
+      "scope": "核查范围为腾讯云产品页（申请试用制）、计费文档与开发文档，2026-12-31均无规模数字；官方Python SDK版本0.1.0",
+      "label": "腾讯云 Agent 记忆服务产品页与SDK文档",
+      "url": "https://cloud.tencent.com/document/product/1813/132134"
+    }
+  ],
+  "business": "开源侧README声明MIT（GitHub API许可字段返回Other，以仓库LICENSE为准）；托管侧为腾讯云Agent记忆服务，按模型调用算力与记忆存储消耗小时计费，当前入口是申请试用而非自助开通，数据面有官方Python SDK 0.1.0。竞争上同腾讯云CodeBuddy生态协同，对外与Mem0、OpenViking、TencentDB系之外的云厂商记忆服务重叠；风险是正式版停在v2.0.4而团队版能力集中在未发布分支、文档与代码版本口径易错位，且名称含TDB易与PingCAP的TiDB记忆方案混淆——两者无隶属关系，TiDB文档是单表SQL加向量检索的自建教程，非本产品。",
+  "opportunities": [
+    {
+      "title": "Proxy零改造协议接入抢占存量Agent栈",
+      "hypothesis": "不改协议、只换base URL加User Key即可给多数客户端补记忆，目标客户是不愿改代码的存量Agent团队与需要跨框架迁移记忆资产的企业；成立条件是Proxy层在真实流量下延迟与故障面可接受，且团队ACL满足企业审计。",
+      "test": "对照组为逐客户端SDK集成；同一Agent负载经Proxy接入与原生SDK各跑一周，指标为接入改动行数与耗时、每请求附加延迟、跨Agent记忆复用命中率；失效条件为Proxy成为单点故障源或协议兼容破坏上游流式输出。"
+    },
+    {
+      "title": "L0到L3分层回捞在ARM服务器上的token成本实验",
+      "hypothesis": "常态只注入L2与L3、按需回捞L1与L0并设条数与字符封顶，若成立，自托管企业可在ARM通用服务器以远低于全量历史的token开销维持长会话个性化，痛点是上下文账单与淹没；成立条件是封顶策略不牺牲关键事实召回。",
+      "test": "基线为全上下文注入与扁平向量召回两组；ARM节点跑PersonaMem类长交互负载，指标为每任务注入token、事实召回率、任务成功率、p50延迟；失效条件为分层引导在跨场景查询上漏召回或RRF回捞延迟超预算。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "TencentDB Agent Memory 官方README（架构、适配、基准、路线图）",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "label": "GitHub Releases v2.0.4（2026-11-18最新正式版）",
+      "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/releases/tag/v2.0.4"
+    },
+    {
+      "label": "腾讯云 Agent 记忆服务产品页（特性、计费入口、效果数据）",
+      "url": "https://cloud.tencent.com/product/agm"
+    },
+    {
+      "label": "腾讯新闻 全球开源公告（2026-05-14）",
+      "url": "https://news.qq.com/rain/a/20260514A03ZVV00"
+    }
+  ],
+  "limits": "具名生产客户与托管版部署量未公开，产品页仍以申请试用为主，未见上线案例；v3团队版能力全部来自feat/server_team默认分支，正式版边界与发版时间未确认；MIT声明与GitHub API返回的Other许可字段不一致，需回读LICENSE文件；官方开源公告链接为新闻域名，待换存证。v2.0.4更新日志标注版本日期2026-11-18、GitHub发布记录为11-19，两口径并存。下轮核LICENSE文本、v3发版动态、腾讯云计费文档定价数值与元宝或CodeBuddy使用方侧的接入证据。"
+}

@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/services/Nav.astro';
+import { relationLink, serviceLink, serviceName, overview, services, relations } from '../../lib/research';
+const deployed = relations.filter(r => r.item.level === '生产使用');
+const scaled = deployed.filter(r => r.item.scaleUrl);
+const list = serviceLink('adoptions');
+---
+<Base title="核心记忆服务" description={overview.summary}>
+  <div class="svc" data-issue={overview.date}>
+    <Nav current="" date={overview.date} />
+    <div class="svc-feature">
+      <section>
+        <div class="svc-kicker">核心记忆服务　/　本期判断</div>
+        <h1>{overview.title}</h1>
+        <p class="svc-intro">{overview.summary}</p>
+        <div class="svc-period"><b>昨日</b><p>{overview.yesterday}</p></div>
+        <details class="svc-month"><summary>近 30 天的技术与市场变化</summary><p>{overview.month}</p></details>
+        <details class="svc-note"><summary>核验范围与缺口</summary><p>{overview.coverage}</p></details>
+      </section>
+      <aside>
+        <div class="svc-head"><h2>谁在实际使用</h2><a href={list}>查全部接入 →</a></div>
+        <p class="svc-tally"><a href={list + '?level=生产使用'}><strong>{deployed.length}</strong> 条生产使用</a>
+          <a href={list + '?level=生产使用&scale=yes'}>其中 <b>{scaled.length}</b> 条披露规模</a></p>
+        {deployed.length === 0 && <p>本期暂未核到具名生产案例。可在接入表中查看已发布的集成与示例。</p>}
+        {deployed.slice(0, 4).map(({ item, service }) =>
+          <a class="svc-case" href={relationLink(item, service)}>
+            <strong>{item.agent} <span>→</span> {service.name}</strong>
+            <small>接入规模　{item.scale}</small>
+          </a>)}
+        {deployed.length > 4 && <a class="svc-link" href={list + '?level=生产使用'}>全部生产案例 →</a>}
+        <p class="svc-hint">仅统计具名上线关系。默认内置、插件和演示另列，产品总用户数单独展示。</p>
+        <a class="svc-link" href={list + '#core'}>按核心 Agent 反查 →</a>
+      </aside>
+    </div>
+    <section class="svc-section" id="signals">
+      <div class="svc-head"><h2>值得跟踪的变化</h2><small>跨产品观察</small></div>
+      {overview.signals.map((signal, i) => (
+        <article class="svc-line">
+          <h3><span class="svc-no">0{i+1}</span>{signal.title}</h3>
+          <div><p>{signal.text}</p>
+            <div class="svc-links">{signal.services.map(s => <a href={serviceLink(s)}>{serviceName(s)}</a>)}
+              <a class="svc-cite" href={signal.url} target="_blank" rel="noreferrer">{signal.label} ↗</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section class="svc-section" id="bets">
+      <div class="svc-head"><h2>技术与商业机会</h2><small>待验证的假设</small></div>
+      {overview.bets.map((bet, i) => (
+        <article class="svc-line" id={'bet-' + (i+1)}>
+          <div>
+            <h3><span class="svc-no">0{i+1}</span>{bet.title}</h3>
+            <div class="svc-links">{bet.services.map(s => <a href={serviceLink(s)}>{serviceName(s)}</a>)}</div>
+          </div>
+          <div>
+            <div class="svc-period"><b>潜在买方</b><p>{bet.buyer}</p></div>
+            <div class="svc-period"><b>实际负载</b><p>{bet.workload}</p></div>
+            <details class="svc-test" open={i === 0}>
+              <summary>如何验证，何时放弃</summary>
+              <div class="svc-period"><b>对照实验</b><p>{bet.test}</p></div>
+              <div class="svc-period"><b>放弃条件</b><p>{bet.stop}</p></div>
+            </details>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section class="svc-section" id="directory">
+      <div class="svc-head"><h2>产品档案</h2><a href={serviceLink('compare')}>选择两款对比 →</a></div>
+      {services.map(s => (
+        <article class="svc-directory">
+          <div><h3><a href={serviceLink(s.slug)}>{s.name} →</a></h3><small>{s.kind} · {s.date}</small></div>
+          <div><p>{s.intro}</p>
+            <details><summary>昨日与近 30 天</summary>
+              <div class="svc-period"><b>昨日</b><p>{s.yesterday}</p></div>
+              <div class="svc-period"><b>近 30 天</b><p>{s.month}</p></div>
+            </details>
+          </div>
+          <a class="svc-link" href={list + '?service=' + s.slug}>{s.adoptions.length} 条接入记录 →</a>
+        </article>
+      ))}
+    </section>
+    {!!overview.watch.length && <section class="svc-section">
+      <div class="svc-head"><h2>新产品观察</h2><small>值得复查的候选</small></div>
+      {overview.watch.map(item => (
+        <article class="svc-line">
+          <h3>{item.name}</h3>
+          <div><p>{item.reason}</p><a class="svc-cite" href={item.url} target="_blank" rel="noreferrer">{item.label} ↗</a></div>
+        </article>
+      ))}
+    </section>}
+  </div>
+</Base>
+<script>
+  // 双栏时直接展示月度变化，手机优先留出生产案例的位置。
+  const month = document.querySelector<HTMLDetailsElement>('.svc-month');
+  if (month && matchMedia('(min-width: 701px)').matches) month.open = true;
+</script>

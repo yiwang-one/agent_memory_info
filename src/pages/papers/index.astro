@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/agents/Icon.astro';
+import Subjects from '../../components/papers/Subjects.astro';
+import Period from '../../components/papers/Period.astro';
+import { libraryHref, readHref, subjectSections } from '../../components/papers/links';
+import { getByType } from '../../lib/content';
+import { papers, subjectLabels } from '../../lib/research';
+import { learn } from '../../lib/study';
+import '../../styles/papers.css';
+
+const items = await getByType('paper');
+const yesterday = new Date(Date.parse(papers.date) - 86400000).toISOString().slice(0, 10);
+const reviews = new Map(papers.papers.map((paper) => [paper.id, paper]));
+const periods = [
+  { id: 'month', label: '近 30 天' },
+  { id: 'half', label: '近半年' },
+];
+const lists = [
+  { id: 'latest', label: '近期新作', ids: papers.latest },
+  { id: 'hot', label: '值得关注', ids: papers.hot },
+  { id: 'guides', label: '全部导读', ids: [...reviews.keys()] },
+];
+---
+
+<Base title="论文研究" description={papers.summary}>
+  <div class="pr" data-issue={papers.date}>
+    <header class="pr-mast">
+      <h1>论文研究</h1>
+      <nav aria-label="论文导航">
+        <a href={libraryHref()}>论文库 <span>{items.length}</span></a>
+        <a href={learn('guides')}>学习中心 <Icon name="arrow" /></a>
+      </nav>
+    </header>
+    <div class="pr-spread">
+      <article class="pr-lead">
+        <div class="pr-dateline">
+          <b>本期观察</b>
+          <time datetime={papers.date}>{papers.date}</time>
+          <details>
+            <summary>覆盖范围</summary>
+            <p>{papers.coverage}</p>
+          </details>
+        </div>
+        <h2>{papers.title}</h2>
+        <p>{papers.summary}</p>
+        <div class="pr-daily">
+          <h3>昨日发布 <time datetime={yesterday}>{yesterday.slice(5)}</time></h3>
+          <p>{papers.yesterday}</p>
+        </div>
+        <nav class="pr-jump" aria-label="本期内容">
+          <a href="#picks">论文精选 ↓</a>
+          <a href="#trends">研究趋势 ↓</a>
+        </nav>
+      </article>
+      <Subjects sections={subjectSections(items)} />
+    </div>
+
+    <div class="pr-columns">
+      <section class="pr-trends" id="trends">
+        <Period title="研究趋势" options={periods} />
+        {periods.map(({ id, label }) => (
+          <div class="pr-panel" id={id}>
+            <h3 class="pr-fallback">{label}</h3>
+            {papers.trends.filter((trend) => trend.period === id).map((trend, index) => (
+              <article id={id + '-' + (index + 1)}>
+                <a class="pr-subject" href={libraryHref(trend.subject)}>
+                  <span class="pr-id">{trend.subject}</span>{subjectLabels[trend.subject]}
+                </a>
+                <h3>{trend.title}</h3>
+                <p>{trend.why}</p>
+                <p class="pr-watch"><strong>下一步看什么</strong>{trend.next}</p>
+                <ul class="pr-cites" aria-label="支撑论文">
+                  {trend.papers.map((ref) => (
+                    <li><a href={readHref(ref)}><Icon name="file" />{reviews.get(ref)!.name}</a></li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ))}
+      </section>
+
+      <section class="pr-picks" id="picks">
+        <Period title="论文精选" options={lists} />
+        {lists.map(({ id, label, ids }) => (
+          <div class="pr-panel" id={id}>
+            <h3 class="pr-fallback">{label}</h3>
+            {id === 'hot' && <p class="pr-note">按研究影响或可复现性选读，具体依据见各篇导读。</p>}
+            {ids.map((ref) => reviews.get(ref)!).map((paper) => (
+              <article>
+                <div class="pr-byline">
+                  <time datetime={paper.published}>{paper.published}</time>
+                  <a href={libraryHref(paper.subject)}>{paper.subject} · {subjectLabels[paper.subject]}</a>
+                </div>
+                <h3><a href={readHref(paper.id)}>{paper.name}<Icon name="arrow" /></a></h3>
+                {id !== 'guides' && <p>{id === 'latest' ? paper.novelty : paper.reason}</p>}
+              </article>
+            ))}
+          </div>
+        ))}
+        <a class="pr-more" href={libraryHref()}>按研究方向查阅全部 {items.length} 篇论文 <Icon name="arrow" /></a>
+      </section>
+    </div>
+  </div>
+</Base>

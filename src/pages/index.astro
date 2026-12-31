@@ -15,7 +15,17 @@ import {
 import { withBase } from '../lib/content';
 import { catalog } from '../lib/agents';
 import { latest } from '../lib/observations';
+import { overview, papers, subjectLabels } from '../lib/research';
 const agentStory = latest.brief.yesterday[0] ?? latest.brief.week[0];
+const sections = [
+  { label: '核心 Agent', path: '/agents/', date: latest.brief.date,
+    title: agentStory?.title ?? latest.month.trends[0].title, description: agentStory?.why ?? latest.month.verdict,
+    more: '全部 ' + catalog.length + ' 款产品', to: '/agents/catalog/' },
+  { label: '记忆服务', path: '/services/', date: overview.date, title: overview.title, description: overview.summary,
+    more: '查接入方与规模', to: '/services/adoptions/' },
+  { label: '论文研究', path: '/papers/', date: papers.date, title: papers.title, description: papers.summary,
+    more: '按方向查论文', to: '/papers/library/' },
+];
 const ranges = Object.keys(periods) as Period[];
 const issues = monitor.sources.filter((s) => s.status !== 'ok').length;
 const archive = withBase('/archive/');
@@ -29,19 +39,65 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
 >
   <div class="wrap front" data-pagefind-ignore>
     <header class="edition">
-      <h1>Agent 记忆动态</h1>
+      <h1>Agent 记忆观察</h1>
+      <a href={withBase('/services/#bets')}>技术与商业机会 →</a>
+    </header>
+    <section class="research" aria-label="最新研究">
+      {sections.map((s, i) => (
+        <article>
+          <a class:list={['research-feature', { 'agent-focus': i === 0 }]} href={withBase(s.path)}>
+            <small>{s.label}　<time datetime={s.date}>{s.date.replaceAll('-', '.')}</time></small>
+            <h2>{s.title}</h2>
+            <p>{s.description}</p>
+          </a>
+          <a class="more" href={withBase(s.to)}>{s.more} →</a>
+        </article>
+      ))}
+    </section>
+    <div class="shortlist">
+      <section>
+        <div class="sectionbar">
+          <h2>近期论文</h2>
+          <a href={withBase('/papers/#hot')}>值得关注 →</a>
+        </div>
+        {papers.latest.slice(0, 3).map(id => {
+          const piece = papers.papers.find(p => p.id === id)!;
+          return (
+            <a href={withBase('/papers/read/' + piece.id + '/')}>
+              <small>{piece.subject}　{subjectLabels[piece.subject]}</small>
+              <strong>{piece.name}</strong>
+              <time datetime={piece.published}>{piece.published.slice(5)}</time>
+            </a>
+          );
+        })}
+      </section>
+      <section>
+        <div class="sectionbar">
+          <h2>待验证的机会</h2>
+          <a href={withBase('/services/#bets')}>实验与放弃条件 →</a>
+        </div>
+        {overview.bets.slice(0,3).map((bet,i) => (
+          <a href={withBase('/services/#bet-' + (i + 1))}>
+            <small>0{i+1}</small>
+            <strong>{bet.title}</strong>
+          </a>
+        ))}
+      </section>
+    </div>
+    <div class="edition feed-edition">
+      <h2>动态回看</h2>
       <div>
-        更新于 <time datetime={feed.generatedAt}>{displayDate(feed.generatedAt, true)}</time> 北京时间
+        动态更新于 <time datetime={feed.generatedAt}>{displayDate(feed.generatedAt, true)}</time> 北京时间
         <span id="old" hidden>
           {' '}
           · 已超过 24 小时
         </span>
       </div>
-    </header>
+    </div>
     <div class="columns">
       <section id="focus">
         <div class="sectionbar">
-          <h2>近期重点</h2>
+          <h2>事件选读</h2>
           <div role="group" aria-label="查看时间范围">
             {ranges.map((k) => (
               <button data-window={k} type="button" aria-pressed={k === '7d'} aria-controls={'view-' + k}>
@@ -80,15 +136,6 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
         </div>
       </section>
       <aside>
-        <div class="sectionbar">
-          <h2>核心 Agent</h2>
-          <a href={withBase('/agents/catalog/')}>全部 {catalog.length} 款产品 →</a>
-        </div>
-        <a class="agent-focus" href={withBase('/agents/')}>
-          <small>技术观察　{latest.brief.date.replaceAll('-', '.')} →</small>
-          <strong>{agentStory?.title ?? latest.month.trends[0].title}</strong>
-          <p>{agentStory?.why ?? latest.month.verdict}</p>
-        </a>
         <div class="sectionbar">
           <h2>各类最新动态</h2>
           <a href={withBase('/feed/')}>查看全部 →</a>
@@ -176,26 +223,55 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
     --dim: #68675e;
     --pine: #205644;
   }
-  .agent-focus {
-    display: block;
-    padding: 16px 0 20px;
+  .research {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1.5px solid var(--text);
+    padding: 24px 0;
   }
-  .agent-focus strong {
-    display: block;
-    margin-top: 6px;
+  .research article { display: flex; flex-direction: column; padding: 0 clamp(14px, 2vw, 26px); }
+  .research article + article { border-left: 1px solid var(--rule); }
+  .research article:first-child { padding-left: 0; }
+  .research article:last-child { padding-right: 0; }
+  .research-feature { flex: 1; }
+  .research-feature h2 {
+    margin-top: 9px;
     overflow-wrap: anywhere;
-    font: 600 18px/1.5 var(--sans);
+    font: 650 20px/1.5 var(--sans);
+    text-wrap: balance;
   }
-  .agent-focus:hover strong { color: var(--accent); }
-  .agent-focus small {
-    font: 13px var(--sans);
+  .research a:hover, .edition a:hover { color: var(--accent); }
+  .research-feature small {
+    font: 600 14px var(--sans);
     color: var(--accent);
   }
-  .agent-focus p {
+  .research-feature time { margin-left: 6px; font: 12px var(--mono); color: var(--dim); }
+  .research .more, .edition a { color: var(--pine); font-size: 14px; }
+  .research .more { margin-top: 14px; align-self: flex-start; }
+  .research-feature p {
     margin-top: 7px;
     font-size: 14px;
     color: var(--text-2);
     line-height: 1.8;
+  }
+  .front .feed-edition { padding-bottom: 5px; }
+  .shortlist { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4%; padding-top: 14px; }
+  .shortlist section > a { display: flex; gap: 6px 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+  .shortlist section > a:hover { color: var(--accent); }
+  .shortlist strong { font-size: 15px; line-height: 1.65; font-weight: 600; overflow-wrap: anywhere; }
+  .shortlist small, .shortlist time { flex-shrink: 0; font-size: 12px; color: var(--pine); }
+  .shortlist time { margin-left: auto; color: var(--dim); font-family: var(--mono); }
+  .feed-edition h2 { font: 650 21px/1.4 var(--serif); }
+  @media(max-width: 745px) {
+    .shortlist { grid-template-columns: 1fr; gap: 16px; }
+    .shortlist section > a { flex-wrap: wrap; gap: 2px 12px; }
+    .shortlist section:first-child strong { width: 100%; order: 1; }
+    .shortlist section:last-child strong { flex: 1; }
+    .research { grid-template-columns: 1fr; padding: 0; }
+    .research article, .research article + article { padding: 16px 0; border-left: 0; }
+    .research article + article { border-top: 1px solid var(--rule); }
+    .research-feature h2 { font-size: 18px; }
+    .research .more { margin-top: 8px; }
   }
   .edition,
   .sectionbar,

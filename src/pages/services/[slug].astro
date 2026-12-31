@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/services/Nav.astro';
+import Evidence from '../../components/services/Evidence.astro';
+import { services, type Service, serviceLink, papers, subjectLabels, relations } from '../../lib/research';
+import { withBase } from '../../lib/content';
+export const getStaticPaths = () => services.map(service => ({ params: { slug: service.slug }, props: { service } }));
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const guides = papers.papers.filter(p => p.services.includes(s.slug));
+const index = services.findIndex(item => item.slug === s.slug);
+const next = services[(index + 1) % services.length];
+---
+<Base title={s.name + ' · 核心记忆服务'} description={s.intro}>
+  <div class="svc" data-issue={s.date}>
+    <Nav current="#directory" date={s.date} />
+    <div class="svc-feature svc-product">
+      <section>
+        <div class="svc-kicker">{s.vendor}　/　{s.kind}</div>
+        <h1>{s.name}</h1>
+        <p class="svc-intro">{s.intro}</p>
+        <p>{s.verdict}</p>
+        <div class="svc-links"><a href={serviceLink('compare') + '?left=' + s.slug}>与其他产品对比 →</a><a href="#sources">核验依据 ↓</a></div>
+      </section>
+      <aside>
+        <h2>近期变化</h2>
+        <div class="svc-period"><b>昨日</b><p>{s.yesterday}</p></div>
+        <div class="svc-period"><b>近 30 天</b><p>{s.month}</p></div>
+      </aside>
+    </div>
+    <div class="svc-layout">
+      <nav aria-label="档案章节">
+        <a href="#adoptions">接入与规模</a><a href="#business">商业与用量</a>
+        <a href="#architecture">技术架构</a><a href="#opportunities">机会与验证</a>
+        {!!guides.length && <a href="#papers">相关论文</a>}<a href="#sources">核验依据</a>
+      </nav>
+      <div>
+        <section class="svc-section" id="adoptions">
+          <div class="svc-head"><h2>接入与规模</h2><a href={serviceLink('adoptions')}>跨产品查询 →</a></div>
+          {s.adoptions.length ? relations.filter(r => r.service.slug === s.slug).map(r => <Evidence {...r} />)
+            : <p>暂未核实具名接入方。下方单列产品自身的公开数据。</p>}
+        </section>
+        <section class="svc-section" id="business">
+          <div class="svc-head"><h2>商业与用量</h2><small>以下为产品口径</small></div>
+          <p>{s.business}</p>
+          {s.metrics.map(m => (
+            <article class="svc-line">
+              <div><small>{m.type}</small><h3>{m.value}</h3></div>
+              <div><p>{m.scope}</p><a class="svc-cite" href={m.url} target="_blank" rel="noreferrer">{m.label} ↗</a></div>
+            </article>
+          ))}
+        </section>
+        <section class="svc-section" id="architecture">
+          <div class="svc-head"><h2>技术架构</h2></div>
+          {s.architecture.map((step, i) => (
+            <article class="svc-line">
+              <h3><span class="svc-no">{String(i+1).padStart(2,'0')}</span>{step.stage}</h3>
+              <div><p>{step.text}</p><a class="svc-cite" href={step.url} target="_blank" rel="noreferrer">{step.label} ↗</a></div>
+            </article>
+          ))}
+        </section>
+        <section class="svc-section" id="opportunities">
+          <div class="svc-head"><h2>机会与验证</h2><small>待验证的假设</small></div>
+          {s.opportunities.map(o => (
+            <article class="svc-line">
+              <h3>{o.title}</h3>
+              <div><p>{o.hypothesis}</p><div class="svc-period"><b>如何验证</b><p>{o.test}</p></div></div>
+            </article>
+          ))}
+        </section>
+        {!!guides.length && <section class="svc-section" id="papers">
+          <div class="svc-head"><h2>相关论文</h2></div>
+          {guides.map(p => <a class="svc-case" href={withBase('/papers/read/' + p.id + '/')}>
+            <strong>{p.name} →</strong><small>{p.subject} · {subjectLabels[p.subject]}　{p.published}</small></a>)}
+        </section>}
+        <section class="svc-section" id="sources">
+          <div class="svc-head"><h2>核验依据</h2><small>{s.date}</small></div>
+          <p>{s.limits}</p>
+          <div class="svc-links">{s.sources.map(ref =>
+            <a href={ref.url} target="_blank" rel="noreferrer">{ref.label} ↗</a>)}</div>
+        </section>
+        <div class="svc-head svc-end">
+          <a href={serviceLink() + '#directory'}>← 全部档案</a>
+          <a href={serviceLink(next.slug)}>下一款　{next.name} →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

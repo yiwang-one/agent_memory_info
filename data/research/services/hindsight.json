@@ -1,0 +1,131 @@
+{
+  "slug": "hindsight",
+  "name": "Hindsight",
+  "vendor": "Hindsight AI（法律实体 Vectorize AI, Inc.，2026-12-01 由 Vectorize 更名，Boulder, CO）",
+  "date": "2026-12-31",
+  "kind": "开源与托管",
+  "intro": "开源 Agent 记忆服务，以 retain、recall、reflect 三操作和四网络记忆表示，让 Agent 从经验学习而非只回忆对话。",
+  "verdict": "Hindsight 是近期增长最快的开源记忆系统（星数 6.9 万至 7.7 万，API 口径未定），自称首个 LongMemEval 破 90%；更名显示产品已成公司主体。但财富 500 在产仅见论文自报、无具名客户，基准与效果数字均缺独立复现。",
+  "yesterday": "12 月 30 日无可核实的新 release 或官方公告；本轮 GitHub API 复核 pushed_at 为 2026-12-10，未见 12-30 推送的直接证据，维护强度以 releases 线与提交为准。",
+  "month": "12 月主线是公司品牌与版本收口：12 月 1 日官方博客与通稿宣布由 Vectorize 更名 Hindsight AI，开源仓库从 vectorize-io 迁至 hindsightai，域名切到 hindsight.ai，法律实体与 Vectorize RAG 平台保留原名；12 月 2 日发布更名后首版 v1.3.1；12 月 22 日发布 v1.4.1，提供 Linux、macOS、Windows 二进制与 Python wheel；第三方称 12 月 10 日有 v1.3.2，本轮 releases 接口未确认，待核。11 月 24 日上线 Knowledge Banks 多模态文档记忆库，作背景。客户数与收入无披露。",
+  "architecture": [
+    {
+      "stage": "写入（retain）",
+      "text": "对话与事件写入后做事实抽取、实体链接并归入四类网络：世界事实、Agent 经验、综合实体摘要与演化信念；工具失败与用户纠正被记为经验，供后续复用，写入进度有水位线保护。",
+      "label": "hindsightai/hindsight 仓库 README",
+      "url": "https://github.com/hindsightai/hindsight"
+    },
+    {
+      "stage": "表示与存储",
+      "text": "服务端跑在 PostgreSQL 加 pgvector，或 Oracle AI Database 23ai 且功能全对齐，也可用内嵌 pg0 单机模式；配置按全局、每租户、每记忆库三级分层；企业版提供构建在对象存储上的 Rust 记忆引擎 Memlake，面向亿级记忆规模。",
+      "label": "Hindsight Enterprise",
+      "url": "https://hindsight.ai/enterprise"
+    },
+    {
+      "stage": "召回与使用（recall）",
+      "text": "四路检索并行加可选重排，厂商自报多数相关记忆百毫秒内返回；每个记忆库自带 MCP 端点，编码 Agent 无需自定义代码即可接入，另有 Python、TypeScript、Go SDK 与纯 HTTP；自训小模型（决策、重排、嵌入）降低每步调用成本。",
+      "label": "Hindsight 官网首页",
+      "url": "https://hindsight.ai/"
+    },
+    {
+      "stage": "反思与维护（reflect）",
+      "text": "reflect 层对记忆库推理生成答案，把零散事实综合为心智模型并按新证据更新信念，更新路径可追溯；Knowledge Banks 把原始文档作为权威来源，冲突时压制相矛盾的记忆。",
+      "label": "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects",
+      "url": "https://arxiv.org/abs/2512.12818"
+    }
+  ],
+  "adoptions": [
+    {
+      "agent": "Hermes Agent",
+      "agentSlug": "hermes-agent",
+      "level": "官方可选",
+      "use": "Hindsight 在 Nous Research 的 Hermes 官方文档 Memory Providers 目录中作为记忆提供方分发（hermes plugins install hindsight，经 hermes memory setup 选用，同一时刻仅一个外部提供方生效）；Hindsight 侧称提供方移出 Hermes 核心树后由其团队维护，旧的 hindsight-hermes 独立插件已弃用。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Hermes Agent 官方文档 Memory Providers",
+      "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers"
+    },
+    {
+      "agent": "OpenClaw",
+      "agentSlug": "openclaw",
+      "level": "第三方插件",
+      "use": "社区开发者维护的 @etzelm/openclaw-memory-hindsight 原生插件占据 OpenClaw 记忆槽位，支持 replace 与 sidecar 两模式：每次提示前自动召回、运行后自动留存，按会话受众分记忆库避免群聊污染私有记忆；OpenClaw 官方文档的记忆引擎列表未含 Hindsight，属第三方生态。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "@etzelm/openclaw-memory-hindsight npm 包",
+      "url": "https://www.npmjs.com/package/@etzelm/openclaw-memory-hindsight"
+    },
+    {
+      "agent": "Claude Code 等编码 Agent",
+      "agentSlug": "claude-code",
+      "level": "第三方插件",
+      "use": "Hindsight 提供一条 npx 安装命令（@vectorize-io/hindsight-coding-agents），把 Claude Code、Codex CLI、Cursor CLI、opencode、Copilot CLI、TraeCode、WorkBuddy、CodeBuddy 等 20 多个 harness 接到按 git 历史与既往会话构建的每仓库记忆库；集成由 Hindsight 侧提供维护，各编码 Agent 官方支持未核。",
+      "scale": "未披露",
+      "scaleUrl": "",
+      "label": "Coding agents integrations",
+      "url": "https://hindsight.ai/oss/sdks/integrations/coding-agents"
+    }
+  ],
+  "metrics": [
+    {
+      "type": "开发者关注",
+      "value": "77315 stars、9333 forks（另一次 API 读取 69360、8380）",
+      "scope": "hindsightai/hindsight 仓库，2026-12-31 两次 GitHub API 读取相差约 8 千星，第三方统计页 12-29 记录 77090，疑部分接口缓存滞后，口径待下轮复核；仓库创建于 2025-10-30，官方更名博客（12-01）称逾 6 万开发者星标。star 是关注度口径，不代表用量。",
+      "label": "hindsightai/hindsight 仓库",
+      "url": "https://github.com/hindsightai/hindsight"
+    },
+    {
+      "type": "基准测试",
+      "value": "LongMemEval-S 94.6%、LoCoMo 92.0%、PersonaMem 86.6%；AMB sdebench 自报 Claude Code 每任务纠错 0.85 降至 0.36、成本 0.445 降至 0.338 美元",
+      "scope": "厂商官网基准页 2026-12 读取，口径为对照各数据集次优系统的自报结果；sdebench 为 61 个真实仓库任务、每任务 3 次均值、仅测成本与纠错次数变化；ACL 2026 demo 论文自报首个 LongMemEval 破 90%，2026-12 的 Mem-∞ 论文亦自报超越 Hindsight，均为作者报告，无独立复现。",
+      "label": "Hindsight benchmarks",
+      "url": "https://benchmarks.hindsight.ai/"
+    },
+    {
+      "type": "商业披露",
+      "value": "360 万美元种子轮",
+      "scope": "2024-10 报道，True Ventures 领投，Boulder；本轮未核到后续融资，公司自称财富 500 企业在产但无具名佐证。",
+      "label": "Vectorize Raises $3.6M in Seed Funding",
+      "url": "https://www.finsmes.com/2024/10/vectorize-raises-3-6m-in-seed-funding.html"
+    },
+    {
+      "type": "产品规模",
+      "value": "v1.4.1",
+      "scope": "GitHub Releases 页 2026-12-31 复核确认 v1.4.1 为最新正式版（页面日期未复读，12-22 为草稿记录口径）；API latest 仍返回 v1.3.1（2026-12-02），疑缓存滞后；第三方称 12-10 有 v1.3.2，接口未确认。版本节奏反映维护强度，不代表部署量。",
+      "label": "hindsightai/hindsight releases",
+      "url": "https://github.com/hindsightai/hindsight/releases"
+    }
+  ],
+  "business": "三种形态：MIT 开源自托管免费无功能锁；Cloud 按操作计费（2026-10-12 公布口径：retain 每百万 token 10 美元、recall 0.75 美元、reflect 每次 0.05 美元、存储超 30 天部分每百万 token 每月 0.25 美元），无固定月费与席位费；Enterprise 支持 AWS、GCP、Azure 的 BYOC 或本地部署，含 SSO、审计、SIEM 与最高 99.95% SLA。自训开放权重小模型（hs-decide-1-flash 0.8B、hs-rerank-1、hs-embed-1）替代部分 LLM 判断，厂商称最多便宜 2.5 倍、快 2 倍。竞争 Mem0、Zep、Letta、Supermemory。风险：财富 500 在产说法无具名客户，star 暴涨可能含话题热度，公司法律名与品牌名并存易造成采购与合同混淆。",
+  "opportunities": [
+    {
+      "title": "编码 Agent 每仓库经验记忆的收益验证",
+      "hypothesis": "编码 Agent 跨仓库反复犯同类错误，若每仓库记忆库加经验记忆真能降低纠错次数，同时使用多个 harness 的团队会愿为统一记忆层付费。成立条件是收益在多个 harness 与任务分布上可复现，且跨仓库记忆不互相污染。",
+      "test": "固定任务集与模型版本，对比装 Hindsight 记忆库与不装时 Claude Code、Codex CLI 的每任务纠错次数、成本与通过率，并加入跨仓库干扰任务组。失效条件：收益只在厂商基准出现，或污染使错误率上升。"
+    },
+    {
+      "title": "Postgres 与 Oracle 23ai 双后端成本对比",
+      "hypothesis": "Hindsight 是少数提供 Oracle 23ai 全功能后端的记忆系统，已有 Oracle 资产的企业可复用 DBA 与许可体系。成立条件是两后端检索质量与延迟一致，且复用现有授权使总成本低于新起 Postgres 集群。",
+      "test": "在 ARM 与 x86 机器各部署一种后端，跑同一摄取与查询集，记录 recall@k、p95 延迟、CPU 与内存占用、摄取吞吐，并统计十万级记忆库时的容量曲线。失效条件：Oracle 后端出现质量或延迟回退，或记忆库数量增大后管理成本反超。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Vectorize is now Hindsight AI（更名官方公告）",
+      "url": "https://hindsight.ai/blog/vectorize-is-now-hindsight-ai"
+    },
+    {
+      "label": "Vectorize AI, Inc. Becomes Hindsight AI（通稿）",
+      "url": "https://www.globenewswire.com/de/news-release/2026-12-01/3413350/0/en/vectorize-ai-inc-becomes-hindsight-ai-bringing-its-agent-memory-platform-under-a-new-name.html"
+    },
+    {
+      "label": "Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects（ACL 2026 demo）",
+      "url": "https://aclanthology.org/2026.acl-demo.27/"
+    },
+    {
+      "label": "Hindsight Cloud 注册入口",
+      "url": "https://ui.hindsight.vectorize.io/signup"
+    }
+  ],
+  "limits": "财富 500 在产客户名单与部署规模未披露，仅论文自报；Cloud 客户数、付费转化与收入未披露；v1.0 发布时点（第三方称 2026-10）与 v1.3.2 是否存在需查 releases 标签史；Knowledge Banks 的客服答对率 75% 到 85% 为厂商口径；Hermes 目录插件的维护责任与更新节奏待对照 Hermes 仓库核实（Hermes 官方文档已证实目录收录 Hindsight，本轮 API 显示 pushed_at 为 12-10，12-30 推送与 v1.4.1 具体日期均待复核）。"
+}
