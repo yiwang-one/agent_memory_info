@@ -1,0 +1,245 @@
+{
+  "slug": "hermes-agent",
+  "name": "Hermes Agent",
+  "company": "Nous Research",
+  "category": "常驻型",
+  "updated": "2026-12-31",
+  "verifiedThrough": "2026-12-31",
+  "version": "v1.1.0",
+  "summary": "记忆是两份有字符上限的小文件，装不下就报错让代理自己腾地方。会话存 SQLite 可全文检索，压缩改为提前在后台写摘要，技能按需分层加载。",
+  "architecture": "核心理念是自我改进的闭环：记忆由代理自己整理且不自动压缩，技能由代理从经验中写成 Markdown 并可修改，过去对话靠全文索引找回。提示词在会话开始时固定以保住前缀缓存，中途变化通过附在下一条消息上的说明传达。运行形态是本机 CLI 加一个连到各聊天平台的 gateway，也可托管到 Hermes Cloud。",
+  "coverage": "正式发行说明核到 2026-12-23 的 v1.1.0，12 月 24 日至 31 日未见新的正式版本。GitHub 发行页另有 canary 预发布，命名与正式标签不一致，未逐一核对。源码按主分支在 2026-12-31 读取了 5 个文件，未锁定提交，也未在本机运行。压缩的具体阈值与保留比例在源码中未读到数字。外部记忆提供方的实现与计费未读。",
+  "overviewTrend": "12 月的两个大版本把压缩从阻塞变成提前准备，把存储收口到统一接口，并把 ByteRover 与 RetainDB 移出核心成为插件。",
+  "sources": [
+    {"id": "docs", "title": "官方文档首页", "label": "Docs", "url": "https://hermes-agent.nousresearch.com/docs"},
+    {"id": "memory", "title": "持久记忆", "label": "Memory", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory"},
+    {"id": "providers", "title": "记忆提供方", "label": "Providers", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers"},
+    {"id": "sessions", "title": "会话", "label": "Sessions", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/sessions"},
+    {"id": "skills", "title": "技能系统", "label": "Skills", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"},
+    {"id": "v1-1-0", "title": "v1.1.0 发行说明", "label": "v1.1.0", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"},
+    {"id": "v1-0-0", "title": "v1.0.0 发行说明", "label": "v1.0.0", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0"},
+    {"id": "repo", "title": "仓库首页", "label": "Repo", "url": "https://github.com/NousResearch/hermes-agent"},
+    {"id": "releases", "title": "GitHub 发行列表", "label": "Releases", "url": "https://github.com/NousResearch/hermes-agent/releases"},
+    {"id": "src-memory-tool", "title": "源码 tools/memory_tool.py", "label": "memory_tool.py", "url": "https://github.com/NousResearch/hermes-agent/blob/main/tools/memory_tool.py"},
+    {"id": "src-memory-store", "title": "源码 tools/memory_tool_store.py", "label": "memory_tool_store.py", "url": "https://github.com/NousResearch/hermes-agent/blob/main/tools/memory_tool_store.py"},
+    {"id": "src-memory-delta", "title": "源码 agent/memory_delta.py", "label": "memory_delta.py", "url": "https://github.com/NousResearch/hermes-agent/blob/main/agent/memory_delta.py"},
+    {"id": "src-compression", "title": "源码 agent/compaction/conversation_compression.py", "label": "conversation_compression.py", "url": "https://github.com/NousResearch/hermes-agent/blob/main/agent/compaction/conversation_compression.py"},
+    {"id": "src-session-search", "title": "源码 tools/session_search_tool.py", "label": "session_search_tool.py", "url": "https://github.com/NousResearch/hermes-agent/blob/main/tools/session_search_tool.py"}
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "name": "固定提示与技能索引",
+      "term": "system prompt、skills_list、§ 分隔块",
+      "brief": "记忆块与技能清单在会话开始时写入提示词后不再变动",
+      "question": "一个会话可能持续数天，提示词里的记忆和技能怎样既保持最新又不破坏缓存？",
+      "how": "会话开始时从磁盘读入 MEMORY.md 和 USER.md，渲染成以 § 分隔的固定块写入系统提示；技能只放名称、描述和类别，约 3000 token，正文按需用 skill_view 加载。提示词在会话内不变，以保住提供方的前缀缓存。会话中途新增或删除技能时，下一条用户消息附带一段说明，列出新增和移除的技能。",
+      "tradeoff": "固定的代价是变化只能靠附加说明传达，压缩重建提示词时才真正同步。技能清单本身占用每次请求的固定开销，技能越多这部分越大。",
+      "refs": ["memory", "skills", "src-memory-store"],
+      "topic": "bounded-memory"
+    },
+    {
+      "id": "memory",
+      "name": "有界精选记忆",
+      "term": "memory 工具、MEMORY.md、USER.md",
+      "brief": "代理自己增删改条目，满了就报错",
+      "question": "不让记忆无限增长，又让代理决定记什么，这两点怎样同时成立？",
+      "how": "代理通过 memory 工具对两个目标做 add、patch、remove，或一批 operations。条目以 § 分隔，写入前扫描注入、凭据外泄和不可见字符等威胁模式，完全重复的条目直接拒绝。超出上限时不自动压缩而是报错，错误里给出当前字数和需腾出的字数，要求用同一批次先删或缩再增。文件写入用原子替换，进程间用文件锁。",
+      "tradeoff": "replace 动作已移除，因为它曾被当作查找替换而抹掉同条目里的其他事实。别的会话改了记忆后，当前会话只在下一条用户消息上收到变更清单，压缩后这些清单会被丢弃。",
+      "refs": ["memory", "src-memory-tool", "src-memory-store", "src-memory-delta"],
+      "topic": "bounded-memory"
+    },
+    {
+      "id": "context",
+      "name": "压缩与预备摘要",
+      "term": "prepare_ahead、session split、idle_compact_after_seconds",
+      "brief": "后台提前写好摘要，压缩时直接使用",
+      "question": "长聊天压缩时要等摘要写完，怎样让这一步不再卡住对话？",
+      "how": "内置压缩先用不调模型的方式回收旧工具输出，再选安全的头、中、尾三段，中段交给辅助模型写摘要，摘要存在后才组装结果。v1.1.0 起默认在聊天接近阈值前就在后台写下一份摘要，自动压缩和 /compress 直接复用，就绪时约 0.1 秒，原先要等 10 到 40 秒。压缩会切出带父会话编号的新会话。",
+      "tradeoff": "预备摘要在写完后到实际压缩之间会有新消息，这段内容不在摘要里，只能靠保留的尾部。提前摘要要额外消耗一次辅助模型调用，关闭方法是 compression.prepare_ahead 设为 false。",
+      "refs": ["v1-1-0", "v1-0-0", "sessions", "src-compression"],
+      "topic": "prepared-compression"
+    },
+    {
+      "id": "agents",
+      "name": "子代理与委派",
+      "term": "subagent、delegate_task、worktree",
+      "brief": "后台子代理各有对话和工作树，中断后可续",
+      "question": "把一部分工作交给子代理时，它的上下文与记忆和主对话是什么关系？",
+      "how": "主代理可启动后台子代理，子代理有自己的对话和 git 工作树。v1.0.0 起子代理默认不再限制步数。被重启或故障中断的子代理可以在自己的对话和工作树里继续。子代理的 execute_code 变量在压缩后保留。委派结果回传前经过与聊天平台发送相同的脱敏。",
+      "tradeoff": "子代理与主代理不共享有界记忆文件，记忆按 profile 隔离而不是按代理隔离。子代理各自消耗模型额度。",
+      "refs": ["v1-0-0", "v1-1-0", "providers"],
+      "topic": "skills-as-memory"
+    },
+    {
+      "id": "retrieval",
+      "name": "会话全文检索",
+      "term": "session_search、FTS5、lineage",
+      "brief": "不调模型，直接从会话库取原文",
+      "question": "细节没有进记忆文件时，代理怎样找回过去对话里的原话？",
+      "how": "session_search 按参数自动判断模式：query 是发现模式，用 FTS5 按压缩谱系去重，只对最高分结果补充细节；session_id 加消息编号是上下滚动；query 加 session_id 是单会话内搜索；只给 session_id 是读取；无参数是浏览。所有模式返回的都是数据库里的真实消息，没有模型调用。",
+      "tradeoff": "文档说明代理在同一会话内很少主动查历史，因为内容还在上下文里，所以这套机制的价值取决于会话边界是否合理。网关里的聊天是一个连续会话，不主动 /new 就很难触发检索。",
+      "refs": ["memory", "sessions", "src-session-search"],
+      "topic": "skills-as-memory"
+    },
+    {
+      "id": "session",
+      "name": "会话库与边界",
+      "term": "state.db、profile、/new",
+      "brief": "所有平台的消息进同一个 SQLite，按 profile 隔离",
+      "question": "来自命令行和十来个聊天平台的历史怎样统一保存，又按什么分开？",
+      "how": "每次对话都存入 ~/.hermes/state.db，含标题、模型配置、提示词快照、完整消息、token 计数和父会话编号，附 FTS5 索引。v1.0.0 把存储收口为一个接口，SQLite 是随附实现。记忆和会话都按 profile 隔离，同一 gateway 的已验证操作者可以接入同一会话。网关聊天默认连续，跨重启保留。",
+      "tradeoff": "记忆系统围绕会话结束设计，文档建议在任务或话题切换时 /new，网关场景需要用户自己制造边界。v1.1.0 提到 832 MB 测试库，说明长期运行后库会变大，索引重建和读取成本随之上升。",
+      "refs": ["sessions", "memory", "v1-0-0", "v1-1-0"],
+      "topic": "bounded-memory"
+    },
+    {
+      "id": "runtime",
+      "name": "运行形态",
+      "term": "CLI、gateway、Desktop、Hermes Cloud",
+      "brief": "本机运行为主，可连聊天平台或托管云端",
+      "question": "一个可以留着的代理跑在哪里，记忆跟着机器还是跟着账号？",
+      "how": "可作命令行、桌面应用或 gateway 运行，gateway 连 Telegram、Discord、Slack、WhatsApp、Signal、Matrix、Teams 等。飞书、微信、QQ、钉钉在 v1.0.0 移为插件。Hermes Cloud 的机器登录后自动出现，设置里可把 profile、记忆、技能、计划和聊天打包备份或迁移。v1.1.0 提供插件 Python SDK 的首个测试版。",
+      "tradeoff": "记忆按 Hermes home 目录隔离，两个进程共用一个目录会互相叠加条目。云端迁移意味着记忆文件离开本机，托管边界由服务方决定，本档案未核其数据政策。",
+      "refs": ["v1-0-0", "v1-1-0", "memory"],
+      "topic": "prepared-compression"
+    }
+  ],
+  "events": [
+    {
+      "id": "v1-1-0",
+      "date": "2026-12-23",
+      "version": "v1.1.0",
+      "title": "预备式压缩默认开启",
+      "summary": "摘要提前在后台写好，压缩就绪时约 0.1 秒；压缩期间到达的消息先保存再压缩；重开压缩过的聊天更轻。",
+      "body": "另有 Codex 登录改用 OpenAI 侧压缩，手动 /compress 在一次实测中从 52.6 秒降到 7.3 秒。会话库损坏时只重建搜索索引，832 MB 测试库中记录后台任务持锁时间从 18.8 毫秒降到 0.3 毫秒。约 9880 次提交。",
+      "refs": ["v1-1-0"]
+    },
+    {
+      "id": "canary-12-10",
+      "date": "2026-12-10",
+      "version": "canary.20261210T065530Z-v1.0.0",
+      "title": "canary 预发布",
+      "summary": "GitHub 发行列表显示 12 月 10 日有一个标记为预发布的 canary 版本，未读其说明。",
+      "body": "canary 命名与正式标签不一致，本档案只记录存在，不据此推断功能变化。",
+      "refs": ["releases"]
+    },
+    {
+      "id": "v1-0-0",
+      "date": "2026-12-08",
+      "version": "v1.0.0",
+      "title": "存储接口统一，记忆提供方外移",
+      "summary": "对话存储改为统一接口，SQLite 为随附实现；ByteRover 与 RetainDB 移出核心成为 Hermes Labs 插件；提供方获得模型与续接信息。",
+      "body": "子代理默认不限步数。闲置聊天可按 idle_compact_after_seconds 在后台压缩。设置里可备份或迁移到 Hermes Cloud。约 22110 次提交，发布时两项 CI 测试被豁免并记录在发行页。",
+      "refs": ["v1-0-0"]
+    }
+  ],
+  "trends": {
+    "day": {
+      "summary": "昨日（12 月 30 日）未发现新的正式版本或 canary。最后一个正式版本是 12 月 23 日的 v1.1.0。",
+      "events": [],
+      "refs": ["releases"]
+    },
+    "month": {
+      "summary": "近 30 天有 v1.0.0 和 v1.1.0 两个正式版本。与记忆相关的变化有三处：存储收口为统一接口，两个记忆提供方移出核心，压缩改为提前准备并保留压缩期间到达的消息。",
+      "events": ["v1-0-0", "v1-1-0"],
+      "refs": ["v1-0-0", "v1-1-0"]
+    },
+    "half": {
+      "summary": "仓库标签从 8 月的 v2026.8.x 到 9 月的 v2026.9.24，再到 12 月的 v1.0.0 与 v1.1.0，命名方式中途改变。12 月前的标签只核到名字，未读对应说明，半年趋势暂以 12 月两版为依据，更早的演进是缺口。",
+      "events": ["v1-0-0", "v1-1-0"],
+      "refs": ["releases"]
+    }
+  },
+  "topics": [
+    {
+      "id": "bounded-memory",
+      "label": "有界记忆",
+      "title": "装不下就报错的记忆设计意味着什么",
+      "lead": "Hermes 把记忆总量锁在约 3575 字符内，拒绝自动压缩，让代理在写入失败时自己决定删什么。",
+      "sections": [
+        {
+          "title": "上限与分隔",
+          "text": "MEMORY.md 上限 2200 字符，USER.md 上限 1375 字符，按字符而非 token 计量，与模型无关。memory_tool_store.py 用 § 作为条目分隔符，并用两个固定块标题渲染进提示词；文件里若出现超过整库上限的单段文本，工具会拒绝写入并提示这是未用分隔符的自由文本。"
+        },
+        {
+          "title": "满载时的批处理",
+          "text": "写入超出上限时返回错误，示例为 2100/2200 字符、新增 250 字符、需腾出 153 字符，并要求用同一批 operations 先删或缩再增，因为上限只检查批次结果。这让整理成为写入动作的一部分，而不是后台任务。"
+        },
+        {
+          "title": "安全扫描与重复",
+          "text": "条目在落盘前经 scan_for_threats 的严格模式扫描，覆盖提示注入、凭据外泄、SSH 后门和不可见 Unicode。完全重复的条目返回成功但不写入。写入用原子替换，Unix 用 fcntl、Windows 用 msvcrt 加锁。"
+        },
+        {
+          "title": "可复现的对照",
+          "text": "固定主分支提交，用 memory 工具向 MEMORY.md 写入一条 2100 字符的条目，再写 250 字符的新条目，预期收到含具体数字的错误；接着用一批 operations 删除第一条并新增，预期成功。另用 skill_view 与 session_search 之外的普通对话验证：当前会话的提示词块不变，下一条用户消息附带变更清单。"
+        }
+      ],
+      "refs": ["memory", "src-memory-store", "src-memory-tool", "src-memory-delta"]
+    },
+    {
+      "id": "prepared-compression",
+      "label": "预备式压缩",
+      "title": "提前写好的摘要怎样处理它没见过的新消息",
+      "lead": "预备摘要把等待移到后台，但摘要写完到实际压缩之间的消息不在摘要里，只能靠保留的尾部兜住。",
+      "sections": [
+        {
+          "title": "压缩的四步",
+          "text": "conversation_compression.py 的说明和文档一致：先探测可行性，再回收旧工具输出而不调模型，然后选头、中、尾三段并把中段交给辅助模型，最后在摘要存在后才组装。整个过程在带超时的守护线程里执行，提交经 CompressionCommitFence 放行，超时后的工作被丢弃。"
+        },
+        {
+          "title": "预备与复用",
+          "text": "v1.1.0 的发行说明写明默认开启提前准备，自动压缩和 /compress 都复用已写好的摘要，就绪时约 0.1 秒，且在 Stop 和重开聊天后仍可使用。关闭项是 compression.prepare_ahead。v1.0.0 另有 idle_compact_after_seconds 让闲置聊天在后台压缩。"
+        },
+        {
+          "title": "与记忆提供方的衔接",
+          "text": "文档说明压缩前的完整转录会交给已启用的外部记忆提供方，并经过与聊天发送相同的脱敏。压缩重建提示词时，memory_delta.py 会清除旧的消息附带变更清单，因为提示词已按磁盘上的记忆重新渲染。"
+        },
+        {
+          "title": "可复现的对照",
+          "text": "用同一脚本把会话推到阈值附近，分别在 prepare_ahead 开与关时记录 /compress 的耗时。开启时预期接近 0.1 秒；关闭时预期出现 10 到 40 秒量级的等待。再在摘要写好后追加十条消息再触发压缩，检查尾部是否完整保留这十条。"
+        }
+      ],
+      "refs": ["src-compression", "v1-1-0", "v1-0-0", "providers", "src-memory-delta"]
+    },
+    {
+      "id": "skills-as-memory",
+      "label": "技能即记忆",
+      "title": "把经验写成技能文件而不是记忆条目",
+      "lead": "Hermes 让代理用 skill_manage 把做法写成 SKILL.md，技能列表常驻提示词，正文按需加载，这是一条独立于 MEMORY.md 的程序性记忆通道。",
+      "sections": [
+        {
+          "title": "三层加载",
+          "text": "第零层是 skills_list 返回名称、描述和类别，约 3000 token；第一层用 skill_view 读完整 SKILL.md；第二层读其中的参考文件。代理只在需要时加载正文。SKILL.md 带 frontmatter，正文分何时使用、步骤、陷阱和验证。"
+        },
+        {
+          "title": "代理自己写技能",
+          "text": "/learn 从本地文档、网页、刚走完的流程或粘贴的笔记生成技能，结果由代理通过 skill_manage 保存，因此受技能写入审批门控制。代理也可以修改或删除任何技能。技能目录是 ~/.hermes/skills，可再加外部目录。"
+        },
+        {
+          "title": "中途变化的传达",
+          "text": "技能清单在固定的提示词里，会话中途安装、创建或删除技能时，下一条用户消息附带一段只发一次的说明，列出新增技能及其描述和被移除的技能，提示词本身要到下次压缩才更新。这与记忆变更清单是同一机制。"
+        },
+        {
+          "title": "与检索的分工",
+          "text": "技能保存怎么做，记忆保存事实，session_search 保存原话。三者按需进入上下文的代价不同：技能清单每轮都在，记忆块每轮都在且总量固定，会话检索只在调用时占用。文档没有给出三者使用比例的数据。"
+        }
+      ],
+      "refs": ["skills", "memory", "src-session-search"]
+    }
+  ],
+  "insight": {
+    "title": "预备摘要的提前量与陈旧度之间在哪里平衡",
+    "lead": "假设预备摘要写得越早，压缩等待越短，但摘要与压缩时刻之间的消息越多，压缩后对这些消息的回忆越依赖尾部保留。",
+    "scenario": "一段长任务会话在接近阈值时触发后台摘要，随后用户继续对话若干轮再触发压缩。反面证据是发行说明称压缩保留了完整的最后一条回答，且 v1.1.0 修复了压缩循环，说明尾部保留可能已覆盖大部分间隙。",
+    "groups": [
+      {"name": "A 关闭预备", "text": "compression.prepare_ahead 设为 false，压缩时同步写摘要。"},
+      {"name": "B 默认预备", "text": "保持默认，在接近阈值时后台写摘要。"},
+      {"name": "C 预备加闲置压缩", "text": "默认预备之上设置 idle_compact_after_seconds，让闲置时也压缩。"},
+      {"name": "D 不压缩基线", "text": "用足够大的窗口关闭自动压缩，作为细节保留的上限参照。"}
+    ],
+    "criteria": "每组记录 /compress 耗时、压缩后追问间隙内事实的答对数、每轮上下文 token 和辅助模型调用次数。间隙事实放在摘要写完之后、压缩之前的固定轮次里，例如某个版本号只出现过一次。B 若在耗时上接近 0.1 秒且答对数不低于 A，预备无代价；若 B 的答对数明显低于 A，说明间隙信息丢失，需评估 C 能否缓解。每配置至少重复 5 次。",
+    "server": "Hermes 以本机 SQLite 为主，服务器侧的负载点是长期运行 gateway 的会话库增长与 FTS5 索引维护，以及外部记忆提供方的远程调用。先测量 session_search 在数百 MB 库上的延迟，再测多 profile 并发写入时的锁等待。服务器侧机会成立的前提是团队需要跨机器共享会话与记忆，且集中存储能降低每个 profile 的索引维护成本；本档案未找到官方的多人共享记忆方案。",
+    "refs": ["v1-1-0", "sessions", "providers", "src-compression"]
+  }
+}

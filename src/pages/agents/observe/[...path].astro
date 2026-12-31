@@ -1,0 +1,21 @@
+---
+import ObservationHome from '../../../components/agents/ObservationHome.astro';
+import ObservationArticle from '../../../components/agents/ObservationArticle.astro';
+import { articles, issues, type Article, type Issue } from '../../../lib/observations';
+
+export function getStaticPaths() {
+  return issues.flatMap(issue => {
+    const date = issue.brief.date;
+    return [
+      { params: { path: date }, props: { issue } },
+      ...articles(issue).map(article => ({
+        params: { path: date + '/' + article.path }, props: { issue, article },
+      })),
+    ];
+  });
+}
+
+interface Props { issue: Issue; article?: Article }
+const { issue, article } = Astro.props;
+---
+{article ? <ObservationArticle issue={issue} article={article} /> : <ObservationHome issue={issue} />}

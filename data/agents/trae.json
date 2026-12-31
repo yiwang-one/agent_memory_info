@@ -1,0 +1,290 @@
+{
+  "slug": "trae",
+  "name": "TRAE",
+  "company": "字节跳动",
+  "category": "Coding",
+  "updated": "2026-12-31",
+  "verifiedThrough": "2026-12-16",
+  "version": "v3.4.38",
+  "summary": "规则以四种生效方式进入上下文，记忆分全局与项目两层存在本机，只有本地和工作树任务会写记忆。云端、SSH 和手机扩展了入口，但不产生记忆。",
+  "architecture": "Agent 窗口与 IDE 窗口双模式协同，规则、技能、MCP 和记忆在两窗口间同步。项目规则随仓库，记忆留在本机目录，Spec 文档写回仓库。运行环境分本地、工作树、云端和 SSH，目录信任决定项目配置能否加载，记忆边界随任务所在环境变化。",
+  "coverage": "官方更新日志核到 2026-12-16 的 v3.4.38，12 月 17 日至 30 日未见官方条目，社区帖子提到更高的版本号但未在官方日志确认。个人版更新日志只核到 2026 年 11 月初以后的条目，7 月至 10 月的演进主要依据火山引擎上的企业版日志。云端任务是否读取仓库内的规则文件、记忆文件的加载上限、Subagent 能否读写记忆、本机会话的保留期均未核实。",
+  "overviewTrend": "11 月起目录信任成为项目规则、技能和 Hooks 的总开关，12 月又修补了上下文预算和会话恢复，记忆与规则能否生效开始由环境和信任状态决定。",
+  "sources": [
+    {"id": "memory-doc", "title": "记忆", "label": "Memory", "url": "https://docs.trae.cn/ide_memories"},
+    {"id": "rules-doc", "title": "规则", "label": "Rules", "url": "https://docs.trae.cn/ide/rules"},
+    {"id": "trust", "title": "目录信任与自动运行", "label": "Trust", "url": "https://docs.trae.cn/ide_auto-run-and-security"},
+    {"id": "agent-window", "title": "Agent 窗口快速开始", "label": "Agent window", "url": "https://docs.trae.cn/ide_get-started-with-the-agent-window"},
+    {"id": "context-at", "title": "通过 @ 符号引用上下文", "label": "Context", "url": "https://docs.trae.cn/ide_number-sign"},
+    {"id": "code-index", "title": "工作区代码索引", "label": "Code index", "url": "https://docs.trae.cn/ide/codebase-indexing"},
+    {"id": "subagents", "title": "子智能体", "label": "Subagents", "url": "https://docs.trae.cn/ide_subagents"},
+    {"id": "solo-agent", "title": "SOLO Agent 与 Spec 模式", "label": "SOLO Agent", "url": "https://docs.trae.cn/ide/solo-coder?_lang=zh"},
+    {"id": "custom-agent", "title": "创建并管理自定义智能体", "label": "Custom agents", "url": "https://docs.trae.cn/ide/agent?_lang=zh"},
+    {"id": "hooks", "title": "Hook 配置详解", "label": "Hooks", "url": "https://docs.trae.cn/ide_hook-configuration-reference"},
+    {"id": "changelog", "title": "文档更新日志", "label": "Changelog", "url": "https://docs.trae.cn/ide_changelog"},
+    {"id": "changelog-site", "title": "官网更新日志", "label": "Releases", "url": "https://www.trae.cn/changelog"},
+    {"id": "ent-release", "title": "企业版更新日志", "label": "Enterprise notes", "url": "https://docs.volcengine.com/docs/trae-cn/release-notes?lang=zh"},
+    {"id": "merge", "title": "TraeCode 与 TraeWork 融合说明", "label": "Merge", "url": "https://docs.volcengine.com/docs/trae-cn/trae-traecode-traework-merge?lang=zh"}
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "name": "规则",
+      "term": ".trae/rules、AGENTS.md、CLAUDE.md",
+      "brief": "人写的 Markdown 规则，按四种生效方式进入对话",
+      "question": "怎样让项目约定按需进入上下文而不是全部常驻？",
+      "how": "项目规则放在 .trae/rules，frontmatter 的 alwaysApply、globs、description 决定始终生效、匹配文件时生效、由 AI 判断或 #Rule 手动四种方式，目录至多嵌套三层，子目录规则在提到或读取该目录文件时携带。根目录 AGENTS.md、CLAUDE.md、CLAUDE.local.md 需在设置中打开导入开关。全局规则在设置中配置，对所有项目生效。",
+      "tradeoff": "规则只是上下文，官方建议改规则后新开对话，并承认模型可能沿用现有代码风格而非新规则。未信任目录不加载项目规则、技能、命令和 Hooks，但全局规则照常生效。",
+      "refs": ["rules-doc", "trust"],
+      "topic": "rules-and-trust"
+    },
+    {
+      "id": "memory",
+      "name": "记忆",
+      "term": "user_profile.md、project_memory.md",
+      "brief": "AI 自动或按请求写入的本机笔记，分全局与项目两层",
+      "question": "怎样让一次纠正进入下一次会话，又能被本人检查和删除？",
+      "how": "记忆开关在设置的规则与记忆中。全局记忆存在用户目录 .trae-cn/memory 下的 user_profile.md，项目记忆按项目路径存 project_memory.md，两者都能直接编辑。AI 会自动识别有价值的偏好创建或更新记忆，也接受记住、修改、删除的指令。一次性指令、模糊偏好和敏感信息不自动保存。",
+      "tradeoff": "记忆只在本机，不跨电脑。Agent 窗口里只有本地和工作树任务支持生成记忆，云端和 SSH 任务不写。记忆如何被选中加载、是否有大小上限，文档未说明。",
+      "refs": ["memory-doc", "agent-window"],
+      "topic": "local-memory"
+    },
+    {
+      "id": "context",
+      "name": "上下文组织",
+      "term": "@File、@Folder、@Workspace、压缩",
+      "brief": "用 @ 显式引用文件、文件夹和历史会话，必要时手动压缩",
+      "question": "怎样让模型按需拿到项目内容而不把整库常驻？",
+      "how": "输入 @File、@Folder、@Workspace 可把文件、目录或整个工作区加入对话，@Past Chats 引用当前项目的历史会话。工具面板的上下文页实时列出技能、文件和联网搜索等引用，超出预期时可点压缩。v3.4.37 修复了大文件引用超出上下文预算被误判为空文件的问题。",
+      "tradeoff": "@Folder 和 @Workspace 依赖代码索引，文件超过 5000 个需手动构建，索引未完成时召回不完整。压缩的触发条件和保留策略文档未说明，只能从更新日志看到长对话整理曾出现存储异常。",
+      "refs": ["context-at", "code-index", "agent-window"],
+      "topic": "multi-env-handoff"
+    },
+    {
+      "id": "agents",
+      "name": "智能体协作",
+      "term": "内置 Agent、Subagent、.trae/specs",
+      "brief": "主控 Agent 按描述匹配调用独立上下文的 Subagent",
+      "question": "怎样把大块检索和模块化任务隔离出主对话，并把计划沉淀为文件？",
+      "how": "自定义智能体可配置提示词、MCP 和内置工具，打开可被调用后拥有独立上下文。Subagent 用 Markdown 定义，frontmatter 含 name、description、model、tools、disallowedTools 和 mcpServers，分用户级和项目级，项目级覆盖同名用户级。SOLO 的 Spec 模式把大纲、任务列表和验收清单写到 .trae/specs，可纳入版本控制。",
+      "tradeoff": "只有内置 Agent 能调用 Subagent，调度靠 description 匹配，描述模糊会漏调或误触发。Subagent 字段里没有记忆配置，其结果如何回到主对话由 Agent 汇总，文档未给出摘要规则。",
+      "refs": ["subagents", "custom-agent", "solo-agent"],
+      "topic": "rules-and-trust"
+    },
+    {
+      "id": "retrieval",
+      "name": "知识获取",
+      "term": "代码索引、企业文档集、联网搜索",
+      "brief": "本地代码索引支撑工作区问答，文档集能力向企业版收拢",
+      "question": "项目外的知识怎样进入对话，哪些路径已被收回？",
+      "how": "项目代码通过本地索引支持 @Workspace 和 @Folder 问答，可用忽略文件排除敏感内容。Subagent 的工具列表含 Glob、Grep、Read、WebFetch 和 WebSearch。企业版可把飞书文档添加为企业文档集，个人版的索引与文档能力已于 2026 年 10 月 22 日下线。",
+      "tradeoff": "文档集的索引方式、是否使用向量以及数据存放位置未在文档中说明。个人版 @Doc 下线后历史索引与本地缓存被清理，官方建议改用上传附件。",
+      "refs": ["code-index", "subagents", "context-at", "ent-release"],
+      "topic": "multi-env-handoff"
+    },
+    {
+      "id": "session",
+      "name": "会话状态",
+      "term": "任务、Fork Chat、历史消息编辑",
+      "brief": "任务对话在本机延续，可从任一节点分叉，中断后可恢复",
+      "question": "长任务的对话状态在哪里保存，断线或改主意后能否接续？",
+      "how": "Agent 窗口以任务为单位管理对话，本地任务的对话流和产物与 IDE 窗口自动同步。Fork Chat 可从任一对话节点创建继承前置上下文的新会话，v3.4.30 支持原地编辑历史消息重发。v3.4.21 改进网络中断或进程异常后的恢复，v3.4.19 起持续保存输入草稿。云端个人助理可跨设备查看历史。",
+      "tradeoff": "本地或远程 AI 数据损坏时 Agent 可能无法启动，说明会话依赖本机数据。云端任务历史的保存位置与保留期未说明。删除任务会连带删除关联的部署站点。",
+      "refs": ["agent-window", "changelog", "ent-release"],
+      "topic": "multi-env-handoff"
+    },
+    {
+      "id": "runtime",
+      "name": "执行环境",
+      "term": "本地、工作树、云端、SSH、移动端",
+      "brief": "四类运行环境加手机入口，决定配置加载与记忆写入",
+      "question": "同一项目在不同环境运行时，规则、记忆和会话各能带到哪里？",
+      "how": "本地任务在项目目录执行，工作树任务为每个任务建立独立目录和分支，云端任务在隔离环境使用云端运行时，SSH 任务在远程主机执行。目录信任决定是否加载项目规则、技能、命令和 Hooks。企业版可配置沙箱策略限定文件读写与网络范围，管理员可控制云端任务与移动端登录权限。手机可向桌面端下发任务并同步进度。",
+      "tradeoff": "只有本地和工作树任务生成记忆，云端任务是否读取仓库中的规则文档未说明。自动运行命令会在沙箱外执行，官方建议非必要不开。Remote SSH 的重连与安装问题在 11 月至 12 月多次修复。",
+      "refs": ["agent-window", "trust", "ent-release", "changelog"],
+      "topic": "multi-env-handoff"
+    }
+  ],
+  "events": [
+    {
+      "id": "v3-4-37",
+      "date": "2026-12-15",
+      "version": "v3.4.37",
+      "title": "上下文预算与会话恢复修复",
+      "summary": "大型文件引用超出上下文预算不再被误判为空文件，会话恢复时过期工具结果不再卡住后续请求。",
+      "body": "两天前的 v3.4.35 还修复了任务切换运行环境后仍读取旧环境会话的问题。影响是长会话续接和大文件引用两类常见中断得到修补，官方未给出复现条件，也未说明压缩策略是否随之改变。",
+      "refs": ["changelog", "changelog-site"]
+    },
+    {
+      "id": "ent-hooks-dec",
+      "date": "2026-12-09",
+      "version": "企业版",
+      "title": "Hooks 带上仓库与分支信息",
+      "summary": "企业 Hook 参数新增仓库地址和分支名，并上线按 Hook 会话 ID 查询用量明细的接口。",
+      "body": "Hooks 可在 SessionStart 和 UserPromptSubmit 注入上下文，10 月 28 日起支持失败时阻断或跳过。影响是企业可以按仓库和分支统计与审计智能体会话，个人版 Hook 的运行数据未见说明。同日公告自 12 月 11 日起运营主体变更。",
+      "refs": ["ent-release", "hooks"]
+    },
+    {
+      "id": "mobile-dispatch",
+      "date": "2026-12-07",
+      "version": "企业版",
+      "title": "手机向桌面端下发任务",
+      "summary": "TRAE 移动端可连接桌面端，选择活跃项目下发任务，并在两端同步对话、进度和产出。",
+      "body": "执行仍在桌面端，手机负责入口和查看。结合 10 月 22 日管理员可控制云端任务与移动端登录权限，入口扩展伴随权限收紧。记忆不因手机入口产生，仍由桌面端任务所在环境决定是否写入。",
+      "refs": ["ent-release"]
+    },
+    {
+      "id": "v3-4-28",
+      "date": "2026-11-30",
+      "version": "v3.4.28",
+      "title": "云端个人助理跨设备延续",
+      "summary": "云端个人助理与项目助理可跨设备查看历史、发送消息并处理确认，另增个人自动化工作台。",
+      "body": "历史由账号在云端承载并在多端连续，这与本机记忆是两条互不相通的线。自动化任务可集中管理并查看执行历史，文档未说明这些任务的会话是否生成记忆。",
+      "refs": ["changelog-site", "changelog"]
+    },
+    {
+      "id": "v3-4-18",
+      "date": "2026-11-10",
+      "version": "v3.4.18",
+      "title": "目录信任进入 Agent 窗口",
+      "summary": "打开或创建项目时确认目录信任，未信任目录不加载项目规则、技能、命令和 Hooks，终端命令不运行。",
+      "body": "同时支持在 Agent 窗口直接编辑全局和项目 Hooks 配置。影响是项目级配置从默认加载改为信任后加载，同事克隆的仓库若未确认信任，规则、技能与 Hooks 都不会进入对话。",
+      "refs": ["changelog", "trust", "agent-window"]
+    },
+    {
+      "id": "index-docs-offline",
+      "date": "2026-10-22",
+      "version": "2026 年 10 月 22 日客户端",
+      "title": "索引与文档能力下线",
+      "summary": "个人版设置中的索引与文档下线，@Doc 不可用，历史索引与本地缓存被清理，源代码不受影响。",
+      "body": "官方建议改用上传附件引用文件。企业版同日新增管理员对云端任务以及移动端、网页端登录的权限控制。影响是个人版的知识获取回到代码索引加附件，文档集成为企业能力。",
+      "refs": ["context-at", "ent-release"]
+    },
+    {
+      "id": "goal-workflow",
+      "date": "2026-08-06",
+      "version": "企业版",
+      "title": "SOLO 模式加入 Goal 工作流",
+      "summary": "Goal 把单轮执行升级为目标导向的多轮续跑，由智能体自主规划路径并持续推进直到完成。",
+      "body": "与 Plan、Spec 一起构成三种内置工作流。影响是长任务的推进方式从人逐步拆解转为目标约束，多轮续跑中上下文如何整理文档未说明。8 月 28 日内置 Agent 与 SOLO Agent 合并为 Agent。",
+      "refs": ["ent-release", "solo-agent"]
+    },
+    {
+      "id": "memory-subagent",
+      "date": "2026-06-29",
+      "version": "企业版",
+      "title": "记忆、Subagent 与 Fork Chat 上线",
+      "summary": "企业版同日支持记忆功能、Markdown 定义的子智能体，以及从任一对话节点创建会话副本。",
+      "body": "Hooks 已于 6 月 9 日随 v3.3.65 支持。这三项构成本档案描述的记忆与协作基础，个人版对应的上线日期未单独核到。TraeCode 与 TraeWork 随后融合为统一的 TRAE，桌面、网页和移动端同步项目资料与任务进度。",
+      "refs": ["ent-release", "memory-doc", "subagents", "merge"]
+    }
+  ],
+  "trends": {
+    "day": {
+      "summary": "昨日（12 月 30 日）在本轮打开的官网与文档更新日志中没有新条目，最后一条是 12 月 16 日的 v3.4.38，无法判断有无变化，不代表没有更新。",
+      "events": [],
+      "refs": ["changelog-site", "changelog"]
+    },
+    "month": {
+      "summary": "近 30 天的官方条目集中在 12 月 3 日至 16 日。个人版修的是会话与上下文的可靠性，企业版补的是 Hooks 的仓库分支参数和手机入口。记忆本身没有新条目，变化在它所处的环境：恢复、审计与入口。",
+      "events": ["v3-4-37", "ent-hooks-dec", "mobile-dispatch"],
+      "refs": ["changelog", "changelog-site", "ent-release"]
+    },
+    "half": {
+      "summary": "半年内分三个阶段。窗口开始前两天，记忆、Subagent 与 Fork Chat 刚上线打底，8 月加入 Goal 工作流并合并 Agent，10 月到 12 月转向边界与治理：文档能力下线、目录信任、云端历史跨设备、手机入口与权限控制。记忆始终留在本机，仓库里的规则与 Spec 文档承担跨环境交接。",
+      "events": ["v3-4-37", "mobile-dispatch", "v3-4-28", "v3-4-18", "index-docs-offline", "goal-workflow"],
+      "refs": ["ent-release", "changelog", "trust"]
+    }
+  },
+  "topics": [
+    {
+      "id": "rules-and-trust",
+      "label": "规则与信任",
+      "title": "规则进入上下文的四条路径与一道门",
+      "lead": "TRAE 的项目规则有四种生效方式，目录信任决定它们是否被加载，两者共同决定一次对话里有多少约定在场。",
+      "sections": [
+        {
+          "title": "四种生效方式",
+          "text": "alwaysApply 为真的规则在项目内所有对话中常驻。globs 让规则只在对话提及匹配文件时生效，description 让 AI 按描述判断相关性，手动触发则要求人在输入框用 #Rule 引用。规则目录可嵌套三层，子目录下的规则在提到或读取该目录文件时携带。官方建议单条规则聚焦、规则之间不冲突，#Rule 的优先级最高。"
+        },
+        {
+          "title": "信任是加载的前提",
+          "text": "未信任的目录不加载项目规则、技能、命令和 Hooks，终端也不运行，但全局规则与全局 Hook 照常生效。这一机制自 11 月 10 日起在 Agent 窗口中同样生效，项目卡片上有受限提示。新克隆的仓库若跳过信任确认，规则写得再全也不会进入对话。"
+        },
+        {
+          "title": "写进规则不等于被遵守",
+          "text": "官方承认项目里已有大量不合规范的代码时，模型可能沿用现有风格而非新规则，并建议改规则后新开对话以免历史上下文干扰。验证方法是打开工具面板的上下文页查看本次引用了哪些规则，再用 #Rule 显式引用同一规则对比输出。两者一致说明规则已加载，差异则要区分是未加载还是未执行。"
+        },
+        {
+          "title": "与 AGENTS.md 的关系",
+          "text": "根目录的 AGENTS.md、CLAUDE.md 和 CLAUDE.local.md 需要在设置的导入开关中打开才会进入上下文，目的是让一份指令文件服务多个编码工具。多份文件给出不同要求时的优先级，文档没有说明。"
+        }
+      ],
+      "refs": ["rules-doc", "trust", "agent-window"]
+    },
+    {
+      "id": "local-memory",
+      "label": "本机记忆",
+      "title": "记忆写在哪里，什么时候不会写",
+      "lead": "TRAE 的记忆是本机 Markdown 文件，由 AI 维护，但只有本地和工作树任务会生成，跨电脑和云端都不带走。",
+      "sections": [
+        {
+          "title": "两层文件与生效范围",
+          "text": "全局记忆存在用户目录下的 user_profile.md，对当前用户本机的所有项目生效。项目记忆按项目路径分目录存 project_memory.md，只在当前项目生效。两份文件都可以在设置的规则与记忆面板中打开并直接编辑，这是人检查和删除记忆的唯一入口。"
+        },
+        {
+          "title": "AI 写入的筛选",
+          "text": "开启后 AI 会自动识别对后续协作有价值的偏好并创建或更新记忆，也接受记住、修改和删除的明确指令。一次性或临时指令、模糊不确定的偏好、密码与隐私等敏感信息不会自动保存，除非用户指定。文档没有说明自动写入的触发时机和条目数量上限。"
+        },
+        {
+          "title": "哪些任务写记忆",
+          "text": "Agent 窗口的任务只有本地和工作树两类支持生成记忆，云端与 SSH 任务不写。云端个人助理在 11 月 30 日获得跨设备历史，但那是账号承载的会话记录，与本机记忆是两条线。同一个人的手机、云端电脑和本地电脑之间没有记忆同步。"
+        },
+        {
+          "title": "怎样核对",
+          "text": "先在设置中打开记忆文件确认条目存在，再开一个新会话给出与记忆相关的任务，观察首次输出是否遵守。界面不显示本次加载了哪些记忆条目，无法区分遵守来自记忆还是模型推断，这是当前产品的核对缺口。"
+        }
+      ],
+      "refs": ["memory-doc", "agent-window", "changelog-site"]
+    },
+    {
+      "id": "multi-env-handoff",
+      "label": "执行边界",
+      "title": "本地、工作树、云端与手机之间的知识交接",
+      "lead": "规则与 Spec 文档随仓库进入各环境，记忆只在本机，云端历史由账号承载，手机只是桌面端的入口。",
+      "sections": [
+        {
+          "title": "四类运行环境",
+          "text": "本地任务在当前电脑的项目目录执行并使用本机工具。工作树任务基于本地 Git 项目，为每个任务建立独立目录和分支，适合并行开发而不互相干扰。云端任务在隔离环境中使用云端运行时与依赖。SSH 任务在远程主机上执行，使用主机的文件和环境。切换运行环境后曾出现读取旧环境会话的问题，v3.4.35 修复。"
+        },
+        {
+          "title": "什么能带过去",
+          "text": "仓库中的 .trae/rules、.trae/agents、.trae/specs 和 AGENTS.md 会随代码进入任何取得该版本的环境，前提是确认目录信任。工作树任务共享本机的项目记忆目录，因为它仍在本地。云端任务是否读取仓库内的规则文件，文档未说明。"
+        },
+        {
+          "title": "什么带不过去",
+          "text": "本机记忆、本机会话和本地代码索引都留在原机器。项目文件超过 5000 个时索引需要手动重建，未建好前 @Folder 与 @Workspace 的召回不完整。云端任务的对话由云端保存，能否回到本机继续文档未说明。"
+        },
+        {
+          "title": "企业的治理点",
+          "text": "企业版为 Windows、macOS 和 Linux 提供沙箱策略，统一限定智能体的文件读写与网络范围。管理员可以控制成员使用云端任务和登录移动端、网页端的权限。企业 Hook 在关键节点注入上下文或拦截操作，12 月起参数带仓库与分支，并可按会话 ID 查询用量。这些是服务端能观察和约束记忆与规则生效的主要位置。"
+        }
+      ],
+      "refs": ["agent-window", "trust", "ent-release", "solo-agent", "code-index"]
+    }
+  ],
+  "insight": {
+    "title": "按需生效的规则能否在不降低遵守率的前提下减少常驻上下文",
+    "lead": "假设在同一组任务上，把规则从全部 alwaysApply 改为 globs 与 description 按需生效后，每轮常驻的规则内容下降，而首次输出的遵守率不降。",
+    "scenario": "一个前端仓库有三十条规则，其中二十条只与测试或特定目录相关。全部常驻时每一轮都带上它们，改为按需后只在提及匹配文件或 AI 判断相关时加载。反面证据是 description 匹配可能漏判，使关键约束缺席。官方也承认模型可能沿用现有代码风格，遵守率下降未必来自加载失败，可能是加载了但没执行。",
+    "groups": [
+      {"name": "A 全部常驻", "text": "三十条规则都设为 alwaysApply，记录每轮上下文页显示的规则数量和任务通过率，作为基线。"},
+      {"name": "B 按文件匹配", "text": "目录或文件类型相关的规则改为 globs，其余保持常驻，任务提示中不主动提及规则。"},
+      {"name": "C 智能生效", "text": "带场景描述的规则改为 description，由 AI 判断是否使用，其余保持常驻。"},
+      {"name": "D 手动引用", "text": "同样的规则改为仅 #Rule 触发，由人在提示里写明要用的规则。"}
+    ],
+    "criteria": "每组用同一组任务、同一模型和权限模式，在新会话中执行并重复多次，提示里不复述规则内容。记录首次输出是否遵守约束、需要几次纠正、上下文页中的规则数量。B 或 C 相对 A 常驻规则减少且首次遵守率相当，假设成立。若遵守率下降但在 D 组显式引用后恢复，问题在调度。若显式引用后仍不遵守，问题在模型执行而非加载。以上均为未执行的方案。",
+    "server": "企业 Hook 在 SessionStart 与 UserPromptSubmit 可以记录注入的上下文，12 月 9 日起可按 Hook 会话 ID 查询用量，服务端能够按仓库和分支统计规则加载与消耗。前提是 Hook 在云端与工作树任务中同样触发，并且能看到规则加载的信息，本轮未核实。",
+    "refs": ["rules-doc", "hooks", "ent-release", "trust"]
+  }
+}

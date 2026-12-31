@@ -1,0 +1,12 @@
+---
+import type { Agent } from '../../lib/agents';
+import Icon from './Icon.astro';
+interface Props { agent: Agent; refs: string[] }
+const { agent, refs } = Astro.props;
+const sources = refs.map(id => agent.sources.find(source => source.id === id)!);
+---
+<div class="citations" data-pagefind-ignore>
+  {sources.map(s => (
+    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}<Icon name="up" /></a>
+  ))}
+</div>

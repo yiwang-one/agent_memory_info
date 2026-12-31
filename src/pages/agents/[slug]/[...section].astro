@@ -1,0 +1,89 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { withBase } from '../../../lib/content';
+import { agents, catalog, agentPages, type Agent, type AgentPage, displayDate, pageLink, tabs } from '../../../lib/agents';
+import Overview from '../../../components/agents/Overview.astro';
+import Architecture from '../../../components/agents/Architecture.astro';
+import Trends from '../../../components/agents/Trends.astro';
+import Topics from '../../../components/agents/Topics.astro';
+import Reader from '../../../components/agents/Reader.astro';
+import Bookmark from '../../../components/agents/Bookmark.astro';
+import ClaudeMark from '../../../components/agents/ClaudeMark.astro';
+import MemoryArt from '../../../components/agents/MemoryArt.astro';
+import Icon from '../../../components/agents/Icon.astro';
+import '../../../styles/agents.css';
+
+export function getStaticPaths() {
+  return agents.flatMap(agent => agentPages(agent).map(page => ({
+    params: { slug: agent.slug, section: page.path || undefined },
+    props: { agent, page },
+  })));
+}
+interface Props { agent: Agent; page: AgentPage }
+const { agent, page } = Astro.props;
+const product = catalog.find(item => item.slug === agent.slug)!;
+const { view } = page;
+const overview = view.tab === 'overview';
+const title = overview ? agent.name + ' · 记忆技术档案' : page.title + ' · ' + agent.name;
+---
+<Base title={title} description={page.description}>
+  <div class="dossier">
+    <header class="hero" data-pagefind-ignore={overview ? undefined : 'all'}>
+      <div class="hero-text">
+        <nav class="crumb" aria-label="当前位置" data-pagefind-ignore>
+          <a href={withBase('/agents/')}>技术观察</a><Icon name="chevron" />
+          <a href={withBase('/agents/catalog/')}>产品档案</a><Icon name="chevron" />
+          <a href={pageLink(agent)} aria-label={product.id + ' ' + agent.name + ' 总览'}>{product.id}</a>
+        </nav>
+        <div class="headline">
+          {agent.slug === 'claude-code' && <ClaudeMark />}
+          <h1><a href={pageLink(agent)}>{agent.name}</a></h1>
+          <Bookmark href={pageLink(agent)} title={agent.name} compact />
+        </div>
+        <div class="metadata">
+          <span>{agent.company}</span><i></i><span class="vtag">{agent.version}</span><i></i>
+          <span>档案更新于 <time datetime={agent.updated}>{displayDate(agent.updated)}</time></span>
+        </div>
+        <p>{agent.summary}</p>
+      </div>
+      <a class="hero-art" href={pageLink(agent, 'architecture')} aria-label="查看记忆技术架构"><MemoryArt /></a>
+    </header>
+    <nav class="tabs" aria-label="档案栏目" data-pagefind-ignore>
+      {Object.entries(tabs).map(([id, name]) => (
+        <a href={pageLink(agent, id === 'overview' ? '' : id)} aria-current={view.tab === id ? 'page' : undefined}
+           class:list={[{ 'source-tab': id === 'sources' }]}>
+          {id === 'sources' && <Icon name="book" />}{name}
+        </a>
+      ))}
+    </nav>
+    <div class="contents">
+      {view.tab === 'overview' && <Overview agent={agent} />}
+      {view.tab === 'architecture' && <Architecture agent={agent} node={view.node} />}
+      {view.tab === 'trends' && view.period && <Trends agent={agent} period={view.period} />}
+      {view.tab === 'topics' && !view.topic && <Topics agent={agent} />}
+      {(view.tab === 'insights' || (view.tab === 'trends' && view.event) || (view.tab === 'topics' && view.topic)) &&
+        <Reader agent={agent} page={page} />}
+      {view.tab === 'sources' && (
+        <section>
+          <div class="heading">
+            <h2>资料来源</h2>
+            <a class="more" href={pageLink(agent)}>返回总览 <Icon name="arrow" /></a>
+          </div>
+          <p class="lead">{agent.coverage}</p>
+          <div class="source-index">
+            {agent.sources.map(source => (
+              <a class="plainrow" href={source.url} target="_blank" rel="noopener noreferrer">
+                <div><h3>{source.title}</h3><span class="brief">{source.label} · {new URL(source.url).hostname}</span></div>
+                <Icon name="up" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {view.tab !== 'sources' && !(view.tab === 'trends' && view.period) && (
+        <a data-pagefind-ignore class="mobile-sources more" href={pageLink(agent, 'sources')}><Icon name="book" />资料来源</a>
+      )}
+    </div>
+    <span class="save-status" data-save-status role="status" data-pagefind-ignore></span>
+  </div>
+</Base>

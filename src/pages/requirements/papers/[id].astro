@@ -34,7 +34,7 @@ const others = otherPaperRequirements(req.id, 3);
 const coreCount = req.papers.filter((p) => p.role === 'core').length;
 ---
 
-<Base title={`${req.title} · 论文需求雷达 · Agent Memory Info`} description={req.one_liner}>
+<Base title={`${req.title} · 论文需求雷达`} description={req.one_liner}>
   <div class="wrap radar">
     <a class="radar-back" href={paperRequirementHref()}>
       <GhIcon name="arrow-right" size={13} />

@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/content';
+import { agents, agentPages, pageLink, tabs } from '../../lib/agents';
+import { articles, issues, issueLink, labels } from '../../lib/observations';
+import Bookmark from '../../components/agents/Bookmark.astro';
+import Icon from '../../components/agents/Icon.astro';
+import '../../styles/agents.css';
+const observations = issues.flatMap(issue => articles(issue).map(entry => [
+  issueLink(issue.brief.date, entry.path), entry.item.title,
+  issue.brief.date + '　/　' + (entry.kind === 'news' ? '重点变化' : entry.kind === 'trend' ? labels[entry.range] + '技术趋势' : '长期问题'),
+]));
+---
+<Base title="收藏夹 · 核心 Agent" description="在当前浏览器收藏的核心 Agent 技术观察、产品档案、架构与专题。">
+  <div class="dossier directory" data-pagefind-ignore>
+    <div class="heading">
+      <h1>收藏夹</h1>
+      <a class="more" href={withBase('/agents/catalog/')}>浏览产品档案 <Icon name="arrow" /></a>
+    </div>
+    <p class="sref">收藏保存在当前浏览器中。</p>
+    <div class="saved-list">
+      {agents.map(agent => agentPages(agent).filter(page => page.canSave).map(page => (
+        <div class="plainrow" hidden data-bookmark-row>
+          <a href={pageLink(agent, page.path)}>
+            <span class="kicker">{agent.name}　/　{tabs[page.view.tab]}</span>
+            <h3>{page.title}</h3><p class="brief">{page.description}</p>
+          </a>
+          <Bookmark href={pageLink(agent, page.path)} title={page.title} compact />
+        </div>
+      )))}
+      {/* Astro 会把共享脚本放在首个组件旁，首个 Bookmark 必须在 template 外。 */}
+      <template data-observations={JSON.stringify(observations)}>
+        <div class="plainrow" hidden data-bookmark-row>
+          <a><span class="kicker"></span><h3></h3></a>
+          <Bookmark href="" title="" compact />
+        </div>
+      </template>
+    </div>
+    <section class="notice" data-empty-saved hidden>
+      <h2>还没有收藏</h2>
+      <p>点击技术观察、产品档案或专题里的书签，留待下次阅读。</p>
+      <a class="more" href={withBase('/agents/')}>查看技术观察 <Icon name="arrow" /></a>
+      <a class="more" href={withBase('/agents/catalog/')}>查看产品档案 <Icon name="arrow" /></a>
+    </section>
+    <noscript>请启用 JavaScript 查看当前浏览器中的收藏。</noscript>
+    <span class="save-status" data-save-status role="status"></span>
+  </div>
+</Base>

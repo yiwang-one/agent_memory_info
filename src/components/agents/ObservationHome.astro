@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgentNav from './AgentNav.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../../lib/content';
+import { agents, displayDate, pageLink } from '../../lib/agents';
+import {
+  ranges, labels, tracks, issueLink, newsPath, trendPath, questionPath, reference, before, windowLabel,
+  type Issue,
+} from '../../lib/observations';
+import '../../styles/agents.css';
+import '../../styles/observations.css';
+
+interface Props { issue: Issue; current?: boolean }
+const { issue, current = false } = Astro.props;
+const { brief: { date, checked, yesterday, week, note }, questions } = issue;
+const [lead, ...others] = [...yesterday, ...week];
+const linked = (path: string) => issueLink(date, path);
+const previousDate = before(date, 1);
+const checkList = checked.map(slug => agents.find(a => a.slug === slug)!);
+const title = '技术观察 · 核心 Agent' + (current ? '' : ' · ' + displayDate(date));
+---
+<Base title={title} description={lead?.what ?? issue.month.verdict}>
+  <div class="dossier observe" data-issue={date} data-pagefind-ignore={!current || undefined}>
+    <AgentNav active="observe">
+      <nav class="obs-jump" aria-label="本期导航">
+        <a href="#trends">记忆技术趋势</a>
+        <a href="#questions">长期问题</a>
+      </nav>
+    </AgentNav>
+    <div class="obs-edition" data-pagefind-ignore>
+      <time datetime={date}>{displayDate(date)}</time>
+      <details class="obs-review">
+        <summary>复核 {checked.length} 份档案 <Icon name="chevron" /></summary>
+        <div>
+          <p>{note}</p>
+          <p>按北京时间统计，观察期为 {windowLabel(date, 'week')}。仅列出能核实发生日期、改变记忆机制或使用方式的重点。</p>
+          <div>{checkList.map(agent => <a href={pageLink(agent)}>{agent.name}</a>)}</div>
+        </div>
+      </details>
+      <nav aria-label="观察期次">
+        {!current && <a href={withBase('/agents/')}>回到最新</a>}
+        <a href={withBase('/agents/observe/')}>按期回看 <Icon name="arrow" /></a>
+      </nav>
+    </div>
+    <section aria-label="昨日与近七日重点" class="obs-news" id="highlights">
+      {!yesterday.length && <p class="quiet">
+        <strong><span data-relative>{displayDate(previousDate.slice(5))}</span>{!lead && '及近七日'}</strong>
+        {checked.length === 0 ? '缺少可核验的档案，暂不作判断。' : '已复核的资料中暂无可确认的重大变化。'}
+        {!lead && <a href="#trends">看技术趋势 <Icon name="arrow" /></a>}
+      </p>}
+      {lead && <div class="news-spread">
+        <article class="lead-story">
+          <div class="obs-tag">
+            <b>{yesterday.length ? <span data-relative>{displayDate(previousDate.slice(5))}</span> : '近七日'}重点</b>
+            <span>{tracks[lead.track]}</span>
+            <time datetime={lead.date} data-lead-day={yesterday.length ? '' : undefined}>{displayDate(lead.date.slice(5))}</time>
+            {!others.length && yesterday.length > 0 && <span>近七日无其他入选</span>}
+          </div>
+          <h2><a href={linked(newsPath(lead))}>{lead.title}</a></h2>
+          <p>{lead.what}</p>
+          <p class="obs-why"><b>为什么值得关注</b>{lead.why}</p>
+          <div class="obs-actions">
+            <a class="read-on" href={linked(newsPath(lead))}>阅读分析 <Icon name="arrow" /></a>
+            <a href={reference(lead.refs[0]).source.url} target="_blank" rel="noreferrer">查看原文 <Icon name="up" /></a>
+          </div>
+        </article>
+        <aside>
+          {others.length ? <>
+            <h3>近七日其他重点</h3>
+            {others.map(story => (
+              <a class="obs-other" href={linked(newsPath(story))}>
+                <time datetime={story.date}>{displayDate(story.date.slice(5))}</time>
+                <span>{story.title}</span>
+              </a>
+            ))}
+          </> : <>
+            <h3 class="recent-title">近 30 天 · 技术主线</h3>
+            {issue.month.trends.map(trend => (
+              <a class="obs-topic" href={linked(trendPath('month', trend))}>
+                {trend.title}<Icon name="arrow" />
+              </a>
+            ))}
+          </>}
+        </aside>
+      </div>}
+    </section>
+
+    <section class:list={['obs-trends', {'trends-first': !lead}]} id="trends" aria-labelledby="trends-heading">
+      <div class="obs-heading">
+        <h2 id="trends-heading">记忆技术趋势</h2>
+        <nav aria-label="观察时间范围">
+          {ranges.map(range => <a href={'#trend-' + range} data-switch={range}>{labels[range]}</a>)}
+        </nav>
+      </div>
+      {ranges.map(range => (
+        <div id={'trend-' + range} data-range={range} aria-label={labels[range]} role="region">
+          <div class="obs-summary">
+            <p>{issue[range].verdict}</p>
+            <time datetime={previousDate}>{windowLabel(date, range)}</time>
+          </div>
+          <div class="obs-routes">
+            {issue[range].trends.map(item => (
+              <article class="obs-route">
+                <div class="obs-track">
+                  <span>{tracks[item.track]}</span>
+                  <small>{item.direction}</small>
+                </div>
+                <div class="obs-route-text">
+                  <h3><a href={linked(trendPath(range, item))}>{item.title}<Icon name="arrow" /></a></h3>
+                  <p>{item.summary}</p>
+                  <div class="obs-products">
+                    {Array.from(new Set(item.cases.map(entry => reference(entry.ref).agent))).map(agent => (
+                      <a href={pageLink(agent)}>{agent.name}</a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="obs-questions" id="questions" aria-labelledby="question-heading">
+      <div class="obs-heading">
+        <h2 id="question-heading">长期追踪的问题</h2>
+        <span>当前判断与依据</span>
+      </div>
+      {questions.items.map(item => (
+        <a href={linked(questionPath(item))} class="obs-question">
+          <h3>{item.title}</h3>
+          <div><p>{item.position}</p><small>{item.change}</small></div>
+          <Icon name="arrow" />
+        </a>
+      ))}
+    </section>
+    <div class="obs-foot" data-pagefind-ignore>
+        <a href={withBase('/agents/catalog/')}>查看全部产品档案 <Icon name="arrow" /></a>
+      <a href={issueLink(date)}>本期固定链接</a>
+    </div>
+  </div>
+</Base>
+<script>
+  const edition = document.querySelector<HTMLElement>('[data-issue]')!;
+  const links = edition.querySelectorAll<HTMLAnchorElement>('[data-switch]');
+  const review = edition.querySelector<HTMLDetailsElement>('.obs-review')!;
+  const absolute = Array.from(edition.querySelectorAll<HTMLElement>('[data-relative]'), el => [el, el.textContent] as const);
+  function syncEdition() {
+    const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0,10);
+    for (const [el, label] of absolute) el.textContent = today === edition.dataset.issue ? '昨日' : label;
+    const day = edition.querySelector<HTMLElement>('[data-lead-day]');
+    if (day) day.hidden = today !== edition.dataset.issue;
+    const selected = Array.from(links).find(link => link.hash === location.hash) ?? links[0];
+    for (const link of links) {
+      if (link === selected) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  // 保留原生锚点及后退行为，不把整期内容重新取回。
+  document.addEventListener('click', e => {
+    if (e.target instanceof Node && !review.contains(e.target)) review.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && review.open) {
+      review.open = false;
+      review.querySelector('summary')?.focus();
+    }
+  });
+  addEventListener('hashchange', syncEdition);
+  addEventListener('pageshow', syncEdition);
+  document.addEventListener('visibilitychange', syncEdition);
+  syncEdition();
+</script>

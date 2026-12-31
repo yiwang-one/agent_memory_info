@@ -13,6 +13,9 @@ import {
   type Period,
 } from '../lib/intel';
 import { withBase } from '../lib/content';
+import { catalog } from '../lib/agents';
+import { latest } from '../lib/observations';
+const agentStory = latest.brief.yesterday[0] ?? latest.brief.week[0];
 const ranges = Object.keys(periods) as Period[];
 const issues = monitor.sources.filter((s) => s.status !== 'ok').length;
 const archive = withBase('/archive/');
@@ -21,7 +24,7 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
 ---
 
 <Base
-  title="Agent Memory Info · 近期重点"
+  title="近期重点"
   description="近期值得关注的 Agent 记忆研究、开源发布与工程变化。可按 24 小时、7 天、30 天回看事件及原始依据。"
 >
   <div class="wrap front" data-pagefind-ignore>
@@ -77,6 +80,15 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
         </div>
       </section>
       <aside>
+        <div class="sectionbar">
+          <h2>核心 Agent</h2>
+          <a href={withBase('/agents/catalog/')}>全部 {catalog.length} 款产品 →</a>
+        </div>
+        <a class="agent-focus" href={withBase('/agents/')}>
+          <small>技术观察　{latest.brief.date.replaceAll('-', '.')} →</small>
+          <strong>{agentStory?.title ?? latest.month.trends[0].title}</strong>
+          <p>{agentStory?.why ?? latest.month.verdict}</p>
+        </a>
         <div class="sectionbar">
           <h2>各类最新动态</h2>
           <a href={withBase('/feed/')}>查看全部 →</a>
@@ -163,6 +175,27 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
   .front {
     --dim: #68675e;
     --pine: #205644;
+  }
+  .agent-focus {
+    display: block;
+    padding: 16px 0 20px;
+  }
+  .agent-focus strong {
+    display: block;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+    font: 600 18px/1.5 var(--sans);
+  }
+  .agent-focus:hover strong { color: var(--accent); }
+  .agent-focus small {
+    font: 13px var(--sans);
+    color: var(--accent);
+  }
+  .agent-focus p {
+    margin-top: 7px;
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.8;
   }
   .edition,
   .sectionbar,

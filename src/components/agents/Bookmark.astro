@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; title: string; compact?: boolean }
+const { href, title, compact } = Astro.props;
+---
+<button type="button" hidden class:list={['save', { compact }]} data-item={href} data-title={title}
+  data-pagefind-ignore aria-pressed="false" aria-label={'收藏' + title}>
+  <Icon name="bookmark" />{!compact && <span>收藏</span>}
+</button>
+
+<script>
+  const key = 'yishu.agent.bookmarks.v1';
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-item]'));
+  const template = document.querySelector<HTMLTemplateElement>('[data-observations]');
+  const observations = new Map<string, {title:string; label:string}>();
+  if (template) {
+    for (const [href, title, label] of JSON.parse(template.dataset.observations!)) {
+      observations.set(href, { title, label });
+    }
+  }
+  const empty = document.querySelector<HTMLElement>('[data-empty-saved]');
+  const status = document.querySelector<HTMLElement>('[data-save-status]')!;
+  let selected: string[] = [];
+
+  function update() {
+    let count = 0;
+    for (const button of buttons) {
+      const position = selected.indexOf(button.dataset.item!);
+      const on = position !== -1;
+      button.hidden = false;
+      button.setAttribute('aria-pressed', String(on));
+      button.setAttribute('aria-label', (on ? '取消收藏' : '收藏') + button.dataset.title);
+      const text = button.querySelector('span');
+      if (text) text.textContent = on ? '已收藏' : '收藏';
+      const row = button.closest<HTMLElement>('[data-bookmark-row]');
+      if (row) {
+        row.hidden = !on;
+        row.style.order = String(position);
+        if (on) count++;
+      }
+    }
+    if (empty) empty.hidden = count > 0;
+    document.querySelector('[data-agent-saved]')?.classList.toggle('has-saved', !!selected.length);
+  }
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || '[]');
+      selected = Array.isArray(data) ? data.filter(value => typeof value === 'string') : [];
+    } catch { selected = []; }
+    // 观察每天新增多篇。仅为已收藏的固定链接建立行，并以站点索引核对本地地址。
+    if (template) for (const href of selected) {
+      const entry = observations.get(href);
+      if (!entry || buttons.some(b => b.dataset.item === href)) continue;
+      const row = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      row.querySelector('a')!.href = href;
+      row.querySelector('h3')!.textContent = entry.title;
+      row.querySelector('.kicker')!.textContent = entry.label;
+      const button = row.querySelector('button')!;
+      button.dataset.item = href;
+      button.dataset.title = entry.title;
+      template.after(row);
+      buttons.push(button);
+      bind(button);
+    }
+    update();
+  }
+  function bind(button: HTMLButtonElement) {
+    button.addEventListener('click', () => {
+      const href = button.dataset.item!;
+      const position = selected.indexOf(href);
+      const remove = position !== -1;
+      selected = remove ? selected.filter(item => item !== href) : [href, ...selected];
+      update();
+      status.textContent = (remove ? '已取消收藏 ' : '已收藏 ') + button.dataset.title;
+      try { localStorage.setItem(key, JSON.stringify(selected)); }
+      catch { status.textContent = '浏览器禁止保存，收藏仅在当前页面生效。'; }
+      if (button.closest('[data-bookmark-row]')) {
+        const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-bookmark-row]:not([hidden])'));
+        const ordered = rows.sort((a, b) => Number(a.style.order) - Number(b.style.order));
+        const nearest = ordered[Math.min(position, ordered.length - 1)];
+        (nearest?.querySelector('button') ?? empty?.querySelector('a'))?.focus();
+      }
+    });
+  }
+  buttons.forEach(bind);
+  window.addEventListener('storage', load);
+  window.addEventListener('pageshow', load);
+  load();
+</script>

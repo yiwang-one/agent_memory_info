@@ -1,0 +1,273 @@
+{
+  "slug": "claude-code",
+  "name": "Claude Code",
+  "company": "Anthropic",
+  "category": "Coding Agent",
+  "updated": "2026-12-31",
+  "verifiedThrough": "2026-12-24",
+  "version": "v2.1.358",
+  "summary": "跨会话记忆放在本机文件和仓库规则里。自动记忆由 Claude 按仓库写入本机、启动只加载索引，云端会话和同事靠仓库里的规则文件交接。",
+  "architecture": "核心理念是记忆即文件。规则随仓库进入任何取得该版本的环境，自动记忆由 Claude 写入本机并按仓库共享 worktree，会话记录留在本机。远程控制只是本地会话的多端窗口，托管云与自托管会话从仓库取得规则，记忆边界随执行环境变化。",
+  "coverage": "官方 changelog 与 GitHub Releases 的最新条目是 2026-12-24 的 v2.1.358。12 月 25 日之后、12 月 2 日至 15 日、10 月至 12 月初未核到带日期的条目。托管云会话的自动记忆默认值、是否存在团队级记忆同步、重新克隆到另一路径是否命中原记忆目录均未核实。",
+  "overviewTrend": "12 月的修改给自动记忆补上边界提示与审计，记忆正从默认可用的便利变成需要治理的文件存储。",
+  "sources": [
+    {"id": "memory", "title": "项目规则与自动记忆", "label": "Memory", "url": "https://code.claude.com/docs/en/memory"},
+    {"id": "how-it-works", "title": "Claude Code 的工作机制", "label": "How it works", "url": "https://code.claude.com/docs/en/how-claude-code-works"},
+    {"id": "context-window", "title": "上下文窗口与压缩", "label": "Context window", "url": "https://code.claude.com/docs/en/context-window"},
+    {"id": "sub-agents", "title": "子代理", "label": "Subagents", "url": "https://code.claude.com/docs/en/sub-agents"},
+    {"id": "remote-control", "title": "Remote Control", "label": "Remote Control", "url": "https://code.claude.com/docs/en/remote-control"},
+    {"id": "cloud", "title": "云端会话", "label": "Cloud sessions", "url": "https://code.claude.com/docs/en/claude-code-on-the-web"},
+    {"id": "self-hosted", "title": "自托管环境", "label": "Self-hosted", "url": "https://code.claude.com/docs/en/self-hosted-environments"},
+    {"id": "changelog", "title": "官方更新日志", "label": "Changelog", "url": "https://code.claude.com/docs/en/changelog"},
+    {"id": "releases", "title": "GitHub Releases", "label": "Releases", "url": "https://github.com/anthropics/claude-code/releases"},
+    {"id": "v2-1-354-release", "title": "v2.1.354 发布页", "label": "v2.1.354", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"},
+    {"id": "v2-1-353-release", "title": "v2.1.353 发布页", "label": "v2.1.353", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"},
+    {"id": "v2-1-352-release", "title": "v2.1.352 发布页", "label": "v2.1.352", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"},
+    {"id": "v2-1-277-release", "title": "v2.1.277 发布页", "label": "v2.1.277", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.277"},
+    {"id": "whats-new", "title": "官方周报 What's new", "label": "What's new", "url": "https://code.claude.com/docs/en/whats-new"},
+    {"id": "w34", "title": "2026 年第 34 周周报", "label": "Week 34", "url": "https://code.claude.com/docs/en/whats-new/2026-w34"}
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "name": "项目规则",
+      "term": "CLAUDE.md、AGENTS.md、.claude/rules",
+      "brief": "人写的指令文件，随仓库或策略进入每个会话",
+      "question": "怎样让指令跨会话、跨机器、跨人生效？",
+      "how": "启动时按系统策略、用户、项目顺序读取 CLAUDE.md，没有 CLAUDE.md 时读取 AGENTS.md。.claude/rules 下带 paths 的规则在读写匹配文件时注入。文件以用户消息形式进入上下文，内容是模型要遵守的指令。",
+      "tradeoff": "它是上下文不是强制配置，模型可能不遵守。超过 4 MiB 的文件被跳过，按需加载的文件超限只给开头。CLAUDE.local.md 不随 Git 传递。",
+      "refs": ["memory", "how-it-works"],
+      "topic": "rules-and-experience"
+    },
+    {
+      "id": "memory",
+      "name": "自动记忆",
+      "term": "MEMORY.md",
+      "brief": "Claude 自己写的笔记，按仓库存在本机",
+      "question": "怎样让一次纠正不靠人手进入下一次会话？",
+      "how": "本地会话默认开启。Claude 认为有用时把笔记写入 ~/.claude/projects 下按仓库派生的目录，同仓库的 worktree 共享。每次启动只加载 MEMORY.md 前 200 行或 25KB，主题文件按需读取。",
+      "tradeoff": "后台会话和由 Claude 启动的会话里开关只能关不能开，自托管云会话在非 Claude Tag 会话中默认关闭。索引超限部分不加载但文件仍在。新环境拿不到本机记忆。",
+      "refs": ["memory", "self-hosted"],
+      "topic": "rules-and-experience"
+    },
+    {
+      "id": "context",
+      "name": "上下文管理",
+      "term": "auto-compact、/compact、Compact Instructions",
+      "brief": "窗口将满时用摘要换延续，启动内容重载",
+      "question": "长任务怎样在有限窗口里持续而不丢关键约束？",
+      "how": "接近自动压缩窗口时生成摘要，根 CLAUDE.md 与自动记忆从磁盘重载，路径规则和子目录 CLAUDE.md 被摘要掉并在下次命中时重载，最多带回五个最近修改的文件。可用 /compact 指定重点，或在 CLAUDE.md 里写 Compact Instructions。",
+      "tradeoff": "摘要会省略细节，后续步骤依赖这些细节时需要重读文件。单个文件或工具输出过大时压缩后立即再满，几次尝试后停止并报错。",
+      "refs": ["context-window", "how-it-works"],
+      "topic": "compaction-and-cost"
+    },
+    {
+      "id": "agents",
+      "name": "会话与协作",
+      "term": "子代理、代理团队、跨会话消息",
+      "brief": "子代理用独立上下文，可带自己的记忆",
+      "question": "怎样把大块阅读和并行工作移出主对话而不丢经验？",
+      "how": "子代理在独立上下文窗口里运行，只向主对话返回摘要，可声明 user、project、local 三种范围的记忆。Explore 和 Plan 类子代理不带 CLAUDE.md 启动。同一台机器上的会话之间可以互发消息。",
+      "tradeoff": "子代理的请求计入同一份额度，自动记忆关闭时其记忆字段无效。这些能力只覆盖单个开发者的会话，不等于团队共享。",
+      "refs": ["sub-agents", "how-it-works"],
+      "topic": "rules-and-experience"
+    },
+    {
+      "id": "retrieval",
+      "name": "代码检索",
+      "term": "Glob、Grep、Read、@ 补全",
+      "brief": "代理式搜索加按需读取，向量检索未见文档",
+      "question": "怎样让模型找到相关代码而不把整库塞进上下文？",
+      "how": "官方文档描述的搜索是按模式的文件查找、正则内容搜索和按需读取。@ 补全从本地项目路径取文件，可选的代码智能插件提供类型错误等诊断。",
+      "tradeoff": "每次读取都进入上下文并随请求重复发送。是否有向量检索，文档没有说明。大仓库建立索引期间 @ 补全可能找不到文件，v2.1.353 修复了其中一种情况。",
+      "refs": ["how-it-works", "v2-1-353-release"],
+      "topic": "compaction-and-cost"
+    },
+    {
+      "id": "session",
+      "name": "会话状态",
+      "term": "JSONL、--resume、--fork-session、teleport",
+      "brief": "会话记录存本机，续接追加，分叉复制",
+      "question": "会话历史能延续到什么范围，哪里断开？",
+      "how": "会话记录以 JSONL 存在 ~/.claude/projects 下并实时写入。--continue 和 --resume 在同一会话上追加，--fork-session 复制历史到新会话。teleport 把云会话复制到终端后两端各自独立。",
+      "tradeoff": "记录按保留期清理且不跨机器，teleport 不复制压缩前的消息。Remote Control 的记录在连接期间存于 Anthropic 服务器。",
+      "refs": ["how-it-works", "cloud", "remote-control"],
+      "topic": "local-vs-cloud"
+    },
+    {
+      "id": "runtime",
+      "name": "执行环境",
+      "term": "本地、Remote Control、托管云、自托管",
+      "brief": "四种环境的执行位置决定记忆能到哪",
+      "question": "同一个仓库在不同执行环境里能带上哪些记忆？",
+      "how": "本地会话在本机执行并读写本机记忆。Remote Control 由手机或浏览器操控本机进程。托管云会话在 Anthropic 虚拟机里克隆仓库运行。自托管环境让云会话跑在组织基础设施上，公测中且默认关闭。",
+      "tradeoff": "云会话拿不到本机自动记忆，托管云会话的自动记忆默认值文档未说明。Remote Control 不支持 API key、第三方端点和零留存组织。",
+      "refs": ["remote-control", "cloud", "self-hosted"],
+      "topic": "local-vs-cloud"
+    }
+  ],
+  "events": [
+    {
+      "id": "v2-1-354",
+      "date": "2026-12-21",
+      "version": "v2.1.354",
+      "title": "自动记忆超限提示与记忆审计",
+      "summary": "启动和 /status 提示 MEMORY.md 超过 200 行或 25KB，prompt-audit 开始检查已保存的记忆。",
+      "body": "超出部分下次不加载但文件仍在。经符号链接指向项目外的 CLAUDE.md 导入从悄悄跳过改为询问。影响是自动记忆有了可见的边界和审计入口，依赖它的人需要像检查配置文件一样检查它。",
+      "refs": ["v2-1-354-release", "changelog"]
+    },
+    {
+      "id": "v2-1-353",
+      "date": "2026-12-18",
+      "version": "v2.1.353",
+      "title": "记忆误删与空闲压缩修复",
+      "summary": "修复 claude purge 误删同名项目的记忆，带记忆的子代理在 worktree 隔离下不再留下空目录。",
+      "body": "同时修复工具多、指令文件大的会话里空闲压缩反复执行却不释放空间的问题，以及 @ 补全在大仓库建索引期间找不到文件的一种情况。影响是自动记忆的存储卫生和空闲压缩的可靠性得到补强。",
+      "refs": ["v2-1-353-release"]
+    },
+    {
+      "id": "v2-1-352",
+      "date": "2026-12",
+      "version": "v2.1.352",
+      "title": "关闭自动记忆后不再写入",
+      "summary": "用环境变量或 --safe-mode 关闭自动记忆后，恢复的会话不再继续保存记忆。",
+      "body": "此前关闭开关只在当前会话生效，恢复的旧会话仍会写入。影响是关闭开关成为可信的控制，可用于隔离测试或受限环境。该版本位于 12 月 16 日至 18 日之间，按月记录。",
+      "refs": ["v2-1-352-release", "changelog"]
+    },
+    {
+      "id": "v2-1-277",
+      "date": "2026-09-18",
+      "version": "v2.1.277",
+      "title": "支持直接读取 AGENTS.md",
+      "summary": "没有 CLAUDE.md 的项目改为读取 AGENTS.md，仓库可用一份指令文件服务多个编码代理。",
+      "body": "可在 /config 的 Project instructions 中调整，当时尚不支持 Bedrock、Vertex 和 Foundry。日期取自该版本的发布提交。影响是规则文件的入口增加，团队不必为不同工具维护两份指令。",
+      "refs": ["v2-1-277-release", "memory"]
+    },
+    {
+      "id": "w34-remote-control",
+      "date": "2026-08",
+      "version": "v2.1.234–v2.1.239",
+      "title": "Remote Control 结束研究预览",
+      "summary": "手机可以在 Claude 应用的 Code 标签页启动本机会话，执行和文件仍留在本机。",
+      "body": "同一周加入 CLAUDE_CODE_PROJECT_DIR_NAME，允许为会话记录目录指定短名。对记忆的意义是远程入口增加，但记忆边界仍是本机，不属于云端执行。",
+      "refs": ["w34"]
+    },
+    {
+      "id": "w32-self-hosted",
+      "date": "2026-08",
+      "version": "公测版",
+      "title": "自托管环境进入公测",
+      "summary": "云会话可以跑在组织自己的基础设施上，Team 和 Enterprise 可用，默认关闭。",
+      "body": "自托管会话在非 Claude Tag 会话中默认关闭自动记忆，仓库从 GitHub 或 GitHub Enterprise Server 检出。对记忆的意义是执行环境由组织控制，但记忆默认值与本地不同。",
+      "refs": ["whats-new", "self-hosted", "memory"]
+    }
+  ],
+  "trends": {
+    "day": {
+      "summary": "昨日（12 月 30 日）在本轮打开的官方 changelog 与 GitHub Releases 中没有条目，无法判断有无变化，不代表没有更新。",
+      "events": [],
+      "refs": ["changelog", "releases"]
+    },
+    "month": {
+      "summary": "近 30 天可核到日期的发布集中在 12 月 16 日至 24 日。修改都在给自动记忆补边界：超限有提示、关闭后可信、误删有修复、审计覆盖记忆。自动记忆从默认可用的便利变成需要治理的文件存储。",
+      "events": ["v2-1-354", "v2-1-353", "v2-1-352"],
+      "refs": ["changelog", "releases"]
+    },
+    "half": {
+      "summary": "近半年的可核验片段显示两条线。执行环境扩展到手机远控、托管云和自托管，指令入口扩展到 AGENTS.md。两者都让规则文件更容易进入新环境，而自动记忆始终留在各自的机器上。10 月到 12 月初未核到带日期的条目。",
+      "events": ["v2-1-354", "v2-1-277", "w34-remote-control", "w32-self-hosted"],
+      "refs": ["whats-new", "changelog", "self-hosted"]
+    }
+  },
+  "topics": [
+    {
+      "id": "rules-and-experience",
+      "label": "长期记忆",
+      "title": "规则与经验如何跨会话复用",
+      "lead": "规则靠仓库传递，自动记忆靠本机目录延续。两者都要经过写入、传递、加载和执行四个环节，任一环节失败都不会生效。",
+      "sections": [
+        {
+          "title": "四条通道各管一段",
+          "text": "指令文件由人编写并提交，随仓库进入任何取得该版本的环境，CLAUDE.local.md 除外。自动记忆由 Claude 在认为有用时写入本机按仓库派生的目录，同仓库的 worktree 共享，重新克隆能否命中同一目录尚未核实。会话记录只在本机续接，模型重新推断则每次重读代码。"
+        },
+        {
+          "title": "写进去了不等于生效",
+          "text": "示例，某人把测试命令从 npm test 纠正为 pnpm test:unit，次日新会话第一次就用对了。这可能来自自动记忆，也可能是 Claude 刚读过 package.json 自行推断，仅凭结果无法证明记忆命中。说“记住”时 Claude 可能判断不需要保存，路径规则在用 sed 改写文件时不会加载，多个文件给出不同做法时哪个生效没有保证。"
+        },
+        {
+          "title": "怎样诊断",
+          "text": "用 /context all 查看本次加载的 Memory files，用 /memory 打开记忆目录核对条目和索引是否超限，用 InstructionsLoaded hook 记录路径规则的加载时机。同事接手时要到对方环境核对目标分支里的实际文件及其版本，个人记忆不会随 Git 传过去。"
+        },
+        {
+          "title": "团队共享的现有形态",
+          "text": "组织可以通过托管设置下发 CLAUDE.md，子代理的 project 范围记忆放在仓库目录下可随版本控制共享。文档中没有团队级自动记忆同步的说明。"
+        }
+      ],
+      "refs": ["memory", "sub-agents", "how-it-works"]
+    },
+    {
+      "id": "compaction-and-cost",
+      "label": "上下文与成本",
+      "title": "压缩之后为什么可能更贵",
+      "lead": "压缩用摘要换延续，省下的是窗口，不一定省总量。占用上下文和总计费是两个量。",
+      "sections": [
+        {
+          "title": "压缩保留什么",
+          "text": "临近自动压缩窗口时 Claude Code 生成摘要，保留对话摘要和最多五个最近修改的文件。根 CLAUDE.md 与自动记忆重新加载，路径规则和子目录 CLAUDE.md 被摘要掉并在下次命中时重载。SessionStart 的 compact 钩子可以再注入内容。"
+        },
+        {
+          "title": "一个长任务的推演",
+          "text": "设想 Claude 读过一个大文件并完成修改后触发压缩。如果后续步骤依赖被摘要省略的细节，例如某个辅助函数的参数顺序只出现在早先读过的文件片段里，它就得重新读文件和规则，这些内容再次进入上下文。重读次数取决于任务，不能据此断言省费用。"
+        },
+        {
+          "title": "占用与总量分开看",
+          "text": "占用上下文是某一轮模型看到的内容，总用量是所有请求的累计。压缩本身是一次覆盖整个上下文的请求，重读文件是新增的请求内容，子代理在自己的上下文里工作但请求计入同一份额度。用量还受缓存命中、套餐和计费方式影响，本档案未核验计费规则，不给出价格判断。"
+        },
+        {
+          "title": "可验证的办法",
+          "text": "用 /context 看每一轮的占用，用 /usage 看总量及其按技能、子代理、插件和 MCP 服务器的拆分。缩短索引、把细节放进按需读取的主题文件能减少常驻内容，评估时要把重读次数算进去。"
+        }
+      ],
+      "refs": ["context-window", "how-it-works", "memory"]
+    },
+    {
+      "id": "local-vs-cloud",
+      "label": "执行边界",
+      "title": "本地与云的知识怎样交接",
+      "lead": "规则文件随仓库走，自动记忆留在本机，会话记录只在本机续接，云会话拿不到本机记忆。",
+      "sections": [
+        {
+          "title": "四种环境的边界",
+          "text": "本地会话在本机执行，默认开启自动记忆。Remote Control 由手机或浏览器操控本机进程，执行和记忆都在本机，连接期间会话记录存于 Anthropic 服务器用于同步。托管云会话在 Anthropic 虚拟机里克隆仓库运行。自托管环境让云会话跑在组织基础设施上，公测中且默认关闭。"
+        },
+        {
+          "title": "什么能带过去",
+          "text": "云会话从 GitHub 或 GitHub Enterprise Server 检出仓库，已提交的 CLAUDE.md、AGENTS.md 和路径规则可以复用。个人自动记忆留在原机器，自托管会话在非 Claude Tag 会话中默认关闭自动记忆，托管云会话的默认值文档未说明。teleport 把云会话复制到终端，压缩前的消息不复制，之后两端各自独立。"
+        },
+        {
+          "title": "限制与失败",
+          "text": "Remote Control 不支持 API key、第三方端点和零留存组织，本机进程停止就离线。会话记录按保留期清理且不跨机器，重新克隆到另一路径能否命中原记忆目录尚未核实。"
+        },
+        {
+          "title": "自托管带来的机会",
+          "text": "组织控制基础设施、仓库检出和留存策略，可以在不依赖官方服务的前提下自己决定共享记忆的形态。这是研究洞察里选定的场景。"
+        }
+      ],
+      "refs": ["remote-control", "cloud", "self-hosted", "memory"]
+    }
+  ],
+  "insight": {
+    "title": "共享记忆服务相对仓库规则有没有增益",
+    "lead": "假设在组织自托管的多沙箱协同里，一条会变的约定由共享服务分发并失效，比提交到仓库的规则更少被误用。",
+    "scenario": "多个云会话跑在组织自己的基础设施上，开发者本地也有会话。一条纠正出现在一个沙箱，例如集成测试的打桩开关改名，它要到达其他沙箱和同事，并在再次改名后失效。反面证据是稳定约定用提交规则即可覆盖，频繁变化的约定容易过期，共享会把错误同步得更快，而记忆只是上下文，服务不能保证执行。",
+    "groups": [
+      {"name": "A 不持久化", "text": "不保存纠正并关闭自动记忆，新环境什么也拿不到，用来识别模型自行猜中的情况。"},
+      {"name": "B 提交规则", "text": "把纠正写入 CLAUDE.md 或路径规则并提交，新环境拉取仓库取得。约定变更时给 B 同步更新和拉取的机会，并记录为此付出的时间。"},
+      {"name": "C 原生自动记忆", "text": "在第一次会话里要求记住，同机新会话保留第一次会话留下的本机目录与记忆，跨沙箱不带入，记录写入是否成功。"},
+      {"name": "D 共享服务原型", "text": "自建原型，纠正后由客户端写入带作用域、作者和过期时间的条目，仓库级令牌鉴权，过期与作废即失效。会话开始时按仓库和路径拉取，注入与其他组同样可读的上下文，不独享强制纠错或执行前拦截。"}
+    ],
+    "criteria": "每轮先隔离，先在第一次会话里给出纠正再开新会话，先测稳定规则再测已变更的打桩开关，每种环境、每组重复多次，模型、权限模式和版本固定，约定不得出现在 README、CI 配置和 package.json 里，记录任何拦截前的首次选择。B 与 D 在稳定规则上相当而 D 只在动态失效上领先，价值在失效机制。C 同机接近 D、跨沙箱下降，差距在同步，C 若多数是未写入而非未召回，问题在写入环节。D 相对 Git 无增益，或误用与额外成本抵消收益，就降低这个场景的优先级。以上均为未执行的方案。",
+    "server": "先实测服务端负载随并发会话的增长，确定可控的 CPU、内存和 IO 瓶颈以及部署权。有规模后，在相同服务目标下比较 ARM 与 x86 的单位成功任务成本。服务器侧机会成立的前提是 D 在动态失效上显示稳定增益，且负载可测、瓶颈可控。",
+    "refs": ["self-hosted", "memory", "changelog"]
+  }
+}

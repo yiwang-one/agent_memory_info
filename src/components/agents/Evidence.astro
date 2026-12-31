@@ -1,0 +1,28 @@
+---
+import { pageLink } from '../../lib/agents';
+import { reference } from '../../lib/observations';
+import Icon from './Icon.astro';
+
+interface Props {
+  heading: string;
+  entries: { text?: string; ref: string }[];
+}
+const { heading, entries } = Astro.props;
+---
+<section class="evidence-list">
+  <h2>{heading}</h2>
+  <ul>
+    {entries.map(entry => {
+      const { agent, source } = reference(entry.ref);
+      return <li>
+        <a class="obs-agent" href={pageLink(agent)}>{agent.name}<Icon name="chevron" /></a>
+        <div>
+          {entry.text && <p>{entry.text}</p>}
+          <a class="obs-source" href={source.url} target="_blank" rel="noreferrer">
+            {source.title}<Icon name="up" />
+          </a>
+        </div>
+      </li>;
+    })}
+  </ul>
+</section>

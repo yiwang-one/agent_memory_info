@@ -1,0 +1,14 @@
+---
+import ObservationHome from '../../components/agents/ObservationHome.astro';
+import { latest } from '../../lib/observations';
+---
+<ObservationHome issue={latest} current />
+
+<script>
+  // 保留改版前收藏的带筛选条件的产品目录地址。
+  const url = new URL(location.href);
+  if (['q', 'type', 'period'].some(key => url.searchParams.has(key))) {
+    url.pathname = url.pathname.replace(/\/?$/, '/catalog/');
+    location.replace(url);
+  }
+</script>

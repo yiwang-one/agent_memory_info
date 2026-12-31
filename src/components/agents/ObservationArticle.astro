@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Bookmark from './Bookmark.astro';
+import Evidence from './Evidence.astro';
+import { withBase } from '../../lib/content';
+import { displayDate } from '../../lib/agents';
+import {
+  issues, issueLink, articles, labels, tracks, questionPath, windowLabel, latest,
+  type Article, type Issue,
+} from '../../lib/observations';
+import '../../styles/agents.css';
+import '../../styles/observations.css';
+
+interface Props { article: Article; issue: Issue }
+const { article, issue } = Astro.props;
+const date = issue.brief.date;
+const isLatest = latest.brief.date === date;
+const back = isLatest ? withBase('/agents/') : issueLink(date);
+const section = article.kind === 'trend' ? 'trend-' + article.range : article.kind === 'news' ? 'highlights' : 'questions';
+const caption = article.kind === 'news' ? '重点变化' : article.kind === 'trend' ? '记忆技术趋势' : '长期追踪的问题';
+const description = article.kind === 'news' ? article.item.what :
+  article.kind === 'trend' ? article.item.summary : article.item.position;
+const history = article.kind === 'question' ? issues.filter(prev => prev.brief.date < date).slice(0, 12).map(prev => ({
+  date: prev.brief.date, question: prev.questions.items.find(item => item.id === article.item.id)!,
+})) : [];
+const related = articles(issue).filter(entry => {
+  if (entry.path === article.path) return false;
+  if (article.kind === 'question') return entry.kind === 'question';
+  if (entry.kind === 'question') return false;
+  return entry.item.track === article.item.track;
+});
+---
+<Base title={article.item.title + ' · ' + displayDate(date)} description={description}>
+  <div class="dossier obs-detail">
+    <nav aria-label="技术观察导航" class="obs-back" data-pagefind-ignore>
+      <a href={back + '#' + section}><Icon name="back" /> 技术观察</a>
+      <span>{caption}</span>
+      <Bookmark href={issueLink(date, article.path)} title={article.item.title} />
+      <span class="save-status" data-save-status role="status"></span>
+    </nav>
+    <div class="obs-col">
+      <article data-pagefind-ignore={!isLatest || undefined}>
+        <header>
+          <div class="obs-tag">
+            {article.kind === 'question' ? <b>{article.item.id} · 研究判断</b> : <b>{tracks[article.item.track]}</b>}
+            {article.kind === 'news' && <time datetime={article.item.date}>{displayDate(article.item.date)} 发生</time>}
+            {article.kind === 'trend' && <>
+              <span>{article.item.direction}</span>
+              <span>{labels[article.range]}　{windowLabel(date, article.range)}</span>
+            </>}
+          </div>
+          <h1>{article.item.title}</h1>
+          <p>{description}</p>
+        </header>
+        {article.kind === 'news' && <>
+          <section><h2>为什么值得关注</h2><p>{article.item.why}</p></section>
+          <section><h2>机制与边界</h2><p>{article.item.analysis}</p></section>
+          <section><h2>下一步看什么</h2><p>{article.item.watch}</p></section>
+          <Evidence heading="原始依据" entries={article.item.refs.map(ref => ({ref}))} />
+        </>}
+        {article.kind === 'trend' && <>
+          <section><h2>驱动因素与代价</h2><p>{article.item.why}</p></section>
+          <Evidence heading="产品对照" entries={article.item.cases} />
+          <section><h2>反例与分歧</h2><p>{article.item.counter}</p></section>
+          <section><h2>下一步看什么</h2><p>{article.item.watch}</p></section>
+        </>}
+        {article.kind === 'question' && <>
+          <section><h2>{history.length ? '本期变化' : '首次记录'}</h2><p>{article.item.change}</p></section>
+          <Evidence heading="支持证据" entries={article.item.support} />
+          <Evidence heading="反例与限制" entries={article.item.counter} />
+          <section><h2>还缺哪些证据</h2><p>{article.item.unknown}</p></section>
+          <section><h2>何时重新评估</h2><p>{article.item.revisit}</p></section>
+          {history.length > 0 && <section data-pagefind-ignore>
+            <h2>往期判断</h2>
+            {history.map(entry => (
+              <a class="obs-past" href={issueLink(entry.date, questionPath(entry.question))}>
+                <time datetime={entry.date}>{displayDate(entry.date)}</time>
+                {entry.question.position}
+              </a>
+            ))}
+          </section>}
+        </>}
+      </article>
+      <aside data-pagefind-ignore>
+        <div>
+          <h2>本期观察</h2>
+          <a href={issueLink(date)}>{displayDate(date)}<Icon name="arrow" /></a>
+          {!isLatest && <a href={withBase('/agents/')}>查看最新一期 <Icon name="arrow" /></a>}
+          {related.length > 0 && <>
+            <h2>{article.kind === 'question' ? '其他长期问题' : '同一研究方向'}</h2>
+            {related.map(entry => (
+              <a href={issueLink(date, entry.path)}>
+                <small>{entry.kind === 'trend' ? labels[entry.range] : entry.kind === 'news' ? '近期重点' : entry.item.id}</small>
+                {entry.item.title}
+              </a>
+            ))}
+          </>}
+          <a href={withBase('/agents/catalog/')}>全部产品档案 <Icon name="arrow" /></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

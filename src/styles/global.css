@@ -111,34 +111,38 @@ main {
   padding-block: 0 90px;
 }
 
+/* 核心 Agent 档案沿用站点导航，正文自带留白。 */
+.agent-site {
+  --bg: light-dark(#fdfcf9, #1d1e1e);
+  --text: light-dark(#202120, #f5f3eb);
+  --text-2: light-dark(#484b49, #d3d1c9);
+  --muted: light-dark(#6b6b66, #aeafa9);
+  --rule: light-dark(#dcdcd5, #414343);
+  --accent: light-dark(#c34c29, #fb9169);
+  color-scheme: light dark;
+}
+
+.agent-site > main {
+  padding-block: 0;
+}
+
+.agent-site :is(.site-header, .site-footer) .wrap {
+  width: min(1120px, 91.6%, calc(100% - 36px));
+}
+
+.agent-site .site-footer {
+  background: light-dark(#f6f5f0, #252827);
+  border-color: var(--rule);
+  padding-block: 16px;
+}
+
 /* ============ 导航 ============ */
-.site-header .wrap, .nav, .seg {
+.seg {
   display: flex;
   align-items: center;
   gap: 26px;
 }
-.site-header .wrap {
-  padding-block: 28px 20px;
-  border-bottom: 3px double var(--text);
-}
-.brand {
-  white-space: nowrap;
-  font: 32px/1.1 var(--serif);
-  letter-spacing: -1.4px;
-}
-.brand span {
-  font-style: italic;
-  color: var(--accent);
-}
-.nav {
-  margin-left: auto;
-  font-size: 14px;
-}
-.nav .gh {
-  border-left: 1px solid var(--rule);
-  padding-left: 24px;
-}
-.nav a.active, .nav a:hover, .seg button:hover, .seg button[aria-selected='true'] {
+.seg button:hover, .seg button[aria-selected='true'] {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -711,7 +715,7 @@ main {
 .site-footer {
   border-top: 1px solid var(--border-soft);
   padding: 26px 0 34px;
-  color: var(--faint);
+  color: var(--muted);
   font-size: 12.5px;
 }
 
@@ -2345,26 +2349,6 @@ main {
     width: calc(100% - 32px);
   }
 
-  .site-header .wrap {
-    gap: 12px;
-    height: auto;
-    padding-block: 10px;
-    flex-wrap: wrap;
-  }
-
-  .nav {
-    width: 100%;
-    order: 3;
-    justify-content: space-between;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-
-  .nav a {
-    white-space: nowrap;
-  }
-
   .grid {
     grid-template-columns: 1fr;
   }
@@ -2377,9 +2361,6 @@ main {
     padding: 5px 0;
     font-size: 13px;
   }
-
-  .nav a { font-size: 13px; }
-  .nav .gh { padding-left: 12px; }
 
   .dist {
     flex-direction: column;
@@ -2474,8 +2455,4 @@ main {
   .opt-back {
     margin-top: 20px;
   }
-}
-@media (max-width: 420px) {
-  .nav .gh { display: none; }
-  .brand { font-size: 28px; }
 }

@@ -9,9 +9,11 @@ interface Props {
 }
 
 const {
-  title = 'Agent Memory Info · Agent 记忆领域知识库',
-  description = '面向 Agent 记忆从业者，跟踪论文、开源项目、产品与工程实践，查看近期重点和原始依据。',
+  title: pageTitle = 'Agent 记忆领域知识库',
+  description = '面向 Agent 记忆从业者，查阅核心 Agent 的记忆架构与演进，跟踪论文、开源项目、产品与工程实践。',
 } = Astro.props;
+const title = pageTitle.endsWith(' · 忆术') ? pageTitle : pageTitle + ' · 忆术';
+const agentSite = (Astro.url.pathname + '/').startsWith(withBase('/agents/'));
 ---
 
 <!doctype html>
@@ -21,14 +23,16 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#fcfbf7" />
+    <meta name="color-scheme" content={agentSite ? 'light dark' : 'light'} />
+    {agentSite && <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e1e" />}
+    <meta name="theme-color" content={agentSite ? '#fdfcf9' : '#fcfbf7'} />
+    <meta property="og:site_name" content="忆术" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   </head>
-  <body>
+  <body class:list={[{ 'agent-site': agentSite }]}>
     <Header />
     <main data-pagefind-body>
       <slot />
@@ -37,7 +41,7 @@ const {
     <footer class="site-footer">
       <div class="wrap">
         <span>
-          Agent Memory Info · <a href={withBase('/archive/')}>资料归档</a> ·{' '}
+          忆术 · <a href={withBase('/archive/')}>资料归档</a> ·{' '}
           <a href={withBase('/news/')}>资讯</a> · <a href={withBase('/optimizations/')}>优化点</a>
         </span>
         <span>

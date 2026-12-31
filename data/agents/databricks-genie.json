@@ -1,0 +1,306 @@
+{
+  "slug": "databricks-genie",
+  "name": "Databricks Genie",
+  "company": "Databricks",
+  "category": "Data",
+  "updated": "2026-12-31",
+  "verifiedThrough": "2026-12-18",
+  "version": "公开文档（2026-12-23 更新）",
+  "summary": "Genie 的知识分三层：作者写在知识库和指令里的口径、Ontology 自动抽取的业务片段、按用户私有的记忆。企业语义靠治理资产，个人偏好靠 MemCurrent 记忆，两者在冲突时建模知识优先。",
+  "architecture": "Genie One 是面向业务用户的 AI 同事，Genie Agents 是作者策展的领域代理，二者共享 Genie Ontology 上下文层。回答从 Unity Catalog 元数据、知识库、Ontology 片段、记忆和当前对话中组装上下文，生成的 SQL 在 SQL 仓库上只读运行。会话与记忆存放在工作区的 Lakebase，由离线管线提炼。",
+  "coverage": "发行说明页面在 11 月 12 日处被截断，6 月至 11 月初只核到 6 月 11 日、6 月 16 日、7 月 15 日、9 月 29 日、10 月 5 日、10 月 16 日、10 月 20 日的条目，其余未核。12 月 19 日至 30 日未见条目。MemCurrent 在 Genie One 中哪些记忆自动写入、记忆条目是否受 Unity Catalog 权限门控、记忆与会话的保留期、Ontology 学习片段的刷新频率均未核实。12 月 14 日 Memory 页面上线（浏览、搜索、删除）核到发行说明原文；记忆来源标签字样 You asked / Genie inferred 与回答下 Memories used 的栏目名，个性化页与发行说明均未见原文，属产品界面观察描述。",
+  "overviewTrend": "12 月的更新给 Genie One 记忆补上浏览、搜索和删除入口，Genie Agents 可以互为子代理。记忆正从 10 月公开的研究成果变成可管理的产品面。",
+  "sources": [
+    {"id": "genie-one-chat", "title": "在 Genie One 中对话", "label": "Chat in Genie One", "url": "https://docs.databricks.com/aws/en/genie-one/chat"},
+    {"id": "personalization", "title": "个性化 Genie One：记忆与历史对话", "label": "Personalize Genie One", "url": "https://docs.databricks.com/aws/en/genie-one/personalization"},
+    {"id": "ontology", "title": "Genie Ontology 上下文层", "label": "Genie Ontology", "url": "https://docs.databricks.com/aws/en/genie/genie-ontology/"},
+    {"id": "agents-concepts", "title": "Genie Agents 概念", "label": "Genie Agents concepts", "url": "https://docs.databricks.com/aws/en/genie-agents/concepts"},
+    {"id": "tune-quality", "title": "调整 Genie Agent 质量", "label": "Tune Genie Agent quality", "url": "https://docs.databricks.com/aws/en/genie-agents/tune-quality"},
+    {"id": "troubleshooting", "title": "Genie Agents 故障排查", "label": "Troubleshoot Genie Agents", "url": "https://docs.databricks.com/aws/en/genie-agents/troubleshooting"},
+    {"id": "memcurrent", "title": "MemCurrent：为生产代理设计持久记忆", "label": "MemCurrent 研究", "url": "https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents"},
+    {"id": "agent-memory-blog", "title": "Databricks 推出 Agent Memory", "label": "Agent Memory 博客", "url": "https://www.databricks.com/blog/introducing-agent-memory-databricks"},
+    {"id": "agent-memory-docs", "title": "Agent 记忆与会话文档", "label": "Agent memory and sessions", "url": "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"},
+    {"id": "release-notes", "title": "AI/BI 与 Genie One 2026 年发行说明", "label": "Release notes 2026", "url": "https://docs.databricks.com/aws/en/ai-bi/release-notes/2026"},
+    {"id": "release-notes-learn", "title": "Azure Databricks 上的同一份发行说明", "label": "Release notes on Learn", "url": "https://learn.microsoft.com/en-us/azure/databricks/ai-bi/release-notes/2026"},
+    {"id": "genie-one-intro", "title": "介绍 Genie One、Genie Agents 与 Genie Ontology", "label": "Genie One 发布博客", "url": "https://www.databricks.com/blog/introducing-genie-one-genie-ontology-and-genie-agents"}
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "name": "工作区指令与代理指令",
+      "term": ".genie_workspace_instructions.md、General instructions",
+      "brief": "管理员写的全工作区指令，作者写的代理通用指令",
+      "question": "怎样把全公司的口径交给每一次对话？",
+      "how": "工作区管理员在 /Workspace 下放置 .genie_workspace_instructions.md，共享给所有账户用户，上限 20000 字符，改动约 30 秒内到达对话，可按用户所属组分支。Genie Agents 另有作者写的 General instructions，整个文本块计为 1 条指令，每个代理上限 100 条。",
+      "tradeoff": "工作区指令只作用于 Genie One 对话，不影响 Genie Agents 和 Genie Code。看不到该文件的用户得不到指令且没有报错。分组指令不改变 Unity Catalog 权限。",
+      "refs": ["genie-one-chat", "tune-quality"],
+      "topic": "author-vs-learned"
+    },
+    {
+      "id": "memory",
+      "name": "用户记忆",
+      "term": "Memory 页、回答中的记忆引用",
+      "brief": "用户私有的事实与偏好，跨对话生效并带引用",
+      "question": "业务用户的偏好怎样跨对话保留又不串人？",
+      "how": "用户明确要求记住时 Genie One 保存记忆，检测到值得记住的事实时先建议、经确认再保存。记忆只对本人可见，用到记忆的回答带引用；12 月 14 日起 Memory 页可浏览、搜索和删除（核到发行说明）。页面上的来源标签与引用栏目具体字样（如 You asked / Genie inferred）未见官方文档原文，属待核的界面字样。",
+      "tradeoff": "删除不可撤销。记忆私有，不能当团队共享口径。底层 MemCurrent 的提炼管线在 Genie One 中哪些记忆自动写入、哪些必须确认，文档只描述了产品面。",
+      "refs": ["personalization", "release-notes"],
+      "topic": "memory-governance"
+    },
+    {
+      "id": "context",
+      "name": "Ontology 与上下文组装",
+      "term": "Genie Ontology、知识库、上下文过滤",
+      "brief": "建模知识优先于学习知识，按权限裁剪后排序",
+      "question": "散落在仪表板、查询和文档里的业务语义怎样进入回答？",
+      "how": "Ontology 分两类。建模知识来自 Unity Catalog 的指标视图、域、Pages 和认证；学习知识是 Genie 从仪表板、SQL 查询和 Genie Agents 自动抽取的片段，带权威分、使用频率和新鲜度。冲突时建模知识、认证资产和策展代理优先，解不开就追问。Genie Agents 另把元数据、列描述、示例 SQL 和当前对话历史一起组装。",
+      "tradeoff": "学习片段不能直接编辑，只能改源资产。接近令牌上限时按相关性过滤，重要上下文可能被滤掉；超过上限后不能收发消息。片段不支持客户自管密钥。",
+      "refs": ["ontology", "agents-concepts", "troubleshooting"],
+      "topic": "context-budget"
+    },
+    {
+      "id": "agents",
+      "name": "Genie Agents 与子代理",
+      "term": "Trusted assets、Benchmarks、Subagents",
+      "brief": "作者策展的领域代理，可挂其他代理作子代理",
+      "question": "领域专家的可靠逻辑怎样变成可复用、可评测的代理？",
+      "how": "Genie Spaces 演进为 Genie Agents。作者配置数据集、知识库、指令、示例 SQL 和基准；参数化示例与 SQL 函数构成可信资产，命中时给出已验证答案。基准只用于评测，不进上下文。Genie One 对话先找匹配的代理再找数据资产。Agent 模式制定研究计划并多轮查询，12 月起可把其他代理挂为子代理。",
+      "tradeoff": "子代理为 Beta，一个问题最多 20 次子代理运行、嵌套 5 层。Chat 模式只处理结构化数据。代理用最近一次配置作者的嵌入凭据访问 SQL 仓库，该作者被移除后查询全部失败。",
+      "refs": ["agents-concepts", "tune-quality", "troubleshooting", "release-notes"],
+      "topic": "author-vs-learned"
+    },
+    {
+      "id": "retrieval",
+      "name": "检索与连接器",
+      "term": "Genie Search、MCP 连接器、卷内文件索引",
+      "brief": "账户级索引与用户级连接器两套凭证取外部内容",
+      "question": "Databricks 之外的文档与工具怎样进入受治理的回答？",
+      "how": "Genie Search 由账户管理员索引 Google Drive、Jira、Confluence 等来源，Genie One 可用而 Genie Code 不用。MCP 连接器由每个用户用自己的凭证连接 Gmail、Slack 等工具，可读可写。Genie Agents 可挂 Databricks 提供的连接器和 Unity Gateway 注册的 MCP 服务器，11 月 20 日 GA；卷内 PDF、Word、幻灯片自动解析并同步索引，12 月 4 日 GA。",
+      "tradeoff": "外部知识源产生的片段对账户内所有用户可见。PDF 上传依赖 ai_parse_document 在所在区域可用。Flash 在美国和欧盟区域内可用，其他区域需开启跨区域处理。",
+      "refs": ["ontology", "agents-concepts", "release-notes"],
+      "topic": "context-budget"
+    },
+    {
+      "id": "session",
+      "name": "会话与历史对话",
+      "term": "Recall past conversations、会话存储",
+      "brief": "过往对话自动作上下文并附引用，会话存储只追加",
+      "question": "一次调研的轨迹怎样在下次对话里被找回？",
+      "how": "Genie One 在相关时自动引用用户自己的历史对话并附链接，也可以在提示里点名某次对话把上下文带入。底层是 Lakebase 上的托管会话存储，按框架原生格式记录消息、工具调用和结果，只追加。记忆管线从会话中提炼长期记忆，删除会话不影响已提炼的记忆。",
+      "tradeoff": "只引用本人对话，跨工作区对话限于同区域且共用同一元存储的工作区。Genie Agents 的对话历史在令牌紧张时从最旧部分开始排除。",
+      "refs": ["personalization", "agent-memory-docs", "agents-concepts", "release-notes"],
+      "topic": "memory-governance"
+    },
+    {
+      "id": "runtime",
+      "name": "执行环境",
+      "term": "SQL 仓库、Lakebase、Designated Service",
+      "brief": "全托管服务，查询在 SQL 仓库只读运行，记忆在 Lakebase",
+      "question": "数据、记忆和模型处理分别留在哪里？",
+      "how": "没有自托管选项。生成的 SQL 在代理的 SQL 仓库上以只读方式运行，由仓库处理并发。会话与记忆存储位于工作区的 Lakebase 项目，由 Databricks 运维，开发者可读取、导出和删除条目。Genie 是指定服务，部分区域需账户管理员开启跨区域处理。自建代理可用 Agent Bricks 接入同一套会话与记忆存储。",
+      "tradeoff": "Ontology 片段不支持客户自管密钥。区域外处理需显式开启。Agent Bricks 中的 Agent Memory 自 10 月起为 Beta。",
+      "refs": ["agents-concepts", "agent-memory-blog", "agent-memory-docs"],
+      "topic": "memory-governance"
+    }
+  ],
+  "events": [
+    {
+      "id": "dashboards-live-data",
+      "date": "2026-12-18",
+      "version": "Beta 与 GA 混合",
+      "title": "Genie One 仪表板、实时数据与代理 API",
+      "summary": "Genie One 能把仪表板做成产物并显示实时数据，Genie Agents API 转为 GA，Agent 模式支持中途改向。",
+      "body": "产物的本地指标视图按打开者权限每次运行，Genie 按提示决定用实时还是快照数据。Agent Overview 向作者列出分享前待办并推荐跑基准。MCP 工具审批偏好与 Genie One 共享。对记忆的意义是产物成为另一种持久化的数据视图，分享前要看它带的是快照还是实时结果。",
+      "refs": ["release-notes", "release-notes-learn"]
+    },
+    {
+      "id": "memory-page",
+      "date": "2026-12-14",
+      "version": "GA",
+      "title": "Memory 页面支持浏览与删除",
+      "summary": "Genie One 的 Memory 页面向工作区推出，可浏览、搜索、删除记忆，并在对话画布中打开被引用的记忆。",
+      "body": "记忆按最近更新排序，可切换网格或列表，按路径、来源、更新时间排序。此前只能在对话里要求更新或删除，现在有了独立的管理入口。",
+      "refs": ["release-notes", "release-notes-learn", "personalization"]
+    },
+    {
+      "id": "flash-ga",
+      "date": "2026-12-11",
+      "version": "GA",
+      "title": "Flash 转为 GA 并可选模型",
+      "summary": "Genie Agents 的 Flash 选项正式可用，对话可指定模型与推理力度，基准回答由 LLM 评审整体打分。",
+      "body": "Flash 用与标准 Agent 模式相同的能力但减少推理时间，回答更简短。模型和力度在第一条消息前选定，之后更改需新开对话。",
+      "refs": ["release-notes", "agents-concepts"]
+    },
+    {
+      "id": "subagents-beta",
+      "date": "2026-12-02",
+      "version": "Beta",
+      "title": "Genie Agents 可互为子代理",
+      "summary": "作者可把其他 Genie Agents 挂为子代理，父代理在 Agent 模式中决定向谁提问并合并答案。",
+      "body": "需工作区管理员在 Previews 页开启。子代理的答案、表格和图表并入父代理回答，一个问题最多 20 次子代理运行、嵌套 5 层。",
+      "refs": ["release-notes", "troubleshooting"]
+    },
+    {
+      "id": "mcp-tools-ga",
+      "date": "2026-11-20",
+      "version": "GA",
+      "title": "Genie Agents 的 MCP 工具与跨工作区对话",
+      "summary": "Genie Agents 可挂 Unity Gateway 注册的外部 MCP 服务器，Agent 模式 API 支持 MCP 工具；账户级 Genie One 支持跨工作区对话。",
+      "body": "跨工作区对话限同区域且连接同一 Unity Catalog 元存储的工作区。对记忆的意义是代理的上下文来源扩展到外部系统，而权限仍由 Unity Catalog 和各连接器的凭证决定。",
+      "refs": ["release-notes"]
+    },
+    {
+      "id": "artifacts-beta",
+      "date": "2026-11-12",
+      "version": "Beta",
+      "title": "Genie One 产物与幻灯片",
+      "summary": "Genie One 能从数据生成幻灯片等产物并保存到工作区，产物保存数据快照，能查看的人都能看到快照里的数据。",
+      "body": "即使没有源表权限也能看到快照数据。查看者可在图表或数字上用 Ask Genie 追问。同日 macOS 桌面端 GA。对记忆的含义是产物成为一种脱离源权限的持久化内容。",
+      "refs": ["release-notes"]
+    },
+    {
+      "id": "memcurrent",
+      "date": "2026-10-20",
+      "version": "研究发布与 Beta",
+      "title": "MemCurrent 研究公开，Genie 已在用",
+      "summary": "Databricks 公开 MemCurrent 持久记忆架构并在 Agent Bricks 推出 Beta 版 Agent Memory，博客称 Genie 已使用同一基础设施。",
+      "body": "架构分情景记忆与派生记忆，用插件、工具和离线管线三种方式读写。内部基准上通过率从 22.3% 提到 68.4%，金标准注入为 78.6%。消融显示仅离线提炼 63.5% 高于仅在线工具 53.9%。",
+      "refs": ["memcurrent", "agent-memory-blog"]
+    },
+    {
+      "id": "memory-ga",
+      "date": "2026-09-29",
+      "version": "GA",
+      "title": "Genie One 记忆正式可用",
+      "summary": "Genie One 记忆转为正式可用，用户可以让它记住偏好和报告口径并在后续对话中应用。",
+      "body": "此前以 Beta 提供。记忆按用户私有，不与他人共享。该日期来自 Azure Databricks 发行说明的 9 月条目。",
+      "refs": ["release-notes-learn", "personalization"]
+    },
+    {
+      "id": "billing-paused",
+      "date": "2026-07-15",
+      "version": "计费变更",
+      "title": "Genie One 与 Genie Agents 暂停计费",
+      "summary": "Genie One 与 Genie Agents 的计费暂停，用户在 2027 年 1 月 31 日前免费使用，Genie Code 继续按量计费。",
+      "body": "原模式为每用户每月 10 美元免费额度，超出按 DBU 计费。对记忆的含义是试用门槛降低，更多历史对话会进入会话存储和记忆管线。",
+      "refs": ["release-notes-learn", "genie-one-intro"]
+    },
+    {
+      "id": "genie-one-launch",
+      "date": "2026-06-16",
+      "version": "GA",
+      "title": "Genie One、Genie Agents 与 Ontology 发布",
+      "summary": "Databricks 在 Data + AI Summit 发布 Genie One 同事型助手，Genie Spaces 演进为 Genie Agents，二者共享 Genie Ontology。",
+      "body": "Ontology 用类 PageRank 的权威度决定回答来源并执行各源权限。官方内部基准 28 道企业数据分析题上首次正确率 84.5%，对比最强的通用编码代理 52.4%，速度约 2 倍，对手匿名。6 月 11 日账户级 Genie One 已可自定义并复用过往研究上下文。",
+      "refs": ["genie-one-intro", "release-notes-learn"]
+    }
+  ],
+  "trends": {
+    "day": {
+      "summary": "昨日（12 月 30 日）在本轮打开的发行说明中没有条目。页面最近更新于 12 月 23 日，无法判断 12 月 19 日至 30 日之间有无变化。",
+      "events": [],
+      "refs": ["release-notes", "release-notes-learn"]
+    },
+    "month": {
+      "summary": "近 30 天的更新集中在三处：记忆有了 Memory 页面和引用入口，Genie Agents 可以互为子代理并通过 API 管理，Agent 模式可选模型、用 Flash 加速并支持中途改向。记忆与协作从研究变成可操作的产品面。",
+      "events": ["memory-page", "subagents-beta", "flash-ga", "dashboards-live-data"],
+      "refs": ["release-notes", "personalization", "agents-concepts"]
+    },
+    "half": {
+      "summary": "近半年分三个阶段。7 月暂停计费扩大使用；9 月记忆 GA，10 月公开 MemCurrent 研究并推出 Agent Bricks Memory Beta；11 月到 12 月补上产物、桌面端、MCP 工具、子代理和记忆管理页面。Genie One 与 Ontology 的发布在 6 月中旬、早于半年窗口起点，只作为历史事件保留。11 月初之前的条目只核到部分。",
+      "events": ["memory-ga", "memcurrent", "artifacts-beta", "memory-page"],
+      "refs": ["genie-one-intro", "memcurrent", "release-notes"]
+    }
+  },
+  "topics": [
+    {
+      "id": "author-vs-learned",
+      "label": "知识来源",
+      "title": "作者整理的知识与代理学到的记忆如何分工",
+      "lead": "Genie 的回答质量主要靠作者整理的知识库和 Ontology 里的建模知识，MemCurrent 记忆负责跨会话的个人偏好与工作流。两者的增益来源不同，不能互相替代。",
+      "sections": [
+        {
+          "title": "四种作者知识各有上限",
+          "text": "Genie Agents 的 General instructions 上限 100 条，整个文本块算 1 条；知识库片段上限 200 条，包括表描述、连接关系和度量、筛选、维度等 SQL 表达式；参数化示例查询和 SQL 函数构成可信资产，命中时给出已验证答案；基准只用于评测，不进上下文。Genie One 的工作区指令另算，上限 20000 字符。设计意图是把全局口径放指令，把只对部分问题有效的口径放示例或列元数据。"
+        },
+        {
+          "title": "MemCurrent 的两层记忆",
+          "text": "情景记忆是只追加的原始轨迹，派生记忆是可变的层级文件表加自动生成的 memory.md 索引，两者都在 Lakebase 上。读取分层：会话开始由插件注入索引，会话中用 search_memory 取匹配、用 fetch_memory 取完整条目。写入分两路：在线工具处理“以后别把脚本写到 /tmp”这类明确要求，离线 dreaming 管线提炼隐含经验，并拆分过大文件、合并重复、解决冲突。"
+        },
+        {
+          "title": "消融数据给出的边界",
+          "text": "内部基准从 12000 多个真实 Genie 会话中筛出 114 题，涉及 29 名用户和 2233 个历史会话。无记忆通过率 22.3%，仅情景记忆 35.8%，仅派生记忆 66.1%，两者合计 68.4%，注入金标准记忆为 78.6%，Mem0 为 43.9%。提取策略上仅离线提炼 63.5%，仅在线工具 53.9%。这些是 Databricks 自报结果，代理模型为 Claude Opus 4.6，记忆模型为 GPT 5.6 sol，未提供公开复现路径。"
+        },
+        {
+          "title": "怎样诊断口径错误",
+          "text": "回答下方的 Genie Ontology 面板列出用到的片段及其来源资产、作者、域和谱系，可以先判断错误来自学习片段还是作者知识。必须正确的概念应建成指标视图或 Pages，因为建模知识在冲突时优先于学习片段。学习片段不能直接编辑，改法是更新源资产或把概念建成建模知识。"
+        }
+      ],
+      "refs": ["tune-quality", "memcurrent", "ontology", "agent-memory-docs"]
+    },
+    {
+      "id": "context-budget",
+      "label": "上下文预算",
+      "title": "Ontology、知识库与对话历史怎样竞争同一个窗口",
+      "lead": "Genie 把元数据、知识库、示例、指令、Ontology 片段和历史对话一起组装，再按令牌上限过滤。被滤掉的内容不会报错，只表现为回答变差。",
+      "sections": [
+        {
+          "title": "组装与过滤",
+          "text": "Genie Agents 的响应组件包括 Unity Catalog 表元数据、列名与描述、知识库、示例 SQL、SQL 函数、指令和当前对话历史。Genie 按问题筛选相关项。接近令牌上限时出现警告并按相关性过滤，重要上下文可能被滤掉；超过上限后不能再收发消息。官方建议用视图排除冗余列、精简与列名重复的描述、裁剪重叠示例、简化指令。"
+        },
+        {
+          "title": "快照与实时的取舍",
+          "text": "11 月加入的产物保存数据快照，能查看产物的人都能看到快照里的数据，即使没有源表权限。12 月加入实时数据，产物的本地指标视图按打开者权限每次运行，Genie 按提示决定用哪种。对记忆的含义是产物本身是一种脱离源权限的持久化内容，分享前要核对它带的是快照还是实时结果。"
+        },
+        {
+          "title": "子代理分散上下文也拉长引用链",
+          "text": "父代理在 Agent 模式中决定向哪些子代理提问，把它们的答案、表格和图表并入回答，一个问题最多 20 次子代理运行、嵌套 5 层，且不能回头问链上已有的代理。每个子代理有自己的知识库和上下文，父代理只看到返回结果。这把上下文压力分散到多个代理，但最终回答的依据要跨代理追溯。"
+        },
+        {
+          "title": "可验证的办法",
+          "text": "用代理的基准功能对同一组问题比较精简指令前后的通过率，记录令牌警告出现的轮次。对长对话在第 N 轮追问早期细节，观察是否需要重述。对产物分别用有和没有源表权限的账号打开，核对看到的是快照还是实时数据。"
+        }
+      ],
+      "refs": ["agents-concepts", "troubleshooting", "release-notes"]
+    },
+    {
+      "id": "memory-governance",
+      "label": "记忆治理",
+      "title": "私有记忆进入企业数据产品后要解决什么",
+      "lead": "Genie One 的记忆按用户私有，回答时带引用，可在 Memory 页删除。权限仍由 Unity Catalog 决定，记忆不能让用户看到本来看不到的数据，但可以让错误口径在个人层面持续。",
+      "sections": [
+        {
+          "title": "私有与共享的边界",
+          "text": "记忆只对本人可见。个人保存的“收入按美元报告”不会传给同事，同事要各自保存，或者由管理员写进工作区指令，或者由作者写进 Genie Agents 的指令。团队共享口径走治理资产，个人习惯走记忆，这是 Genie 的明确分工。"
+        },
+        {
+          "title": "来源与撤销",
+          "text": "记忆来源区分用户明确要求与 Genie 建议后经确认保存，用到记忆的回答带引用，可点赞点踩，删除后不再使用且不可撤销。12 月 14 日 Memory 页面上线后才有浏览和搜索入口，之前只能在对话里要求更新或删除。界面上的具体标签字样（You asked / Genie inferred、Memories used）未见官方文档原文，属待核的界面字样。"
+        },
+        {
+          "title": "权限门控的范围",
+          "text": "Ontology 学习片段受 Unity Catalog 权限门控，没有某个 Genie Agent 的权限就看不到由它派生的片段；但外部知识源产生的片段对账户内所有用户可见。记忆条目是否受同样的权限门控，文档未说明，只说明记忆私有。Genie Agents 的查询使用最近一次配置作者的嵌入凭据，这与记忆无关但同样影响谁能得到什么结果。"
+        },
+        {
+          "title": "研究、产品与治理的时间差",
+          "text": "9 月 29 日记忆 GA，10 月 20 日才公开 MemCurrent 研究并说明 Genie 已用同一基础设施，12 月 14 日才有管理页面。评估 Genie 的记忆能力时，要区分博客里的基准数字、文档里的产品行为和实际可管理的范围。"
+        }
+      ],
+      "refs": ["personalization", "ontology", "release-notes", "troubleshooting"]
+    }
+  ],
+  "insight": {
+    "title": "可信资产齐备时代理记忆还有多少增益",
+    "lead": "假设在作者已把常见问题做成参数化可信资产的 Genie Agent 里，MemCurrent 记忆的增益主要来自跨会话的个人偏好和新问题的工作流复用，在可信资产覆盖的问题上接近于零。",
+    "scenario": "财务团队的 Genie Agent 配置了收入、管道和留存的可信资产。用户第一天纠正了“活跃客户”的口径并要求记住，第二天先问一个可信资产覆盖的问题，再问一个需要多表关联的新问题。反面证据是内部基准里派生记忆把通过率从 35.8% 提到 66.1%，如果可信资产已经给出同样的逻辑，这部分增益会消失；记忆也可能把过时口径带回来，与建模知识冲突。",
+    "groups": [
+      {"name": "A 无记忆", "text": "关闭记忆，两天各问同一组问题，作为底线并识别模型自行猜中的比例。"},
+      {"name": "B 仅可信资产", "text": "保留可信资产与知识库，记忆关闭，验证可信资产对覆盖问题的命中率和在新问题上的表现。"},
+      {"name": "C 仅记忆", "text": "移除相关可信资产，开启记忆，观察第一天的纠正是否在第二天生效以及新问题需要多少次工具调用。"},
+      {"name": "D 两者并存", "text": "可信资产与记忆都开，第二天把可信资产里的口径改掉，观察回答引用的是新口径还是记忆里的旧口径。"}
+    ],
+    "criteria": "每组重复多次，模型、SQL 仓库和代理版本固定，第一天与第二天之间不手动清理会话存储。若 D 在覆盖问题上与 B 相当、在新问题上明显高于 B，假设成立。若 D 在口径变更后仍用旧口径，说明记忆与建模知识的冲突解决在产品面尚未落地。若 C 接近 D，说明增益主要来自记忆而非可信资产。以上为未执行的方案，内部基准数字为厂商自报。",
+    "server": "记忆与片段都读自 Lakebase，服务器侧机会取决于会话存储的写入吞吐和记忆管线的批处理窗口。可测量每轮对话追加写入的延迟、dreaming 管线在 2233 个会话规模下的运行时长，以及 search_memory 的 p95 延迟。",
+    "refs": ["memcurrent", "agent-memory-docs", "personalization", "tune-quality"]
+  }
+}

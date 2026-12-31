@@ -12,7 +12,7 @@ const filters = ['paper', 'repo', 'news'] as const;
 const safeGraph = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 
-<Base title="资料归档 · Agent Memory Info" description="回顾历期研究简报，按分类、知识图谱或时间线查阅 Agent 记忆论文、仓库和资讯。">
+<Base title="资料归档" description="回顾历期研究简报，按分类、知识图谱或时间线查阅 Agent 记忆论文、仓库和资讯。">
   <div class="wrap">
     <h1>资料归档</h1>
     <Briefing items={items} />

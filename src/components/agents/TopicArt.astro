@@ -1,0 +1,39 @@
+---
+interface Props {
+  index: number;
+}
+
+const variant = Astro.props.index % 3;
+const wave = (i: number) =>
+  `M-8 ${i * 3 - 4}C64 ${i * 3 - 89} 108 ${101 - i * 1.2} 160 ${56 - i * 0.32}S259 ${i * 4 - 89} 309 ${i * 4 - 27}`;
+---
+
+<svg
+  class="topic-art"
+  viewBox="0 0 300 111"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-width=".96"
+>
+  {variant === 0 && (
+    <g>
+      {Array.from({ length: 10 }, (_, i) => (
+        <path d={`M60 ${28 + i * 5} 145 ${-4 + i * 5}l88 34-86 34Z`} fill="var(--peach)" />
+      ))}
+      <path d="m78 27 67-25 66 26-66 25Z" fill="currentColor" stroke="none" />
+      <path d="m113 23 38 15m-26-19 38 15m-26-19 38 15" stroke="var(--paper)" stroke-width="2" />
+    </g>
+  )}
+  {variant === 1 && Array.from({ length: 41 }, (_, i) => <path d={wave(i)} />)}
+  {variant === 2 && [0, 1, 2].map((i) => (
+    <g transform={`translate(${17 + 91 * i} ${i === 1 ? 9 : 26})`}>
+      <path fill="var(--chip)" d="M0 21 41 1l41 20v39L41 80 0 60z" />
+      <path d="m0 21 41 20 41-20M41 41v39" />
+      {Array.from({ length: 11 }, (_, j) => (
+        <path d={`M${j * 3.4 + 2} ${23 + j * 1.65}v36`} />
+      ))}
+      <path fill="var(--orange)" stroke="none" d="m15 21 26-12 26 12-26 13Z" />
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,120 @@
+---
+interface Props {
+  /** 同页出现多幅插图时，用不同的前缀区分纹理。 */
+  idPrefix?: string;
+}
+
+const { idPrefix = 'agent-memory' } = Astro.props;
+const hatch = `url(#${idPrefix}-hatch)`;
+const layers = [
+  { name: 'board', y: 78, surface: 'var(--etch)', edge: 'var(--etch)' },
+  { name: 'memory', y: 39, surface: 'var(--orange)', edge: 'var(--rust)' },
+  { name: 'terminal', y: 0, surface: 'var(--paper)', edge: 'var(--chip)' },
+];
+const tracks = Array.from({ length: 7 }, (_, i) => `M${15 + i * 4} 18v${10 + i * 2}l16 16h20`).join('');
+const pins = Array.from({ length: 17 }, (_, i) => `M${10 + i * 7} 94v10`).join('');
+---
+
+<svg
+  class="memory-art"
+  viewBox="0 0 445 231"
+  aria-hidden="true"
+  fill="none"
+  stroke-linejoin="round"
+>
+  <defs>
+    <pattern id={`${idPrefix}-hatch`} width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="m0 3 3-3" stroke="var(--ink)" stroke-width=".6" />
+    </pattern>
+    <pattern id={`${idPrefix}-dots`} width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle r=".8" cx="4" cy="4" fill="currentColor" />
+    </pattern>
+  </defs>
+
+  <g opacity=".22">
+    <path fill={`url(#${idPrefix}-dots)`} d="M43 33h145v147H43zM247 34h156v159H247z" />
+    <path
+      stroke="currentColor"
+      stroke-width=".65"
+      d="M15 144 302 12M33 201 427 20M152 224 416 103M36 108l238 109M38 51l346 159M135 13l296 136"
+    />
+  </g>
+  <g stroke="currentColor" stroke-width=".8" opacity=".6">
+    {[undefined, 'translate(444 234) rotate(180)'].map(transform => (
+      <g transform={transform}>
+        {Array.from({ length: 7 }, (_, i) => (
+          <g transform={`translate(${-i * 5} ${i * 2.45})`}>
+            <path d="M178 139 119 110H86L38 86" />
+            <circle cx="38" cy="86" r="1.6" />
+          </g>
+        ))}
+      </g>
+    ))}
+  </g>
+  <g stroke="currentColor" stroke-width=".9">
+    <path d="M39 160h12m-6-6v12m339-111h12m-6-6v12M131 18h10m-5-5v10m203 174h10m-5-5v10" />
+    <path stroke-dasharray="3 3" d="M96 41v148M349 53v132M240 114v112M205 8v118" />
+  </g>
+  <path opacity=".21" fill={hatch} d="m96 157 109-51 144 67-109 50z" />
+
+  {layers.map(({ name, y, edge, surface }) => (
+    <g class={name === 'terminal' ? 'lift' : undefined} transform={`translate(0 ${y})`}>
+      <path fill={edge} stroke="currentColor" d="M96 65v6l144 66 109-50v-6Z" />
+      <path fill={hatch} d="M96 65v6l144 66v-6z" />
+      <g transform="matrix(1.07 .49 -1.07 .49 205 15)">
+        <path fill={surface} d="M0 0H135V102H0Z" stroke="currentColor" stroke-width="1.25" />
+        {name === 'board' && (
+          <g stroke="var(--paper)">
+            <path d="M7 7h121v86H7z" />
+            <path d={pins} stroke-width="3.5" />
+            <path d={tracks} stroke-width=".8" />
+            <path d="M10 76h116M10 80h116M10 84h116M10 88h116" />
+          </g>
+        )}
+        {name === 'memory' && (
+          <g stroke="var(--paper)" stroke-width=".7">
+            <path d="M5 5h125v92H5Z" />
+            <path d={tracks} stroke-width=".8" />
+            <path d="M7 57h15l15 15h63l17-17h12M7 63h12l15 15h69l17-17h9M7 69h10l14 14h75l16-16h7M7 75h6l14 14h84l16-16h2" />
+            {Array.from({ length: 9 }, (_, i) => (
+              <circle cx={23 + i * 11} cy="93" r="1.4" fill="var(--paper)" />
+            ))}
+          </g>
+        )}
+        {name === 'terminal' && (
+          <g stroke="currentColor" stroke-width=".75">
+            <path d="M6 6H129V96H6zM6 20h123" />
+            <path stroke="var(--rust)" stroke-width="2" d="M13 13h22" />
+            <path d="M98 13h17M119 13h4" />
+            <path stroke="var(--rust)" stroke-width="1.5" d="m17 30 5 4-5 4M24 39h6" />
+            {[49, 35, 43, 22, 29].map((width, i) => (
+              <path stroke-width="1.2" d={`M16 ${49 + 5 * i}h${width}`} />
+            ))}
+            <path d="M16 83h50M16 87h32" />
+            {Array.from({ length: 9 }, (_, i) => (
+              <path d={`M${88 + 4 * i} 82v6`} stroke-width={i % 3 === 1 ? 2.1 : 0.8} />
+            ))}
+            <g stroke="var(--rust)" stroke-width="1.3" fill="var(--peach)">
+              <path d="m77 60 19-12 20 12-20 12z" />
+              <path d="M77 54 96 42l20 12-20 12Z" />
+              <path fill="var(--orange)" d="M77 48 96 36l20 12-20 12Z" />
+            </g>
+          </g>
+        )}
+      </g>
+      {name === 'memory' && (
+        <path
+          stroke="currentColor"
+          stroke-width=".9"
+          stroke-dasharray="2.5 2.5"
+          d="M96 30v75m253-63v78m-109-27v78m-89-116v77m129-58v77"
+        />
+      )}
+    </g>
+  ))}
+  <g stroke="var(--rust)" stroke-width="1.2">
+    <path d="M101 127H64l-25 12H22M351 101h31l21-11h18" />
+    <circle cx="19" cy="139" r="3" />
+    <circle cx="424" cy="90" r="3" />
+  </g>
+</svg>

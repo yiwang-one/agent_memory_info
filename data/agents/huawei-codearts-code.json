@@ -1,0 +1,305 @@
+{
+  "slug": "huawei-codearts-code",
+  "name": "华为云码道",
+  "company": "华为云",
+  "category": "Coding",
+  "updated": "2026-12-31",
+  "verifiedThrough": "2026-12-27",
+  "version": "v26.12.400",
+  "summary": "编码记忆分项目级与个人级并设条数上限，11 月起端云记忆合一。经验沉淀把每次任务结束变成一次提炼，但要求自动审批并额外消耗 Token。代码检索走图谱加向量双引擎，再叠一层可同步的 CodebaseWiki。",
+  "architecture": "华为云码道提供 IDE、Web、移动端、小程序和 CLI 多个入口，核心是 Agent Space 与 Agent Team。规则按云端企业、云端团队、本地项目、本地个人、云端个人五级优先级在对话开始时加载。记忆与经验都存放在用户目录的 .codeartsdoer 下，经验库随项目仓库分发。检索由本地图谱索引、云端向量索引和 CodebaseWiki 三部分组成，上下文用量在会话中实时可见。",
+  "coverage": "官方更新日志核到 2026-12-27 的 v26.12.400，12 月 28 日至 30 日未见条目。记忆、经验、规则、索引、Wiki 五份文档的更新时间均在 2026 年 12 月。7 月的日志条目未能抓到，半年归纳从 8 月开始。三端记忆合一后本机条数上限是否仍然适用、云端记忆的存储位置与保留期、Agent Team 成员的持续上下文是否写入记忆、经验召回的命中率均未核实。",
+  "overviewTrend": "9 月一次性补上项目级记忆、经验沉淀和 Token 明细，10 月到 12 月把记忆推向云端与三端合一，把检索推向跨仓知识与 Knowledge Plan，同时用三级工具加载和目录地图预注入压低上下文占用。",
+  "sources": [
+    {"id": "memory-doc", "title": "记忆（IDE 用户指南）", "label": "Memory", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0039.html"},
+    {"id": "exp-doc", "title": "经验（IDE 用户指南）", "label": "Experience", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0055.html"},
+    {"id": "rules-doc", "title": "规则（IDE 用户指南）", "label": "Rules", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0019.html"},
+    {"id": "index-doc", "title": "代码库索引", "label": "Code index", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0001.html"},
+    {"id": "wiki-doc", "title": "CodebaseWiki", "label": "CodebaseWiki", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0037.html"},
+    {"id": "ctx-index", "title": "上下文（目录页）", "label": "Context", "url": "https://support.huaweicloud.com/intl/zh-cn/usermanual-codeartsagent/codeartsagent_ug_0025.html"},
+    {"id": "team-doc", "title": "多任务并行 Agent Team", "label": "Agent Team", "url": "https://support.huaweicloud.com/usermanual-codeartsagent/codeartsagent_ug_0022.md"},
+    {"id": "cli-cmd", "title": "CLI 命令", "label": "CLI commands", "url": "https://support.huaweicloud.com/usermanual-cli/codeartsagent_cli_0034.html"},
+    {"id": "cli-agent", "title": "CLI 智能体", "label": "CLI agents", "url": "https://support.huaweicloud.com/usermanual-cli/codeartsagent_cli_0031.html"},
+    {"id": "changelog", "title": "更新日志", "label": "Changelog", "url": "https://codearts.huaweicloud.com/changelog.html"},
+    {"id": "whatsnew", "title": "最新动态", "label": "What's new", "url": "https://support.huaweicloud.com/wtsnew-codeartsagent/index.html"}
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "name": "规则层级",
+      "term": ".codeartsdoer/rule、AGENTS.md、云端规则",
+      "brief": "五级优先级的指令文件，对话开始时加载并持续参与推理",
+      "question": "企业规范、团队约定和个人习惯同时存在时，谁说了算？",
+      "how": "本地项目级规则放在项目根目录的 .codeartsdoer/rule，随代码库分发。本地个人级规则放在用户目录的同名路径。云端企业级、团队级和个人级规则在控制台或客户端创建。同名规则按云端企业级、云端团队级、本地项目级、本地个人级、云端个人级的顺序取用。规则分自动应用和手动触发两类，手动触发需在输入框输入 # 或从添加上下文中选择 Rules。单条内容上限五万字符。根目录的 AGENTS.md 会被自动识别，但与现有规则冲突时以现有规则为准。",
+      "tradeoff": "规则在对话开始时整体进入上下文，与按需加载的技能不同，条数多了会挤占预算。文档没有给出自动注入的字节上限。云端个人级规则需要账号启用席位，未启用时创建失败。",
+      "refs": ["rules-doc"],
+      "topic": "memory-three-ends"
+    },
+    {
+      "id": "memory",
+      "name": "编码记忆",
+      "term": "项目级记忆、个人级记忆、三端记忆合一",
+      "brief": "智能体模式下自动记录，项目级优先于个人级，11 月起端云合一",
+      "question": "怎样把偏好和项目背景带到下一次对话，又能在换项目或换设备时带走？",
+      "how": "在设置的经验与记忆中打开记忆后，智能体模式会自动记录。项目级记忆按项目路径存放在用户目录 .codeartsdoer/memory 下，分用户、项目、反馈、参考四类，上限两百条且总大小不超过 25KB。个人级记忆从历史对话总结技术栈、编码风格和交互习惯，存放在 .codeartsdoer/codearts-data 的数据库文件里，上限二十条。对话中可用记住、删除、整理现有记忆三条指令主动管理。项目级记忆可导出为项目根目录的 .codeagent-memory-export.md 再导入其他项目。11 月 10 日起端侧与云端记忆合为一体，会话在 IDE、Web 和移动端之间自动同步。",
+      "tradeoff": "记忆只在智能体模式下生效。个人级记忆被人工修改后不再随对话自动调整，删除后无法恢复。三端合一后，本机的条数与大小上限是否仍约束云端记忆，文档未说明。",
+      "refs": ["memory-doc", "changelog"],
+      "topic": "memory-three-ends"
+    },
+    {
+      "id": "context",
+      "name": "上下文用量",
+      "term": "上下文使用率、Token 明细、三级工具加载",
+      "brief": "会话内实时显示已用 Token 占比与逐轮明细，工具按常驻、延迟、检索三级加载",
+      "question": "长任务里上下文被什么占用，能否在压缩前就把它降下来？",
+      "how": "Agent Space 顶部的上下文使用率显示本轮已用 Token 占比，上下文信息页列出本次调用的技能与 MCP 工具。8 月 18 日起有卡片式的上下文用量面板，9 月 4 日起会话显示输入、输出、缓存命中 Token 与命中占比，控制台可逐轮查看。9 月 22 日引入工具启动自检与常驻、延迟、检索三级动态加载。11 月 17 日加入智能目录地图与 Git 快照预注入，11 月 10 日让连续读取合并往返。10 月 20 日 GLM-5.2 与 5.3 开放 1M 上下文并配套占用可视化。",
+      "tradeoff": "1M 上下文只对部分内置模型开放。Token 明细反映的是计费维度，不是规则、记忆、经验各占多少。压缩的触发点与保留策略文档未说明，8 月 21 日只提到优化了压缩提示。",
+      "refs": ["team-doc", "changelog"],
+      "topic": "dual-index-wiki"
+    },
+    {
+      "id": "agents",
+      "name": "多智能体协作",
+      "term": "Agent Team、Team Leader、Teammate、Role、/save-team",
+      "brief": "Leader 拆任务并动态组建团队，成员拥有持续上下文并可相互通信",
+      "question": "复杂任务怎样拆给多个智能体并行，成员之间的知识又怎样延续？",
+      "how": "Agent Space 的 AgentTeam 模式由 Team Leader 把目标拆成任务列表，按子任务动态创建 Teammate 并为每个成员生成专属提示词。成员之间双向通信，从共享任务池自主认领，失败成员由 Leader 自动替换。同一角色可生成多个分身，场景预设目标、约束与输入输出格式。任务完成后用 /save-team 把角色与场景封装为模板。CLI 用 codearts agent create 指定主智能体或子智能体、工具范围和默认模型，项目级智能体优先于同名个人级。",
+      "tradeoff": "官方对比表写明子智能体每次调用独立上下文且任务完成即销毁，而 Agent Team 成员的持续上下文跨任务积累，但后者是否写入记忆未说明。个人体验版的 Agent Team 只有 14 天限时体验。",
+      "refs": ["team-doc", "cli-cmd", "cli-agent"],
+      "topic": "experience-reuse"
+    },
+    {
+      "id": "retrieval",
+      "name": "经验与知识获取",
+      "term": "经验沉淀、图谱索引、向量索引、CodebaseWiki",
+      "brief": "任务结束提炼经验，代码走图谱加向量双引擎，Wiki 自带 Knowledge 检索工具",
+      "question": "项目里的隐性经验怎样被沉淀并在下次会话开始时召回？",
+      "how": "开启经验沉淀后，每个任务结束时由 AI 提炼经验，来源包括个人编码行为、项目代码库中的重复 Bug 模式与技术决策、每日复盘和手工维护，存放在项目根目录的 .codeartsdoer/experience-reuse/experiences，上限五万条。开启经验使用后，新会话会自动检索相关经验。周期性反思可自定义时段并生成报告。代码检索有本地图谱索引与云端向量索引两种，8 月 18 日起采用向量加图谱双引擎。CodebaseWiki 为代码文件不超过一万个的项目生成结构化文档，可用 knowledge_plan.yaml 规划，自带 Knowledge 工具供智能体自动调用，12 月 4 日起支持跨仓知识。",
+      "tradeoff": "经验沉淀只在智能体模式且权限模式为自动审批时可用，提炼与反思都额外消耗 Token。云端索引首次会把完整索引包上传。Wiki 的更新需要人点击，不会随提交自动刷新。",
+      "refs": ["exp-doc", "index-doc", "wiki-doc", "changelog"],
+      "topic": "experience-reuse"
+    },
+    {
+      "id": "session",
+      "name": "会话与多端",
+      "term": "长会话滑窗、任务中断恢复、会话导出、定时任务",
+      "brief": "会话在 IDE、Web 与移动端延续，长会话滑窗显示，中断后可恢复",
+      "question": "几十轮的长任务怎样保持流畅，断网或休眠后能否接着做？",
+      "how": "11 月 10 日起长会话采用消息滑窗，滚动平稳且内存可控。11 月 17 日起 IDE 监测运行时环境异常与休眠，任务中断可恢复且数据不丢失，11 月 3 日增强断网重连与本地离线缓存。9 月 10 日起支持导出 Session 提示词与完整会话，10 月 20 日 Web 端可把会话、项目、Agent 与 Skill 生成为公开分享页。定时任务可绑定飞书消息，Goal 命令支持长时间连续开发。更新后启动异常可自动诊断。",
+      "tradeoff": "会话与记忆三端合一后存储在哪里、保留多久，文档未说明。会话导出包含完整对话，分享页为公开链接，需自行脱敏。长会话的压缩策略未公开。",
+      "refs": ["changelog", "memory-doc"],
+      "topic": "memory-three-ends"
+    },
+    {
+      "id": "runtime",
+      "name": "运行环境与端",
+      "term": "IDE、Web、移动端与小程序、Agent Space、沙箱",
+      "brief": "多端入口共用云端账号，权限模式决定经验与自动执行的边界",
+      "question": "同一个账号在桌面、浏览器和手机上使用时，哪些能力受端和权限模式限制？",
+      "how": "IDE 支持 Windows、Linux 与 macOS，本地索引只在 Windows 和 Linux 下创建。Web 版有独立的 Web Agent，12 月 11 日集成 CodeArts 工具链。移动端和小程序可连接 IDE，12 月 4 日小程序对齐客户端的连接方式，11 月 17 日建设鸿蒙独立 App。权限模式分为手动与自动审批，经验沉淀要求自动审批。沙箱有网络策略，高危命令由 AI 二次判定后放行或阻断。11 月 10 日起单轮最多并行三条 Bash 命令，11 月 3 日起 Bash 支持非阻塞后台执行。",
+      "tradeoff": "自动审批是经验沉淀的前提，也是官方提示需要评估的风险点。文件删除走回收站机制，适配四个系统。云端索引与团队级、企业级索引只在基础版与专业版开放。",
+      "refs": ["exp-doc", "index-doc", "changelog"],
+      "topic": "dual-index-wiki"
+    }
+  ],
+  "events": [
+    {
+      "id": "v26-12-100",
+      "date": "2026-12-11",
+      "version": "v26.12.100",
+      "title": "Web 版支持编码记忆",
+      "summary": "Web 版新增记忆沉淀与记忆召回，SDD 流程编排支持自定义，Agent 执行过程中可插入消息。",
+      "body": "至此记忆覆盖 IDE、Web 和移动端三端。影响是记忆不再只在桌面产生，但也意味着共用浏览器账号时的记忆归属需要留意。同日 Web 版集成 CodeArts 工具链。",
+      "refs": ["changelog"]
+    },
+    {
+      "id": "v26-11-400",
+      "date": "2026-12-04",
+      "version": "v26.11.400",
+      "title": "跨仓知识与 Web 端 Skill 按需加载",
+      "summary": "Codebase Knowledge 支持跨仓知识的生成与消费，Web 端 Skill 按场景动态加载，小程序可连接 IDE。",
+      "body": "同时针对代码生成优化 Agent 推理与上下文利用，云端支持以项目为单位的空间管理。影响是知识从单仓扩展到多仓协同，Skill 从常驻转向按需，移动端入口再增一个。",
+      "refs": ["changelog", "wiki-doc"]
+    },
+    {
+      "id": "v26-11-200",
+      "date": "2026-11-17",
+      "version": "v26.11.200",
+      "title": "Knowledge Plan 与目录地图预注入",
+      "summary": "Codebase Wiki 支持 Knowledge Plan，含 Plan 管理、模板文档生成更新与质量门禁。智能目录地图与 Git 快照预注入减少重复检索。",
+      "body": "IDE 新增运行时环境异常与休眠监测，任务中断可恢复。企业侧上线智能体生成代码量与入库代码量的度量报表。影响是 Wiki 从一次性生成走向有计划、有门禁的维护，上下文在任务开始前就带上目录结构。",
+      "refs": ["changelog", "wiki-doc"]
+    },
+    {
+      "id": "v26-11-100",
+      "date": "2026-11-10",
+      "version": "v26.11.100",
+      "title": "三端记忆合一",
+      "summary": "端侧与云端记忆合为一体，会话在 IDE、Web 与移动端之间自动同步。长会话改用消息滑窗。",
+      "body": "同版让连续读取合并上下文往返，单轮最多并行三条 Bash 命令。影响是记忆从本机文件变成账号级资产，原本按项目路径存放的目录与云端记忆如何对应，文档未说明。",
+      "refs": ["changelog", "memory-doc"]
+    },
+    {
+      "id": "v26-10-300",
+      "date": "2026-11-03",
+      "version": "v26.10.300",
+      "title": "云端 Agent 记忆跨会话持久化",
+      "summary": "新增云端 Agent 记忆能力，支持跨会话持久化。读写工具支持多文件批量读取与带上下文行搜索。",
+      "body": "Bash 支持非阻塞后台执行，断网重连与本地离线缓存增强。这是三端合一前的第一步，先让云端任务自己记得住，一周后再与端侧合并。",
+      "refs": ["changelog"]
+    },
+    {
+      "id": "v26-10-0",
+      "date": "2026-10-20",
+      "version": "v26.10.0",
+      "title": "1M 上下文与 Goal 能力",
+      "summary": "GLM-5.2 与 5.3 开放 1M 上下文，配套占用可视化。新增 Goal 命令支持长时间连续开发，SDD 模式支持多任务。",
+      "body": "高危命令改由 AI 二次判定风险并附理由，文件删除支持目录级回收站。影响是长任务可以少压缩，但 1M 只对部分模型开放，其他模型的压缩策略没有变化说明。",
+      "refs": ["changelog"]
+    },
+    {
+      "id": "v26-9-500",
+      "date": "2026-09-22",
+      "version": "v26.9.500",
+      "title": "工具三级动态加载",
+      "summary": "Agent 启动时自检工具并按常驻、延迟、检索三级加载，降低误调用并节约上下文。CLI 新增 CodebaseWiki。",
+      "body": "同时上线 Skill 自动进化，每完成一次任务自我复盘。影响是工具定义不再全部常驻，检索类工具按需出现，代价是模型需要先判断该找哪个工具。",
+      "refs": ["changelog"]
+    },
+    {
+      "id": "v26-9-100",
+      "date": "2026-09-10",
+      "version": "v26.9.100",
+      "title": "嵌入式 Wiki 文档",
+      "summary": "支持一键生成、增量更新与代码同步的 Wiki 文档，兼顾人类阅读与 Agent 记忆。支持导出 Session 提示词与完整会话。",
+      "body": "定时任务可绑定飞书消息。影响是项目知识第一次以文档形式进入仓库，为 11 月的 Knowledge Plan 和 12 月的跨仓知识打底。",
+      "refs": ["changelog", "wiki-doc"]
+    },
+    {
+      "id": "v26-8-300",
+      "date": "2026-09-04",
+      "version": "v26.8.300",
+      "title": "项目级跨会话记忆与经验沉淀上线",
+      "summary": "新增项目级跨会话记忆，记录身份偏好、项目里程碑、协作反馈和外部参考。新增企业知识管理与经验自动沉淀，每日自动反思。",
+      "body": "同版新增会话 Token 明细，计费由 Token 切换为 Credits。影响是记忆从个人偏好扩展到项目上下文，经验成为独立于记忆的第二类知识。",
+      "refs": ["changelog", "memory-doc", "exp-doc", "whatsnew"]
+    },
+    {
+      "id": "v26-8-200",
+      "date": "2026-08-18",
+      "version": "v26.8.200",
+      "title": "向量加图谱双引擎检索",
+      "summary": "代码检索推出向量加图谱双引擎混合检索，构建全局代码依赖图谱，支持全链路调用追踪。新增上下文用量卡片。",
+      "body": "同时上线盘古两款内置模型，控制台统一审计日志交互。影响是语义检索与结构检索第一次并列，上下文用量从数字变成分维度的卡片。",
+      "refs": ["changelog", "index-doc"]
+    }
+  ],
+  "trends": {
+    "day": {
+      "summary": "昨日（12 月 30 日）在官方更新日志中没有条目，最近一条是 12 月 27 日的 v26.12.400，内容是提交增量同步接口与 GLM-5.4 上线，无法判断有无变化。",
+      "events": [],
+      "refs": ["changelog"]
+    },
+    "month": {
+      "summary": "近 30 天有两次发布。记忆扩展到 Web 端，知识扩展到跨仓库，Skill 在 Web 端改为按需加载。小程序可连接 IDE，SDD 流程可以自定义，Agent 执行中可以插入消息。变化的方向是入口增多与加载收紧同时进行。",
+      "events": ["v26-12-100", "v26-11-400"],
+      "refs": ["changelog"]
+    },
+    "half": {
+      "summary": "半年内分三段。8 月到 9 月上旬补基础：双引擎检索、上下文用量卡片、项目级记忆、经验沉淀、Token 明细、嵌入式 Wiki。9 月下旬到 10 月压上下文：工具三级加载、提示词精简、目录地图预注入、1M 上下文。11 月到 12 月做合并与扩展：云端 Agent 记忆、三端记忆合一、跨仓知识、Web 编码记忆。经验与记忆始终是两条线，前者随仓库分发，后者随账号同步。",
+      "events": ["v26-12-100", "v26-11-400", "v26-11-200", "v26-11-100", "v26-10-300", "v26-10-0", "v26-9-500", "v26-9-100", "v26-8-300", "v26-8-200"],
+      "refs": ["changelog", "memory-doc", "exp-doc"]
+    }
+  },
+  "topics": [
+    {
+      "id": "memory-three-ends",
+      "label": "三端记忆",
+      "title": "编码记忆从本机文件走向三端合一",
+      "lead": "码道的记忆先以本机文件和数据库的形式存在，有条数与大小上限，再在两个月内接入云端并合并三端。每一步都改变了记忆的归属。",
+      "sections": [
+        {
+          "title": "两类记忆与上限",
+          "text": "项目级记忆按项目路径存放，记录用户身份、项目里程碑、协作反馈和外部参考，上限两百条、总计不超过 25KB，优先级高于个人级。个人级记忆从历史对话总结技术栈、编码风格与交互习惯，上限二十条，存放在用户目录下的数据库文件里。两类记忆在设置页分别显示并可单独清空。"
+        },
+        {
+          "title": "主动管理与搬运",
+          "text": "对话里可以用记住、删除、整理现有记忆三条指令直接操作。项目级记忆可以导出为项目根目录的 .codeagent-memory-export.md，再上传到其他项目导入，这是 9 月上线时唯一的跨项目搬运方式。官方不建议手改个人级记忆，改过的条目不再随对话自动调整。"
+        },
+        {
+          "title": "先上云端再合一",
+          "text": "11 月 3 日云端 Agent 先获得跨会话记忆，11 月 10 日端侧与云端记忆合为一体，会话在 IDE、Web 与移动端自动同步，12 月 11 日 Web 版补上记忆沉淀与召回。影响是一个账号在共用电脑上产生的记忆可能随账号走到别的设备，文档没有提供按设备隔离的选项。"
+        },
+        {
+          "title": "合一后的未知",
+          "text": "三端合一后，本机的两百条与 25KB 上限是否仍约束云端记忆、记忆在云端的保留期与删除方式、项目路径在另一台设备上不一致时如何匹配，文档均未说明。可以确认的是记忆只在智能体模式下产生，切换到其他模式不会写入。"
+        }
+      ],
+      "refs": ["memory-doc", "changelog"]
+    },
+    {
+      "id": "experience-reuse",
+      "label": "经验沉淀",
+      "title": "经验沉淀：把每次任务结束变成一次提炼",
+      "lead": "经验是码道独立于记忆的第二类知识。它在任务结束时由 AI 提炼，存放在项目仓库里，下次会话开始时自动召回，前提是权限模式为自动审批。",
+      "sections": [
+        {
+          "title": "经验从哪里来",
+          "text": "开启后系统从四个来源提炼：个人的 Bug 修复、性能优化与代码评审，项目代码库中重复出现的 Bug 模式与技术决策，每日的代码变更与评审反馈，以及用户手工新增的条目。经验文件存放在项目根目录的 .codeartsdoer/experience-reuse/experiences，上限五万条，达到后自动暂停沉淀与反思。"
+        },
+        {
+          "title": "开启的代价",
+          "text": "经验沉淀只在智能体模式下可用，且安全策略的权限模式必须设为自动审批。每个任务结束会调用一次 AI 提炼，周期性反思再消耗一次，官方明确标注这两项都额外计费。自动审批意味着智能体执行操作不再逐次确认，这是用权限换知识。"
+        },
+        {
+          "title": "召回与反思",
+          "text": "开启经验使用后，发起会话时 AI 自动检索相关经验。周期性反思可自定义时段，报告写入 .codeartsdoer/experience-reuse/reflect-reports，若设定时段内没有操作则复盘前一天。经验随项目仓库分发，团队成员拉取代码即可获得同一份经验库，这与记忆按账号同步的方式相反。"
+        },
+        {
+          "title": "与记忆和 Wiki 的分工",
+          "text": "记忆记人与项目的背景，经验记做过什么与怎么改，CodebaseWiki 记代码结构。三者在会话开始时都会进入上下文，但文档没有说明经验召回的数量上限和相关性判断方式。核对方法是打开 experiences 目录查看条目，再在新会话里观察回答是否引用了对应经验。"
+        }
+      ],
+      "refs": ["exp-doc", "changelog", "team-doc"]
+    },
+    {
+      "id": "dual-index-wiki",
+      "label": "双引擎与 Wiki",
+      "title": "图谱加向量，再叠一层 Wiki",
+      "lead": "码道的代码检索分成本地图谱索引与云端向量索引，8 月起两者混合使用。9 月又加上 CodebaseWiki，把结构化文档作为第三层知识，并在三个月内补上计划、门禁与跨仓。",
+      "sections": [
+        {
+          "title": "两种索引的分工",
+          "text": "本地索引构建图谱，解析函数、类、文件之间的调用、依赖与继承，索引文件存在项目的 .codegraph 目录，支持关键词、符号和文件名检索，只在 Windows 与 Linux 下创建。云端索引构建向量，首次完整索引包上传云端，增量部分留在本地，支持语义检索，按体验版、基础版、专业版分别限制五千、五万、十万个文件。两种索引都在文件数少于五万时自动构建。"
+        },
+        {
+          "title": "Wiki 的生成与更新",
+          "text": "CodebaseWiki 为不超过一万个代码文件的项目生成 codebase-knowledge 与 project-knowledge 两个目录，多仓库时另有跨仓知识目录。生成前可用 knowledge_plan.yaml 指定模板与关注要点，每条要点不超过两百字符。生成后系统监控代码改动，但需要人点击更新才重新生成受影响的片段。"
+        },
+        {
+          "title": "Knowledge 工具与门禁",
+          "text": "CodebaseWiki 自带检索工具 Knowledge，智能体需要时自动调用。11 月 17 日加入 Knowledge Plan，含 Plan 管理、模板文档的生成更新与质量门禁。12 月 4 日支持跨仓知识的生成与消费。这三步让 Wiki 从一次性文档变成可维护的知识层。"
+        },
+        {
+          "title": "上下文里的三层知识",
+          "text": "会话开始时规则整体加载，记忆与经验按相关性召回，Wiki 通过工具按需检索。上下文使用率显示总占用，上下文信息页列出调用的技能与 MCP 工具，但三者各占多少无法分开看到。9 月 22 日的工具三级加载和 11 月 17 日的目录地图预注入，都是在总量上做减法。"
+        }
+      ],
+      "refs": ["index-doc", "wiki-doc", "changelog", "team-doc"]
+    }
+  ],
+  "insight": {
+    "title": "任务结束时提炼的经验能否减少同类任务的探索轮次",
+    "lead": "假设在同一组重复出现的缺陷修复任务上，开启经验使用后智能体的检索与读文件次数下降、一次通过率不降，且分摊到每个任务的提炼 Token 低于节省的探索 Token。",
+    "scenario": "一个服务仓库反复出现空指针与资源未关闭两类缺陷。开启经验沉淀后，每次修复结束都会把定位过程写成经验，下次遇到同类问题可以直接沿用。反面证据是经验条目可能把偶然的做法当成规律，召回后反而把智能体带偏。提炼本身的 Token 消耗在任务量小时不一定能收回。",
+    "groups": [
+      {"name": "A 不开经验", "text": "关闭经验沉淀与经验使用，让智能体只用代码检索完成任务，记录工具调用次数与结果。"},
+      {"name": "B 即时提炼", "text": "开启经验沉淀与经验使用，关闭周期性反思，每个任务结束后提炼一次。"},
+      {"name": "C 提炼加反思", "text": "在 B 的基础上开启周期性反思，让每日报告合并与修正当天的经验。"},
+      {"name": "D 手工维护", "text": "关闭自动沉淀，由人把确认有效的经验手工写入 experiences 目录，只开经验使用。"}
+    ],
+    "criteria": "每组用同一组任务、同一模型与权限模式，在经验库积累到相同条数后开始计量，重复多次。记录一次通过率、检索与读文件的调用次数、每个任务消耗的 Token 含提炼部分、回答中引用经验但与当前代码不符的次数。B 或 C 相对 A 调用减少且一次通过率相当、总 Token 不增，假设成立。若 D 优于 B，价值在经验的内容质量而不在自动提炼。若 C 的误用率高于 B，反思引入了噪声。以上均未执行。",
+    "server": "企业控制台已能逐轮查看 Token 消耗明细，11 月 17 日上线智能体生成代码量与入库代码量的度量报表。机会成立的前提是控制台能按会话记录经验命中与后续结果，并把提炼消耗单独计入。验证指标是每任务探索 Token 随经验条数增长的曲线，以及误用率随反思次数的变化。本轮未核到控制台是否提供经验命中数据。",
+    "refs": ["exp-doc", "changelog"]
+  }
+}

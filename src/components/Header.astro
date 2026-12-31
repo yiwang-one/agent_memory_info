@@ -4,15 +4,20 @@ import { withBase } from '../lib/content';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
-const links = [
-  { href: '/', label: '近期重点' },
-  { href: '/feed', label: '全部动态' },
-  { href: '/papers', label: '论文' },
+const primary = [
+  { href: '/', label: '首页' },
+  { href: '/agents', label: '核心 Agent' },
   { href: '/repos', label: '项目库' },
-  { href: '/requirements', label: '需求雷达' },
+  { href: '/papers', label: '论文' },
+  { href: '/feed', label: '全部动态' },
   { href: '/learn', label: '学习' },
+];
+const secondary = [
+  { href: '/requirements', label: '需求雷达' },
   { href: '/sources', label: '信源' },
-  { href: '/search', label: '搜索' },
+  { href: '/news', label: '资讯' },
+  { href: '/optimizations', label: '优化点' },
+  { href: '/archive', label: '资料归档' },
 ];
 
 const isActive = (href: string) => {
@@ -24,63 +29,186 @@ const isActive = (href: string) => {
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={withBase('/')}>
-      <b>Agent Memory</b>
-      <span>Info</span>
+    <a class="brand" href={withBase('/')} aria-label="忆术首页">
+      <svg aria-hidden="true" width="33" height="32" viewBox="0 0 34 32" fill="currentColor">
+        <path d="M1 21.5 17 14l16 7.5L17 30z" />
+        <path d="M1 15 17 7.5 33 15 17 23.4z" stroke="var(--bg)" stroke-width="1.9" />
+        <path d="M1 8.8 17 1l16 7.8L17 17z" fill="var(--brand-rust)" stroke="var(--bg)" stroke-width="1.5" />
+      </svg>
+      忆术
     </a>
-
-    <nav class="nav" aria-label="主导航">
-      {links.map((l) => (
-        <a
-          href={withBase(l.href)}
-          aria-current={isActive(l.href) ? 'page' : undefined}
-          class:list={[{ active: isActive(l.href) }]}
-        >
-          {l.label}
+    <nav aria-label="主导航">
+      {primary.map(({ href, label }) => (
+        <a class="primary" href={withBase(href === '/' ? href : href + '/')} aria-current={isActive(href) ? 'page' : undefined}>
+          {label}
         </a>
       ))}
-      <a class="gh" href="https://github.com/yiwang-one/agent_memory_info" target="_blank" rel="noreferrer">
-        GitHub
-      </a>
+      <details class="extra" data-active={secondary.some(({ href }) => isActive(href)) || undefined}>
+        <summary aria-label="更多导航">
+          <span>更多</span>
+          <svg class="down" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+          <svg class="menu" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h18M3 12h18M3 19h18" />
+          </svg>
+        </summary>
+        <div class="dropdown">
+          {[...primary, ...secondary].map(({ href, label }, i) => (
+            <a class:list={[{ 'mobile-only': i < primary.length }]}
+               href={withBase(href === '/' ? href : href + '/')} aria-current={isActive(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+          <a href="https://github.com/yiwang-one/agent_memory_info" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </details>
     </nav>
+    <div class="tools">
+      <a href={withBase('/search/')} aria-label="搜索" aria-current={isActive('/search') ? 'page' : undefined}>
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5" /><path d="M16 16l5 5" />
+        </svg>
+      </a>
+      <a href={withBase('/agents/saved/')} aria-label="收藏夹" data-agent-saved aria-current={isActive('/agents/saved') ? 'page' : undefined}>
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z" />
+        </svg>
+      </a>
+    </div>
   </div>
 </header>
-<style>
-  .nav {
-    gap: clamp(14px, 1.9vw, 24px);
+<script>
+  const extra = document.querySelector<HTMLDetailsElement>('.site-header details');
+  if (extra) {
+    document.addEventListener('click', (event) => {
+      if (!extra.contains(event.target as Node)) extra.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && extra.open) {
+        extra.open = false;
+        extra.querySelector('summary')?.focus();
+      }
+    });
+    extra.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !extra.contains(event.relatedTarget as Node)) extra.open = false;
+    });
   }
-  .nav a {
+</script>
+<style>
+  .site-header {
+    --brand-rust: #c34c29;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    position: relative;
+    z-index: 5;
+  }
+  :global(.agent-site) .site-header {
+    --brand-rust: var(--accent);
+  }
+  .wrap, .brand, nav, .tools, .tools a, summary {
+    display: flex;
+    align-items: center;
+  }
+  .wrap {
+    height: 64px;
+    position: relative;
+    gap: clamp(28px, 4.8vw, 72px);
+    font-size: 14px;
     white-space: nowrap;
   }
-  @media (max-width: 1020px) {
-    .site-header .wrap {
-      flex-wrap: wrap;
-      gap: 15px;
-      padding: 18px 0 12px;
-    }
-    .nav {
-      width: 100%;
-      gap: 10px 14px;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      padding-bottom: 5px;
-    }
-    .nav .gh {
-      display: none;
-    }
-    .nav a.active {
-      text-underline-offset: 4px;
-    }
+  .brand {
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .05em;
   }
-  @media (max-width: 630px) {
-    .nav {
+  nav, .tools {
+    color: var(--text-2);
+    height: 100%;
+  }
+  nav {
+    gap: clamp(16px, 2.5vw, 38px);
+  }
+  nav svg, .tools svg {
+    stroke-width: 1.75;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .primary, details, summary {
+    height: 100%;
+    position: relative;
+  }
+  .primary {
+    display: flex;
+    align-items: center;
+  }
+  .primary[aria-current], details[data-active] summary {
+    color: var(--text);
+    font-weight: 650;
+    box-shadow: 0 2px currentColor;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    gap: 4px;
+  }
+  summary::-webkit-details-marker, .menu, .dropdown .mobile-only { display: none; }
+  details[open] .down { transform: rotate(180deg); }
+  .dropdown {
+    position: absolute;
+    right: -18px;
+    top: calc(100% + 1px);
+    padding: 8px 0;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-top: 0;
+    box-shadow: 0 10px 16px rgb(0 0 0 / 6%);
+    min-width: 148px;
+  }
+  .dropdown a {
+    display: flex;
+    align-items: center;
+    padding-inline: 20px;
+    min-height: 42px;
+  }
+  .tools { margin-left: auto; }
+  .tools a {
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+    position: relative;
+    color: var(--text);
+  }
+  .tools a:last-child { margin-right: -8px; }
+  .site-header :is(nav a, summary, .tools a):hover, .dropdown a[aria-current], .tools a[aria-current] {
+    color: var(--brand-rust);
+  }
+  @media (max-width: 870px) {
+    .wrap { height: 58px; gap: 20px; }
+    nav { gap: 15px; }
+    .primary, summary { font-size: 13px; }
+    .brand { font-size: 20px; gap: 6px; }
+    .brand svg { width: 29px; }
+  }
+  @media (max-width: 735px) {
+    .wrap { height: 54px; gap: 0; }
+    .tools a { width: 44px; }
+    .tools a:last-child { margin-right: 0; }
+    nav { order: 1; margin-right: -10px; }
+    details { position: static; }
+    summary { width: 44px; justify-content: center; }
+    .primary, summary span, .down { display: none; }
+    .menu { display: block; }
+    .dropdown {
+      left: 0;
+      right: 0;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px 6px;
-      overflow: visible;
+      grid-template-columns: 1fr 1fr;
     }
-    .nav a {
-      line-height: 1.8;
-    }
+    .dropdown .mobile-only { display: flex; }
+    .dropdown a { min-height: 44px; }
   }
 </style>

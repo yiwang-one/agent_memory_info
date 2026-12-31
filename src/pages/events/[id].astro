@@ -18,7 +18,7 @@ const notes = [
 ].filter(([, v]) => v);
 ---
 
-<Base title={item.title + ' · Agent Memory Info'} description={item.summary.slice(0, 155)}>
+<Base title={item.title} description={item.summary.slice(0, 155)}>
   <div class="wrap detail">
     <nav aria-label="面包屑" data-pagefind-ignore>
       <a href={withBase('/')}>近期重点</a> <span>/</span>{' '}

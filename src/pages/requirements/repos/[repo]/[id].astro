@@ -40,7 +40,7 @@ const others = otherRequirements(slug, req.id, 3);
 const coreCount = req.prs.filter((p) => p.role === 'core').length;
 ---
 
-<Base title={`${req.title} · ${meta.repo_name} 需求雷达 · Agent Memory Info`} description={req.one_liner}>
+<Base title={`${req.title} · ${meta.repo_name} 需求雷达`} description={req.one_liner}>
   <div class="wrap radar">
     <a class="radar-back" href={radarHref(slug)}>
       <GhIcon name="arrow-right" size={13} />

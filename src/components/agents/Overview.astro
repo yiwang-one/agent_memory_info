@@ -1,0 +1,45 @@
+---
+import { type Agent, displayDate, pageLink, nodePath, symbols, timelineDate, trendEvents } from '../../lib/agents';
+import Topics from './Topics.astro';
+import Icon from './Icon.astro';
+interface Props { agent: Agent }
+const { agent } = Astro.props;
+const events = trendEvents(agent, 'month').slice(0, 3);
+---
+<div class="split">
+  <section>
+    <div class="heading">
+      <h2>记忆体系</h2>
+      <a class="more" href={pageLink(agent, 'architecture')}>架构全景 <Icon name="arrow" /></a>
+    </div>
+    {agent.nodes.slice(0, 4).map(node => (
+      <a class="mechanism" href={pageLink(agent, nodePath(node.id))}>
+        <Icon name={symbols[node.id]} />
+        <div>
+          <h3>{node.name}<small>{node.term}</small></h3>
+          <p class="brief">{node.brief}</p>
+        </div>
+        <Icon name="chevron" />
+      </a>
+    ))}
+  </section>
+  <aside>
+    <div class="heading">
+      <h2>近期动态</h2>
+      <a class="more" href={pageLink(agent, 'trends')}>查看趋势 <Icon name="arrow" /></a>
+    </div>
+    <p class="monthview">{agent.overviewTrend}</p>
+    <div class="chrono">
+      {events.map(event => (
+        <a class="event" href={pageLink(agent, 'events/' + event.id)}>
+          <time datetime={event.date}>{timelineDate(event.date)}<span>{event.version}</span></time>
+          <h3>{event.title}</h3>
+        </a>
+      ))}
+    </div>
+    <a class="coverage" href={pageLink(agent, 'sources')}>
+      <Icon name="clock" />资料核至 <time datetime={agent.verifiedThrough}>{displayDate(agent.verifiedThrough)}</time>
+    </a>
+  </aside>
+</div>
+<Topics agent={agent} preview />

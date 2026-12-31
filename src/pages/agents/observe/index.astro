@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { withBase } from '../../../lib/content';
+import { displayDate } from '../../../lib/agents';
+import { issues, issueLink } from '../../../lib/observations';
+import Icon from '../../../components/agents/Icon.astro';
+import '../../../styles/agents.css';
+import '../../../styles/observations.css';
+---
+<Base title="技术观察往期 · 核心 Agent" description="按出刊日期回看各期 Agent 记忆重点、技术趋势和长期问题。">
+  <div class="dossier obs-archive" data-pagefind-ignore>
+    <a class="more" href={withBase('/agents/')}><Icon name="back" /> 返回技术观察</a>
+    <h1>按期回看</h1>
+    {issues.map(({brief, month}) => (
+      <a class="obs-question" href={issueLink(brief.date)}>
+        <time datetime={brief.date}>{displayDate(brief.date)}</time>
+        <div>
+          <h3>{(brief.yesterday[0] ?? brief.week[0] ?? month.trends[0]).title}</h3>
+          <p>{month.verdict}</p>
+        </div>
+        <Icon name="arrow" />
+      </a>
+    ))}
+  </div>
+</Base>

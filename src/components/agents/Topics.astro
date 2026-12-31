@@ -1,0 +1,30 @@
+---
+import { type Agent, pageLink } from '../../lib/agents';
+import Icon from './Icon.astro';
+import TopicArt from './TopicArt.astro';
+interface Props { agent: Agent; preview?: boolean }
+const { agent, preview = false } = Astro.props;
+---
+<section class:list={[{ block: preview }]}>
+  <div class="heading">
+    <h2>深度专题</h2>
+    {preview && <a class="more" href={pageLink(agent, 'topics')}>全部专题 <Icon name="arrow" /></a>}
+  </div>
+  <div class="stories">
+    {(preview ? agent.topics.slice(0, 3) : agent.topics).map((topic, i) => (
+      <a class="story" href={pageLink(agent, 'topics/' + topic.id)}>
+        <div class={'cover t' + (i % 3)}><TopicArt index={i} /></div>
+        <div>
+          <h3>{topic.title}</h3>
+          {!preview && <p class="brief">{topic.lead}</p>}
+          <span class="caption">{topic.label}<Icon name="arrow" /></span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<a class="insight" href={pageLink(agent, 'insights')}>
+  <span><Icon name="idea"/>研究洞察</span>
+  <div><h3>{agent.insight.title}</h3><p class="brief">{agent.insight.lead}</p></div>
+  <Icon name="arrow"/>
+</a>

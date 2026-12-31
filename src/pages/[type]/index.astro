@@ -38,7 +38,7 @@ const DESC: Record<ItemType, string> = {
 };
 ---
 
-<Base title={`${TYPE_LABEL[kind]} · Agent Memory Info`} description={`Agent 记忆领域的${TYPE_LABEL[kind]}索引`}>
+<Base title={TYPE_LABEL[kind]} description={`Agent 记忆领域的${TYPE_LABEL[kind]}索引`}>
   <div class="wrap">
     <div class="page-head">
       <h1>{TYPE_LABEL[kind]}<span class="count">{all.length} 条</span></h1>

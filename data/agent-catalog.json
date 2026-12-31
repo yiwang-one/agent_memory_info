@@ -1,0 +1,22 @@
+[
+  {"id": "AG-01", "slug": "claude-code", "category": "Coding", "name": "Claude Code"},
+  {"id": "AG-02", "slug": "codex", "category": "Coding", "name": "Codex"},
+  {"id": "AG-03", "slug": "cursor", "category": "Coding", "name": "Cursor"},
+  {"id": "AG-04", "slug": "github-copilot", "category": "Coding", "name": "GitHub Copilot"},
+  {"id": "AG-05", "slug": "trae", "category": "Coding", "name": "TRAE"},
+  {"id": "AG-06", "slug": "qoder", "category": "Coding", "name": "Qoder"},
+  {"id": "AG-07", "slug": "huawei-codearts-code", "category": "Coding", "name": "华为云码道"},
+  {"id": "AG-08", "slug": "claude-cowork", "category": "Work", "name": "Claude Cowork"},
+  {"id": "AG-09", "slug": "microsoft-365-copilot", "category": "Work", "name": "Microsoft 365 Copilot"},
+  {"id": "AG-10", "slug": "workbuddy", "category": "Work", "name": "WorkBuddy"},
+  {"id": "AG-11", "slug": "feishu-aily", "category": "Work", "name": "飞书 Aily"},
+  {"id": "AG-12", "slug": "chatgpt", "category": "Personal", "name": "ChatGPT"},
+  {"id": "AG-13", "slug": "gemini", "category": "Personal", "name": "Gemini"},
+  {"id": "AG-14", "slug": "doubao", "category": "Personal", "name": "豆包"},
+  {"id": "AG-15", "slug": "yuanbao", "category": "Personal", "name": "元宝"},
+  {"id": "AG-16", "slug": "openclaw", "category": "常驻型", "name": "OpenClaw"},
+  {"id": "AG-17", "slug": "hermes-agent", "category": "常驻型", "name": "Hermes Agent"},
+  {"id": "AG-18", "slug": "databricks-genie", "category": "Data", "name": "Databricks Genie"},
+  {"id": "AG-19", "slug": "salesforce-agentforce", "category": "企业业务", "name": "Salesforce Agentforce"},
+  {"id": "AG-20", "slug": "manus", "category": "通用任务", "name": "Manus"}
+]

@@ -53,7 +53,7 @@ const backLabel = `‹ 返回${TYPE_LABEL[d.type]}列表`;
 const repoOpts = d.type === 'repo' ? optimizationsForRepo(await getOptimizations(), d.url) : [];
 ---
 
-<Base title={`${d.title} · Agent Memory Info`} description={d.summary}>
+<Base title={d.title} description={d.summary}>
   <div class="wrap">
     <article class="article">
       <a class="back" href={backHref}>{backLabel}</a>

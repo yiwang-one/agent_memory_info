@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-31",
+  "checked": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "github-copilot",
+    "trae",
+    "qoder",
+    "huawei-codearts-code",
+    "claude-cowork",
+    "microsoft-365-copilot",
+    "workbuddy",
+    "feishu-aily",
+    "chatgpt",
+    "gemini",
+    "doubao",
+    "yuanbao",
+    "openclaw",
+    "hermes-agent",
+    "databricks-genie",
+    "salesforce-agentforce",
+    "manus"
+  ],
+  "note": "复核 20 份档案的事件日期与记忆相关性，抽核小元隐私指引与 Salesforce 新闻稿官网原文。多份档案核验截止较早，Cursor 到 12 月 7 日、微软 365 到 12 月 2 日、Manus 到 10 月 30 日，其后变化未覆盖。12 月 24 至 29 日无涉记忆机制的可核事件。",
+  "yesterday": [
+    {
+      "id": "xiaoyuan-memory-clause",
+      "date": "2026-12-30",
+      "track": "T01",
+      "title": "小元隐私指引写明回复会参考元宝记忆",
+      "what": "小元隐私指引 12 月 30 日更新生效。条款写明小元可记住并总结交互细节，生成回复时参考用户在元宝的记忆信息。对话记录与资产原则上不同步。",
+      "why": "跨端记忆共享由隐私条款明文承诺，偏好类上下文可跨元宝与小元复用。共享范围与隔离只见于条款，未见功能文档与实测，属文本承诺而非已验证行为。",
+      "analysis": "条款把个人上下文切成两层。记忆层跨端参考，历史层原则上不同步，会议记录另存腾讯会议侧。跨端命中是否只依赖被总结的内容属推断，条款未定义共享粒度，也未说明元宝记忆信息是条目还是摘要。本轮无历史版本可比对，不能断言该条款为新增。若实测小元能答出元宝独有对话细节，隔离表述即有例外。删除传播时延无承诺。",
+      "watch": "在元宝要求记住一条偏好后开小元新会话验证命中。再问只出现在元宝历史原文的细节数字，记录是否命中。删除记忆后两端分别提问记录时延。以上为待执行方案，本轮未实测。",
+      "refs": ["yuanbao#xiaoyuan-privacy"]
+    }
+  ],
+  "week": []
+}

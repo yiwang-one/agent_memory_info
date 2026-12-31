@@ -1,0 +1,48 @@
+---
+import { type Agent, type Mechanism, nodePath, pageLink, symbols } from '../../lib/agents';
+import Bookmark from './Bookmark.astro';
+import Icon from './Icon.astro';
+import Citations from './Citations.astro';
+interface Props { agent: Agent; node: Mechanism }
+const { agent, node } = Astro.props;
+const lookup = (id: string) => agent.nodes.find(n => n.id === id)!;
+const groups = [['rules', 'memory', 'retrieval'], ['context'], ['session', 'agents', 'runtime']];
+const topic = agent.topics.find(t => t.id === node.topic)!;
+---
+<div class="heading">
+  <h2>记忆技术架构</h2>
+  <Bookmark href={pageLink(agent, nodePath(node.id))} title={node.name} />
+</div>
+<p class="lead">{agent.architecture}</p>
+<nav id="modules" class="architecture" aria-label="架构模块" data-pagefind-ignore>
+  {groups.map((group, i) => (
+    <>
+      {i > 0 && (
+        <svg class="net" preserveAspectRatio="none" viewBox="0 0 100 116" aria-hidden="true">
+          <path d="M0 1H22C52 1 35 58 62 58H100M0 58H100M0 115H22C52 115 35 58 62 58"
+            stroke="currentColor" opacity=".55" fill="none" vector-effect="non-scaling-stroke"/>
+        </svg>
+      )}
+      <div class:list={['rack', { center: i === 1 }]}>
+        {group.map(lookup).map(n => (
+          <a class="node" href={pageLink(agent, nodePath(n.id)) + '#modules'} aria-current={n.id === node.id ? 'page' : undefined}>
+            <Icon name={symbols[n.id]} />{n.name}
+          </a>
+        ))}
+      </div>
+    </>
+  ))}
+</nav>
+<div class="nodeinfo">
+  <section>
+    <div class="kicker">{node.name} · {node.term}</div>
+    <h3>{node.question}</h3><p>{node.how}</p>
+  </section>
+  <aside>
+    <h3>设计取舍</h3><p>{node.tradeoff}</p>
+    <Citations agent={agent} refs={node.refs} />
+  </aside>
+</div>
+<div class="block">
+  <a class="more" href={pageLink(agent, 'topics/' + topic.id)}>关联专题 · {topic.title} <Icon name="arrow"/></a>
+</div>

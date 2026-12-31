@@ -1,0 +1,68 @@
+---
+import { type Agent, type AgentPage, pageLink, periodPath, displayDate } from '../../lib/agents';
+import Bookmark from './Bookmark.astro';
+import Citations from './Citations.astro';
+import Icon from './Icon.astro';
+interface Props { agent: Agent; page: AgentPage }
+const { agent, page } = Astro.props;
+const { view } = page;
+const topic = view.tab === 'topics' ? view.topic : undefined;
+const event = view.tab === 'trends' ? view.event : undefined;
+const insight = agent.insight;
+const next = topic ? agent.topics[agent.topics.findIndex(t => t.id === topic.id) + 1] : undefined;
+const windows = ['month', 'day', 'half'] as const;
+const origin = event && windows.find(key => agent.trends[key].events.includes(event.id));
+const back = topic ? 'topics' : event ? periodPath(origin ?? 'month') : '';
+const trendLinks = event && windows.map(key => pageLink(agent, periodPath(key))).join(' ');
+const section = topic ? '深度专题' : event ? '动态与趋势' : '总览';
+---
+<article class="reading">
+  <div class="heading" data-pagefind-ignore>
+    <a class="more" data-trend-links={trendLinks} href={pageLink(agent, back)}><Icon name="back" />返回{section}</a>
+    <Bookmark href={pageLink(agent, page.path)} title={page.title} />
+  </div>
+  <div class="kicker">
+    {topic ? '深度专题　/　' + topic.label : event ? '产品动态　/　' + displayDate(event.date) + '　' + event.version : '研究洞察　/　待验证'}
+  </div>
+  <h2>{page.title}</h2>
+  <p class="leadline">{page.description}</p>
+  {topic && topic.sections.map(section => (
+    <section><h3>{section.title}</h3><p>{section.text}</p></section>
+  ))}
+  {event && <p>{event.body}</p>}
+  {view.tab === 'insights' && (
+    <>
+      <h3>场景与反证</h3><p>{insight.scenario}</p>
+      <h3>对照实验 · 方案</h3>
+      <dl>
+        {insight.groups.map(group => (
+          <div><dt>{group.name}</dt><dd>{group.text}</dd></div>
+        ))}
+      </dl>
+      <h3>验证方法与判断依据</h3><p>{insight.criteria}</p>
+      <h3>服务器侧机会</h3><p>{insight.server}</p>
+    </>
+  )}
+  <div class="endnote">
+    <div class="caption">原始资料</div>
+    <Citations agent={agent} refs={(topic || event || insight).refs} />
+  </div>
+  {next ? (
+    <a class="more" href={pageLink(agent, 'topics/' + next.id)}>下一篇 · {next.title} <Icon name="arrow" /></a>
+  ) : event ? (
+    <a class="more" href={pageLink(agent, 'trends/half')}>查看半年演进 <Icon name="arrow" /></a>
+  ) : (
+    <a class="more" href={pageLink(agent, topic ? 'insights' : 'architecture')}>{topic ? '阅读研究洞察' : '查看架构全景'} <Icon name="arrow" /></a>
+  )}
+</article>
+<script>
+  // 同一条动态可以出现在几个时间范围，优先回到本次阅读的入口。
+  const back = document.querySelector<HTMLAnchorElement>('a[data-trend-links]');
+  if (back && document.referrer) {
+    const previous = new URL(document.referrer);
+    const links = back.dataset.trendLinks?.split(' ') ?? [];
+    if (previous.origin === location.origin && links.includes(previous.pathname)) {
+      back.href = previous.pathname + '#period';
+    }
+  }
+</script>

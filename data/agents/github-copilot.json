@@ -1,0 +1,251 @@
+{
+  "slug": "github-copilot",
+  "name": "GitHub Copilot",
+  "company": "GitHub",
+  "category": "Coding",
+  "updated": "2026-12-31",
+  "verifiedThrough": "2026-12-21",
+  "version": "平台无统一版本；Copilot CLI v1.0.129",
+  "summary": "记忆放在 GitHub 服务端托管库而非仓库文件：仓库事实与个人偏好两类，自动投票、90 天过期；必须稳定的约定仍建议写自定义指令文件。",
+  "architecture": "Copilot 的上下文分三层：随仓库提交的自定义指令管硬约束，服务端 Copilot Memory 跨十个入口共享软经验，Dreaming 后台整理记忆并把指令改动以 PR 提案。云端代理跑在 GitHub Actions 临时环境，代码和记忆都以平台数据形态存在，本机 CLI 另有沙箱策略，执行边界由平台鉴权而非本地目录决定。",
+  "coverage": "官方 changelog 本轮核到 12 月 21 日（GPT-6.1 私有预览仅见标题），12 月 22 日至 30 日未逐条核对。Copilot CLI 更新日志核到 1.0.129（12 月 18 日），之后是否有新版未核。Memory 公开预览的 93% 与 42% 提升数字为官方自报、未见方法细节。Dreaming 的触发频率与积分消耗量未见文档。GitHub 文档称云端代理记忆仍标公开预览，与 10 月 28 日 GA 公告的口径差异未核实原因。",
+  "overviewTrend": "12 月中旬云端沙箱向人开放文件、终端、端口转发和 Tailscale 私网，代理会话从黑盒变成可进入的工作环境。",
+  "sources": [
+    {"id": "memory-docs", "title": "About GitHub Copilot Memory", "label": "Memory", "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory"},
+    {"id": "changelog-memory", "title": "10-28 Memory GA 与 Dreaming 公告", "label": "GA", "url": "https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/"},
+    {"id": "custom-instructions", "title": "仓库自定义指令", "label": "Instructions", "url": "https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot"},
+    {"id": "cloud-agent-docs", "title": "Copilot 云端代理说明", "label": "Cloud agent", "url": "https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent"},
+    {"id": "changelog-sandbox", "title": "12-15 云端沙箱开放文件与终端", "label": "Sandbox", "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"},
+    {"id": "changelog-dotfiles", "title": "12-17 dotfiles 同步到云端", "label": "Dotfiles", "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"},
+    {"id": "changelog-review", "title": "12-15 代码评审安全扫描 GA", "label": "Review", "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"},
+    {"id": "changelog-connectors", "title": "12-03 新增 17 个连接器", "label": "Connectors", "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"},
+    {"id": "cli-changelog", "title": "Copilot CLI 更新日志", "label": "CLI", "url": "https://raw.githubusercontent.com/github/copilot-cli/refs/heads/main/changelog.md"},
+    {"id": "cli-releases", "title": "Copilot CLI Releases", "label": "Releases", "url": "https://github.com/github/copilot-cli/releases"},
+    {"id": "surfaces-docs", "title": "Copilot on GitHub.com 概念页", "label": "Surfaces", "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"}
+  ],
+  "nodes": [
+    {
+      "id": "rules",
+      "name": "仓库自定义指令",
+      "term": ".github/copilot-instructions.md、.instructions.md",
+      "brief": "随仓库提交的指令，覆盖多入口",
+      "question": "怎样让团队约定对所有 Copilot 入口稳定生效？",
+      "how": "仓库根放 .github/copilot-instructions.md 供聊天、云端代理、代码评审和网页 Copilot 使用；VS Code 和云端代理还支持 .github/instructions 下多个 .instructions.md，用 applyTo frontmatter 按 glob 匹配文件生效。组织级指令可在设置中定义。官方给出整段引导语让云端代理自动盘点仓库生成指令文件。",
+      "tradeoff": "各入口支持范围不同：JetBrains、Visual Studio 等只认单一 copilot-instructions.md，代码评审不读分文件指令。它是上下文注入而非强制，官方明确：要一致执行用指令而不是记忆。",
+      "refs": ["custom-instructions"],
+      "topic": "memory-governance"
+    },
+    {
+      "id": "memory",
+      "name": "Copilot Memory",
+      "term": "仓库事实、个人偏好、github.com/settings/copilot/memory",
+      "brief": "服务端托管的两类自动记忆",
+      "question": "经验放在哪里才能跨入口、跨同事复用又可治理？",
+      "how": "代理工作时自动沉淀：仓库事实属于单个仓库、有读权限即可用、写入需仓库写权限，设置页带代码引用展示；个人偏好跟随本人跨仓库，Business/Enterprise 下归属计费实体。不可在网页设置直接新建条目，可用 CLI 批量导入或明确说记住。",
+      "tradeoff": "官方定位记忆不是保证：使用前会核对引用是否仍成立，但这是模型判断。fork 不复制仓库记忆，组织内不跨仓库池化。检出含密钥或模型控制令牌的条目会被拒存。",
+      "refs": ["memory-docs", "changelog-memory"],
+      "topic": "memory-governance"
+    },
+    {
+      "id": "context",
+      "name": "上下文组织",
+      "term": "会话上下文、连接器、@ 引用、/research",
+      "brief": "会话内材料与跨会话记忆分开管理",
+      "question": "一次任务的临时材料和长期经验怎样不互相污染？",
+      "how": "官方把会话上下文（仓库选择器、@ 引用、附件）与 Copilot Memory 明确区分：前者随会话结束，后者是跨会话持久理解。检索外部服务用 GitHub 验证的 MCP 连接器（12 月新增 17 个）或个人 MCP 服务器。",
+      "tradeoff": "连接器与 MCP 数据进入记忆的路径未见细化说明；组织禁用全部连接器时 CLI 会提示重新鉴权，材料面收窄。",
+      "refs": ["surfaces-docs", "changelog-connectors", "cli-changelog"],
+      "topic": "memory-governance"
+    },
+    {
+      "id": "agents",
+      "name": "任务协作",
+      "term": "云端代理、自定义代理、hooks、skills",
+      "brief": "以 issue 派活，代理角色可定制",
+      "question": "怎样把例行任务交给后台代理并保留验收？",
+      "how": "把 issue 指派给 Copilot 或在代理面板发起：云端代理研究仓库、出计划、在分支上改动并开 PR，全程提交可见。可用自定义代理（前端、文档、测试等专职角色）、hooks 在执行关键点跑校验命令、skills 装载专项流程、MCP 接外部工具。CLI 侧后台子代理在 /restart 后仍可保留。",
+      "tradeoff": "深度研究、计划、迭代只在 GitHub.com 的云端代理可用；外部集成（Jira、Slack 等）只支持直接开 PR。云端代理消耗 Actions 分钟和 premium 请求。",
+      "refs": ["cloud-agent-docs", "cli-changelog"],
+      "topic": "cloud-boundary"
+    },
+    {
+      "id": "retrieval",
+      "name": "代码检索",
+      "term": "GitHub 代码搜索、语义搜索、Instant 检索",
+      "brief": "检索扩到组织全库，不必先克隆",
+      "question": "跨仓库的依赖与惯例怎样进入代理视野？",
+      "how": "GitHub intelligence 让代理用平台代码搜索跨组织查找文本、符号、正则和语义相似代码，配合 /research 追调用链；仓库索引支持语义搜索。CLI 侧 1.0.127 起仅在需要时请求 GitHub 代码搜索索引，索引不可用时回退本地检出搜索。",
+      "tradeoff": "跨库检索以组织权限为界；语义搜索依赖服务端索引，私有大仓库的索引时效未见量化说明。",
+      "refs": ["changelog-memory", "cli-changelog"],
+      "topic": "cloud-boundary"
+    },
+    {
+      "id": "session",
+      "name": "会话状态",
+      "term": "/resume、会话连续性、/add-dir --save",
+      "brief": "会话可跨入口续，授权目录可持久",
+      "question": "一个任务的状态能跨哪些客户端延续？",
+      "how": "10 月公告称会话可在应用、VS Code、CLI 与网页间接续。CLI 里 /add-dir 加的目录在 /clear、/new、/resume、/restart 后保持允许，1.0.129 起可 --save 持久到同仓库未来会话并 /list-dirs 审计、/remove-dir 撤销。云端代理会话可在网页、移动端和 Copilot 应用里继续迭代。",
+      "tradeoff": "跨入口续接的具体存储位置与保留期未见文档；CLI 的 COPILOT_HOME 复用 MCP 登录态说明本机状态目录是会话资源的一部分，多账号切换时沙箱策略不再沿用旧账号。",
+      "refs": ["changelog-memory", "cli-changelog", "cloud-agent-docs"],
+      "topic": "cloud-boundary"
+    },
+    {
+      "id": "runtime",
+      "name": "执行环境",
+      "term": "Actions 临时环境、本机 CLI 沙箱、私网连接",
+      "brief": "云端临时容器为主，本机执行带沙箱",
+      "question": "代理改代码跑命令发生在谁的机器上？",
+      "how": "云端代理在 GitHub Actions 驱动的临时开发环境里探索、改码、跑测试和 lint，环境用完即弃；12 月 15 日起人可进入该沙箱：文件浏览上传下载、开终端、端口转发预览应用（URL 仅本人可见）、经 Tailscale 授权密钥接入私网并按 grants 收窄范围。CLI 在本地按平台分别配置沙箱文件系统规则，GH_CONFIG_DIR 在沙箱内强制隔离。",
+      "tradeoff": "沙箱开放给个人也扩大了数据面：上传文件与端口服务暴露给持有会话权限者；dotfiles 同步（12-17）把本机定制带入云端，个人环境与仓库环境的一致性需要维护。",
+      "refs": ["cloud-agent-docs", "changelog-sandbox", "changelog-dotfiles", "cli-changelog"],
+      "topic": "cloud-boundary"
+    }
+  ],
+  "events": [
+    {
+      "id": "cli-129",
+      "date": "2026-12-18",
+      "version": "CLI 1.0.129",
+      "title": "项目级技能与持久目录授权",
+      "summary": "受信工作区加载 .copilot/skills 与 .copilot/mcp-config.json，/add-dir --save 让目录授权跨会话保留。",
+      "body": "同时 MCP 沙箱启用时默认禁用内置 Computer Use，需显式豁免。CLI 开始承接仓库内可提交的定制，与云端代理的 skills 体系对齐。",
+      "refs": ["cli-changelog"]
+    },
+    {
+      "id": "dotfiles-sync",
+      "date": "2026-12-17",
+      "version": "公开文档",
+      "title": "dotfiles 同步到云端",
+      "summary": "本机定制可通过 dotfiles 带入 Copilot 云端会话。",
+      "body": "与 12 月 3 日新增 17 个连接器同属把个人与组织环境接进云代理的方向。细节以公告为限，本轮未展开核验配置面。",
+      "refs": ["changelog-dotfiles", "changelog-connectors"]
+    },
+    {
+      "id": "sandbox-tools",
+      "date": "2026-12-15",
+      "version": "公开文档",
+      "title": "云端沙箱向人开放",
+      "summary": "文件浏览、终端、端口转发 GA，人可进入 Copilot 的云环境验证其工作。",
+      "body": "Tailscale 私网连接经仓库或组织级 secret 配置，用 grants 限定可达资源。端口转发 12 月内分阶段推到所有付费计划，含数据驻留企业。",
+      "refs": ["changelog-sandbox"]
+    },
+    {
+      "id": "memory-ga",
+      "date": "2026-10-28",
+      "version": "公开文档",
+      "title": "Copilot Memory 正式可用",
+      "summary": "付费计划 GA：跨会话跨客户端记住偏好与仓库约定，Dreaming 公开预览。",
+      "body": "官方自报公开预览数据：用过记忆的 CLI 会话中 93% 对开发者偏好遵循更好、42% 工作流更高效。Dreaming 分个人记忆整理、仓库定制（以 PR 提案改指令和技能）、代码评审定制三类，默认关闭需显式开启，消耗 AI 积分。",
+      "refs": ["changelog-memory", "memory-docs"]
+    }
+  ],
+  "trends": {
+    "day": {
+      "summary": "昨日（12 月 30 日）官方 changelog 列表未见 Copilot 新条目，最近一条核到 12 月 21 日 GPT-6.1 私有预览标题，无法判断当日有无变化。",
+      "events": [],
+      "refs": ["changelog-sandbox"]
+    },
+    "month": {
+      "summary": "近 30 天的更新集中在云端执行环境的可进入性与 CLI 定制承接：沙箱开放文件、终端、端口转发与私网（12-15），dotfiles 上云（12-17），CLI 加载仓库内技能与持久目录授权（12-18）。方向是把云代理从提交 PR 的黑盒变成可检查、可带入个人环境的工作机。",
+      "events": ["sandbox-tools", "cli-129", "dotfiles-sync"],
+      "refs": ["changelog-sandbox", "cli-changelog", "changelog-dotfiles"]
+    },
+    "half": {
+      "summary": "半年内 Copilot 把记忆做成平台能力：10 月 28 日 Memory GA（服务端托管、两类条目、投票与 90 天过期）加 Dreaming 预览（后台整理记忆、经 PR 改仓库指令），同期推出跨组织代码搜索。12 月则补执行面：沙箱对本人开放、CLI 承接仓库级定制。记忆与指令双轨——文件管硬约束、平台管软经验——成为正式架构。8 至 9 月仅抽查 changelog 列表，存在空白。",
+      "events": ["memory-ga", "sandbox-tools", "cli-129"],
+      "refs": ["changelog-memory", "memory-docs", "changelog-sandbox"]
+    }
+  },
+  "topics": [
+    {
+      "id": "memory-governance",
+      "label": "长期记忆",
+      "title": "服务端记忆库的治理设计",
+      "lead": "Copilot Memory 不写文件进仓库，而是存在 GitHub 托管的库里，用归属、投票、过期和拒存规则替代版本控制的评审流程。",
+      "sections": [
+        {
+          "title": "两类记忆两种归属",
+          "text": "仓库事实绑定单个仓库：有读权限的合格用户可用，写入要求仓库写权限，在仓库设置页查看删除，fork 不复制、组织不跨仓库池化。个人偏好存在用户设置，Business 和 Enterprise 下归计费实体所有——用户换了授权来源，代理只取当前计费实体名下的偏好；组织管理员可查看导出删除。跨入口共享是卖点：云端代理发现的仓库知识，代码评审后续可用，反之亦然。"
+        },
+        {
+          "title": "投票与过期代替人工修剪",
+          "text": "每条记忆带内部投票：代理使用前核对引用与当前分支是否仍一致，验证通过加分、发现过期减分，票数不展示，只体现在设置页排序。默认 90 天无强化即过期，加分重置时钟，单纯被检索不重置；企业管理员可把仓库事实的过期期配成 7 到 180 天，取组织与企业中较小值，个人偏好固定默认值。被减到阈值以下的记忆停用并在闲置一段时间后删除。"
+        },
+        {
+          "title": "写入侧的防线与盲区",
+          "text": "检出密钥、令牌的条目直接拒存；识别出模型控制令牌的记忆可被拒收以防提示注入；不存敏感与机密信息，不存短命任务指令。但官方同时写明：记忆使用是模型判断不是系统保证，未合并 PR 也可能沉淀出仓库事实，核对不保证识别所有过期条目。要一致执行的规则应写自定义指令文件。"
+        },
+        {
+          "title": "与指令文件的分工",
+          "text": "指令文件随仓库评审、可回滚、对所有入口一致，但改动要人提 PR；记忆自动沉淀、跨入口复用、自带淘汰，但个人无法在网页直接编辑单条，只能靠表述、请求记住或 CLI 导入影响内容。两套机制并存的代价是排查一次错误行为时，要同时核对仓库指令版本、记忆列表和会话引用。"
+        }
+      ],
+      "refs": ["memory-docs", "changelog-memory", "custom-instructions"]
+    },
+    {
+      "id": "dreaming",
+      "label": "后台整理",
+      "title": "Dreaming：让代理在闲时改自己的说明书",
+      "lead": "Dreaming 把记忆整理从会话内挪到后台反思任务，特点是仓库指令与技能的改动必须走 PR 评审，记忆条目可直接增删改。",
+      "sections": [
+        {
+          "title": "三类梦",
+          "text": "个人记忆整理基于你的代理对话更新个人偏好；仓库定制管理仓库范围记忆，并对仓库里已提交的技能与自定义指令文件提出更新提案；代码评审定制把反复出现且被接受的评审意见转成 Copilot 代码评审的指导。"
+        },
+        {
+          "title": "改动分两个权限层",
+          "text": "记忆库内的条目 Dreaming 可直接添加、更新、移除；触及仓库文件的改动以 pull request 提案，由团队评审合并。这条分界线把可自动化的软状态和需人把关的硬约束分开，是本产品区别于其他代理后台记忆整理的关键设计。"
+        },
+        {
+          "title": "开关与成本",
+          "text": "Dreaming 默认关闭：个人需在设置开个人整理，仓库级需在仓库设置开启，组织和企业管理员通过策略放行且企业可下放决定权。运行消耗 AI 积分，触发频率与单次成本未见量化文档。公开预览，规格可能变化。"
+        },
+        {
+          "title": "风险与验证",
+          "text": "自动整理可能把一次性任务上下文固化为仓库事实，或被带偏的评审意见反向训练。可验证办法：开启前后各跑同一组回归任务对比 PR 驳回率；定期审计设置页记忆排序变化；检查 Dreaming 提出的指令 PR 是否出现与事实不符的泛化。本轮未执行上述实验。"
+        }
+      ],
+      "refs": ["changelog-memory", "memory-docs"]
+    },
+    {
+      "id": "cloud-boundary",
+      "label": "执行边界",
+      "title": "Actions 沙箱里的人机共工作区",
+      "lead": "Copilot 云端代理的执行环境从一次性黑盒变成可进入的共用工位：文件、终端、端口和私网都向会话所有者开放。",
+      "sections": [
+        {
+          "title": "临时环境与安全模型",
+          "text": "云端代理跑在 GitHub Actions 驱动的临时开发环境，可探索代码、跑测试和 lint，产物是分支上的提交与 PR，全程日志和提交可见——透明度是相对 IDE 助手的核心卖点。计费走 Actions 分钟加 premium 请求，在月度额度内不额外收费。"
+        },
+        {
+          "title": "12 月打开的四扇窗",
+          "text": "文件浏览器支持查看、上传、下载沙箱文件；终端让人在同一环境复跑测试定位失败；端口转发给出仅本人可见、需 GitHub 登录的预览 URL，可直接体验代理跑起的应用；Tailscale 连接用仓库或组织级 auth key 建立，靠 grants 把可达资源限定到最小集合。"
+        },
+        {
+          "title": "本机与云端的状态差",
+          "text": "本机 CLI 有独立的一套边界：平台分列的沙箱文件系统规则、GH_CONFIG_DIR 强制隔离、受信工作区才加载 .copilot 下技能与 MCP 配置、MCP 沙箱开启时默认禁用 Computer Use。dotfiles 同步则反向把本机定制带进云会话。两端配置面不同名但正在对齐。"
+        },
+        {
+          "title": "限制",
+          "text": "研究、计划、迭代仅 GitHub.com 云端代理支持，外部工单系统集成只能直接开 PR；端口转发 12 月内分阶段推送尚未全量；沙箱对会话参与者开放文件与终端后，敏感数据进入沙箱的审批链是否覆盖人的操作，公告未说明。"
+        }
+      ],
+      "refs": ["cloud-agent-docs", "changelog-sandbox", "cli-changelog", "changelog-dotfiles"]
+    }
+  ],
+  "insight": {
+    "title": "自动记忆加投票过期能否减少人工指令维护",
+    "lead": "假设在中等规模团队里，开启 Copilot Memory 与 Dreaming 后，重复纠正和指令文件的手动修补明显下降，代价是偶发的过期记忆误导需要新的审计动作。",
+    "scenario": "团队约定测试命令与提交规范散落在 CONTRIBUTING 和老指令文件里，代理反复犯同类错。反面证据：官方自己声明记忆不保证执行、未合并 PR 可沉淀错误事实；若团队仓库权限复杂（fork 多、多计费实体），记忆归属碎片化可能比集中式指令文件更难排查。",
+    "groups": [
+      {"name": "A 仅指令", "text": "关闭 Memory 与 Dreaming，只维护 copilot-instructions.md 与 applyTo 分文件，记录每月人工修补指令的次数与 PR 驳回率。"},
+      {"name": "B 开 Memory", "text": "开启记忆不开 Dreaming，跑同一批例行任务，用设置页审计过期条目占比，对比 A 的重复纠正率。"},
+      {"name": "C 开 Memory+Dreaming 个人层", "text": "只开个人整理，测个人偏好跨入口复用是否减少对话内重复交代。"},
+      {"name": "D 全开含仓库定制", "text": "开启仓库 Dreaming，统计其提出的指令 PR 的采纳率与被评审驳回率，衡量自动整理产物的质量。"}
+    ],
+    "criteria": "若 B 相对 A 的重复纠正下降且过期误导占比低，自动记忆有净收益；若 D 的指令提案采纳率接近人工修补质量，Dreaming 可承接部分维护；若 B 在 fork 与多计费实体场景下记忆命中率显著低于单仓库场景，则收益依赖仓库组织形态；若各组 PR 驳回率无差异，平台记忆对该团队价值有限。以上均为未执行方案。",
+    "server": "记忆与 Dreaming 都在 GitHub 服务端运行，组织侧机会在于用管理员导出与用量指标建立记忆审计流水线：跟踪条目存活期、投票分布与 Dreaming 提案质量，作为 AI 积分预算依据。前提是导出与指标接口稳定，且企业策略允许集中查看成员偏好。",
+    "refs": ["memory-docs", "changelog-memory", "custom-instructions"]
+  }
+}

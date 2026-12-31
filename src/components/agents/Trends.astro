@@ -1,0 +1,56 @@
+---
+import { type Agent, type Period, pageLink, periodPath, periods, trendEvents, displayDate } from '../../lib/agents';
+import Citations from './Citations.astro';
+import Icon from './Icon.astro';
+interface Props { agent: Agent; period: Period }
+const { agent, period } = Astro.props;
+const trend = agent.trends[period];
+const items = trendEvents(agent, period);
+const keys = Object.keys(periods) as Period[];
+const selected = new Set(keys.flatMap(key => agent.trends[key].events));
+const archive = agent.events.filter(event => !selected.has(event.id));
+---
+<div class="heading" id="period">
+  <h2>动态与趋势</h2>
+  <nav class="period" aria-label="时间范围" data-pagefind-ignore>
+    {keys.map(key => (
+      <a href={pageLink(agent, periodPath(key)) + '#period'} aria-current={period === key ? 'page' : undefined}>{periods[key]}</a>
+    ))}
+  </nav>
+</div>
+<div class="trend-lead">
+  <p class="caption">统计截至 {displayDate(agent.updated)} · {periods[period]}</p>
+  <p class="lead">{trend.summary}</p>
+  <Citations agent={agent} refs={trend.refs} />
+</div>
+{items.map(event => (
+  <article class="longrow">
+    <div>
+      <time datetime={event.date}>{event.date.length === 7 ? event.date.replace('-', ' 年 ') + ' 月' : displayDate(event.date)}</time>
+      <span class="caption">{event.version}</span>
+    </div>
+    <div>
+      <a href={pageLink(agent, 'events/' + event.id)}><h3>{event.title} <Icon name="chevron" /></h3></a>
+      <p>{event.summary}</p><Citations agent={agent} refs={event.refs} />
+    </div>
+  </article>
+))}
+{archive.length > 0 && (
+  <details class="archive" data-pagefind-ignore>
+    <summary>其他历史动态 · {archive.length}</summary>
+    {archive.map(event => (
+      <a class="plainrow" href={pageLink(agent, 'events/' + event.id)}>
+        <div><time datetime={event.date}>{displayDate(event.date)}</time><h3>{event.title}</h3></div>
+        <Icon name="chevron" />
+      </a>
+    ))}
+  </details>
+)}
+<div class="block">
+  <p class="sref">{agent.coverage}</p>
+  <a class="more" href={pageLink(agent, 'sources')}>回查档案来源 <Icon name="arrow" /></a>
+</div>
+<style>
+  summary { cursor: pointer; padding-block: 1em; font-weight: 600; }
+  time { font-variant-numeric: tabular-nums; }
+</style>

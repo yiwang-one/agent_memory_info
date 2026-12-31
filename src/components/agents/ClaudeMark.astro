@@ -1,0 +1,19 @@
+---
+const rays = Array.from({ length: 13 }, (_, i) => {
+  const angle = (i * Math.PI * 2) / 13 - 0.095;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const point = (radius: number, offset: number) => {
+    const x = 22 + radius * cos - offset * sin;
+    const y = 22 + radius * sin + offset * cos;
+    return `${x.toFixed(2)},${y.toFixed(2)}`;
+  };
+  const left = point(20.6 - (i % 3) * 0.5, -1.8);
+  const right = point(21.5 - (i % 4) * 0.38, 1.4);
+  return `M${point(0, -2.9)}L${left} ${right} ${point(0, 3)}Z`;
+});
+---
+
+<svg class="claude" viewBox="0 0 44 44" aria-hidden="true">
+  <path fill="currentColor" d={rays.join('')} />
+</svg>

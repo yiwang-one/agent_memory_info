@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import { catalog, displayDate, pageLink, periods, periodPath, type Period } from '../../lib/agents';
+import AgentNav from '../../components/agents/AgentNav.astro';
+import Bookmark from '../../components/agents/Bookmark.astro';
+import Icon from '../../components/agents/Icon.astro';
+import '../../styles/agents.css';
+
+const labels: Record<string, string> = {
+  Coding: '编程', Work: '办公', Personal: '个人', '常驻型': '常驻型',
+  Data: '数据', '企业业务': '企业业务', '通用任务': '通用任务',
+};
+const groups = [...new Set(catalog.map(item => item.category))].map(category => ({
+  category, label: labels[category] ?? category,
+  items: catalog.filter(item => item.category === category),
+}));
+const windows = Object.keys(periods) as Period[];
+---
+<Base title="产品档案 · 核心 Agent" description="按类型、厂商或编号查找核心 Agent 的记忆技术档案，回看各产品的架构与近期变化。">
+  <div class="dossier directory" id="agent-catalog">
+    <AgentNav active="catalog" />
+    <div class="catalog-layout">
+      <aside class="catalog-filters" hidden data-pagefind-ignore>
+        <label class="catalog-search">
+          <Icon name="search" />
+          <input id="agent-query" type="search" aria-label="按产品名、厂商或编号搜索" placeholder="搜索产品、厂商或编号" />
+        </label>
+        <div role="group" aria-label="按类型筛选">
+          <button type="button" data-category="" aria-pressed="true">全部<span>{catalog.length}</span></button>
+          {groups.map(group => (
+            <button type="button" data-category={group.category} aria-pressed="false">
+              {group.label}<span>{group.items.length}</span>
+            </button>
+          ))}
+        </div>
+        <span class="save-status" role="status" data-count></span>
+      </aside>
+      <div class="catalog-results">
+        <div class="catalog-period" hidden data-pagefind-ignore>
+          <span>按各档案更新日回看</span>
+          <div role="group" aria-label="查看各产品的趋势">
+            {windows.map(key => <button type="button" data-window={key} aria-pressed={key === 'month'}>{periods[key]}</button>)}
+          </div>
+        </div>
+        {groups.map(({ category, label, items }) => (
+          <section class="catalog-group" data-group={category}>
+            <h2>{label}{category !== label && <small lang="en">{category}</small>}</h2>
+            <ul>
+              {items.map(({ id, name, slug, agent }) => (
+                <li class="catalog-entry" data-search={[id, name, slug, agent?.company, agent?.name].join(' ')}>
+                  <span class="catalog-code">{id}</span>
+                  {agent ? (
+                    <>
+                      <div class="catalog-product">
+                        <h3><a href={pageLink(agent)}>{name}</a></h3>
+                        <span>{agent.company}</span>
+                      </div>
+                      <div class="catalog-update">
+                        {windows.map(key => (
+                          <section data-period={key} hidden={key !== 'month'} data-pagefind-ignore={key === 'month' ? undefined : 'all'}>
+                            <p>{agent.trends[key].summary}</p>
+                            <div>
+                              <a href={pageLink(agent, periodPath(key))} aria-label={name + ' ' + periods[key] + '动态与趋势'}>动态与趋势 <Icon name="arrow" /></a>
+                              <time datetime={agent.updated}>档案更新于 {displayDate(agent.updated)}</time>
+                            </div>
+                          </section>
+                        ))}
+                      </div>
+                      <Bookmark href={pageLink(agent)} title={name} compact />
+                    </>
+                  ) : (
+                    <><h3 class="pending">{name}</h3><span class="pending-note">待核验</span></>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section class="notice" hidden data-no-results data-pagefind-ignore>
+          <h2>没有匹配的产品</h2>
+          <p>试试其他名称、厂商或 AG 编号。</p>
+          <button type="button">清除筛选</button>
+        </section>
+      </div>
+    </div>
+    <span class="save-status" data-save-status role="status" data-pagefind-ignore></span>
+  </div>
+</Base>
+
+<script>
+  const directory = document.querySelector<HTMLElement>('#agent-catalog')!;
+  const query = directory.querySelector<HTMLInputElement>('#agent-query')!;
+  const buttons = Array.from(directory.querySelectorAll<HTMLButtonElement>('[data-category]'));
+  const ranges = Array.from(directory.querySelectorAll<HTMLButtonElement>('[data-window]'));
+  const summaries = directory.querySelectorAll<HTMLElement>('[data-period]');
+  const groups = directory.querySelectorAll<HTMLElement>('[data-group]');
+  const count = directory.querySelector<HTMLElement>('[data-count]')!;
+  const empty = directory.querySelector<HTMLElement>('[data-no-results]')!;
+  const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/[\s-]/g, '');
+  let category = '';
+  let range = 'month';
+
+  function show() {
+    const match = normalize(query.value);
+    let found = 0;
+    for (const item of ranges) item.setAttribute('aria-pressed', String(item.dataset.window === range));
+    for (const summary of summaries) summary.hidden = summary.dataset.period !== range;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.category === category));
+    }
+    for (const group of groups) {
+      let visible = 0;
+      for (const row of group.querySelectorAll<HTMLElement>('[data-search]')) {
+        row.hidden = !normalize(row.dataset.search!).includes(match);
+        if (!row.hidden) visible++;
+      }
+      group.hidden = !visible || (!!category && category !== group.dataset.group);
+      if (!group.hidden) found += visible;
+    }
+    empty.hidden = found !== 0;
+    count.textContent = '找到 ' + found + ' 款产品';
+  }
+  function apply() {
+    show();
+    const url = new URL(location.href);
+    if (range !== 'month') url.searchParams.set('period', range);
+    else url.searchParams.delete('period');
+    if (category) url.searchParams.set('type', category);
+    else url.searchParams.delete('type');
+    if (query.value.trim()) url.searchParams.set('q', query.value.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    const type = params.get('type') || '';
+    const period = params.get('period');
+    range = period && ranges.some(item => item.dataset.window === period) ? period : 'month';
+    category = buttons.some(button => button.dataset.category === type) ? type : '';
+    query.value = params.get('q') || '';
+    show();
+  }
+  query.addEventListener('input', apply);
+  ranges.forEach(item => item.addEventListener('click', () => {
+    range = item.dataset.window!;
+    apply();
+  }));
+  buttons.forEach(button => button.addEventListener('click', () => {
+    category = button.dataset.category!;
+    apply();
+  }));
+  empty.querySelector('button')!.addEventListener('click', () => {
+    category = '';
+    query.value = '';
+    apply();
+    query.focus();
+  });
+  directory.querySelector<HTMLElement>('.catalog-filters')!.hidden = false;
+  directory.querySelector<HTMLElement>('.catalog-period')!.hidden = false;
+  restore();
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('popstate', restore);
+</script>
