@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-30",
-    "last_merged_at": "2026-12-30",
-    "last_run_at": "2026-12-30T16:30:48.314Z",
+    "updated_at": "2026-12-31",
+    "last_merged_at": "2026-12-31",
+    "last_run_at": "2026-12-31T04:09:54.924Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-30"
+      "until": "2026-12-31"
     },
-    "total_merged": 312,
+    "total_merged": 318,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,19 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2026-12-31T04:09:54.924Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 6,
+        "attached": 2,
+        "created": [
+          "compile-utc-schedule"
+        ],
+        "small": 3,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-30T16:30:48.314Z",
         "mode": "incremental-llm",
@@ -294,8 +307,22 @@
         "导入去噪"
       ],
       "first_merged": "2026-12-15",
-      "last_merged": "2026-12-28",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10236,
+          "title": "fix(memory): 记忆拆分仅在全部子文件写入成功后删源",
+          "url": "https://github.com/volcengine/OpenViking/pull/10236",
+          "merged_at": "2026-12-31",
+          "author": "qin-ptr",
+          "additions": 4,
+          "deletions": 8,
+          "changed_files": 1,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "support",
+          "note": "记忆整理“一拆多”时，以前只要有一个子文件写入成功就迁移邻接链接并删掉源文件，写失败那部分的事实跟着丢了；现在改成全部子文件都写成功才删源，有失败就保留源文件并记下错误，保证整理过程不丢记忆。"
+        },
         {
           "number": 10022,
           "title": "fix(zcode): keep user prompts before trailing system messages",
@@ -5250,8 +5277,22 @@
         "零拷贝"
       ],
       "first_merged": "2026-12-30",
-      "last_merged": "2026-12-30",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 10229,
+          "title": "perf(pyagfs): add native async metadata and search bindings",
+          "url": "https://github.com/volcengine/OpenViking/pull/10229",
+          "merged_at": "2026-12-31",
+          "author": "zhanglistar",
+          "additions": 1105,
+          "deletions": 929,
+          "changed_files": 29,
+          "type": "perf",
+          "type_label": "性能",
+          "role": "core",
+          "note": "接着 #10190 把剩下的数据面操作也搬进原生异步 Rust 绑定：新增 ls、rm、mv、目录内复制、grep、按文件 grep、tree、glob 八个异步方法，AsyncAGFSClient 全部切过去，cp 也改成编排这些异步原语，元数据和搜索操作不再占用 Python worker 线程。"
+        },
         {
           "number": 10190,
           "title": "perf(pyagfs): add native async FS data-plane bindings",
@@ -5267,9 +5308,99 @@
           "note": "给 RAGFS 绑定层加 Tokio 原生异步数据面方法，把各类阻塞操作移进 blocking pool，并重做 asyncio 桥接，避免 Tokio worker 与 Python GIL 互相等待"
         }
       ]
+    },
+    {
+      "id": "compile-utc-schedule",
+      "module": "compile",
+      "icon": "clock",
+      "stage": "shipped",
+      "title": "Compile 定时任务改按 UTC 排程：海外时区不再跑错时间点",
+      "one_liner": "每天、每周的定时编译触发时间统一按 UTC 计算和展示，老任务自动换算、原执行时刻不挪窝。",
+      "want": "我在非东八区的环境里给 Compile 设\"每天 9 点跑\"，希望它真的在我说的那个 9 点跑，而不是被当成上海时间提前或推后几个小时。",
+      "problem": "调度器原来写死用 Asia/Shanghai 计算每天和每周的触发时间，客户端发 09:00 UTC 实际会在 01:00 UTC 才跑，定时任务的实际执行点全看时区碰不碰得对。",
+      "delivered": [
+        "新增和保存的 Compile 定时规则统一用 UTC 计算触发时间，配置接口也按 UTC 返回触发档位。",
+        "已启用的老任务从保存的 +08:00 档位自动换算成 UTC，比如上海周一 01:15 变成 UTC 周日 17:15，实际执行时刻不变，读配置不动存储。",
+        "按原始档位字符串查找已有任务，重试还能复用同一个提交键。",
+        "hourly 间隔档保持原样，不受这次改动影响。"
+      ],
+      "boundary": "带破坏性变更：客户端如果发的是本地时钟时间，需要自己把小时（每周任务还包括星期几）换算成 UTC；重新启用一个已停用的定时任务必须显式调 update_schedule，因为存档里没有下次触发时间可以推算时差。",
+      "why": [
+        "一次改了 27 个文件、合计约 220 行，横跨调度器和配置 API 两层，规模足够独立成条。",
+        "解决的是\"定时任务在错误时间点执行\"这个独立的用户问题，和已有的 hourly 档位、最近运行状态展示不是一条线。",
+        "带明确的兼容性要求和迁移提示，需要单独向用户说明。"
+      ],
+      "audience": "在非 UTC+8 时区部署或使用 Compile 定时编译的用户，以及自己写客户端对接定时任务接口的开发者。",
+      "tags": [
+        "Compile",
+        "定时调度",
+        "UTC",
+        "时区换算",
+        "破坏性变更"
+      ],
+      "first_merged": "2026-12-31",
+      "last_merged": "2026-12-31",
+      "prs": [
+        {
+          "number": 10213,
+          "title": "feat(compile): use UTC for scheduled runs and preserve existing trigger times",
+          "url": "https://github.com/volcengine/OpenViking/pull/10213",
+          "merged_at": "2026-12-31",
+          "author": "fujiajie666",
+          "additions": 140,
+          "deletions": 83,
+          "changed_files": 27,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "调度器和配置 API 改用 UTC 计算与返回触发时间，老任务按原时刻自动换算，重试复用原提交键。"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10233,
+      "title": "docs: refresh WeChat group QR code",
+      "url": "https://github.com/volcengine/OpenViking/pull/10233",
+      "merged_at": "2026-12-31",
+      "author": "ZaynJarvis",
+      "additions": 0,
+      "deletions": 0,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档里的微信群二维码过期了，换成新的“技术交流 6 群”二维码（有效期到 2027-01-07），只替换一张图片，社区入口照旧能扫。"
+    },
+    {
+      "number": 10216,
+      "title": "fix(studio): keep the pending OAuth authorization during first-use setup",
+      "url": "https://github.com/volcengine/OpenViking/pull/10216",
+      "merged_at": "2026-12-31",
+      "author": "thomashoell",
+      "additions": 227,
+      "deletions": 2,
+      "changed_files": 4,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "console",
+      "plain": "首次使用还没保存连接时打开 OAuth 授权页，不再被重定向到引导页弄丢待授权请求：首次设置直接在 /oauth/consent、/oauth/verify 页面原地完成并留在原页，一直在等的 MCP 客户端终于能收到授权回调。"
+    },
+    {
+      "number": 10118,
+      "title": "fix(studio): clear the quick range when setting a custom end date",
+      "url": "https://github.com/volcengine/OpenViking/pull/10118",
+      "merged_at": "2026-12-31",
+      "author": "YunZhouDev",
+      "additions": 6,
+      "deletions": 1,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "console",
+      "plain": "修 Studio 检索筛选的日期选择器：选了\"最近 7 天\"预设后再只改结束日期时，清掉残留的快捷档位，不再把\"7d → 某日期\"这种混搭时间范围发给服务端导致范围校验报错。"
+    },
     {
       "number": 10194,
       "title": "refactor(parse): 移除 ParserRegistry 中未使用的目录路由与死方法",

@@ -1,5 +1,39 @@
 [
   {
+    "issue": 37,
+    "date": "2026-12-31 12:19",
+    "lead": "本期新增 4 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
+        "text": "针对对话 Agent 长期记忆检索中间接证据与问题语义相似度低的难题，SparseMem 用共享学习的稀疏表示同时承载语义与结构信息，免 LLM 调用即可捕获话题间长程关联与相邻轮次局部关系，经联想检索与局部上下文匹配恢复间接证据并在预算内组织，实验优于现有方法，为低成本结构化记忆架构提供了可行路径。",
+        "url": "https://arxiv.org/abs/2612.47959"
+      },
+      {
+        "label": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+        "text": "该论文提出MemProp攻击，证明多智能体LLM系统的持久记忆是新的攻击面：攻击者注入单条优化提示，载荷经协作智能体逐跳传播写入目标智能体记忆，绕过安全监控，并由攻击者定义的触发条件激活。研究把记忆共享机制从效率设计问题转为安全问题，对记忆隔离与防御设计有直接参考价值。",
+        "url": "https://arxiv.org/abs/2612.47304"
+      },
+      {
+        "label": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+        "text": "该文针对多租户 Agent 记忆系统提出新安全属性“片段真实、事件失真召回”：即使访问控制有效且每个检索片段都有指向某租户真实记录的合法溯源，Agent 将片段组合后的召回仍可能生成不对应任一租户内单一事件的事实，跨越机密边界。作者指出该问题是组合性的，片段级隔离不足以保证事件级机密性，为记忆隔离与安全评测提供了新的问题定义。",
+        "url": "https://huggingface.co/papers/2612.46914"
+      }
+    ],
+    "points": [
+      "**SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory** 针对对话 Agent 长期记忆检索中间接证据与问题语义相似度低的难题，SparseMem 用共享学习的稀疏表示同时承载语义与结构信息，免 LLM 调用即可捕获话题间长程关联与相邻轮次局部关系，经联想检索与局部上下文匹配恢复间接证据并在预算内组织，实验优于现有方法，为低成本结构化记忆架构提供了可行路径。",
+      "**Multi-Hop Memory Propagation Attacks in Multi-Agent Systems** 该论文提出MemProp攻击，证明多智能体LLM系统的持久记忆是新的攻击面：攻击者注入单条优化提示，载荷经协作智能体逐跳传播写入目标智能体记忆，绕过安全监控，并由攻击者定义的触发条件激活。研究把记忆共享机制从效率设计问题转为安全问题，对记忆隔离与防御设计有直接参考价值。",
+      "**MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory** 该文针对多租户 Agent 记忆系统提出新安全属性“片段真实、事件失真召回”：即使访问控制有效且每个检索片段都有指向某租户真实记录的合法溯源，Agent 将片段组合后的召回仍可能生成不对应任一租户内单一事件的事实，跨越机密边界。作者指出该问题是组合性的，片段级隔离不足以保证事件级机密性，为记忆隔离与安全评测提供了新的问题定义。"
+    ],
+    "counts": {
+      "total": 4,
+      "papers": 2,
+      "repos": 0,
+      "news": 2
+    }
+  },
+  {
     "issue": 36,
     "date": "2026-12-31 00:37",
     "lead": "本期新增 9 条记录。",
@@ -744,16 +778,5 @@
       "repos": 0,
       "news": 0
     }
-  },
-  {
-    "date": "2026-12-10 22:32",
-    "summary": "本周期最值得关注的工作是针对ML工程师Agent的记忆失真问题提出的 **DEC-MEM** 机制：当按回合结果升降级假设导致有效假设因无关因素被误降级并永久淘汰时，它通过反事实探测定位回合负结果的真实成因，并以最小计算预算收集证据、配合写策略保护正确假设不被错误记忆覆写。从趋势上看，Agent记忆研究正从“记住更多”转向“记对内容”，即关注记忆写入环节的因果归因与去混杂验证，防止错误经验污染长期记忆并影响后续决策。",
-    "counts": {
-      "total": 1,
-      "papers": 1,
-      "repos": 0,
-      "news": 0
-    },
-    "issue": 7
   }
 ]

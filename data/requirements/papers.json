@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2026-12-30",
-    "last_published_at": "2026-12-29",
-    "last_run_at": "2026-12-30T16:36:35.418Z",
+    "updated_at": "2026-12-31",
+    "last_published_at": "2026-12-30",
+    "last_run_at": "2026-12-31T04:18:03.406Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-29"
+      "until": "2026-12-30"
     },
-    "total_papers": 177,
+    "total_papers": 180,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,17 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2026-12-31T04:18:03.406Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-28",
+        "fetched": 3,
+        "attached": 2,
+        "created": [],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-30T16:36:35.418Z",
         "mode": "incremental-llm",
@@ -474,8 +485,23 @@
         "生命周期治理"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-29",
       "papers": [
+        {
+          "arxiv_id": "2612.47304",
+          "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+          "url": "https://arxiv.org/abs/2612.47304",
+          "published_at": "2026-12-29",
+          "authors": [
+            "Ocean Monjur",
+            "Shahriar Kabir Nahin",
+            "Prasant Mohapatra",
+            "Anshuman Chhabra"
+          ],
+          "local_slug": "2026/12/2612-47304",
+          "role": "core",
+          "note": "提出 MemProp 攻击：攻击者注入一条优化提示，就能沿着多智能体协作链路多跳传播进目标 Agent 的持久记忆，恶意载荷潜伏到触发条件才激活，全程绕过进出信息的安全监控，在多种场景、通信拓扑、传播距离和 guardrail 下都成功。这是首个把跨 Agent 记忆传播和触发式激活结合起来的攻击，说明防投毒和记忆治理必须覆盖多智能体之间的传播路径，不能只盯着单 Agent 的记忆写入。"
+        },
         {
           "arxiv_id": "2612.45072",
           "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
@@ -1288,8 +1314,22 @@
         "多模态检索"
       ],
       "first_published": "2026-12-10",
-      "last_published": "2026-12-29",
+      "last_published": "2026-12-30",
       "papers": [
+        {
+          "arxiv_id": "2612.47959",
+          "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
+          "url": "https://arxiv.org/abs/2612.47959",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Zhizhuo Yin",
+            "Yuyang Wang",
+            "Pan Hui"
+          ],
+          "local_slug": "2026/12/2612-47959",
+          "role": "core",
+          "note": "SparseMem 不调用 LLM，把每轮对话编码成稀疏加权的语义单元：共享单元抓话题间的长程关系、相邻轮的互补单元抓局部关系，查询时靠联想检索加局部上下文匹配，捞回那些跟问题字面不相似的间接证据并按预算组织；在 LoCoMo 和 BEAM 100K 上证据召回平均相对提升 9.4%。它正好补上这条线里'相似度不够、结构信息又要靠 LLM 高成本提取'的缺口。"
+        },
         {
           "arxiv_id": "2612.45998",
           "title": "After the Lookup: Temporal Query Rebasing for Long-Horizon Memory",
@@ -3239,6 +3279,17 @@
     }
   ],
   "small_papers": [
+    {
+      "arxiv_id": "2612.46468",
+      "title": "Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration",
+      "url": "https://arxiv.org/abs/2612.46468",
+      "published_at": "2026-12-29",
+      "authors": [
+        "Muzammil Behzad"
+      ],
+      "direction": "efficiency",
+      "plain": "这篇论文把 IoT 设备上小模型常驻、大模型按需调用的协作 Agent 变成端到端可评测对象：把时延、能耗、传输字节和费用按设备/网络/边缘/云分层拆解，给出四维十类、二十多个指标的分类法，并对比了 19 个已有基准和框架。"
+    },
     {
       "arxiv_id": "2612.44975",
       "title": "Aligning LLMs with Human Response Distributions via Energy Score Post-Training",

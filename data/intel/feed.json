@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:41:31+08:00",
+  "generatedAt": "2026-12-31T12:20:46+08:00",
   "windows": {
     "24h": [
       "req-openviking-storage-unified",
@@ -9,21 +9,641 @@
       "req-graphiti-graphiti-scoped-write-reliability"
     ],
     "7d": [
-      "paper-2612-45291",
       "req-openviking-storage-unified",
       "req-openviking-temp-buckets",
+      "paper-2612-45291",
       "req-memos-local-plugin-host-compat",
       "req-memos-project-memory-add-reliability"
     ],
     "30d": [
-      "paper-2612-45291",
       "paper-2612-38570",
       "req-openviking-storage-unified",
       "req-openviking-temp-buckets",
+      "paper-2612-45291",
       "paper-2612-25673"
     ]
   },
   "events": [
+    {
+      "id": "discussion-980fb917",
+      "date": "2026-12-31T04:08:53+00:00",
+      "type": "discussion",
+      "project": "Cognee",
+      "title": "[Bug]: chunk by sentence assigns the last sentence of a para…",
+      "summary": "开放中的问题。标签：bug、needs-triage。Bug Description While going through the chunk by sentence() function I noticed that the paragraph ID is being updated before yielding the last sentence of the current paragraph. For example if we have two paragraphs with two sentences each, the second sentence of the first paragraph ends up sharing",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: chunk by sentence assigns the last sentence of a para…",
+          "url": "https://github.com/topoteretes/cognee/issues/7495",
+          "date": "2026-12-31T04:08:53+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "req-memos-project-memory-decision-consistency",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "MemOS",
+      "title": "项目决策别越改越乱：部分修改、确认合并与冲突保留",
+      "summary": "团队只改一条规则的一部分、多人分别确认同一件事时，决策卡还能保持完整、可追溯，不会把旧结论悄悄冲掉。",
+      "topics": [
+        "决策一致性",
+        "项目记忆",
+        "部分替换",
+        "确认合并"
+      ],
+      "stage": "代码已合并",
+      "importance": 78,
+      "reason": "围绕项目决策“怎么改、怎么合并、怎么保留历史”连续合入十多个 PR，是 MemOS 这一时间窗最集中的改进线之一。PR 描述用 30 秒/60 秒超时、多人确认等具体场景讲清了原来的不便和改后的变化。既有核心机制改动，也有配套修复和回归测试，能成体系地写清边界。",
+      "audience": "用 MemOS 项目记忆记录团队规范、技术决策的开发者，以及需要维护决策卡一致性的维护者。",
+      "action": "建议对照 PR #2862、#2850、#2846、#2844 阅读改动说明与验证方式；边界：这一轮先把空间级决策处理收成唯一路径，并补上部分替换、确认合并、争议保留和历史回看；默认不改旧库数据，也不做自动回填，升级时 API 与队列 worker 需要一起更新。",
+      "evidence": [
+        {
+          "title": "PR #2862 fix(project-memory): retry when invalid clause links drop all decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2862",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2850 fix(project-memory): reject non-decisions in S4 without masking failed edits",
+          "url": "https://github.com/MemTensor/MemOS/pull/2850",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2846 fix: apply team rulings and preserve member support on decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2846",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2844 fix(project-memory): verify decision quotes before fallback",
+          "url": "https://github.com/MemTensor/MemOS/pull/2844",
+          "date": "2026-12-29",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2836 fix(project-memory): separate accepted decisions from one-off execution steps",
+          "url": "https://github.com/MemTensor/MemOS/pull/2836",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2803 fix(project-memory): require member evidence for decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2803",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2797 fix: return conflict decisions by their own project memory IDs",
+          "url": "https://github.com/MemTensor/MemOS/pull/2797",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2794 fix: retain earlier decision versions when minutes arrive out of order",
+          "url": "https://github.com/MemTensor/MemOS/pull/2794",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2793 fix: keep approver lookups out of decision authors and progress",
+          "url": "https://github.com/MemTensor/MemOS/pull/2793",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2790 fix: separate personal tool settings from team approvals",
+          "url": "https://github.com/MemTensor/MemOS/pull/2790",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2789 fix: retire objections when a final ruling keeps the original value",
+          "url": "https://github.com/MemTensor/MemOS/pull/2789",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2782 fix: prevent duplicate decision objections when Add retries a message",
+          "url": "https://github.com/MemTensor/MemOS/pull/2782",
+          "date": "2026-12-24",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2747 refactor(project-memory): make space-wide Decision processing the only path",
+          "url": "https://github.com/MemTensor/MemOS/pull/2747",
+          "date": "2026-12-19",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2724 fix(project-memory): judge all incoming Decisions together",
+          "url": "https://github.com/MemTensor/MemOS/pull/2724",
+          "date": "2026-12-17",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2716 feat(project-memory): support Decision updates and partial replacements",
+          "url": "https://github.com/MemTensor/MemOS/pull/2716",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2770 fix(project-memory): require practical impact for Decision extraction",
+          "url": "https://github.com/MemTensor/MemOS/pull/2770",
+          "date": "2026-12-23",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2769 fix: preserve contextual project identifiers in memory drafts",
+          "url": "https://github.com/MemTensor/MemOS/pull/2769",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2763 fix(project-memory): skip Decision edits with unresolved targets",
+          "url": "https://github.com/MemTensor/MemOS/pull/2763",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2760 fix(project-memory): keep disputed values and join late confirmations",
+          "url": "https://github.com/MemTensor/MemOS/pull/2760",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2751 fix(project-memory): keep archived Decisions in search history",
+          "url": "https://github.com/MemTensor/MemOS/pull/2751",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2740 fix(project-memory): preserve Decision terms and sources across updates",
+          "url": "https://github.com/MemTensor/MemOS/pull/2740",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2737 fix(project-memory): enforce one action per Decision",
+          "url": "https://github.com/MemTensor/MemOS/pull/2737",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2734 fix(project-memory): join confirmations on one active Decision",
+          "url": "https://github.com/MemTensor/MemOS/pull/2734",
+          "date": "2026-12-18",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        },
+        {
+          "title": "PR #2720 fix: preserve Decision consistency across objections and partial replacements",
+          "url": "https://github.com/MemTensor/MemOS/pull/2720",
+          "date": "2026-12-16",
+          "type": "pr",
+          "local": "/requirements/repos/memos/project-memory-decision-consistency"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-fs-async-dataplane",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "文件系统数据面换原生异步：读写、建目录、加解密进 Tokio 线程池不再卡",
+      "summary": "pyagfs 底层新增 Tokio 原生异步绑定，AsyncAGFSClient 的读写、stat、建目录、加解密全部走异步线程池，再用专用 resolver 线程唤醒 Python Future，事件循环不再被阻塞调用拖慢。",
+      "topics": [
+        "性能与 I/O",
+        "异步 I/O",
+        "事件循环",
+        "零拷贝"
+      ],
+      "stage": "代码已合并",
+      "importance": 71,
+      "reason": "单 PR 合计改动约 2167 行、35 个文件，远超独立成需求的规模门槛；主题聚焦且独立：把 FS 数据面真正异步化，与已有 perf-io 的“去掉冗余 I/O”是两条不同的改进线；用户价值讲得清：高并发下文件读写、加解密不再阻塞事件循环",
+      "audience": "自部署 OpenViking 的运维，以及关注高并发 I/O 性能的开发者",
+      "action": "建议对照 PR #10229、#10190 阅读改动说明与验证方式；边界：属于底层 I/O 改造，对外接口不变；改动集中在 pyagfs / RAGFS 绑定层，任务 panic 和运行时关闭时的清理语义按原样保留。",
+      "evidence": [
+        {
+          "title": "PR #10229 perf(pyagfs): add native async metadata and search bindings",
+          "url": "https://github.com/volcengine/OpenViking/pull/10229",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/fs-async-dataplane"
+        },
+        {
+          "title": "PR #10190 perf(pyagfs): add native async FS data-plane bindings",
+          "url": "https://github.com/volcengine/OpenViking/pull/10190",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/fs-async-dataplane"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-memory-accuracy",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "记忆提取更准：别把助手的话、一次性要求当成用户事实",
+      "summary": "从“能记住”到“记得对”：提取规则、重试提示和加载顺序一起修，记忆里少了很多张冠李戴。",
+      "topics": [
+        "记忆",
+        "记忆提取",
+        "用户事实",
+        "Prompt 稳定",
+        "导入去噪"
+      ],
+      "stage": "代码已合并",
+      "importance": 65,
+      "reason": "来自真实问题，不是内部重构：每条都对应“记忆里出现了不该有的内容”或“结果不稳定”的反馈。多个 PR 指向同一个用户价值：让提取结果可预期、可解释。PR 规模适中且相互配套，合起来能构成一条完整的“记忆质量”改进线。",
+      "audience": "依赖 OpenViking 长期记忆的个人用户和二次开发者，尤其是多副本部署的团队。",
+      "action": "建议对照 PR #9444 阅读改动说明与验证方式；边界：这些改动主要修正“记错、记漏、顺序不稳”的问题，不改变记忆的存储格式；已经写错的历史记忆仍需通过删除或重编译来清理。",
+      "evidence": [
+        {
+          "title": "PR #9444 fix(memory): distinguish user facts from assistant statements and one-off requests",
+          "url": "https://github.com/volcengine/OpenViking/pull/9444",
+          "date": "2026-12-22",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        },
+        {
+          "title": "PR #10236 fix(memory): 记忆拆分仅在全部子文件写入成功后删源",
+          "url": "https://github.com/volcengine/OpenViking/pull/10236",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        },
+        {
+          "title": "PR #10022 fix(zcode): keep user prompts before trailing system messages",
+          "url": "https://github.com/volcengine/OpenViking/pull/10022",
+          "date": "2026-12-28",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        },
+        {
+          "title": "PR #9675 fix(memory): include the parser error in JSON extraction format retries",
+          "url": "https://github.com/volcengine/OpenViking/pull/9675",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        },
+        {
+          "title": "PR #9647 fix(resource): stop extracting memories from import reasons",
+          "url": "https://github.com/volcengine/OpenViking/pull/9647",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        },
+        {
+          "title": "PR #7078 perf(memory): cache prompt schema models across commits",
+          "url": "https://github.com/volcengine/OpenViking/pull/7078",
+          "date": "2026-12-21",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        },
+        {
+          "title": "PR #9376 fix(memory): 按文件名排序加载记忆 schema 以保证 prompt 顺序确定",
+          "url": "https://github.com/volcengine/OpenViking/pull/9376",
+          "date": "2026-12-15",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/memory-accuracy"
+        }
+      ]
+    },
+    {
+      "id": "req-openviking-compile-utc-schedule",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "Compile 定时任务改按 UTC 排程：海外时区不再跑错时间点",
+      "summary": "每天、每周的定时编译触发时间统一按 UTC 计算和展示，老任务自动换算、原执行时刻不挪窝。",
+      "topics": [
+        "记忆编译",
+        "定时调度",
+        "时区换算",
+        "破坏性变更"
+      ],
+      "stage": "代码已合并",
+      "importance": 58,
+      "reason": "一次改了 27 个文件、合计约 220 行，横跨调度器和配置 API 两层，规模足够独立成条。解决的是\"定时任务在错误时间点执行\"这个独立的用户问题，和已有的 hourly 档位、最近运行状态展示不是一条线。带明确的兼容性要求和迁移提示，需要单独向用户说明。",
+      "audience": "在非 UTC+8 时区部署或使用 Compile 定时编译的用户，以及自己写客户端对接定时任务接口的开发者。",
+      "action": "建议对照 PR #10213 阅读改动说明与验证方式；边界：带破坏性变更：客户端如果发的是本地时钟时间，需要自己把小时（每周任务还包括星期几）换算成 UTC；重新启用一个已停用的定时任务必须显式调 update_schedule，因为存档里没有下次触发时间可以推算时差。",
+      "evidence": [
+        {
+          "title": "PR #10213 feat(compile): use UTC for scheduled runs and preserve existing trigger times",
+          "url": "https://github.com/volcengine/OpenViking/pull/10213",
+          "date": "2026-12-31",
+          "type": "pr",
+          "local": "/requirements/repos/openviking/compile-utc-schedule"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10216",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "首次使用还没保存连接时打开 OAuth 授权页，不再被重定向到引导页弄丢待授权请求",
+      "summary": "首次使用还没保存连接时打开 OAuth 授权页，不再被重定向到引导页弄丢待授权请求：首次设置直接在 /oauth/consent、/oauth/verify 页面原地完成并留在原页，一直在等的 MCP 客户端终于能收到授权回调。",
+      "topics": [
+        "控制台",
+        "合并 PR"
+      ],
+      "stage": "代码已合并",
+      "importance": 45,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10216 fix(studio): keep the pending OAuth authorization during first-use setup",
+          "url": "https://github.com/volcengine/OpenViking/pull/10216",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "commit-getzep-graphiti-2ad73f9f",
+      "date": "2026-12-31",
+      "type": "commit",
+      "project": "Graphiti",
+      "title": "Graphiti 合入 29 个 commit：PR #2424 在摄取过程中保留不同实体身份与合法列表属性",
+      "summary": "Graphiti 是 Zep 开源的 Agent 时序知识图谱记忆框架。本批 commit 聚焦记忆一致性与检索质量修复：保留不同实体身份、跨摄取路径保留事实来源与日期、跨 group 去重搜索结果并施加 episode 上限、处理失败任务，并整合 MCP 重排序与时间边界功能。价值在于提升多租户、多摄取路径场景下记忆图谱的工程可靠性。",
+      "topics": [
+        "端侧与低成本",
+        "检索与利用",
+        "记忆可靠与更正",
+        "代码提交"
+      ],
+      "stage": "代码已合并",
+      "importance": 43,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "getzep/graphiti 合入 29 个 commit",
+          "url": "https://github.com/getzep/graphiti/commit/2ad73f9fe5283c38e954e6653fe0c7f8bf77783e",
+          "date": "2026-12-31",
+          "type": "commit",
+          "local": "/news/2026/12/b236cfa01f"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10118",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "修 Studio 检索筛选的日期选择器：选了\"最近 7 天\"预设后再只改结束日期时，清掉残留的快捷档位",
+      "summary": "修 Studio 检索筛选的日期选择器：选了\"最近 7 天\"预设后再只改结束日期时，清掉残留的快捷档位，不再把\"7d → 某日期\"这种混搭时间范围发给服务端导致范围校验报错。",
+      "topics": [
+        "控制台",
+        "合并 PR"
+      ],
+      "stage": "代码已合并",
+      "importance": 36,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10118 fix(studio): clear the quick range when setting a custom end date",
+          "url": "https://github.com/volcengine/OpenViking/pull/10118",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "commit-volcengine-openviking-d9f41b36",
+      "date": "2026-12-31",
+      "type": "commit",
+      "project": "OpenViking",
+      "title": "OpenViking 合入 23 个 commit：fix(memory) #10236 把记忆拆分改成事务式流程",
+      "summary": "火山引擎 OpenViking 仓库合入 23 个 commit，对记忆开发最有价值的是记忆模块一致性修复：记忆拆分改为全部子文件写入成功后才迁移链接并删除源文件，避免中断造成记忆丢失或链接悬空；另为存储层 pyagfs 增加原生异步元数据与搜索绑定，其余多为 Studio、定时任务与文档维护。",
+      "topics": [
+        "长期记忆",
+        "记忆可靠与更正",
+        "检索与利用",
+        "代码提交",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 31,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "volcengine/OpenViking 合入 23 个 commit",
+          "url": "https://github.com/volcengine/OpenViking/commit/d9f41b36247668d411a3133f2bc306111833ffa5",
+          "date": "2026-12-31",
+          "type": "commit",
+          "local": "/news/2026/12/7c3f0b3b59"
+        }
+      ]
+    },
+    {
+      "id": "pr-openviking-10233",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "OpenViking",
+      "title": "文档里的微信群二维码过期了，换成新的“技术交流 6 群”二维码（有效期到 2027-01-07）",
+      "summary": "文档里的微信群二维码过期了，换成新的“技术交流 6 群”二维码（有效期到 2027-01-07），只替换一张图片，社区入口照旧能扫。",
+      "topics": [
+        "文档与社区",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10233 docs: refresh WeChat group QR code",
+          "url": "https://github.com/volcengine/OpenViking/pull/10233",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-langgraph-10373",
+      "date": "2026-12-31",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "libs/cli/js-monorepo-example 示例里的 js-yaml 从 4.3.2 升到 4.3…",
+      "summary": "libs/cli/js-monorepo-example 示例里的 js-yaml 从 4.3.2 升到 4.3.3，只改了 1 个文件 3 行，是 Dependabot 的例行依赖升级。",
+      "topics": [
+        "依赖升级",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10373 chore(deps): bump js-yaml from 4.3.2 to 4.3.3 in /libs/cli/js-monorepo-example",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10373",
+          "date": "2026-12-31",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "discussion-9d937ad5",
+      "date": "2026-12-31T02:38:18+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Feature]: Support private Git repositories and scheduled up…",
+      "summary": "开放中的问题。标签：enhancement。Issue Origin Observed or reproduced in a real environment Problem Statement Skill imports from Git currently assume either a public repository or server-wide credentials, and Git-sourced skills cannot be refreshed on a schedule. Specifically: - POST /api/v1/skills ( AddSkillRequest ) has no per-requ",
+      "topics": [
+        "经验复用与自我改进"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Feature]: Support private Git repositories and scheduled up…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10230",
+          "date": "2026-12-31T02:38:18+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-f34356e7",
+      "date": "2026-12-31T00:15:44+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "bug(client): delete users(user id=0) silently deletes every…",
+      "summary": "开放中的问题。标签：sdk-python。Component Python SDK ( MemoryClient and AsyncMemoryClient ) Description Summary delete users() treats an explicitly supplied falsy non-string entity ID, such as user id=0 or user id=False , as if no ID was supplied. The call falls through to the all-entities branch, fetches users() , and sends a DEL",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "bug(client): delete users(user id=0) silently deletes every…",
+          "url": "https://github.com/mem0ai/mem0/issues/8521",
+          "date": "2026-12-31T00:15:44+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-63283fa0",
+      "date": "2026-12-31T00:04:26+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (…",
+      "summary": "开放中的问题。标签：documentation。Hi Mem0 team, Following your CONTRIBUTING guide (issue first, wait for accepted ), I would like to propose adding an Indonesian translation of the README as README.id.md , and to ask whether this scope is eligible for an official bounty before I start any work. I searched for this exact title and ta",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (…",
+          "url": "https://github.com/mem0ai/mem0/issues/8520",
+          "date": "2026-12-31T00:04:26+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-10da491b",
+      "date": "2026-12-30T22:17:56+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Feature] Use Neptune Analytics native vector search for nod…",
+      "summary": "开放中的问题。标签：needs-rfc、feature、scope:core。Before you file I searched existing issues and did not find an existing proposal. I read the contributing guide and will not open a feature pull request until the Graphiti team has discussed this issue and added rfc-approved . Affected component graphiti-core Size Large feature requiring design appr",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Feature] Use Neptune Analytics native vector search for nod…",
+          "url": "https://github.com/getzep/graphiti/issues/2456",
+          "date": "2026-12-30T22:17:56+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-9a9f4cdf",
+      "date": "2026-12-30T19:12:32+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] FalkorDB can lose an entity when remove episode runs d…",
+      "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description This is the add-side follow-up that I named in #2177. On FalkorDB, add episode writes the entities, their MENTI",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] FalkorDB can lose an entity when remove episode runs d…",
+          "url": "https://github.com/getzep/graphiti/issues/2454",
+          "date": "2026-12-30T19:12:32+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
     {
       "id": "discussion-23c7c109",
       "date": "2026-12-30T16:01:32+00:00",
@@ -269,6 +889,31 @@
           "title": "[Bug]: Hindi, Urdu and Arabic sentence endings are not recog…",
           "url": "https://github.com/topoteretes/cognee/issues/7488",
           "date": "2026-12-30T10:25:14+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-42392c7a",
+      "date": "2026-12-30T09:42:58+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Question]: How should we test for query-only facts in recal…",
+      "summary": "开放中的问题。标签：question。Issue Origin Observed or reproduced in a real environment Your Question Would a small evaluation case for server-side recall rewrite be useful? In a comparison between a new plan and a past event, two local models cited a real memory URI for a detail supplied only in the current query. 5732 already",
+      "topics": [
+        "记忆评测与基准",
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 25,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Question]: How should we test for query-only facts in recal…",
+          "url": "https://github.com/volcengine/OpenViking/issues/10198",
+          "date": "2026-12-30T09:42:58+00:00",
           "type": "discussion"
         }
       ]
@@ -1719,11 +2364,18 @@
       "importance": 77,
       "reason": "四个 PR 都围绕 1.0 分支上“数据能不能安全写进图、失败后会不会丢”这一组具体问题。每个 PR 都对应可复现的数据库报错、写入错图或 provider 瞬时失败场景。改动范围从驱动路由、属性序列化到重试与收敛保护，能形成完整的写入可靠性需求。",
       "audience": "在生产环境使用 Graphiti 连接 FalkorDB、Neo4j、Neptune 或 MCP 队列的开发者。",
-      "action": "建议对照 PR #2434、#2404、#2391、#2341 阅读改动说明与验证方式；边界：4xx 错误仍不重试；标签传播到达上限时会带着当前结果返回并告警，而不是保证收敛；查询错误脱敏只覆盖这次提到的路径。",
+      "action": "建议对照 PR #2434、#2425、#2404、#2391 阅读改动说明与验证方式；边界：4xx 错误仍不重试；标签传播到达上限时会带着当前结果返回并告警，而不是保证收敛；查询错误脱敏只覆盖这次提到的路径。",
       "evidence": [
         {
           "title": "PR #2434 Preserve bulk fact sources and verify removal against Relate",
           "url": "https://github.com/getzep/graphiti/pull/2434",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/graphiti/graphiti-scoped-write-reliability"
+        },
+        {
+          "title": "PR #2425 Preserve fact sources and dates across ingestion paths",
+          "url": "https://github.com/getzep/graphiti/pull/2425",
           "date": "2026-12-30",
           "type": "pr",
           "local": "/requirements/repos/graphiti/graphiti-scoped-write-reliability"
@@ -2058,6 +2710,32 @@
       ]
     },
     {
+      "id": "paper-2612-47959",
+      "date": "2026-12-30",
+      "type": "paper",
+      "project": "SparseMem",
+      "title": "SparseMem：免 LLM 的稀疏检索方案用于对话 Agent 长期记忆",
+      "summary": "针对对话 Agent 长期记忆检索中间接证据与问题语义相似度低的难题，SparseMem 用共享学习的稀疏表示同时承载语义与结构信息，免 LLM 调用即可捕获话题间长程关联与相邻轮次局部关系，经联想检索与局部上下文匹配恢复间接证据并在预算内组织，实验优于现有方法，为低成本结构化记忆架构提供了可行路径。",
+      "topics": [
+        "长期记忆",
+        "检索与利用"
+      ],
+      "stage": "研究观点",
+      "importance": 72,
+      "reason": "针对现有方法靠 LLM 提取结构信息成本高、稠密相似或关键词漏检间接证据的问题，提出用学习型稀疏表示同时覆盖语义与结构；优于现有最优方法为作者自报，摘要未给出具体基准与数字。",
+      "audience": "构建对话式 Agent 长期记忆检索的工程师与记忆架构研究者。",
+      "action": "可在长对话记忆基准上复现其与 LLM 基线在证据召回和成本上的对比，验证稀疏表示恢复间接证据的实际收益；摘要未含具体数字，迁移前需核实基准设置、预算条件与噪声鲁棒性。",
+      "evidence": [
+        {
+          "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
+          "url": "https://arxiv.org/abs/2612.47959",
+          "date": "2026-12-30",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-47959"
+        }
+      ]
+    },
+    {
       "id": "req-memos-recall-ranking-rebalance",
       "date": "2026-12-30",
       "type": "pr",
@@ -2162,30 +2840,153 @@
       ]
     },
     {
-      "id": "req-openviking-fs-async-dataplane",
+      "id": "research-query-time-retrieval",
       "date": "2026-12-30",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "文件系统数据面换原生异步：读写、建目录、加解密进 Tokio 线程池不再卡",
-      "summary": "pyagfs 底层新增 Tokio 原生异步绑定，AsyncAGFSClient 的读写、stat、建目录、加解密全部走异步线程池，再用专用 resolver 线程唤醒 Python Future，事件循环不再被阻塞调用拖慢。",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "检索不止算相似度：查询时再拼证据、按需读记忆",
+      "summary": "与其离线把所有关系都连死，不如先保留可检索的原始记录，等查询来了再多轮找证据、按需读 KV 或用 Agent 自己判断够不够。",
       "topics": [
-        "性能与 I/O",
-        "异步 I/O",
-        "事件循环",
-        "零拷贝"
+        "检索与利用",
+        "查询时检索",
+        "多轮证据",
+        "隐式记忆",
+        "多模态检索"
       ],
-      "stage": "代码已合并",
-      "importance": 65,
-      "reason": "单 PR 合计改动约 2167 行、35 个文件，远超独立成需求的规模门槛；主题聚焦且独立：把 FS 数据面真正异步化，与已有 perf-io 的“去掉冗余 I/O”是两条不同的改进线；用户价值讲得清：高并发下文件读写、加解密不再阻塞事件循环",
-      "audience": "自部署 OpenViking 的运维，以及关注高并发 I/O 性能的开发者",
-      "action": "建议对照 PR #10190 阅读改动说明与验证方式；边界：属于底层 I/O 改造，对外接口不变；改动集中在 pyagfs / RAGFS 绑定层，任务 panic 和运行时关闭时的清理语义按原样保留。",
+      "stage": "研究观点",
+      "importance": 67,
+      "reason": "六篇论文都把检索从“一次性相似度排序”推进到查询时多轮找证据或按需读取，属于同一条检索范式变化。覆盖多模态、隐式相关、超长对话、医疗知识库和个人长周期事务等不同场景。包含明确的基准结果和可迁移机制（KV 联合读、事件笔记、记忆优先读取），具备工程参考价值。",
+      "audience": "做 RAG、长期记忆检索和多模态 Agent 记忆的研发与评测人员。",
+      "action": "建议对照 论文 2612.47959（SparseMem: LLM-Free Sparse Retrieval for）、2612.45998（After the Lookup: Temporal Query Rebasin）、2612.44183（InfiniSense: Delivering the Visual Evide） 阅读改动说明与验证方式；边界：多轮检索和 RL 觅食增加查询时延迟与训练/实现复杂度；ImpliRead 需要存取 KV 状态，对模型和架构有要求；EviLoom、EvaMM 等在多模态基准上验证，跨领域泛化还需观察。",
       "evidence": [
         {
-          "title": "PR #10190 perf(pyagfs): add native async FS data-plane bindings",
-          "url": "https://github.com/volcengine/OpenViking/pull/10190",
+          "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
+          "url": "https://arxiv.org/abs/2612.47959",
           "date": "2026-12-30",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/fs-async-dataplane"
+          "type": "paper",
+          "local": "/papers/2026/12/2612-47959"
+        },
+        {
+          "title": "After the Lookup: Temporal Query Rebasing for Long-Horizon Memory",
+          "url": "https://arxiv.org/abs/2612.45998",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-45998"
+        },
+        {
+          "title": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.44183",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44183"
+        },
+        {
+          "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+          "url": "https://arxiv.org/abs/2612.44151",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44151"
+        },
+        {
+          "title": "Which Memories Should a Dialogue Agent Use? Utility-Based Access to Long-Term Memory",
+          "url": "https://arxiv.org/abs/2612.43628",
+          "date": "2026-12-27",
+          "type": "paper"
+        },
+        {
+          "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.40094",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-40094"
+        },
+        {
+          "title": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.38351",
+          "date": "2026-12-23",
+          "type": "paper"
+        },
+        {
+          "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.36145",
+          "date": "2026-12-22",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-36145"
+        },
+        {
+          "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+          "url": "https://arxiv.org/abs/2612.34253",
+          "date": "2026-12-21",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-34253"
+        },
+        {
+          "title": "PocketGraph: Just-in-Time Knowledge Graphs for Efficient RAG",
+          "url": "https://arxiv.org/abs/2612.31845",
+          "date": "2026-12-19",
+          "type": "paper"
+        },
+        {
+          "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+          "url": "https://arxiv.org/abs/2612.30095",
+          "date": "2026-12-18",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-30095"
+        },
+        {
+          "title": "EviLoom: Query-Time Evidence Weaving from Multimodal Memory",
+          "url": "https://arxiv.org/abs/2612.26268",
+          "date": "2026-12-16",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-26268"
+        },
+        {
+          "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.23512",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-23512"
+        },
+        {
+          "title": "Let the Request Read the Memory: Affordable Joint Computation for Implicit Memory Retrieval",
+          "url": "https://arxiv.org/abs/2612.20088",
+          "date": "2026-12-12",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-20088"
+        },
+        {
+          "title": "Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs",
+          "url": "https://arxiv.org/abs/2612.45291",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-45291"
+        },
+        {
+          "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
+          "url": "https://arxiv.org/abs/2612.35420",
+          "date": "2026-12-21",
+          "type": "paper"
+        },
+        {
+          "title": "LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation",
+          "url": "https://arxiv.org/abs/2612.26010",
+          "date": "2026-12-16",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-26010"
+        },
+        {
+          "title": "EvaMM: Relational Evidence Access in Multimodal Memory for Long-Video Reasoning",
+          "url": "https://arxiv.org/abs/2612.18196",
+          "date": "2026-12-11",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-18196"
+        },
+        {
+          "title": "From Patient Journeys to Medical Evidence Graphs - Optimizing Clinical Question Answering with Structured Memory",
+          "url": "https://arxiv.org/abs/2612.17673",
+          "date": "2026-12-10",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-17673"
         }
       ]
     },
@@ -2212,6 +3013,34 @@
           "date": "2026-12-30",
           "type": "pr",
           "local": "/requirements/repos/openviking/installer-dependencies"
+        }
+      ]
+    },
+    {
+      "id": "req-graphiti-mcp-reranker-and-correctness-fixes",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "Graphiti",
+      "title": "MCP 搜索重排序模型可选，时间边界与摘要重建修正一并合入",
+      "summary": "MCP 的节点和事实搜索可以自己选重排序模型了，未来时态时间边界、删除后的摘要重建和单实体边的提取提示词也都修得更准。",
+      "topics": [
+        "写入与稳定性",
+        "重排序",
+        "时间边界",
+        "提示词修正"
+      ],
+      "stage": "代码已合并",
+      "importance": 62,
+      "reason": "改动量 1088 行新增、17 个文件，远超小改动门槛，值得单独讲清楚；MCP 重排序模型可选是用户能直接配置上手的新能力，独立说得清价值；四个社区贡献统一合入并保留原作者提交信息，属于同一条社区修复批量落地的线",
+      "audience": "通过 MCP 服务使用 Graphiti 的用户，以及关心时间提取准确性和删除后数据一致性的开发者",
+      "action": "建议对照 PR #2452 阅读改动说明与验证方式；边界：重排序模型可选目前只在 MCP 的节点和事实搜索里生效，有中心节点要求按距离排序时不会套用；这次是把四个社区贡献一次性合进 main 并保留原作者提交，其他搜索入口没有同类改动。",
+      "evidence": [
+        {
+          "title": "PR #2452 Consolidate MCP reranker, temporal bounds, summary rebuild, and value-endpoint fixes",
+          "url": "https://github.com/getzep/graphiti/pull/2452",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/graphiti/mcp-reranker-and-correctness-fixes"
         }
       ]
     },
@@ -2248,6 +3077,93 @@
           "date": "2026-12-29",
           "type": "pr",
           "local": "/requirements/repos/graphiti/safe-episode-removal"
+        }
+      ]
+    },
+    {
+      "id": "req-graphiti-failed-task-cleanup-and-config",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "Graphiti",
+      "title": "失败任务干净收尾：关联任务取消清理，永久错误不再重试，配置被尊重",
+      "summary": "任务失败时会取消并清理同批的其他任务，永久性客户端错误不再白白重试，明确设置的 OpenAI/Gemini 输出上限和空环境变量的默认值都会被遵守。",
+      "topics": [
+        "写入与稳定性",
+        "任务清理",
+        "错误重试",
+        "输出上限",
+        "环境变量默认值"
+      ],
+      "stage": "代码已合并",
+      "importance": 56,
+      "reason": "单个 PR 新增 479 行、改动 19 个文件，规模够大，能独立讲清用户价值；它一次性移植了 5 个贡献（#1861、#2396、#2369、#2416、#2368），都围绕失败任务收尾和配置尊重这一件事；与已有的写入稳定性需求主题不同：这里管的是任务生命周期和配置处理，不是图写入正确性",
+      "audience": "用 Graphiti 跑批量或并发写入的开发者，以及用 Docker Compose 自部署、需要恢复 volume 的运维",
+      "action": "建议对照 PR #2426 阅读改动说明与验证方式；边界：不需要数据库迁移；改的是失败收尾与配置读取逻辑，不涉及图数据本身的迁移或对外接口变化。",
+      "evidence": [
+        {
+          "title": "PR #2426 Settle failed tasks and respect provider and server configuration",
+          "url": "https://github.com/getzep/graphiti/pull/2426",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/graphiti/failed-task-cleanup-and-config"
+        }
+      ]
+    },
+    {
+      "id": "req-graphiti-entity-identity-and-list-attributes",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "Graphiti",
+      "title": "实体身份分得清：编号与 Unicode 写法差异不再导致误合并",
+      "summary": "实体合并前会核对编号、统一 Unicode 连字符空格和大小写差异，只是写法不同的实体不会被误并成一个，列表属性的限制也更准。",
+      "topics": [
+        "写入与稳定性",
+        "实体去重",
+        "Unicode 归一化",
+        "列表属性",
+        "身份识别"
+      ],
+      "stage": "代码已合并",
+      "importance": 56,
+      "reason": "改动 696 行新增、25 行删除、15 个文件，规模远超小修；修的是实体身份识别准确性（对应 issue #2067），属于数据质量这条独立改进线；汇总了 5 个社区贡献并整体移植到 main，用户价值清晰可讲",
+      "audience": "接入多语言或写法不统一的实体数据、在意去重准确性的用户",
+      "action": "建议对照 PR #2424 阅读改动说明与验证方式；边界：不需要数据库迁移；移植时自动化审查留下 1 条待人工确认的发现；移植的 #1241、#2349 等 5 个社区贡献各自保留原作者提交。",
+      "evidence": [
+        {
+          "title": "PR #2424 Preserve distinct entity identities and valid list attributes",
+          "url": "https://github.com/getzep/graphiti/pull/2424",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/graphiti/entity-identity-and-list-attributes"
+        }
+      ]
+    },
+    {
+      "id": "req-graphiti-distinct-search-results-across-groups",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "Graphiti",
+      "title": "跨 group 搜索更准：结果去重、条数限额统一、并列排序稳定",
+      "summary": "搜索返回的结果不再重复出现，跨多个 group 搜索时条数上限统一生效，分数打平的 episode 按创建时间稳定排序。",
+      "topics": [
+        "写入与稳定性",
+        "搜索去重",
+        "跨 group 限额",
+        "排序稳定",
+        "多存储一致"
+      ],
+      "stage": "代码已合并",
+      "importance": 56,
+      "reason": "改动 723 行新增、64 行删除、15 个文件，规模远超小修；修的是搜索正确性问题（对应 issue #1816），与已有的写入可靠、并发删除需求不在一条改进线上；一次性把 5 个社区搜索相关贡献移植进 main，能独立讲清用户价值",
+      "audience": "在多个 group 上做图检索、对结果去重和返回条数有要求的开发者",
+      "action": "建议对照 PR #2423 阅读改动说明与验证方式；边界：不需要数据库迁移；PR 描述的测试部分未填写具体内容；移植的 #1900、#2384 等 5 个社区贡献各自保留原作者提交。",
+      "evidence": [
+        {
+          "title": "PR #2423 Keep distinct search results and apply episode limits across groups",
+          "url": "https://github.com/getzep/graphiti/pull/2423",
+          "date": "2026-12-30",
+          "type": "pr",
+          "local": "/requirements/repos/graphiti/distinct-search-results-across-groups"
         }
       ]
     },
@@ -2435,6 +3351,80 @@
           "url": "https://github.com/getzep/graphiti/pull/2438",
           "date": "2026-12-30",
           "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "benchmark-ec751d21",
+      "date": "2026-12-30",
+      "type": "benchmark",
+      "project": "agent_memory_pii_scrub_before_persist_teaser",
+      "title": "emgena/agent memory pii scrub before persist teaser",
+      "summary": "数据集新建，下载 28 次，点赞 1 次：Agent Memory Pre-Persist PII-Scrubber Guard MCP (Open-Core Community Teaser) Dual-Licensing Notice: This free HF Mirror teaser (server free.py, max 5 scans, & 50-sample train.parquet) is licensed unde",
+      "topics": [
+        "记忆评测与基准"
+      ],
+      "stage": "研究观点",
+      "importance": 37,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "emgena/agent memory pii scrub before persist teaser",
+          "url": "https://huggingface.co/datasets/emgena/agent_memory_pii_scrub_before_persist_teaser",
+          "date": "2026-12-30",
+          "type": "benchmark"
+        }
+      ]
+    },
+    {
+      "id": "benchmark-c2d2c585",
+      "date": "2026-12-30",
+      "type": "benchmark",
+      "project": "memorytrace-agent-memory-evidence-episodes",
+      "title": "MHkhan50/memorytrace-agent-memory-evidence-episodes",
+      "summary": "数据集新建，下载 0 次，点赞 2 次：MemoryTrace agent memory evidence episodes Synthetic questions with six candidate memories each (3,600 rows), simulator episode results, a noise sweep, and the answers of local models in the probe. Al",
+      "topics": [
+        "记忆评测与基准"
+      ],
+      "stage": "研究观点",
+      "importance": 37,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "MHkhan50/memorytrace-agent-memory-evidence-episodes",
+          "url": "https://huggingface.co/datasets/MHkhan50/memorytrace-agent-memory-evidence-episodes",
+          "date": "2026-12-30",
+          "type": "benchmark"
+        }
+      ]
+    },
+    {
+      "id": "benchmark-668757a0",
+      "date": "2026-12-30",
+      "type": "benchmark",
+      "project": "agent_memory_token_budget_evict_guard_teaser",
+      "title": "emgena/agent memory token budget evict guard teaser",
+      "summary": "数据集新建，下载 31 次，点赞 1 次：Agent Long-Term Memory Token-Cap Guard MCP (Open-Core Community Teaser) Dual-Licensing Notice: This free HF Mirror teaser (server free.py, max 5 scans, & 50-sample train.parquet) is licensed under CC-",
+      "topics": [
+        "记忆评测与基准",
+        "参数与潜层记忆",
+        "长期记忆"
+      ],
+      "stage": "研究观点",
+      "importance": 37,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "emgena/agent memory token budget evict guard teaser",
+          "url": "https://huggingface.co/datasets/emgena/agent_memory_token_budget_evict_guard_teaser",
+          "date": "2026-12-30",
+          "type": "benchmark"
         }
       ]
     },
@@ -2639,6 +3629,136 @@
           "date": "2026-12-30",
           "type": "commit",
           "local": "/news/2026/12/a730239d86"
+        }
+      ]
+    },
+    {
+      "id": "pr-langgraph-10053",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "libs/cli 里的开发依赖 ty（Python 类型检查工具）从 0.0.95 升到 1.2.0",
+      "summary": "libs/cli 里的开发依赖 ty（Python 类型检查工具）从 0.0.95 升到 1.2.0，改动只有 3 个文件、50 多行，属于常规开发工具升级。",
+      "topics": [
+        "依赖升级",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10053 chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/cli in the ty group across 1 directory",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10053",
+          "date": "2026-12-30",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-langgraph-10051",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "dependabot 把 langgraph 主包里的 ty 类型检查工具从 0.0.95 升到 1.2.0",
+      "summary": "dependabot 把 langgraph 主包里的 ty 类型检查工具从 0.0.95 升到 1.2.0，同样是开发依赖例行升级，改动只有 3 个文件。",
+      "topics": [
+        "依赖升级",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10051 chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/langgraph in the ty group across 1 directory",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10051",
+          "date": "2026-12-30",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-langgraph-10050",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "dependabot 把 checkpoint-sqlite 包里的 ty 类型检查工具从 0.0.94 升到…",
+      "summary": "dependabot 把 checkpoint-sqlite 包里的 ty 类型检查工具从 0.0.94 升到 1.1.0，属于开发依赖例行升级，不影响运行时行为。",
+      "topics": [
+        "依赖升级",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10050 chore(deps-dev): bump ty from 0.0.94 to 1.1.0 in /libs/checkpoint-sqlite in the ty group",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10050",
+          "date": "2026-12-30",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-langgraph-10049",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "把 checkpoint-conformance 测试库的开发依赖 ty（类型检查工具）从 0.0.94 升到…",
+      "summary": "把 checkpoint-conformance 测试库的开发依赖 ty（类型检查工具）从 0.0.94 升到 1.1.0，同样是 dependabot 的例行升级。",
+      "topics": [
+        "依赖升级",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10049 chore(deps-dev): bump ty from 0.0.94 to 1.1.0 in /libs/checkpoint-conformance in the ty group",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10049",
+          "date": "2026-12-30",
+          "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr-langgraph-10048",
+      "date": "2026-12-30",
+      "type": "pr",
+      "project": "LangGraph",
+      "title": "把 Python SDK 的开发依赖 ty（类型检查工具）从 0.0.95 升到 1.2.0",
+      "summary": "把 Python SDK 的开发依赖 ty（类型检查工具）从 0.0.95 升到 1.2.0，是 dependabot 的例行依赖升级，不改变任何功能。",
+      "topics": [
+        "依赖升级",
+        "合并 PR",
+        "日常维护"
+      ],
+      "stage": "代码已合并",
+      "importance": 26,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "PR #10048 chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/sdk-py in the ty group across 1 directory",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10048",
+          "date": "2026-12-30",
+          "type": "pr"
         }
       ]
     },
@@ -3638,188 +4758,6 @@
       ]
     },
     {
-      "id": "req-memos-project-memory-decision-consistency",
-      "date": "2026-12-29",
-      "type": "pr",
-      "project": "MemOS",
-      "title": "项目决策别越改越乱：部分修改、确认合并与冲突保留",
-      "summary": "团队只改一条规则的一部分、多人分别确认同一件事时，决策卡还能保持完整、可追溯，不会把旧结论悄悄冲掉。",
-      "topics": [
-        "决策一致性",
-        "项目记忆",
-        "部分替换",
-        "确认合并"
-      ],
-      "stage": "代码已合并",
-      "importance": 78,
-      "reason": "围绕项目决策“怎么改、怎么合并、怎么保留历史”连续合入十多个 PR，是 MemOS 这一时间窗最集中的改进线之一。PR 描述用 30 秒/60 秒超时、多人确认等具体场景讲清了原来的不便和改后的变化。既有核心机制改动，也有配套修复和回归测试，能成体系地写清边界。",
-      "audience": "用 MemOS 项目记忆记录团队规范、技术决策的开发者，以及需要维护决策卡一致性的维护者。",
-      "action": "建议对照 PR #2850、#2846、#2844、#2836 阅读改动说明与验证方式；边界：这一轮先把空间级决策处理收成唯一路径，并补上部分替换、确认合并、争议保留和历史回看；默认不改旧库数据，也不做自动回填，升级时 API 与队列 worker 需要一起更新。",
-      "evidence": [
-        {
-          "title": "PR #2850 fix(project-memory): reject non-decisions in S4 without masking failed edits",
-          "url": "https://github.com/MemTensor/MemOS/pull/2850",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2846 fix: apply team rulings and preserve member support on decisions",
-          "url": "https://github.com/MemTensor/MemOS/pull/2846",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2844 fix(project-memory): verify decision quotes before fallback",
-          "url": "https://github.com/MemTensor/MemOS/pull/2844",
-          "date": "2026-12-29",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2836 fix(project-memory): separate accepted decisions from one-off execution steps",
-          "url": "https://github.com/MemTensor/MemOS/pull/2836",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2803 fix(project-memory): require member evidence for decisions",
-          "url": "https://github.com/MemTensor/MemOS/pull/2803",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2797 fix: return conflict decisions by their own project memory IDs",
-          "url": "https://github.com/MemTensor/MemOS/pull/2797",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2794 fix: retain earlier decision versions when minutes arrive out of order",
-          "url": "https://github.com/MemTensor/MemOS/pull/2794",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2793 fix: keep approver lookups out of decision authors and progress",
-          "url": "https://github.com/MemTensor/MemOS/pull/2793",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2790 fix: separate personal tool settings from team approvals",
-          "url": "https://github.com/MemTensor/MemOS/pull/2790",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2789 fix: retire objections when a final ruling keeps the original value",
-          "url": "https://github.com/MemTensor/MemOS/pull/2789",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2782 fix: prevent duplicate decision objections when Add retries a message",
-          "url": "https://github.com/MemTensor/MemOS/pull/2782",
-          "date": "2026-12-24",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2747 refactor(project-memory): make space-wide Decision processing the only path",
-          "url": "https://github.com/MemTensor/MemOS/pull/2747",
-          "date": "2026-12-19",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2724 fix(project-memory): judge all incoming Decisions together",
-          "url": "https://github.com/MemTensor/MemOS/pull/2724",
-          "date": "2026-12-17",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2716 feat(project-memory): support Decision updates and partial replacements",
-          "url": "https://github.com/MemTensor/MemOS/pull/2716",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2770 fix(project-memory): require practical impact for Decision extraction",
-          "url": "https://github.com/MemTensor/MemOS/pull/2770",
-          "date": "2026-12-23",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2769 fix: preserve contextual project identifiers in memory drafts",
-          "url": "https://github.com/MemTensor/MemOS/pull/2769",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2763 fix(project-memory): skip Decision edits with unresolved targets",
-          "url": "https://github.com/MemTensor/MemOS/pull/2763",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2760 fix(project-memory): keep disputed values and join late confirmations",
-          "url": "https://github.com/MemTensor/MemOS/pull/2760",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2751 fix(project-memory): keep archived Decisions in search history",
-          "url": "https://github.com/MemTensor/MemOS/pull/2751",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2740 fix(project-memory): preserve Decision terms and sources across updates",
-          "url": "https://github.com/MemTensor/MemOS/pull/2740",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2737 fix(project-memory): enforce one action per Decision",
-          "url": "https://github.com/MemTensor/MemOS/pull/2737",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2734 fix(project-memory): join confirmations on one active Decision",
-          "url": "https://github.com/MemTensor/MemOS/pull/2734",
-          "date": "2026-12-18",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        },
-        {
-          "title": "PR #2720 fix: preserve Decision consistency across objections and partial replacements",
-          "url": "https://github.com/MemTensor/MemOS/pull/2720",
-          "date": "2026-12-16",
-          "type": "pr",
-          "local": "/requirements/repos/memos/project-memory-decision-consistency"
-        }
-      ]
-    },
-    {
       "id": "req-langgraph-transcript-channel",
       "date": "2026-12-29",
       "type": "pr",
@@ -3967,6 +4905,145 @@
           "date": "2026-12-29",
           "type": "paper",
           "local": "/papers/2026/12/2612-45998"
+        }
+      ]
+    },
+    {
+      "id": "research-revoke-forget-control",
+      "date": "2026-12-29",
+      "type": "paper",
+      "project": "arXiv",
+      "title": "删掉一条记忆不等于真正忘掉：14 篇论文把撤回、遗忘与用户控制权摊开来讲",
+      "summary": "「Losing Track of Sources」在 Graphiti、Mem0、Cognee 上用 10 个场景、40 个双来源案例测撤回错误，指出要记录声明级支持来源；Remnant 把删除残留拆成复制、谱系、推断三类；MemCtrl 基准发现六个记忆系统和 ChatGPT、Claude 都无法可靠执行不入库、遗忘、暂不使用三类指令；Uproot、MemSurgeon、MUTE 分别处理再推导路径、投毒修复和双路径遗忘。",
+      "topics": [
+        "写入与治理",
+        "记忆撤回",
+        "遗忘与控制",
+        "防投毒",
+        "生命周期治理"
+      ],
+      "stage": "研究观点",
+      "importance": 76,
+      "reason": "这是本月最集中的一条研究线：从测量（撤回错误、删除粒度、用户控制基准）到修复（溯源剪枝、切断再推导、投毒追溯）已经成体系，适合一次读全。",
+      "audience": "做记忆删除、合规与隐私控制的研究者和平台开发者。",
+      "action": "建议：先读两篇测量类论文（2612.28144、2612.16892）了解问题规模，再看修复类论文；做产品的先检查自己的删除是否只删了原文、而摘要、实体索引和推断结论里还能恢复。边界：多数结果基于合成数据或小规模用户研究，落地前需在自己的数据上复测。",
+      "evidence": [
+        {
+          "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+          "url": "https://arxiv.org/abs/2612.47304",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-47304"
+        },
+        {
+          "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+          "url": "https://arxiv.org/abs/2612.44150",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-44150"
+        },
+        {
+          "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.41075",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-41075"
+        },
+        {
+          "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+          "url": "https://arxiv.org/abs/2612.40465",
+          "date": "2026-12-24",
+          "type": "paper"
+        },
+        {
+          "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
+          "url": "https://arxiv.org/abs/2612.40302",
+          "date": "2026-12-24",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-40302"
+        },
+        {
+          "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
+          "url": "https://arxiv.org/abs/2612.39085",
+          "date": "2026-12-23",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-39085"
+        },
+        {
+          "title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.33038",
+          "date": "2026-12-20",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-33038"
+        },
+        {
+          "title": "Remember Me, But Not Like That: Exploring User Expectations of Agent Memory in Design Collaboration Across Sessions",
+          "url": "https://arxiv.org/abs/2612.31810",
+          "date": "2026-12-19",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-31810"
+        },
+        {
+          "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+          "url": "https://arxiv.org/abs/2612.30670",
+          "date": "2026-12-18",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-30670"
+        },
+        {
+          "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+          "url": "https://arxiv.org/abs/2612.28144",
+          "date": "2026-12-17",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-28144"
+        },
+        {
+          "title": "MemCtrl: Do users have control over their agent's memory?",
+          "url": "https://arxiv.org/abs/2612.16892",
+          "date": "2026-12-10",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-16892"
+        },
+        {
+          "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+          "url": "https://arxiv.org/abs/2612.45072",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-45072"
+        },
+        {
+          "title": "What Becomes of Intent? Lifecycles and Representations in Human-AI Interaction",
+          "url": "https://arxiv.org/abs/2612.34389",
+          "date": "2026-12-21",
+          "type": "paper"
+        },
+        {
+          "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+          "url": "https://arxiv.org/abs/2612.25873",
+          "date": "2026-12-15",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-25873"
+        },
+        {
+          "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+          "url": "https://arxiv.org/abs/2612.21492",
+          "date": "2026-12-14",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-21492"
+        },
+        {
+          "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
+          "url": "https://arxiv.org/abs/2612.14093",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-14093"
+        },
+        {
+          "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
+          "url": "https://arxiv.org/abs/2612.13381",
+          "date": "2026-12-08",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-13381"
         }
       ]
     },
@@ -4200,6 +5277,33 @@
           "date": "2026-12-29",
           "type": "paper",
           "local": "/papers/2026/12/2612-45911"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-47304",
+      "date": "2026-12-29",
+      "type": "paper",
+      "project": "MemProp",
+      "title": "提出MemProp攻击：单条提示经多智能体传播写入目标记忆",
+      "summary": "该论文提出MemProp攻击，证明多智能体LLM系统的持久记忆是新的攻击面：攻击者注入单条优化提示，载荷经协作智能体逐跳传播写入目标智能体记忆，绕过安全监控，并由攻击者定义的触发条件激活。研究把记忆共享机制从效率设计问题转为安全问题，对记忆隔离与防御设计有直接参考价值。",
+      "topics": [
+        "长期记忆",
+        "多智能体与共享记忆",
+        "写入治理与安全"
+      ],
+      "stage": "研究观点",
+      "importance": 68,
+      "reason": "揭示跨智能体共享持久记忆可被注入休眠载荷并绕过安全监控，改变了多智能体记忆安全边界的默认假设；结果为论文自报实验，尚未见独立复现或配套防御方案。",
+      "audience": "多智能体记忆架构设计与安全评测工程师",
+      "action": "构建共享记忆或多跳记忆流转的系统时应评估注入面，加入写入来源隔离、审计与触发条件检测，并按论文场景复现验证；因结论来自作者自报实验，落地前需在自有场景实测边界。",
+      "evidence": [
+        {
+          "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+          "url": "https://arxiv.org/abs/2612.47304",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-47304"
         }
       ]
     },
@@ -4440,150 +5544,6 @@
           "date": "2026-12-08",
           "type": "paper",
           "local": "/papers/2026/12/2612-12580"
-        }
-      ]
-    },
-    {
-      "id": "research-query-time-retrieval",
-      "date": "2026-12-29",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "检索不止算相似度：查询时再拼证据、按需读记忆",
-      "summary": "与其离线把所有关系都连死，不如先保留可检索的原始记录，等查询来了再多轮找证据、按需读 KV 或用 Agent 自己判断够不够。",
-      "topics": [
-        "检索与利用",
-        "查询时检索",
-        "多轮证据",
-        "隐式记忆",
-        "多模态检索"
-      ],
-      "stage": "研究观点",
-      "importance": 67,
-      "reason": "六篇论文都把检索从“一次性相似度排序”推进到查询时多轮找证据或按需读取，属于同一条检索范式变化。覆盖多模态、隐式相关、超长对话、医疗知识库和个人长周期事务等不同场景。包含明确的基准结果和可迁移机制（KV 联合读、事件笔记、记忆优先读取），具备工程参考价值。",
-      "audience": "做 RAG、长期记忆检索和多模态 Agent 记忆的研发与评测人员。",
-      "action": "建议对照 论文 2612.45998（After the Lookup: Temporal Query Rebasin）、2612.44183（InfiniSense: Delivering the Visual Evide）、2612.44151（SPECTRA: Structured Pointer Evidence Com） 阅读改动说明与验证方式；边界：多轮检索和 RL 觅食增加查询时延迟与训练/实现复杂度；ImpliRead 需要存取 KV 状态，对模型和架构有要求；EviLoom、EvaMM 等在多模态基准上验证，跨领域泛化还需观察。",
-      "evidence": [
-        {
-          "title": "After the Lookup: Temporal Query Rebasing for Long-Horizon Memory",
-          "url": "https://arxiv.org/abs/2612.45998",
-          "date": "2026-12-29",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-45998"
-        },
-        {
-          "title": "InfiniSense: Delivering the Visual Evidence a Question Names in Long-Term Multimodal Memory",
-          "url": "https://arxiv.org/abs/2612.44183",
-          "date": "2026-12-28",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-44183"
-        },
-        {
-          "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
-          "url": "https://arxiv.org/abs/2612.44151",
-          "date": "2026-12-28",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-44151"
-        },
-        {
-          "title": "Which Memories Should a Dialogue Agent Use? Utility-Based Access to Long-Term Memory",
-          "url": "https://arxiv.org/abs/2612.43628",
-          "date": "2026-12-27",
-          "type": "paper"
-        },
-        {
-          "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
-          "url": "https://arxiv.org/abs/2612.40094",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-40094"
-        },
-        {
-          "title": "AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning",
-          "url": "https://arxiv.org/abs/2612.38351",
-          "date": "2026-12-23",
-          "type": "paper"
-        },
-        {
-          "title": "TAGGRAPH v2: Hierarchical 5W Filtering for Auditable Agent Memory Retrieval",
-          "url": "https://arxiv.org/abs/2612.36145",
-          "date": "2026-12-22",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-36145"
-        },
-        {
-          "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
-          "url": "https://arxiv.org/abs/2612.34253",
-          "date": "2026-12-21",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-34253"
-        },
-        {
-          "title": "PocketGraph: Just-in-Time Knowledge Graphs for Efficient RAG",
-          "url": "https://arxiv.org/abs/2612.31845",
-          "date": "2026-12-19",
-          "type": "paper"
-        },
-        {
-          "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
-          "url": "https://arxiv.org/abs/2612.30095",
-          "date": "2026-12-18",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-30095"
-        },
-        {
-          "title": "EviLoom: Query-Time Evidence Weaving from Multimodal Memory",
-          "url": "https://arxiv.org/abs/2612.26268",
-          "date": "2026-12-16",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-26268"
-        },
-        {
-          "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
-          "url": "https://arxiv.org/abs/2612.23512",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-23512"
-        },
-        {
-          "title": "Let the Request Read the Memory: Affordable Joint Computation for Implicit Memory Retrieval",
-          "url": "https://arxiv.org/abs/2612.20088",
-          "date": "2026-12-12",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-20088"
-        },
-        {
-          "title": "Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs",
-          "url": "https://arxiv.org/abs/2612.45291",
-          "date": "2026-12-28",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-45291"
-        },
-        {
-          "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
-          "url": "https://arxiv.org/abs/2612.35420",
-          "date": "2026-12-21",
-          "type": "paper"
-        },
-        {
-          "title": "LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation",
-          "url": "https://arxiv.org/abs/2612.26010",
-          "date": "2026-12-16",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-26010"
-        },
-        {
-          "title": "EvaMM: Relational Evidence Access in Multimodal Memory for Long-Video Reasoning",
-          "url": "https://arxiv.org/abs/2612.18196",
-          "date": "2026-12-11",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-18196"
-        },
-        {
-          "title": "From Patient Journeys to Medical Evidence Graphs - Optimizing Clinical Question Answering with Structured Memory",
-          "url": "https://arxiv.org/abs/2612.17673",
-          "date": "2026-12-10",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-17673"
         }
       ]
     },
@@ -4989,6 +5949,32 @@
       ]
     },
     {
+      "id": "paper-2612-46914",
+      "date": "2026-12-29",
+      "type": "paper",
+      "project": "MnemBound",
+      "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+      "summary": "该文针对多租户 Agent 记忆系统提出新安全属性“片段真实、事件失真召回”：即使访问控制有效且每个检索片段都有指向某租户真实记录的合法溯源，Agent 将片段组合后的召回仍可能生成不对应任一租户内单一事件的事实，跨越机密边界。作者指出该问题是组合性的，片段级隔离不足以保证事件级机密性，为记忆隔离与安全评测提供了新的问题定义。",
+      "topics": [
+        "长期记忆",
+        "写入治理与安全"
+      ],
+      "stage": "研究观点",
+      "importance": 49,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+          "url": "https://huggingface.co/papers/2612.46914",
+          "date": "2026-12-29",
+          "type": "paper",
+          "local": "/news/2026/12/d9e447a95f"
+        }
+      ]
+    },
+    {
       "id": "pr-openviking-10093",
       "date": "2026-12-29",
       "type": "pr",
@@ -5087,6 +6073,30 @@
           "url": "https://github.com/volcengine/OpenViking/pull/10120",
           "date": "2026-12-29",
           "type": "pr"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-46468",
+      "date": "2026-12-29",
+      "type": "paper",
+      "project": "IoT",
+      "title": "把 IoT 设备上小模型常驻、大模型按需调用的协作 Agent 变成端到端可评测…",
+      "summary": "这篇论文把 IoT 设备上小模型常驻、大模型按需调用的协作 Agent 变成端到端可评测对象：把时延、能耗、传输字节和费用按设备/网络/边缘/云分层拆解，给出四维十类、二十多个指标的分类法，并对比了 19 个已有基准和框架。",
+      "topics": [
+        "端侧与低成本"
+      ],
+      "stage": "研究观点",
+      "importance": 34,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration",
+          "url": "https://arxiv.org/abs/2612.46468",
+          "date": "2026-12-29",
+          "type": "paper"
         }
       ]
     },
@@ -5683,7 +6693,7 @@
         "个性化与用户记忆"
       ],
       "stage": "研究观点",
-      "importance": 86,
+      "importance": 84,
       "reason": "比较基准是此前侧重记忆存储与检索的工作；证据为作者自报的三基准测试，平均约18个百分点降低过个性化与安全失败，属自报结果而非独立实测，覆盖专有与开源模型。",
       "audience": "构建个性化对话助手与记忆机制的工程师和研究者。",
       "action": "可在个性化对话基准上复现，验证'生成前规划+生成后修订'两段式记忆利用控制是否稳定带来增益；注意结果为作者自报，记忆抑制策略需在自己的场景中检验是否会过度压制有用记忆或引入信息损失。",
@@ -5711,7 +6721,7 @@
         "tags 语义"
       ],
       "stage": "代码已合并",
-      "importance": 81,
+      "importance": 79,
       "reason": "这是一次少见的「减接口」而非加功能：所有 MCP 用户、规则编译调用方和 SDK 使用者升级都会碰到，而且 PR 明确没有兼容别名或过渡期。",
       "audience": "通过 MCP 使用 OpenViking 的 Agent 开发者、调用规则编译接口的团队，以及升级 SDK 的使用者。",
       "action": "建议：升级前对照 #9399、#9514、#9810、#9557、#9296 逐项检查调用方，把 forget 改成 rm、recall 接口改成 search。边界：以上均为已合并的破坏性变更，随哪个版本对外发布以 OpenViking 的 release 为准。",
@@ -5779,7 +6789,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 80,
+      "importance": 78,
       "reason": "基准在同一解题检查点做随机记忆干预并与打乱对照比较：Reflexion、ExpeL、A-MEM 经多重校正均无显著优势，ExpeL 还降低 Qwen4 留存，提示现有记忆写入机制收益存疑；结论限于开放权重模型与论文自报设置。",
       "audience": "做 Agent 记忆机制、笔记写入与记忆评测的研究者和工程团队。",
       "action": "可复现其成对门控与规则失效压力测试，在自家模型上先验证笔记收益能否超过打乱对照再上线记忆写入；注意结论基于开放权重小模型与数学任务，更强模型可能趋向天花板，迁移前需重新校验。",
@@ -5806,7 +6816,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 80,
+      "importance": 78,
       "reason": "作者自建五场景遗忘基准，同时测检索与行为影响；对六个记忆代理和五个全上下文 LLM 的评测显示无系统满足全部约束，外部记忆架构有时低于同骨干基线；结论为作者自报，细节待正文核实。",
       "audience": "长期记忆系统与个性化 Agent 开发者、记忆评测研究者",
       "action": "可用 MEMFORGET 回归测试自家记忆系统的撤销偏好与隐私擦除链路，重点审计间接泄漏和残留行为影响；注意这是论文自报基准，跨系统结论需在自有数据与实际 Agent 上复核。",
@@ -5834,7 +6844,7 @@
         "连接预热"
       ],
       "stage": "代码已合并",
-      "importance": 77,
+      "importance": 75,
       "reason": "单个 PR 新增 766 行、删除 96 行、改 15 个文件，规模达标；超时上限、空空间跳过、独立预算、连接预热、并发保护都指向同一个问题：检索链路不能干等卡死；现有需求列表里没有任何检索模块的条目，这条线是空白",
       "audience": "关心项目记忆检索速度和稳定性的使用者，以及负责检索服务稳定运行的维护者。",
       "action": "建议对照 PR #2838、#2837、#2819、#2798 阅读改动说明与验证方式；边界：连接预热默认上限 4 个；PR 描述没有列出其它限制或破坏性变更，但改动涉及连接池和并发行为，升级后需留意连接池的实际表现。",
@@ -5896,7 +6906,7 @@
         "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 77,
+      "importance": 75,
       "reason": "该系统以检索键不投递、每图 1024 token、保留槽位与指针式子代理，解决证据预算被重复帧占满与细节读不出的问题；摘要未给出基线对比与评测数字，属自报设计，效果需独立实验验证。",
       "audience": "构建多模态 Agent 长期记忆与证据检索的工程师与研究者。",
       "action": "可借鉴其按 1024 token 计价、槽位保留与 Locator/Zoomer 校验式投递的机制用于截图或文档型 Agent 记忆系统；摘要缺评测数据，复现前应先核对论文完整实验与基线对比。",
@@ -5907,138 +6917,6 @@
           "date": "2026-12-28",
           "type": "paper",
           "local": "/papers/2026/12/2612-44183"
-        }
-      ]
-    },
-    {
-      "id": "research-revoke-forget-control",
-      "date": "2026-12-28",
-      "type": "paper",
-      "project": "arXiv",
-      "title": "删掉一条记忆不等于真正忘掉：14 篇论文把撤回、遗忘与用户控制权摊开来讲",
-      "summary": "「Losing Track of Sources」在 Graphiti、Mem0、Cognee 上用 10 个场景、40 个双来源案例测撤回错误，指出要记录声明级支持来源；Remnant 把删除残留拆成复制、谱系、推断三类；MemCtrl 基准发现六个记忆系统和 ChatGPT、Claude 都无法可靠执行不入库、遗忘、暂不使用三类指令；Uproot、MemSurgeon、MUTE 分别处理再推导路径、投毒修复和双路径遗忘。",
-      "topics": [
-        "写入与治理",
-        "记忆撤回",
-        "遗忘与控制",
-        "防投毒",
-        "生命周期治理"
-      ],
-      "stage": "研究观点",
-      "importance": 76,
-      "reason": "这是本月最集中的一条研究线：从测量（撤回错误、删除粒度、用户控制基准）到修复（溯源剪枝、切断再推导、投毒追溯）已经成体系，适合一次读全。",
-      "audience": "做记忆删除、合规与隐私控制的研究者和平台开发者。",
-      "action": "建议：先读两篇测量类论文（2612.28144、2612.16892）了解问题规模，再看修复类论文；做产品的先检查自己的删除是否只删了原文、而摘要、实体索引和推断结论里还能恢复。边界：多数结果基于合成数据或小规模用户研究，落地前需在自己的数据上复测。",
-      "evidence": [
-        {
-          "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
-          "url": "https://arxiv.org/abs/2612.44150",
-          "date": "2026-12-28",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-44150"
-        },
-        {
-          "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
-          "url": "https://arxiv.org/abs/2612.41075",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-41075"
-        },
-        {
-          "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
-          "url": "https://arxiv.org/abs/2612.40465",
-          "date": "2026-12-24",
-          "type": "paper"
-        },
-        {
-          "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
-          "url": "https://arxiv.org/abs/2612.40302",
-          "date": "2026-12-24",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-40302"
-        },
-        {
-          "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
-          "url": "https://arxiv.org/abs/2612.39085",
-          "date": "2026-12-23",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-39085"
-        },
-        {
-          "title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
-          "url": "https://arxiv.org/abs/2612.33038",
-          "date": "2026-12-20",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-33038"
-        },
-        {
-          "title": "Remember Me, But Not Like That: Exploring User Expectations of Agent Memory in Design Collaboration Across Sessions",
-          "url": "https://arxiv.org/abs/2612.31810",
-          "date": "2026-12-19",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-31810"
-        },
-        {
-          "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
-          "url": "https://arxiv.org/abs/2612.30670",
-          "date": "2026-12-18",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-30670"
-        },
-        {
-          "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
-          "url": "https://arxiv.org/abs/2612.28144",
-          "date": "2026-12-17",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-28144"
-        },
-        {
-          "title": "MemCtrl: Do users have control over their agent's memory?",
-          "url": "https://arxiv.org/abs/2612.16892",
-          "date": "2026-12-10",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-16892"
-        },
-        {
-          "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
-          "url": "https://arxiv.org/abs/2612.45072",
-          "date": "2026-12-28",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-45072"
-        },
-        {
-          "title": "What Becomes of Intent? Lifecycles and Representations in Human-AI Interaction",
-          "url": "https://arxiv.org/abs/2612.34389",
-          "date": "2026-12-21",
-          "type": "paper"
-        },
-        {
-          "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
-          "url": "https://arxiv.org/abs/2612.25873",
-          "date": "2026-12-15",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-25873"
-        },
-        {
-          "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
-          "url": "https://arxiv.org/abs/2612.21492",
-          "date": "2026-12-14",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-21492"
-        },
-        {
-          "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
-          "url": "https://arxiv.org/abs/2612.14093",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-14093"
-        },
-        {
-          "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
-          "url": "https://arxiv.org/abs/2612.13381",
-          "date": "2026-12-08",
-          "type": "paper",
-          "local": "/papers/2026/12/2612-13381"
         }
       ]
     },
@@ -6055,7 +6933,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 73,
+      "importance": 71,
       "reason": "论文自报在 Graphiti 六组数据集-防御组合中均取得最高防御后攻击成功率，相对三个对比方法最高提升 68.7%，提示现有记忆更新与防御机制存在缺口；属预印本自报结果，尚待独立复现。",
       "audience": "构建动态图记忆或 Agent 长期记忆系统的工程师与安全研究者。",
       "action": "建议使用 Graphiti 等动态图记忆的团队将其纳入红队测试，重点验证记忆更新流程对节点改写与三元组注入内容的清除能力；注意结果为作者自报，需在自有数据与防御配置上复测适用边界。",
@@ -6066,6 +6944,34 @@
           "date": "2026-12-28",
           "type": "paper",
           "local": "/papers/2026/12/2612-45072"
+        }
+      ]
+    },
+    {
+      "id": "paper-2612-45303",
+      "date": "2026-12-28",
+      "type": "paper",
+      "project": "Q-PAIR",
+      "title": "Q-PAIR让语言模型在增量构建知识图谱时自生成关于缺失信息的开放问题",
+      "summary": "Q-PAIR让语言模型在增量构建知识图谱时自生成关于缺失信息的开放问题，将其视为后续文档会补充该信息的预测，据此选择性记录新段落事实，并经共享实体链接整合跨文档证据。609篇新闻双读对照显示，可访问先前问题与事实时命中优势从2.9分升至7.9分，为记忆选择性写入与整合提供量化证据。",
+      "topics": [
+        "记忆架构与表示",
+        "端侧与低成本",
+        "长期记忆",
+        "垂直场景应用"
+      ],
+      "stage": "研究观点",
+      "importance": 70,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models",
+          "url": "https://arxiv.org/abs/2612.45303",
+          "date": "2026-12-28",
+          "type": "paper",
+          "local": "/papers/2026/12/2612-45303"
         }
       ]
     },
@@ -6081,7 +6987,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 72,
+      "importance": 70,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6108,7 +7014,7 @@
         "记忆架构与表示"
       ],
       "stage": "研究观点",
-      "importance": 72,
+      "importance": 70,
       "reason": "作者自报在三个长程 Agent 记忆基准上超过检索、抽象、图与摘要控制器基线，同等配置查询延迟降逾5倍；结果未经独立复现，需读原文核对实验设置。",
       "audience": "构建长程 Agent 与 coding agent 记忆系统的工程师和研究者。",
       "action": "可作为轨迹记忆压缩与检索的选型候选；建议先复现其基准对比，验证指针编译相对散文摘要的准确率与延迟收益，再评估迁移到自有长程任务的成本。",
@@ -6134,7 +7040,7 @@
         "定时调度"
       ],
       "stage": "代码已合并",
-      "importance": 69,
+      "importance": 67,
       "reason": "改动 1023+ / 687- 行、36 个文件，远超小 PR 规模；交付的是用户能直接用的新调度档位和状态可见性，能独立讲清价值；和已有 compile-pipeline 的『统一流水线』主题不同，属于定时任务的调度能力扩展",
       "audience": "用 Compile 自动更新记忆和规则的运维与开发者，尤其是想让任务按小时自动跑的人",
       "action": "建议对照 PR #9853 阅读改动说明与验证方式；边界：调度器醒来晚了只按最近一次到期时间补跑，保持原定间隔；状态只由匹配 last_task_id 的那次运行更新，新运行排队时旧运行结束配置仍显示 queued。",
@@ -6163,7 +7069,7 @@
         "死锁重试"
       ],
       "stage": "代码已合并",
-      "importance": 68,
+      "importance": 66,
       "reason": "单条 PR 改了 40 个文件、约 2100+ 行，远超普通修复规模，做的是整条 Add/发布流水线的并发改造；所有改动共同指向一个用户问题：写入和后台任务互相等锁，队列越长锁内时间越久；和已有'热门条目重试串行'需求不同面：那条管单个热门卡的重试策略，这条管全链路的锁竞争与队列成本",
       "audience": "高频往项目记忆写入对话的团队，以及自建 MemOS、关注写入吞吐和后台任务稳定性的运维与开发者",
       "action": "建议对照 PR #2833 阅读改动说明与验证方式；边界：提交后的向量等待和公开 API 行为保持不变；清空（clear）和删除（delete）仍是独占锁；死锁只自动重试一次，不会无限重试。",
@@ -6192,7 +7098,7 @@
         "状态维护"
       ],
       "stage": "研究观点",
-      "importance": 67,
+      "importance": 65,
       "reason": "五篇论文都在处理具身/持续在线 Agent 的长期记忆与状态可靠性，场景集中在物理或交互任务。分别覆盖系统实现（VENOM）、风险规划（RAMP）、架构控制变量评测、本体索引规划和多轮状态维护，互相补位。包含违规回合 13→0、危险规避率 78%、成功率 11.4%→约 50% 等可核对结果",
       "audience": "做具身智能体、长期在线 Agent、多轮任务状态管理和记忆架构评测的研发人员。",
       "action": "建议对照 论文 2612.41181（When Should Robot-Use Agents Forget?）、2612.38641（Not Your Average Joe: Role-Guided Robot ）、2612.37863（SIRA: Visibility-Coupled Memory for Grou） 阅读改动说明与验证方式；边界：具身系统与基准往往依赖特定模拟环境、任务或硬件；RAMP、OntoGAME 的结果来自各自基准；多轮状态实验针对小语言模型与图任务，距离开放环境长期可靠运行还有距离。",
@@ -6280,7 +7186,7 @@
         "长程 Agent"
       ],
       "stage": "研究观点",
-      "importance": 67,
+      "importance": 65,
       "reason": "六篇论文都在处理长程 Agent 的上下文窗口压力：何时清理、压缩后如何恢复、以及怎样不丢关键证据。覆盖了调度理论、可恢复压缩、失败模式测量、KV 分层、视觉归档和基准评测，视角互补。包含 7215 个会话、1.32 亿 token 空耗、4M token 召回等可核对的具体结果。",
       "audience": "做长程 Agent 运行时、上下文工程和推理成本优化的研发人员。",
       "action": "建议对照 论文 2612.41020（Surface, Pairwise, or Joint: When to Esc）、2612.39690（Session Master Kit: Running a Long-Lived）、2612.39037（Selection, Not Compression: Adaptive Con） 阅读改动说明与验证方式；边界：LazySweep 依赖可预测的前缀缓存价格模型；Context Bookmarking 只能恢复已存档的内容；SpillKV、ActiViM 需要模型或训练流程配合；CATCH 揭示当前主动上下文管理普遍偏弱，但没有给出通用解法。",
@@ -6421,7 +7327,7 @@
         "个性化与用户记忆"
       ],
       "stage": "研究观点",
-      "importance": 67,
+      "importance": 65,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6449,7 +7355,7 @@
         "权限放行"
       ],
       "stage": "代码已合并",
-      "importance": 66,
+      "importance": 64,
       "reason": "解决一类明确诉求：普通用户想把共享资源库整份搬到自己名下，原来这条路径直接 403；改动 483 行加 80 行删、覆盖 11 个文件，放行逻辑、遍历过滤、失败语义、文档都齐了，能独立讲清用户价值；与现有多租户隔离需求方向相反（这里是放宽权限而非收紧），不属于同一条改进线",
       "audience": "使用共享资源库的普通账号使用者、维护多租户部署的管理员",
       "action": "建议对照 PR #9882 阅读改动说明与验证方式；边界：只放开 cp 且仅允许复制到调用者本人名下，mv/rm 和其他受保护容器根的 ROOT 要求不变；向量写入失败虽保留文件，但需要调用方自行重试补齐向量。",
@@ -6471,70 +7377,6 @@
       ]
     },
     {
-      "id": "req-openviking-memory-accuracy",
-      "date": "2026-12-28",
-      "type": "pr",
-      "project": "OpenViking",
-      "title": "记忆提取更准：别把助手的话、一次性要求当成用户事实",
-      "summary": "从“能记住”到“记得对”：提取规则、重试提示和加载顺序一起修，记忆里少了很多张冠李戴。",
-      "topics": [
-        "记忆",
-        "记忆提取",
-        "用户事实",
-        "Prompt 稳定",
-        "导入去噪"
-      ],
-      "stage": "代码已合并",
-      "importance": 65,
-      "reason": "来自真实问题，不是内部重构：每条都对应“记忆里出现了不该有的内容”或“结果不稳定”的反馈。多个 PR 指向同一个用户价值：让提取结果可预期、可解释。PR 规模适中且相互配套，合起来能构成一条完整的“记忆质量”改进线。",
-      "audience": "依赖 OpenViking 长期记忆的个人用户和二次开发者，尤其是多副本部署的团队。",
-      "action": "建议对照 PR #9444 阅读改动说明与验证方式；边界：这些改动主要修正“记错、记漏、顺序不稳”的问题，不改变记忆的存储格式；已经写错的历史记忆仍需通过删除或重编译来清理。",
-      "evidence": [
-        {
-          "title": "PR #9444 fix(memory): distinguish user facts from assistant statements and one-off requests",
-          "url": "https://github.com/volcengine/OpenViking/pull/9444",
-          "date": "2026-12-22",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/memory-accuracy"
-        },
-        {
-          "title": "PR #10022 fix(zcode): keep user prompts before trailing system messages",
-          "url": "https://github.com/volcengine/OpenViking/pull/10022",
-          "date": "2026-12-28",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/memory-accuracy"
-        },
-        {
-          "title": "PR #9675 fix(memory): include the parser error in JSON extraction format retries",
-          "url": "https://github.com/volcengine/OpenViking/pull/9675",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/memory-accuracy"
-        },
-        {
-          "title": "PR #9647 fix(resource): stop extracting memories from import reasons",
-          "url": "https://github.com/volcengine/OpenViking/pull/9647",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/memory-accuracy"
-        },
-        {
-          "title": "PR #7078 perf(memory): cache prompt schema models across commits",
-          "url": "https://github.com/volcengine/OpenViking/pull/7078",
-          "date": "2026-12-21",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/memory-accuracy"
-        },
-        {
-          "title": "PR #9376 fix(memory): 按文件名排序加载记忆 schema 以保证 prompt 顺序确定",
-          "url": "https://github.com/volcengine/OpenViking/pull/9376",
-          "date": "2026-12-15",
-          "type": "pr",
-          "local": "/requirements/repos/openviking/memory-accuracy"
-        }
-      ]
-    },
-    {
       "id": "paper-2612-44208",
       "date": "2026-12-28",
       "type": "paper",
@@ -6547,7 +7389,7 @@
         "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 63,
+      "importance": 61,
       "reason": "论文给出记忆库辅助教师、优势轨迹筛选与去记忆蒸馏的完整训练流程，针对依赖外部专家、无差别蒸馏与训练开销大的问题；摘要未附基准与实测数字，效果属作者自述，需独立验证。",
       "audience": "研究Agent记忆与自改进后训练的算法工程师与研究者",
       "action": "可复现时重点关注记忆仅作训练脚手架、蒸馏前剥离记忆的设计，并与免训练记忆方法和RFT/RL基线比较收益；注意其优势轨迹依赖教师相对父模型的胜率，迁移到自身任务前需先确认教师存在稳定增益。",
@@ -6574,7 +7416,7 @@
         "个性化与用户记忆"
       ],
       "stage": "研究观点",
-      "importance": 62,
+      "importance": 60,
       "reason": "作者自建测试床并自报 71 天观察，规模仅 4 个智能体、无独立复现；价值在于给出追踪承诺存续与梦境母题的实证方法，结果显示持久智能体难以自发形成新关系。",
       "audience": "研究长期记忆与多智能体社会模拟的研究者和工程师。",
       "action": "可借鉴其证据协议与梦境提示设计，在自有多智能体系统中验证承诺跨会话存续与记忆复现效果；该结果基于 4 个角色智能体和每日提示的特定设置，推广到开放任务前需重新实验。",
@@ -6602,7 +7444,7 @@
         "文件句柄"
       ],
       "stage": "代码已合并",
-      "importance": 59,
+      "importance": 57,
       "reason": "5 类问题都指向同一个用户痛点——在 Windows 上跑不正常，PR 也是一次性系统收敛而非零散修补；规模足够独立成篇：39 个文件、新增 271 行删除 236 行，横跨 server/CLI/gateway/bot/SDK；现有需求列表里没有平台兼容主题，和任何已有需求都不重叠",
       "audience": "在 Windows 上自部署或做二次开发 OpenViking 的用户和贡献者",
       "action": "建议对照 PR #10045 阅读改动说明与验证方式；边界：这是修复性收敛，不新增 Windows 专属功能；改动覆盖的是 PR 点名的模块与场景，其他没列出的平台特殊问题仍需另行处理。",
@@ -6629,7 +7471,7 @@
         "记忆架构与表示"
       ],
       "stage": "研究观点",
-      "importance": 58,
+      "importance": 56,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6659,7 +7501,7 @@
         "多层评估"
       ],
       "stage": "研究观点",
-      "importance": 53,
+      "importance": 51,
       "reason": "它明确指出\"现有基准只评下游结果、隔离不出记忆质量\"这个缺口，并给出完整基准加生产验证，自成一体。现有需求列表里没有评测方向的条目，这篇和检索、可靠性等需求关心的核心问题都不一样。属于单篇论文开辟新问题且给出完整评测机制的情况，够格单独立项。",
       "audience": "做记忆系统评测和迭代的研究者，以及做个性化电商、推荐类 Agent 的工程团队。",
       "action": "建议对照 论文 2612.45009（RTS-Bench for Measuring Repeatability an）、2612.33267（QMemBench: Benchmarking Query-Conditione） 阅读改动说明与验证方式；边界：只在电商/即时零售的个性化场景验证，换到别的领域是否适用还没证明；摘要只说各系统差异明显，没给出具体分数；生产环境验证的细节摘要里也没有展开。",
@@ -6702,7 +7544,7 @@
         "Agent记忆"
       ],
       "stage": "研究观点",
-      "importance": 52,
+      "importance": 50,
       "reason": "论文自己命名并系统化了“knowledge self-improvement”这个新问题设定，与已有需求的“问答时处理冲突”“经验技能复用”都不在同一条研究线上。机制完整成套：覆盖保证分区、缺陷导向查询合成、区域批量精炼三件套，还带覆盖度双侧界的理论刻画。评测成体系：跨 4 个基准、4 种检索器看下游性能",
       "audience": "用 LLM 自动构建知识图谱或记忆库、上线后缺人审的 RAG 与 Agent 工程团队，做知识库精炼（KB refinement）的研究者，以及想用合成查询替代人工出题做质量检查的团队。",
       "action": "建议对照 论文 2612.44536（QCover: Coverage-Guaranteed Query Synthe） 阅读改动说明与验证方式；边界：目前只有这一篇论文支撑这个方向；摘要实验部分在“questions unseen during”处截断，看不到具体提升数字和对照细节；设定依赖知识库由 LLM 抽取、呈近树结构，且语料可用来交叉验证，对非树状结构、缺少语料或持续写入的记忆库是否成立还没有验证。",
@@ -6727,7 +7569,7 @@
         "经验与自改进"
       ],
       "stage": "研究观点",
-      "importance": 52,
+      "importance": 50,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6751,7 +7593,7 @@
         "垂直场景"
       ],
       "stage": "研究观点",
-      "importance": 48,
+      "importance": 46,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6780,7 +7622,7 @@
         "权限控制平面"
       ],
       "stage": "研究观点",
-      "importance": 46,
+      "importance": 44,
       "reason": "已有需求要么管记忆删除、遗忘和投毒修复（revoke-forget-control），要么管记忆内容的证据链（evidence-grounded-memory），没有一个专门回答“记忆内容能不能授权工具调用”。这篇论文单篇就给出新失败模式命名、配套基准和完整控制机制，符合“单篇开辟新问题且机制与评测完整”的建需求条件",
       "audience": "做 Agent 安全与权限系统的工程团队；要把 Agent 接入支付、邮件、数据库写入等有外部影响工具的平台方；研究记忆投毒与越权风险的安全评测人员。",
       "action": "建议对照 论文 2612.40629（Memory Is Not Permission: Guarding Tool ） 阅读改动说明与验证方式；边界：摘要在结果处截断，防御成功率等具体数字未知；评测覆盖两个授权基准和三类已知攻击，更长的派生链条、更多工具生态和真实部署场景还没验证；机制依赖记忆里显式记录认证委托，没有委托记录的存量记忆如何接入没有说明。",
@@ -6816,7 +7658,7 @@
         "内建记忆层"
       ],
       "stage": "研究观点",
-      "importance": 45,
+      "importance": 43,
       "reason": "已有需求全都围绕记忆模块本身，没人覆盖'Agent 作为新型数据库用户、状态与业务数据同底座'这条基础设施线；试错回退、append-only 操作记录、历史视图这些诉求是 Agent 用法特有的，和撤回记忆、上下文压缩等既有需求不是一类问题；单篇论文即给出从日志引擎到记忆层的完整架构",
       "audience": "数据库与存储系统研究者、为 Agent 搭持久化底座的平台工程团队、关注 Agent 基础设施与状态管理的人",
       "action": "建议对照 论文 2612.45476（Zeta: One Log, Many Consumers -- A Datab） 阅读改动说明与验证方式；边界：摘要只描述架构与设计动机，没有给出与现有数据库的性能对比或 Agent 任务上的实测数字；Zengram 和 Pipette 只有定位介绍、内部机制未展开；摘要末句在 'isolating analyt' 处被截断，分析负载隔离的具体效果未知。",
@@ -6840,7 +7682,7 @@
         "垂直场景"
       ],
       "stage": "研究观点",
-      "importance": 43,
+      "importance": 41,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6864,7 +7706,7 @@
         "记忆评测与基准"
       ],
       "stage": "研究观点",
-      "importance": 37,
+      "importance": 35,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6890,7 +7732,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 37,
+      "importance": 35,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6915,7 +7757,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 36,
+      "importance": 34,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6940,7 +7782,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 36,
+      "importance": 34,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6965,7 +7807,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 36,
+      "importance": 34,
       "reason": "",
       "audience": "",
       "action": "",
@@ -6990,7 +7832,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 36,
+      "importance": 34,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7015,7 +7857,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 33,
+      "importance": 31,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7043,7 +7885,7 @@
         "日常维护"
       ],
       "stage": "代码已合并",
-      "importance": 31,
+      "importance": 29,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7066,7 +7908,7 @@
       "summary": "开放中的问题。标签：types:bug、area:memory、status:ready。Bug description A TTL expiry during a mixed embedding batch can leave an unresolved future in CachingEmbedder. A later request for the same missing text can then wait indefinitely. Reproduction 1. Enable embedding optimization. Use a TTLCache with a ten-second TTL and an injected clock. Store one ca",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7088,7 +7930,7 @@
       "summary": "开放中的问题。标签：types:bug、area:database、status:ready。Bug description MilvusVecDB.search converts every returned distance to 1 minus the value. For similarity-based results, this makes the closest preference the lowest-scoring one. The preference adder sorts these values descending before it chooses an update target. Reproduction Create a cosine collec",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7110,7 +7952,7 @@
       "summary": "开放中的问题。标签：types:bug、area:database、status:ready。Bug description Two new vector points with no explicit ID silently collapse into one on a batch write. The generated default on VecDBItem is shared by instances in the same process. Reproduction 1. Create a temporary local Qdrant collection with dimension 4 and cosine similarity. 2. Pass two diction",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7132,7 +7974,7 @@
       "summary": "开放中的问题。标签：sdk-python。Component Python SDK Description Summary A tool for configuring JSON schemas can legitimately take a boolean parameter named additionalProperties . When Mem0 converts the tool for Gemini, it deletes this parameter from properties but leaves the name in required . Steps to Reproduce Save this as mem0",
       "topics": [],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7157,7 +7999,7 @@
         "记忆写入与更新"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7181,7 +8023,7 @@
         "知识图谱记忆"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7205,7 +8047,7 @@
         "知识图谱记忆"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -7229,7 +8071,7 @@
         "知识图谱记忆"
       ],
       "stage": "讨论中",
-      "importance": 25,
+      "importance": 23,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9060,6 +9902,31 @@
       ]
     },
     {
+      "id": "discussion-95dfdd78",
+      "date": "2026-12-24T07:27:06+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] Node, community and episode cross-encoder rerankers dr…",
+      "summary": "已关闭的问题。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core ( graphiti core/search/search.py ) Bug description The node, community and episode cross-encoder rerankers key the passage map",
+      "topics": [
+        "知识图谱记忆",
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 23,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] Node, community and episode cross-encoder rerankers dr…",
+          "url": "https://github.com/getzep/graphiti/issues/2383",
+          "date": "2026-12-24T07:27:06+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-55097e1a",
       "date": "2026-12-24T06:06:12+00:00",
       "type": "discussion",
@@ -9118,7 +9985,7 @@
         "写入治理与安全"
       ],
       "stage": "研究观点",
-      "importance": 78,
+      "importance": 76,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9145,7 +10012,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 74,
+      "importance": 72,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9171,7 +10038,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 74,
+      "importance": 72,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9199,7 +10066,7 @@
         "记忆架构与表示"
       ],
       "stage": "研究观点",
-      "importance": 72,
+      "importance": 70,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9227,7 +10094,7 @@
         "安装器"
       ],
       "stage": "代码已合并",
-      "importance": 70,
+      "importance": 68,
       "reason": "单条 PR 改动约 21.8 万行、775 个文件，远超独立成需求的体量门槛；交付的是独立用户价值：SuperAgent 在 main 上可装、可跑、可发版，不属于已有任何一个 SuperAgent 子需求的同一条改进线；已有的 console / channel / runtime 相关需求描述的是子系统内部能力",
       "audience": "想在 OpenViking 上部署、使用和升级 SuperAgent 的用户与运维，以及负责 SuperAgent 打包发版的维护者",
       "action": "建议对照 PR #9830 阅读改动说明与验证方式；边界：这次是把分支原样落进主干，只外加两处小调整（链接改指 main、恢复停止窗口修复），默认行为与 feat/vika 一致；superagent/ 被排除在通用 pr.yml 和 api_test.yml 之外，由独立发布工作流负责；主干上顺带改的只有一个 bot 测试和一个示例 Skill 的占位名、两个 LangChain 示例默认改用公开 Ark URL。",
@@ -9255,7 +10122,7 @@
         "多租户"
       ],
       "stage": "代码已合并",
-      "importance": 70,
+      "importance": 68,
       "reason": "单 PR 改动 2820 行新增、45 个文件，远超独立成需求的规模门槛；带来一种新的接入形态：凭证由前置服务托管、网关零存储，和已有的 Studio 从服务商目录填上游是两条不同的改进线；对外是网关请求头协议的新能力，不是对现有需求线的修复或调优",
       "audience": "把 OpenViking 网关部署在自己多租户服务后面的平台方，以及替客户集中管理模型 API Key 的集成方",
       "action": "建议对照 PR #9183 阅读改动说明与验证方式；边界：默认关闭，需要显式开启 host_routing；服务商与 Key 由前置服务在请求头里传入，网关不代存也不代管；此 PR 替代 #9182。",
@@ -9283,7 +10150,7 @@
         "推理过滤"
       ],
       "stage": "代码已合并",
-      "importance": 70,
+      "importance": 68,
       "reason": "改动合计约 3073 行、98 个文件，远超新建需求的规模门槛；一次 feat 同时交付宿主接入扩展和采集质量（轮次身份、推理过滤），用户价值能独立讲清；现有需求列表没有覆盖 Kimi/WorkBuddy 接入这条线，硬塞进已有需求会把两件事混在一起",
       "audience": "在 Kimi 或 WorkBuddy 里日常工作、想把会话沉淀成项目记忆的用户；在意记忆里混入模型推理噪声的团队。",
       "action": "建议对照 PR #2800 阅读改动说明与验证方式；边界：PR 描述只留了模板没写细节：具体支持的宿主版本、需要什么配置都不明确，要看后续文档；其他宿主是否同样保留轮次身份、过滤推理，这条 PR 里没有说明。",
@@ -9309,7 +10176,7 @@
         "写入治理与安全"
       ],
       "stage": "研究观点",
-      "importance": 70,
+      "importance": 68,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9336,7 +10203,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 69,
+      "importance": 67,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9364,7 +10231,7 @@
         "评测基准"
       ],
       "stage": "研究观点",
-      "importance": 68,
+      "importance": 66,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9389,7 +10256,7 @@
         "Agent 接入"
       ],
       "stage": "代码已合并",
-      "importance": 67,
+      "importance": 65,
       "reason": "单条 PR 体量大：新增 1696 行、删除 439 行、改了 66 个文件，远超小改动门槛。它补齐了一条完整的用户能力线：从“只打印命令”到“每个 harness 都能真卸载”，能独立讲清价值。和已有 agent-integration 的“接入更广更稳”不是同一个用户问题，这是卸载/退出这条生命周期线。",
       "audience": "在 Claude Code、Codex、OpenCode、dsh 等多个编码 Agent 里试装过 OpenViking、想干净退出的用户，以及负责安装/卸载脚本的人。",
       "action": "建议对照 PR #9857 阅读改动说明与验证方式；边界：卸载只回滚 installer 自己写入的内容，host 侧非 OpenViking 的条目不会被动；ovcli.conf 永远保留，想清掉凭证要手动处理；卸载目录里 uninstall: \"printed\" 这个分类被移除，属于行为变更。",
@@ -9416,7 +10283,7 @@
         "扇出搜索"
       ],
       "stage": "代码已合并",
-      "importance": 67,
+      "importance": 65,
       "reason": "单个 PR 改动 1732 行、14 个文件，独立讲清'Agent 能 grep/glob 精确搜 OpenViking'这一价值；与已有 search-context（结果带 size、grep 只列文件、账号级配额）不同，这条线交付的是新的搜索方式本身；新搜索接口、扇出去重语义和分层读列表是配套交付",
       "audience": "通过 SuperAgent 或 MCP 把 Agent 接到 OpenViking、需要精确检索资料的开发者",
       "action": "建议对照 PR #9786 阅读改动说明与验证方式；边界：本次只做只读搜索，/fs 文件整理等写能力明确不在范围内；结果有条数（grep/glob 默认 50、上限 256）和 20 KB 输出封顶。",
@@ -9442,7 +10309,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 65,
+      "importance": 63,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9470,7 +10337,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 60,
+      "importance": 58,
       "reason": "火山引擎 OpenViking 发布 superagent 0.6.0，Release Notes 仅提供 macOS/Linux/WSL2 一键安装脚本与安装指南",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking openviking-superagent@0.6.0 的发布说明，核对不兼容变更与升级步骤；本条只确认 openviking-superagent@0.6.0 已发布，未核对随版 PR",
@@ -9497,7 +10364,7 @@
         "端侧与低成本"
       ],
       "stage": "研究观点",
-      "importance": 60,
+      "importance": 58,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9526,7 +10393,7 @@
         "后台任务"
       ],
       "stage": "代码已合并",
-      "importance": 58,
+      "importance": 56,
       "reason": "单个 PR 改动 831 行、21 个文件，足够独立讲清'飞书导入扛限流'这一用户价值；和已有 import-parse（解析正确性）、superagent-channels（消息收发）都不属于同一条改进线；AIMD 流控、重试预算、预检策略、认证收敛是一套配套机制，合在一起才构成完整能力",
       "audience": "把飞书 Wiki / 文档当知识源、需要批量导入 OpenViking 的团队",
       "action": "建议对照 PR #9729 阅读改动说明与验证方式；边界：权限错误、参数错误和非 GET 写操作不会自动重放；AIMD 只对受控名单内且有配额的应用生效；默认不做入队前预检，显式开启时也只预检一次；测试与配置矩阵做了收敛，只在已有测试里保留核心契约。",
@@ -9555,7 +10422,7 @@
         "OpenMem 端点"
       ],
       "stage": "代码已合并",
-      "importance": 58,
+      "importance": 56,
       "reason": "改动规模大：新增 844 行、删除 339 行，涉及 12 个文件，远超独立成需求的门槛；解决的用户问题（Viewer 难浏览、接入难配置）和已有 viewer-native-project-alignment 的「分组与绑定对齐」不是一回事，能独立讲清价值",
       "audience": "使用 MemOS 项目记忆 Viewer 的开发者和团队管理员，尤其是第一次配置接入 MemOS 云端的人",
       "action": "建议对照 PR #2804 阅读改动说明与验证方式；边界：这次改进建立在 #2795 的原生项目对齐之上；已配置的端点会被保留不覆盖，旧版导入且端点未验证的配置继续走原有设置行为。",
@@ -9584,7 +10451,7 @@
         "飞书"
       ],
       "stage": "代码已合并",
-      "importance": 57,
+      "importance": 55,
       "reason": "单条 PR 就改了 723 行、40 个文件，远超小修规模；改动围绕同一个用户问题——群聊里能披露什么、发给谁：SOUL 预设、连接器受众识别、报告路由三层一起动；已有需求里 superagent-channels 偏消息接得住、privacy-isolation 偏租户数据隔离，都没覆盖报告披露这条线",
       "audience": "在飞书 / Slack 群里跑 SuperAgent 任务报告的 Owner，以及负责调 SOUL 预设的运维",
       "action": "建议对照 PR #9845 阅读改动说明与验证方式；边界：固定 PE 仍保留隐私核验底线：Owner 当前指令、有效长期偏好和实例 SOUL 只能在固定边界内生效，普通发送者不能通过消息内容解除限制；主动纠错默认只补充尚未指出、会影响判断或行动的已核实事实；指代判断仍只允许用当前群或话题。",
@@ -9613,7 +10480,7 @@
         "日常维护"
       ],
       "stage": "代码已合并",
-      "importance": 54,
+      "importance": 52,
       "reason": "改动规模够大：合计 3342 行、40 个文件，远超新建需求的门槛。用户价值能独立讲清：用消融数据证明候选经验是负收益，去掉后 Reward、答对率都涨，token 从 72.62M 降到 66.32M。和已有需求不是一条改进线：这是按实验数据裁剪功能，不是 Add 链路稳定性或决策一致性的延续。",
       "audience": "用 MemOS 项目记忆跑长任务的开发者和团队，尤其是关心记忆模块效果和 token 成本的人。",
       "action": "建议对照 PR #2792 阅读改动说明与验证方式；边界：这次不是把整个经验功能关掉，只是裁掉候选经验、经验行为回到 #2773 的版本；经验策略后续还要继续靠实验数据来调，结论也可能再变。",
@@ -9638,7 +10505,7 @@
         "垂直场景"
       ],
       "stage": "研究观点",
-      "importance": 54,
+      "importance": 52,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9667,7 +10534,7 @@
         "信息论容量"
       ],
       "stage": "研究观点",
-      "importance": 51,
+      "importance": 49,
       "reason": "已有需求里没有一条管'任务交接'：上下文压缩那条管的是单 Agent 自己的上下文窗口和缓存，多用户共享那条管的是记忆隐私路由，都没碰'把任务状态交给下一个执行者'这个场景",
       "audience": "做多 Agent 编排、任务断点续跑和交接系统的工程团队，以及想给 Agent 状态传递建立理论模型的研究者",
       "action": "建议对照 论文 2612.39148（Wait or Sync: The Exact Success Exponent） 阅读改动说明与验证方式；边界：摘要里全是理论结果，没有看到在真实 Agent 基准上的实验验证；结论依赖观察信息量上界 C 和 fiber 收缩率 h 这些建模量，真实任务轨迹里怎么估计没说；摘要末尾被截断（'Lossless accumulation of task r...'），无损累积部分的结论看不到。",
@@ -9700,7 +10567,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 50,
+      "importance": 48,
       "reason": "火山引擎开源的 OpenViking 发布 v0.6.0，定位为面向 AI Agent 的自进化上下文数据库，目标是把 Agent 的记忆与上下文管理统一到同一存储层",
       "audience": "正在使用 OpenViking 的开发者与运维",
       "action": "建议升级前先读 OpenViking v0.6.0 的发布说明，核对不兼容变更与升级步骤；本条只确认 v0.6.0 已发布，未核对随版 PR",
@@ -9725,7 +10592,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 43,
+      "importance": 41,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9750,7 +10617,7 @@
         "其他方向"
       ],
       "stage": "研究观点",
-      "importance": 41,
+      "importance": 39,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9777,7 +10644,7 @@
         "代码提交"
       ],
       "stage": "代码已合并",
-      "importance": 41,
+      "importance": 39,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9803,7 +10670,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 40,
+      "importance": 38,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9828,7 +10695,7 @@
         "记忆检索"
       ],
       "stage": "研究观点",
-      "importance": 35,
+      "importance": 33,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9853,7 +10720,7 @@
         "记忆治理与安全"
       ],
       "stage": "研究观点",
-      "importance": 35,
+      "importance": 33,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9878,7 +10745,7 @@
         "记忆检索"
       ],
       "stage": "研究观点",
-      "importance": 35,
+      "importance": 33,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9903,7 +10770,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 34,
+      "importance": 32,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9928,7 +10795,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 34,
+      "importance": 32,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9953,7 +10820,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 34,
+      "importance": 32,
       "reason": "",
       "audience": "",
       "action": "",
@@ -9981,7 +10848,7 @@
         "日常维护"
       ],
       "stage": "代码已合并",
-      "importance": 29,
+      "importance": 27,
       "reason": "",
       "audience": "",
       "action": "",
@@ -10008,7 +10875,7 @@
         "日常维护"
       ],
       "stage": "代码已合并",
-      "importance": 24,
+      "importance": 22,
       "reason": "",
       "audience": "",
       "action": "",
@@ -10032,7 +10899,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 50,
+      "importance": 48,
       "reason": "",
       "audience": "正在使用 Cognee 的开发者与运维",
       "action": "建议升级前先读 Cognee v1.6.19 的发布说明，核对不兼容变更与升级步骤；本条只确认 v1.6.19 已发布，未核对随版 PR",
@@ -11858,6 +12725,30 @@
       ]
     },
     {
+      "id": "discussion-6eaa75a6",
+      "date": "2026-12-22T02:05:12+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: OpenAI invalid prompt rejection skips the other VLM c…",
+      "summary": "已关闭的问题。Issue Origin Observed or reproduced in a real environment Bug Description OpenAI can reject a memory-extraction request with HTTP 400 and code: invalid prompt . OpenViking classifies this as invalid request , stops at the first credential, and marks the session commit as failed. Any other model in v",
+      "topics": [
+        "记忆写入与更新"
+      ],
+      "stage": "讨论中",
+      "importance": 21,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: OpenAI invalid prompt rejection skips the other VLM c…",
+          "url": "https://github.com/volcengine/OpenViking/issues/9702",
+          "date": "2026-12-22T02:05:12+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-bc10e17f",
       "date": "2026-12-21T19:59:09+00:00",
       "type": "discussion",
@@ -11950,6 +12841,28 @@
           "url": "https://github.com/GenesysBrainLLD/brain_core",
           "date": "2026-12-21T16:34:15+00:00",
           "type": "product"
+        }
+      ]
+    },
+    {
+      "id": "discussion-47422dfd",
+      "date": "2026-12-21T08:48:33+00:00",
+      "type": "discussion",
+      "project": "OpenViking",
+      "title": "[Bug]: Memory split can delete the source when only some chi…",
+      "summary": "已关闭的问题。Issue Origin Reproduced locally with injected write failures in the existing unit fixture. No production data loss was observed. Bug Description During a memory split, MemoryUpdater removes failed destinations from the planned replacements. Any surviving destination still permits migration of the or",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 21,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: Memory split can delete the source when only some chi…",
+          "url": "https://github.com/volcengine/OpenViking/issues/9664",
+          "date": "2026-12-21T08:48:33+00:00",
+          "type": "discussion"
         }
       ]
     },
@@ -12905,6 +13818,57 @@
       ]
     },
     {
+      "id": "discussion-26cba53c",
+      "date": "2026-12-19T01:08:35+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] Node dedup can merge an edge's materialized endpoint i…",
+      "summary": "已关闭的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When edge extraction materializes a new endpoint node (here, a value endpoint \"Aurelia Shipping mandatory port",
+      "topics": [
+        "知识图谱记忆",
+        "记忆写入与更新"
+      ],
+      "stage": "讨论中",
+      "importance": 21,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] Node dedup can merge an edge's materialized endpoint i…",
+          "url": "https://github.com/getzep/graphiti/issues/2359",
+          "date": "2026-12-19T01:08:35+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-64f2b747",
+      "date": "2026-12-19T01:05:47+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] Single-entity numeric facts (\"X's Q2 margin was 14.6%\"…",
+      "summary": "已关闭的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description I'm ingesting analyst notes that attach a value to one entity, such as \"Alderbrook Analytics's Q2 2026 operatin",
+      "topics": [
+        "知识图谱记忆",
+        "记忆写入与更新",
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 21,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] Single-entity numeric facts (\"X's Q2 margin was 14.6%\"…",
+          "url": "https://github.com/getzep/graphiti/issues/2358",
+          "date": "2026-12-19T01:05:47+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "blog-952b52d7",
       "date": "2026-12-19T00:00:00+00:00",
       "type": "blog",
@@ -13621,7 +14585,7 @@
         "工程与基础设施"
       ],
       "stage": "研究观点",
-      "importance": 76,
+      "importance": 74,
       "reason": "把「压缩会丢关键信息」做成了可复现的故障模式，对任何做长时运行 Agent 的人都实用。",
       "audience": "开发 Agent harness、上下文管理与长时运行任务的工程师。",
       "action": "建议：检查自己的 harness 压缩后是否保留被引用的文件内容，并监控重复读取同一文件的循环。边界：复现用的是脚本替代模型，真实模型下的触发频率需另行测量。",
@@ -13648,7 +14612,7 @@
         "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 72,
+      "importance": 70,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13674,7 +14638,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 72,
+      "importance": 70,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13701,7 +14665,7 @@
         "写入治理与安全"
       ],
       "stage": "研究观点",
-      "importance": 71,
+      "importance": 69,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13729,7 +14693,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 68,
+      "importance": 66,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13754,7 +14718,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 54,
+      "importance": 52,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13780,7 +14744,7 @@
         "经验与技能复用"
       ],
       "stage": "研究观点",
-      "importance": 54,
+      "importance": 52,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13806,7 +14770,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 44,
+      "importance": 42,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13830,7 +14794,7 @@
         "端侧与低成本"
       ],
       "stage": "研究观点",
-      "importance": 44,
+      "importance": 42,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13854,7 +14818,7 @@
         "评测与测量"
       ],
       "stage": "研究观点",
-      "importance": 43,
+      "importance": 41,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13879,7 +14843,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 38,
+      "importance": 36,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13904,7 +14868,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 38,
+      "importance": 36,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13929,7 +14893,7 @@
         "记忆检索"
       ],
       "stage": "研究观点",
-      "importance": 33,
+      "importance": 31,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13954,7 +14918,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 32,
+      "importance": 30,
       "reason": "",
       "audience": "",
       "action": "",
@@ -13980,7 +14944,7 @@
         "日常维护"
       ],
       "stage": "代码已合并",
-      "importance": 32,
+      "importance": 30,
       "reason": "",
       "audience": "",
       "action": "",
@@ -14005,7 +14969,7 @@
         "合并 PR"
       ],
       "stage": "代码已合并",
-      "importance": 32,
+      "importance": 30,
       "reason": "",
       "audience": "",
       "action": "",
@@ -14029,7 +14993,7 @@
         "端侧与低成本"
       ],
       "stage": "研究观点",
-      "importance": 30,
+      "importance": 28,
       "reason": "",
       "audience": "",
       "action": "",
@@ -14055,7 +15019,7 @@
         "日常维护"
       ],
       "stage": "代码已合并",
-      "importance": 22,
+      "importance": 20,
       "reason": "",
       "audience": "",
       "action": "",
@@ -14079,7 +15043,7 @@
         "知识图谱记忆"
       ],
       "stage": "公开报道",
-      "importance": 33,
+      "importance": 31,
       "reason": "",
       "audience": "",
       "action": "",
@@ -14104,7 +15068,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 48,
+      "importance": 46,
       "reason": "",
       "audience": "正在使用 LangGraph 的开发者与运维",
       "action": "建议升级前先读 LangGraph 1.3.4 的发布说明，核对不兼容变更与升级步骤；本条只确认 1.3.4 已发布，未核对随版 PR",
@@ -14128,7 +15092,7 @@
         "版本发布"
       ],
       "stage": "版本已发布",
-      "importance": 48,
+      "importance": 46,
       "reason": "",
       "audience": "正在使用 LangGraph 的开发者与运维",
       "action": "建议升级前先读 LangGraph checkpoint==4.4.1 的发布说明，核对不兼容变更与升级步骤；本条只确认 checkpoint==4.4.1 已发布，未核对随版 PR",
@@ -14153,7 +15117,7 @@
         "日常维护"
       ],
       "stage": "版本已发布",
-      "importance": 48,
+      "importance": 46,
       "reason": "",
       "audience": "正在使用 Cognee 的开发者与运维",
       "action": "建议升级前先读 Cognee v1.6.15 的发布说明，核对不兼容变更与升级步骤；本条只确认 v1.6.15 已发布，未核对随版 PR",
@@ -14755,6 +15719,30 @@
           "title": "[Bug] add episode(saga=...) wipes the saga summary and summa…",
           "url": "https://github.com/getzep/graphiti/issues/2337",
           "date": "2026-12-15T22:29:17+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-3f75440d",
+      "date": "2026-12-15T11:19:44+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] add triplet adds an unsaved episode ID to duplicate ed…",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When Graphiti.add triplet(source, edge, target) is called without an episode , it creates a temporary EpisodicN",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 19,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] add triplet adds an unsaved episode ID to duplicate ed…",
+          "url": "https://github.com/getzep/graphiti/issues/2334",
+          "date": "2026-12-15T11:19:44+00:00",
           "type": "discussion"
         }
       ]
@@ -18314,6 +19302,30 @@
       ]
     },
     {
+      "id": "discussion-650a58cb",
+      "date": "2026-12-01T23:59:58+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "remove episode can store an empty summary for a surviving en…",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Since #2025 (released in 0.31.2; read here on 0.32.1, and the code is the same on main ), remove episode rebuilds the summary of each surviving entity the removed episode mentioned ( graphiti.py , rebuild node summary ). It sets node.summary = '' (line 2753 in 0.32.1), then calls extract entity summ",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 19,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "remove episode can store an empty summary for a surviving en…",
+          "url": "https://github.com/getzep/graphiti/issues/2260",
+          "date": "2026-12-01T23:59:58+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "paper-2612-01733",
       "date": "2026-12-01",
       "type": "benchmark",
@@ -18326,7 +19338,7 @@
         "评测基准"
       ],
       "stage": "研究观点",
-      "importance": 58,
+      "importance": 56,
       "reason": "论文自报：在修订基准CloneMem Plus上，同等回答模型与源文本配额下较平面混合检索证据覆盖+7.72个百分点、多选准确率+4.87分；评测基于十条合成历史，尚无独立实测。",
       "audience": "面向Agent长期记忆架构与个人助手记忆系统的设计与评测者。",
       "action": "复现时核对CloneMem Plus评分脚本与基线实现，再在自有长期对话数据上对比混合检索基线；注意评测为合成历史且数字自报，迁移前需在真实用户数据上验证证据覆盖收益。",
@@ -18353,7 +19365,7 @@
         "评测方法"
       ],
       "stage": "研究观点",
-      "importance": 55,
+      "importance": 53,
       "reason": "",
       "audience": "",
       "action": "",
@@ -18380,7 +19392,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 52,
+      "importance": 50,
       "reason": "",
       "audience": "",
       "action": "",
@@ -18407,7 +19419,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 52,
+      "importance": 50,
       "reason": "",
       "audience": "",
       "action": "",
@@ -18434,7 +19446,7 @@
         "检索与利用"
       ],
       "stage": "研究观点",
-      "importance": 46,
+      "importance": 44,
       "reason": "将情绪从普通上下文 token 中分离、双通路编码，意图缓解长对话中的情感衰减与个性化稀释；目前仅为论文自述方案，摘要未提供独立实测对比或基线数据。",
       "audience": "构建长期对话 Agent 的记忆系统研发者与个性化对话研究者",
       "action": "关注 ARG-Net 双通路编码相对单一记忆流的增益，复现其在情绪保留与检索延迟上的对比实验；情绪解耦主要适用于情感密集的长期对话场景，任务型 Agent 的收益尚待验证。",
@@ -18460,7 +19472,7 @@
         "长期记忆"
       ],
       "stage": "研究观点",
-      "importance": 43,
+      "importance": 41,
       "reason": "",
       "audience": "",
       "action": "",
@@ -18633,6 +19645,31 @@
           "date": "2026-11-30",
           "type": "paper",
           "local": "/papers/2026/11/2611-40794"
+        }
+      ]
+    },
+    {
+      "id": "discussion-d0e50afd",
+      "date": "2026-11-28T16:59:04+00:00",
+      "type": "discussion",
+      "project": "LongMemEval",
+      "title": "[Benchmark Result Submission] SAWM & Basira Liquid Memory on…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。System: SAWM & Basira Liquid Memory, production Basira API (basira-api.sawm.io), deep recall of up to 320 memories. Reader: Claude Opus 5.5. Grading: the official evaluate qa.py , unchanged, GPT-4o judge, two independent passes: 98.4% (492/500) and 98.6% (493/500). With recall of up to 160 memories",
+      "topics": [
+        "记忆评测与基准",
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 17,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Benchmark Result Submission] SAWM & Basira Liquid Memory on…",
+          "url": "https://github.com/xiaowu0162/LongMemEval/issues/61",
+          "date": "2026-11-28T16:59:04+00:00",
+          "type": "discussion"
         }
       ]
     },
@@ -18856,6 +19893,30 @@
       ]
     },
     {
+      "id": "discussion-27f02653",
+      "date": "2026-10-24T15:34:59+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] Field(max length=N) on a list attribute is applied as…",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description cap string attributes ( graphiti core/utils/maintenance/attribute utils.py ) takes the field-level max length f",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 17,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] Field(max length=N) on a list attribute is applied as…",
+          "url": "https://github.com/getzep/graphiti/issues/2067",
+          "date": "2026-10-24T15:34:59+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-9549cd56",
       "date": "2026-10-15T06:03:17+00:00",
       "type": "discussion",
@@ -18875,6 +19936,28 @@
           "title": "[Bug]: strands and claude-agent-sdk pinned to cognee<=1.1.2",
           "url": "https://github.com/topoteretes/cognee/issues/5890",
           "date": "2026-10-15T06:03:17+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-f0af7f25",
+      "date": "2026-10-12T19:23:13+00:00",
+      "type": "discussion",
+      "project": "Cognee",
+      "title": "Upgrade 1.4.x → 1.6.x with existing Kuzu/Ladybug graph DB: D…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。Summary Upgrading a self-hosted deployment from cognee/cognee:1.4.1 to cognee/cognee:1.6.3 with an existing Kuzu/Ladybug graph database makes the graph DB fail to open at startup. The Ladybug engine auto-loads the JSON extension that is registered in the existing database's catalog , from ~/.lbdb/ex",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 17,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Upgrade 1.4.x → 1.6.x with existing Kuzu/Ladybug graph DB: D…",
+          "url": "https://github.com/topoteretes/cognee/issues/5736",
+          "date": "2026-10-12T19:23:13+00:00",
           "type": "discussion"
         }
       ]
@@ -18902,6 +19985,28 @@
           "title": "[Feature]: Deterministic source provenance tracking for long…",
           "url": "https://github.com/volcengine/OpenViking/issues/5745",
           "date": "2026-10-08T07:51:34+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-2d0b4752",
+      "date": "2026-10-01T13:12:21+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "OpenAI LLM: support custom default headers (needed for OpenC…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python、stale。Component Python SDK Description Use Case mem0 cannot be used with OpenCode Zen/Go as its LLM backend. OpenCode Go ( https://opencode.ai/zen/go/v1 , OpenAI-compatible) rejects every request that does not carry a stable x-opencode-session header: HTTP 400 {\"type\":\"error\",\"error\":{\"type\":\"MissingSessi",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "OpenAI LLM: support custom default headers (needed for OpenC…",
+          "url": "https://github.com/mem0ai/mem0/issues/7526",
+          "date": "2026-10-01T13:12:21+00:00",
           "type": "discussion"
         }
       ]
@@ -18970,6 +20075,28 @@
           "title": "Regression from #4805: safe deepcopy config redacts the bool…",
           "url": "https://github.com/mem0ai/mem0/issues/7490",
           "date": "2026-09-29T03:41:38+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-5003c802",
+      "date": "2026-09-28T16:56:42+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "TypeScript: Gemini Embedding 2 batches collapse to one vecto…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-typescript、stale。Component TypeScript SDK Summary GoogleEmbedder.embedBatch() passes a string array as contents to /genai . For gemini-embedding-2 , the SDK normalizes that array into one multipart content item and the API returns one combined vector, not one vector per text. Mem0 then assigns undefined to su",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "TypeScript: Gemini Embedding 2 batches collapse to one vecto…",
+          "url": "https://github.com/mem0ai/mem0/issues/7488",
+          "date": "2026-09-28T16:56:42+00:00",
           "type": "discussion"
         }
       ]
@@ -19064,6 +20191,32 @@
           "title": "bug(qdrant): entity-store operations silently truncate after…",
           "url": "https://github.com/mem0ai/mem0/issues/7454",
           "date": "2026-09-25T14:48:43+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-ddbe89e9",
+      "date": "2026-09-25T13:42:24+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "Request for review: open, matched memory benchmark protocol",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。Hello Graphiti maintainers, I maintain Agent Memory, an OSS local memory SDK. We are preparing a public benchmark suite and explicitly do not want to publish a \"better than Graphiti\" claim without a configuration you consider fair. The proposed protocol keeps these tracks separate: - retrieval: one",
+      "topics": [
+        "记忆评测与基准",
+        "知识图谱记忆",
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "Request for review: open, matched memory benchmark protocol",
+          "url": "https://github.com/getzep/graphiti/issues/1925",
+          "date": "2026-09-25T13:42:24+00:00",
           "type": "discussion"
         }
       ]
@@ -19171,6 +20324,52 @@
       ]
     },
     {
+      "id": "discussion-ab5d64ef",
+      "date": "2026-09-23T20:44:36+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "AzureOpenAIStructuredLLM: constructor crashes on None/dict/B…",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python、stale。Component Python SDK Summary AzureOpenAIStructuredLLM. init crashes on every config form except an already-built AzureOpenAIConfig : the class's own declared default ( config: Optional[BaseLlmConfig] = None ), any dict config, and any plain BaseLlmConfig all raise — AttributeError: 'BaseLlmConfig' o",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "AzureOpenAIStructuredLLM: constructor crashes on None/dict/B…",
+          "url": "https://github.com/mem0ai/mem0/issues/7428",
+          "date": "2026-09-23T20:44:36+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-23c85f38",
+      "date": "2026-09-23T18:55:16+00:00",
+      "type": "discussion",
+      "project": "Mem0",
+      "title": "LLMReranker scores reasoning models by numbers inside",
+      "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python、stale。Component Python SDK Description Summary LLMReranker. extract score (mem0/reranker/llm reranker.py) takes the first number anywhere in the LLM response. Reasoning models (qwen3, deepseek-r1, served via Ollama, vLLM, Together, etc.) return a ... block before the answer, so any number mentioned while",
+      "topics": [
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "LLMReranker scores reasoning models by numbers inside",
+          "url": "https://github.com/mem0ai/mem0/issues/7426",
+          "date": "2026-09-23T18:55:16+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-4e6b6677",
       "date": "2026-09-13T03:11:01+00:00",
       "type": "discussion",
@@ -19243,6 +20442,52 @@
       ]
     },
     {
+      "id": "discussion-24c5c1fa",
+      "date": "2026-09-09T10:33:45+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "semaphore gather leaves sibling queries running after search…",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。What happened On current main ( eaa4128681bc53487138a4bbc22d58336ebe70d2 , 0.30.2), semaphore gather() returns the first child exception without cancelling and awaiting the other children. This affects the nested fan-out in Graphiti.search() : if one configured hybrid-search query raises, another qu",
+      "topics": [
+        "知识图谱记忆"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "semaphore gather leaves sibling queries running after search…",
+          "url": "https://github.com/getzep/graphiti/issues/1860",
+          "date": "2026-09-09T10:33:45+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-be0164e6",
+      "date": "2026-09-07T10:37:58+00:00",
+      "type": "discussion",
+      "project": "Cognee",
+      "title": "[Bug]: Integration cards ignore active agent connections unt…",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Description The dashboard and Integrations page infer whether Claude Code or Codex is connected only from rows returned by the sessions endpoint. A freshly registered agent connection can be active before it has produced a Q&A/session row, so the UI still renders Connect agent even though GET /api/v",
+      "topics": [],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug]: Integration cards ignore active agent connections unt…",
+          "url": "https://github.com/topoteretes/cognee/issues/4957",
+          "date": "2026-09-07T10:37:58+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-9dbba5f5",
       "date": "2026-09-01T13:37:43+00:00",
       "type": "discussion",
@@ -19267,6 +20512,30 @@
       ]
     },
     {
+      "id": "discussion-dbac6747",
+      "date": "2026-09-01T08:31:24+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "[Bug] Edge cross-encoder reranking drops distinct edges with…",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Summary edge search() silently drops distinct EntityEdge results when two candidate edges have identical fact text and the cross-encoder reranker is enabled. The cross-encoder path builds a one-to-one mapping: fact to uuid map = {edge.fact: edge.uuid for edge in rrf edges} Later edges overwrite earl",
+      "topics": [
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "[Bug] Edge cross-encoder reranking drops distinct edges with…",
+          "url": "https://github.com/getzep/graphiti/issues/1816",
+          "date": "2026-09-01T08:31:24+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
       "id": "discussion-114d3343",
       "date": "2026-07-30T01:53:02+00:00",
       "type": "discussion",
@@ -19284,6 +20553,30 @@
           "title": "feat: Add native OpenCode local plugin support",
           "url": "https://github.com/MemTensor/MemOS/issues/2188",
           "date": "2026-07-30T01:53:02+00:00",
+          "type": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "discussion-9ef7e142",
+      "date": "2026-07-28T04:59:59+00:00",
+      "type": "discussion",
+      "project": "Graphiti",
+      "title": "RFC: allow explicit MCP reranker provider configuration",
+      "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Problem After #1637, the MCP server automatically selects a reranker from the configured LLM provider, then the embedder provider, and finally local BGE. That fixes the hard OpenAI dependency, but operators cannot explicitly choose a different available reranker or force the local option. This matte",
+      "topics": [
+        "记忆检索"
+      ],
+      "stage": "讨论中",
+      "importance": 16,
+      "reason": "",
+      "audience": "",
+      "action": "",
+      "evidence": [
+        {
+          "title": "RFC: allow explicit MCP reranker provider configuration",
+          "url": "https://github.com/getzep/graphiti/issues/1697",
+          "date": "2026-07-28T04:59:59+00:00",
           "type": "discussion"
         }
       ]

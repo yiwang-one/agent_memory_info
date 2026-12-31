@@ -6,14 +6,14 @@
     "repo_slug": "langgraph",
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
-    "updated_at": "2026-12-30",
-    "last_merged_at": "2026-12-30",
-    "last_run_at": "2026-12-30T16:32:46.264Z",
+    "updated_at": "2026-12-31",
+    "last_merged_at": "2026-12-31",
+    "last_run_at": "2026-12-31T04:15:30.618Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-30"
+      "until": "2026-12-31"
     },
-    "total_merged": 66,
+    "total_merged": 72,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -54,6 +54,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-31T04:15:30.618Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 6,
+        "attached": 0,
+        "created": [],
+        "small": 6,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-30T16:32:46.264Z",
         "mode": "incremental-llm",
@@ -827,6 +838,90 @@
     }
   ],
   "small_prs": [
+    {
+      "number": 10373,
+      "title": "chore(deps): bump js-yaml from 4.3.2 to 4.3.3 in /libs/cli/js-monorepo-example",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10373",
+      "merged_at": "2026-12-31",
+      "author": "dependabot[bot]",
+      "additions": 3,
+      "deletions": 3,
+      "changed_files": 1,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "libs/cli/js-monorepo-example 示例里的 js-yaml 从 4.3.2 升到 4.3.3，只改了 1 个文件 3 行，是 Dependabot 的例行依赖升级。"
+    },
+    {
+      "number": 10053,
+      "title": "chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/cli in the ty group across 1 directory",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10053",
+      "merged_at": "2026-12-30",
+      "author": "dependabot[bot]",
+      "additions": 29,
+      "deletions": 26,
+      "changed_files": 3,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "libs/cli 里的开发依赖 ty（Python 类型检查工具）从 0.0.95 升到 1.2.0，改动只有 3 个文件、50 多行，属于常规开发工具升级。"
+    },
+    {
+      "number": 10051,
+      "title": "chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/langgraph in the ty group across 1 directory",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10051",
+      "merged_at": "2026-12-30",
+      "author": "dependabot[bot]",
+      "additions": 39,
+      "deletions": 30,
+      "changed_files": 3,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "dependabot 把 langgraph 主包里的 ty 类型检查工具从 0.0.95 升到 1.2.0，同样是开发依赖例行升级，改动只有 3 个文件。"
+    },
+    {
+      "number": 10050,
+      "title": "chore(deps-dev): bump ty from 0.0.94 to 1.1.0 in /libs/checkpoint-sqlite in the ty group",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10050",
+      "merged_at": "2026-12-30",
+      "author": "dependabot[bot]",
+      "additions": 27,
+      "deletions": 24,
+      "changed_files": 2,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "dependabot 把 checkpoint-sqlite 包里的 ty 类型检查工具从 0.0.94 升到 1.1.0，属于开发依赖例行升级，不影响运行时行为。"
+    },
+    {
+      "number": 10049,
+      "title": "chore(deps-dev): bump ty from 0.0.94 to 1.1.0 in /libs/checkpoint-conformance in the ty group",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10049",
+      "merged_at": "2026-12-30",
+      "author": "dependabot[bot]",
+      "additions": 24,
+      "deletions": 23,
+      "changed_files": 3,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "把 checkpoint-conformance 测试库的开发依赖 ty（类型检查工具）从 0.0.94 升到 1.1.0，同样是 dependabot 的例行升级。"
+    },
+    {
+      "number": 10048,
+      "title": "chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/sdk-py in the ty group across 1 directory",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10048",
+      "merged_at": "2026-12-30",
+      "author": "dependabot[bot]",
+      "additions": 30,
+      "deletions": 34,
+      "changed_files": 6,
+      "type": "chore",
+      "type_label": "杂项",
+      "module": "deps",
+      "plain": "把 Python SDK 的开发依赖 ty（类型检查工具）从 0.0.95 升到 1.2.0，是 dependabot 的例行依赖升级，不改变任何功能。"
+    },
     {
       "number": 10047,
       "title": "chore(deps-dev): bump ty from 0.0.94 to 1.1.0 in /libs/checkpoint-postgres in the ty group",

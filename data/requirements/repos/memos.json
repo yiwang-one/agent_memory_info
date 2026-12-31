@@ -6,14 +6,14 @@
     "repo_slug": "memos",
     "description": "把记忆当作可调度资源的记忆操作系统：覆盖文本、激活与参数记忆，以及项目记忆等应用。",
     "order": 2,
-    "updated_at": "2026-12-30",
-    "last_merged_at": "2026-12-30",
-    "last_run_at": "2026-12-30T16:32:39.352Z",
+    "updated_at": "2026-12-31",
+    "last_merged_at": "2026-12-31",
+    "last_run_at": "2026-12-31T04:10:21.448Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-30"
+      "until": "2026-12-31"
     },
-    "total_merged": 120,
+    "total_merged": 121,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -51,6 +51,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-31T04:10:21.448Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-30T16:32:39.352Z",
         "mode": "incremental-llm",
@@ -260,8 +271,22 @@
         "确认合并"
       ],
       "first_merged": "2026-12-16",
-      "last_merged": "2026-12-29",
+      "last_merged": "2026-12-31",
       "prs": [
+        {
+          "number": 2862,
+          "title": "fix(project-memory): retry when invalid clause links drop all decisions",
+          "url": "https://github.com/MemTensor/MemOS/pull/2862",
+          "merged_at": "2026-12-31",
+          "author": "MatthewZhuang",
+          "additions": 167,
+          "deletions": 5,
+          "changed_files": 3,
+          "type": "fix",
+          "type_label": "修复",
+          "role": "core",
+          "note": "作为 #2836 的后续修复：当所有决策规则的条款链接都无效时，S2 抽取不再把空结果当成成功放行，而是把结构性拒绝原因和消息 ID 传回校验循环，在原有三次尝试预算内让模型重试修正链接；只要有一条规则出有效草稿就立即结束，失败规则会计数留痕，且不做跨尝试合并。"
+        },
         {
           "number": 2850,
           "title": "fix(project-memory): reject non-decisions in S4 without masking failed edits",

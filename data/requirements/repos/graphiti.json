@@ -6,14 +6,14 @@
     "repo_slug": "graphiti",
     "description": "Zep 开源的实时知识图谱记忆层：用带时间属性的实体、关系和情景节点支撑 Agent 长期记忆。",
     "order": 4,
-    "updated_at": "2026-12-30",
+    "updated_at": "2026-12-31",
     "last_merged_at": "2026-12-30",
-    "last_run_at": "2026-12-30T16:32:42.076Z",
+    "last_run_at": "2026-12-31T04:14:46.497Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-30"
     },
-    "total_merged": 29,
+    "total_merged": 34,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -48,6 +48,22 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2026-12-31T04:14:46.497Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 5,
+        "attached": 1,
+        "created": [
+          "distinct-search-results-across-groups",
+          "entity-identity-and-list-attributes",
+          "failed-task-cleanup-and-config",
+          "mcp-reranker-and-correctness-fixes"
+        ],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-30T16:32:42.076Z",
         "mode": "incremental-llm",
@@ -385,6 +401,20 @@
           "note": "批量写入时先把指向同一条边的多次更新合并成一次再落库，让这条事实保留所有来源 episode 和最早的失效、过期时间，重述过的事实不再丢来源；回归测试也改用内存版 Relate 存储，删除后直接读剩下的边来验证。"
         },
         {
+          "number": 2425,
+          "title": "Preserve fact sources and dates across ingestion paths",
+          "url": "https://github.com/getzep/graphiti/pull/2425",
+          "merged_at": "2026-12-30",
+          "author": "danielchalef",
+          "additions": 855,
+          "deletions": 84,
+          "changed_files": 10,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "同一事实在不同有效期下不再被误合并成一条，重复的失效记录按 UUID 合并并保留最早结束日期，覆盖期间旧事实仍然可搜索；单条和批量写入路径都会保住事实的来源和日期，这次是把 #2390、#2185、#2375 的成果移植回主线。"
+        },
+        {
           "number": 2404,
           "title": "fix(edges): prioritize contradiction when a fact also appears as a duplicate",
           "url": "https://github.com/getzep/graphiti/pull/2404",
@@ -599,6 +629,200 @@
           "type_label": "改动",
           "role": "core",
           "note": "重写 remove_episode 的实体与事实删除逻辑，新增按 group_id 限定的 delete_mentioned_only_by 等 driver 操作，删除前二次校验引用，修掉与并发 add_episode 竞争导致的误删。"
+        }
+      ]
+    },
+    {
+      "id": "distinct-search-results-across-groups",
+      "module": "stability",
+      "icon": "search",
+      "stage": "shipped",
+      "title": "跨 group 搜索更准：结果去重、条数限额统一、并列排序稳定",
+      "one_liner": "搜索返回的结果不再重复出现，跨多个 group 搜索时条数上限统一生效，分数打平的 episode 按创建时间稳定排序。",
+      "want": "我在多个 group 里存了图记忆，搜索时希望拿到的是去重后的结果，设置的返回条数在跨 group 搜索时也能真正生效，排名相同的条目顺序稳定、可复现。",
+      "problem": "原来搜索结果里同一段内容会以多个 UUID 重复出现；跨 group 搜索时条数限制不好使；分数打平的 episode 在不同存储上顺序不一致，结果不可复现。",
+      "delivered": [
+        "命中的同一段落会展开成它匹配的全部 UUID，排序分数跟着边一起走，结果不再重复",
+        "选中的标签改用可移植的 OR 条件匹配，任一标签命中都能返回",
+        "四个存储上分数打平的 episode 都按创建时间排序，结果顺序稳定",
+        "条数上限改为跨所有 group 统一计算，不会被单个 group 占满",
+        "这次改动不需要做数据库迁移"
+      ],
+      "boundary": "不需要数据库迁移；PR 描述的测试部分未填写具体内容；移植的 #1900、#2384 等 5 个社区贡献各自保留原作者提交。",
+      "why": [
+        "改动 723 行新增、64 行删除、15 个文件，规模远超小修",
+        "修的是搜索正确性问题（对应 issue #1816），与已有的写入可靠、并发删除需求不在一条改进线上",
+        "一次性把 5 个社区搜索相关贡献移植进 main，能独立讲清用户价值"
+      ],
+      "audience": "在多个 group 上做图检索、对结果去重和返回条数有要求的开发者",
+      "tags": [
+        "搜索去重",
+        "跨 group 限额",
+        "排序稳定",
+        "多存储一致"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 2423,
+          "title": "Keep distinct search results and apply episode limits across groups",
+          "url": "https://github.com/getzep/graphiti/pull/2423",
+          "merged_at": "2026-12-30",
+          "author": "danielchalef",
+          "additions": 723,
+          "deletions": 64,
+          "changed_files": 15,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "把 5 个社区搜索改进移植进 main：结果按 UUID 展开去重、标签 OR 匹配、并列 episode 按创建时间排序、条数上限跨 group 统一生效"
+        }
+      ]
+    },
+    {
+      "id": "entity-identity-and-list-attributes",
+      "module": "stability",
+      "icon": "users",
+      "stage": "shipped",
+      "title": "实体身份分得清：编号与 Unicode 写法差异不再导致误合并",
+      "one_liner": "实体合并前会核对编号、统一 Unicode 连字符空格和大小写差异，只是写法不同的实体不会被误并成一个，列表属性的限制也更准。",
+      "want": "我的数据里实体名称写法五花八门，比如全角半角连字符、大小写、空格不一致，我希望系统要么把它们正确对上、要么保持独立，而不是把编号不同的两个实体错并成一个。",
+      "problem": "原来实体去重主要靠字符串相似度，Unicode 连字符、组合符号、大小写的写法差异会让不同实体被误合并，列表属性的字符上限和数量限制也可能套错。",
+      "delivered": [
+        "合并前先检查数字 token，编号不同的实体不会被并到一起",
+        "标识符里的 Unicode 连字符和空格差异能正确对上，分隔符变动时会保留不同的区间",
+        "紧凑标识符做大小写归一，归一化时保留 Unicode 组合符号",
+        "列表属性按 item 类型读取字符上限，列表数量限制单独计算",
+        "送给模型的提示词输入保持稳定顺序，标识符末尾带换行会被直接拒绝"
+      ],
+      "boundary": "不需要数据库迁移；移植时自动化审查留下 1 条待人工确认的发现；移植的 #1241、#2349 等 5 个社区贡献各自保留原作者提交。",
+      "why": [
+        "改动 696 行新增、25 行删除、15 个文件，规模远超小修",
+        "修的是实体身份识别准确性（对应 issue #2067），属于数据质量这条独立改进线",
+        "汇总了 5 个社区贡献并整体移植到 main，用户价值清晰可讲"
+      ],
+      "audience": "接入多语言或写法不统一的实体数据、在意去重准确性的用户",
+      "tags": [
+        "实体去重",
+        "Unicode 归一化",
+        "列表属性",
+        "身份识别"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 2424,
+          "title": "Preserve distinct entity identities and valid list attributes",
+          "url": "https://github.com/getzep/graphiti/pull/2424",
+          "merged_at": "2026-12-30",
+          "author": "danielchalef",
+          "additions": 696,
+          "deletions": 25,
+          "changed_files": 15,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "把 5 个社区实体识别改进移植进 main：数字 token 校验、Unicode 连字符空格与大小写归一、列表属性限制分开计算、提示词输入顺序稳定"
+        }
+      ]
+    },
+    {
+      "id": "failed-task-cleanup-and-config",
+      "module": "stability",
+      "icon": "zap",
+      "stage": "shipped",
+      "title": "失败任务干净收尾：关联任务取消清理，永久错误不再重试，配置被尊重",
+      "one_liner": "任务失败时会取消并清理同批的其他任务，永久性客户端错误不再白白重试，明确设置的 OpenAI/Gemini 输出上限和空环境变量的默认值都会被遵守。",
+      "want": "我批量写入或并发跑任务时，一个任务失败了，希望同批其他任务和还没执行的协程被一起取消清理，而不是悬着占资源；遇到 API key 错误这种改多少次结果都一样的永久错误，希望直接停下别浪费时间重试；我在配置里明确写下的输出上限，希望真的生效。",
+      "problem": "原来任务失败后兄弟任务可能继续挂着，队列里的协程没人关闭；系统对永久性错误也照常反复重试；显式配置的 OpenAI/Gemini 输出上限可能被忽略，环境变量留空时没有默认值兜底，已有的 Compose volume 出了问题也不知道怎么恢复。",
+      "delivered": [
+        "任务失败时会取消并排空同批的兄弟任务，队列里还没跑的协程也会被关闭",
+        "遇到永久性客户端错误直接停止重试，不再浪费调用",
+        "显式配置的 OpenAI 和 Gemini 输出上限会被尊重",
+        "环境变量值为空时改用默认值兜底",
+        "文档补充了如何恢复已有的 Compose volume"
+      ],
+      "boundary": "不需要数据库迁移；改的是失败收尾与配置读取逻辑，不涉及图数据本身的迁移或对外接口变化。",
+      "why": [
+        "单个 PR 新增 479 行、改动 19 个文件，规模够大，能独立讲清用户价值",
+        "它一次性移植了 5 个贡献（#1861、#2396、#2369、#2416、#2368），都围绕失败任务收尾和配置尊重这一件事",
+        "与已有的写入稳定性需求主题不同：这里管的是任务生命周期和配置处理，不是图写入正确性"
+      ],
+      "audience": "用 Graphiti 跑批量或并发写入的开发者，以及用 Docker Compose 自部署、需要恢复 volume 的运维",
+      "tags": [
+        "任务清理",
+        "错误重试",
+        "输出上限",
+        "环境变量默认值",
+        "Compose 恢复"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 2426,
+          "title": "Settle failed tasks and respect provider and server configuration",
+          "url": "https://github.com/getzep/graphiti/pull/2426",
+          "merged_at": "2026-12-30",
+          "author": "danielchalef",
+          "additions": 479,
+          "deletions": 36,
+          "changed_files": 19,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "取消并清理失败任务的兄弟任务与排队协程，停止对永久性客户端错误重试，尊重显式的 OpenAI/Gemini 输出上限，空环境变量改用默认值，并补充 Compose volume 恢复文档。"
+        }
+      ]
+    },
+    {
+      "id": "mcp-reranker-and-correctness-fixes",
+      "module": "stability",
+      "icon": "search",
+      "stage": "shipped",
+      "title": "MCP 搜索重排序模型可选，时间边界与摘要重建修正一并合入",
+      "one_liner": "MCP 的节点和事实搜索可以自己选重排序模型了，未来时态时间边界、删除后的摘要重建和单实体边的提取提示词也都修得更准。",
+      "want": "我用 MCP 接 Graphiti 时，想自己决定搜索结果用哪个 cross-encoder 模型来重排，而不是只能用固定默认；带 WILL 这类未来时态的句子，时间边界也别给我算错。",
+      "problem": "原来 MCP 搜索的重排序配置没开放出来；未来时态的时间边界匹配偏松，大写 WILL 加缩写动词这种写法会出错；remove_episode 之后摘要里可能还留着已经不成立的内容；一条边两端指向同一个实体时，两套提取提示词的说法还互相矛盾。",
+      "delivered": [
+        "MCP 的节点和事实搜索开放了 cross-encoder 提供方和模型的选择（有中心节点要求按距离排序时不套用）",
+        "显式给的 Azure 凭据不完整时直接报错，不再悄悄回退到 OPENAI_API_KEY",
+        "未来时态时间边界匹配收紧，大写 WILL 加缩写动词（比如 THE TEAM WILL RSVP BY DECEMBER 1）也能正确处理",
+        "remove_episode 重建摘要时只用还存活的有效事实，一条都不剩就把过期摘要清掉",
+        "单实体 value-endpoint 边的提示词矛盾修掉，独立和批量两套提取提示词统一成同一条规则"
+      ],
+      "boundary": "重排序模型可选目前只在 MCP 的节点和事实搜索里生效，有中心节点要求按距离排序时不会套用；这次是把四个社区贡献一次性合进 main 并保留原作者提交，其他搜索入口没有同类改动。",
+      "why": [
+        "改动量 1088 行新增、17 个文件，远超小改动门槛，值得单独讲清楚",
+        "MCP 重排序模型可选是用户能直接配置上手的新能力，独立说得清价值",
+        "四个社区贡献统一合入并保留原作者提交信息，属于同一条社区修复批量落地的线"
+      ],
+      "audience": "通过 MCP 服务使用 Graphiti 的用户，以及关心时间提取准确性和删除后数据一致性的开发者",
+      "tags": [
+        "MCP",
+        "重排序",
+        "时间边界",
+        "remove_episode",
+        "提示词修正"
+      ],
+      "first_merged": "2026-12-30",
+      "last_merged": "2026-12-30",
+      "prs": [
+        {
+          "number": 2452,
+          "title": "Consolidate MCP reranker, temporal bounds, summary rebuild, and value-endpoint fixes",
+          "url": "https://github.com/getzep/graphiti/pull/2452",
+          "merged_at": "2026-12-30",
+          "author": "prasmussen15",
+          "additions": 1088,
+          "deletions": 27,
+          "changed_files": 17,
+          "type": "other",
+          "type_label": "改动",
+          "role": "core",
+          "note": "把四个社区贡献合到 main 并保留原作者提交：MCP 重排序可选、未来时态时间边界收紧、remove_episode 摘要重建只用有效事实、单实体 value-endpoint 边提示词统一"
         }
       ]
     }

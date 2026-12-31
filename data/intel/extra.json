@@ -1,6 +1,66 @@
 {
  "records": [
   {
+   "title": "[Bug]: chunk by sentence assigns the last sentence of a paragraph to the next paragraph ID",
+   "url": "https://github.com/topoteretes/cognee/issues/7495",
+   "date": "2026-12-31T04:08:53Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。标签：bug、needs-triage。Bug Description While going through the chunk by sentence() function I noticed that the paragraph ID is being updated before yielding the last sentence of the current paragraph. For example if we have two paragraphs with two sentences each, the second sentence of the first paragraph ends up sharing",
+   "topics": []
+  },
+  {
+   "title": "[Feature]: Support private Git repositories and scheduled updates for skills (parity with resources)",
+   "url": "https://github.com/volcengine/OpenViking/issues/10230",
+   "date": "2026-12-31T02:38:18Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：enhancement。Issue Origin Observed or reproduced in a real environment Problem Statement Skill imports from Git currently assume either a public repository or server-wide credentials, and Git-sourced skills cannot be refreshed on a schedule. Specifically: - POST /api/v1/skills ( AddSkillRequest ) has no per-requ",
+   "topics": [
+    "经验复用与自我改进"
+   ]
+  },
+  {
+   "title": "bug(client): delete users(user id=0) silently deletes every entity",
+   "url": "https://github.com/mem0ai/mem0/issues/8521",
+   "date": "2026-12-31T00:15:44Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。Component Python SDK ( MemoryClient and AsyncMemoryClient ) Description Summary delete users() treats an explicitly supplied falsy non-string entity ID, such as user id=0 or user id=False , as if no ID was supplied. The call falls through to the all-entities branch, fetches users() , and sends a DEL",
+   "topics": []
+  },
+  {
+   "title": "[Bounty Proposal][Docs] Indonesian (id) README translation (README.id.md)",
+   "url": "https://github.com/mem0ai/mem0/issues/8520",
+   "date": "2026-12-31T00:04:26Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：documentation。Hi Mem0 team, Following your CONTRIBUTING guide (issue first, wait for accepted ), I would like to propose adding an Indonesian translation of the README as README.id.md , and to ask whether this scope is eligible for an official bounty before I start any work. I searched for this exact title and ta",
+   "topics": []
+  },
+  {
+   "title": "[Feature] Use Neptune Analytics native vector search for node similarity search",
+   "url": "https://github.com/getzep/graphiti/issues/2456",
+   "date": "2026-12-30T22:17:56Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：needs-rfc、feature、scope:core。Before you file I searched existing issues and did not find an existing proposal. I read the contributing guide and will not open a feature pull request until the Graphiti team has discussed this issue and added rfc-approved . Affected component graphiti-core Size Large feature requiring design appr",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug] FalkorDB can lose an entity when remove episode runs during add episode",
+   "url": "https://github.com/getzep/graphiti/issues/2454",
+   "date": "2026-12-30T19:12:32Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description This is the add-side follow-up that I named in #2177. On FalkorDB, add episode writes the entities, their MENTI",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
    "title": "[Bug] The AI Moderator workflow no longer checks anything, because GitHub Models was retired",
    "url": "https://github.com/getzep/graphiti/issues/2451",
    "date": "2026-12-30T16:01:32Z",
@@ -105,6 +165,18 @@
    "project": "Cognee",
    "summary": "开放中的问题。标签：bug、needs-triage。Bug Description Cognee does not see where a sentence ends in Hindi, Urdu, or an Arabic question. These marks are missing from SENTENCE ENDINGS in cognee/tasks/chunks/chunk by word.py: - । and ॥ (Hindi) - ۔ (Urdu) - ؟ (Arabic and Urdu question mark) Because of this, a chunk can be cut in the middle o",
    "topics": []
+  },
+  {
+   "title": "[Question]: How should we test for query-only facts in recall digests?",
+   "url": "https://github.com/volcengine/OpenViking/issues/10198",
+   "date": "2026-12-30T09:42:58Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：question。Issue Origin Observed or reproduced in a real environment Your Question Would a small evaluation case for server-side recall rewrite be useful? In a comparison between a new plan and a past event, two local models cited a real memory URI for a detail supplied only in the current query. 5732 already",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
   },
   {
    "title": "memu-cli 0.11.1b1",
@@ -222,6 +294,41 @@
    "summary": "开放中的问题。标签：bug、scope:core。Before you file I searched existing issues and pull requests for the same problem. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description NeptuneDriver. sanitize parameters() serializes datetime parameters with raw datetime.isoformat() . T",
    "topics": [
     "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "MHkhan50/memorytrace-agent-memory-evidence-episodes",
+   "url": "https://huggingface.co/datasets/MHkhan50/memorytrace-agent-memory-evidence-episodes",
+   "date": "2026-12-30",
+   "type": "benchmark",
+   "project": "memorytrace-agent-memory-evidence-episodes",
+   "summary": "数据集新建，下载 0 次，点赞 2 次：MemoryTrace agent memory evidence episodes Synthetic questions with six candidate memories each (3,600 rows), simulator episode results, a noise sweep, and the answers of local models in the probe. Al",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "emgena/agent memory token budget evict guard teaser",
+   "url": "https://huggingface.co/datasets/emgena/agent_memory_token_budget_evict_guard_teaser",
+   "date": "2026-12-30",
+   "type": "benchmark",
+   "project": "agent_memory_token_budget_evict_guard_teaser",
+   "summary": "数据集新建，下载 31 次，点赞 1 次：Agent Long-Term Memory Token-Cap Guard MCP (Open-Core Community Teaser) Dual-Licensing Notice: This free HF Mirror teaser (server free.py, max 5 scans, & 50-sample train.parquet) is licensed under CC-",
+   "topics": [
+    "记忆评测与基准",
+    "参数与潜层记忆",
+    "长期记忆"
+   ]
+  },
+  {
+   "title": "emgena/agent memory pii scrub before persist teaser",
+   "url": "https://huggingface.co/datasets/emgena/agent_memory_pii_scrub_before_persist_teaser",
+   "date": "2026-12-30",
+   "type": "benchmark",
+   "project": "agent_memory_pii_scrub_before_persist_teaser",
+   "summary": "数据集新建，下载 28 次，点赞 1 次：Agent Memory Pre-Persist PII-Scrubber Guard MCP (Open-Core Community Teaser) Dual-Licensing Notice: This free HF Mirror teaser (server free.py, max 5 scans, & 50-sample train.parquet) is licensed unde",
+   "topics": [
+    "记忆评测与基准"
    ]
   },
   {
@@ -1019,6 +1126,18 @@
    "topics": []
   },
   {
+   "title": "[Bug] Node, community and episode cross-encoder rerankers drop candidates that share a name or content",
+   "url": "https://github.com/getzep/graphiti/issues/2383",
+   "date": "2026-12-24T07:27:06Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core ( graphiti core/search/search.py ) Bug description The node, community and episode cross-encoder rerankers key the passage map",
+   "topics": [
+    "知识图谱记忆",
+    "记忆检索"
+   ]
+  },
+  {
    "title": "[Feature]: Allow SuperAgent instances to configure timer creation beyond owner-only approval",
    "url": "https://github.com/volcengine/OpenViking/issues/9836",
    "date": "2026-12-24T06:06:12Z",
@@ -1241,6 +1360,17 @@
    "topics": []
   },
   {
+   "title": "[Bug]: OpenAI invalid prompt rejection skips the other VLM credentials and loses session memories",
+   "url": "https://github.com/volcengine/OpenViking/issues/9702",
+   "date": "2026-12-22T02:05:12Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。Issue Origin Observed or reproduced in a real environment Bug Description OpenAI can reject a memory-extraction request with HTTP 400 and code: invalid prompt . OpenViking classifies this as invalid request , stops at the first credential, and marks the session commit as failed. Any other model in v",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
    "title": "30 min to falsify an agent-governance idea (or confirm it)",
    "url": "https://github.com/getzep/graphiti/issues/2370",
    "date": "2026-12-21T19:59:09Z",
@@ -1283,6 +1413,15 @@
     "多智能体与共享记忆",
     "记忆治理与安全"
    ]
+  },
+  {
+   "title": "[Bug]: Memory split can delete the source when only some children were written",
+   "url": "https://github.com/volcengine/OpenViking/issues/9664",
+   "date": "2026-12-21T08:48:33Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "已关闭的问题。Issue Origin Reproduced locally with injected write failures in the existing unit fixture. No production data loss was observed. Bug Description During a memory split, MemoryUpdater removes failed destinations from the planned replacements. Any surviving destination still permits migration of the or",
+   "topics": []
   },
   {
    "title": "OpenViking",
@@ -1345,6 +1484,31 @@
    "summary": "新建开源仓库，64 星，Python：Long-term memory add-on for Skydive-style desktop agents, built on MIRIX",
    "topics": [
     "长期记忆"
+   ]
+  },
+  {
+   "title": "[Bug] Node dedup can merge an edge's materialized endpoint into the edge's other endpoint; resolve edge pointers then silently drops the edge",
+   "url": "https://github.com/getzep/graphiti/issues/2359",
+   "date": "2026-12-19T01:08:35Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When edge extraction materializes a new endpoint node (here, a value endpoint \"Aurelia Shipping mandatory port",
+   "topics": [
+    "知识图谱记忆",
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "[Bug] Single-entity numeric facts (\"X's Q2 margin was 14.6%\") are not extracted as edges, so default search can't retrieve them",
+   "url": "https://github.com/getzep/graphiti/issues/2358",
+   "date": "2026-12-19T01:05:47Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description I'm ingesting analyst notes that attach a value to one entity, such as \"Alderbrook Analytics's Q2 2026 operatin",
+   "topics": [
+    "知识图谱记忆",
+    "记忆写入与更新",
+    "记忆检索"
    ]
   },
   {
@@ -1548,6 +1712,17 @@
    ]
   },
   {
+   "title": "[Bug] add triplet adds an unsaved episode ID to duplicate edges",
+   "url": "https://github.com/getzep/graphiti/issues/2334",
+   "date": "2026-12-15T11:19:44Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。标签：bug、scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description When Graphiti.add triplet(source, edge, target) is called without an episode , it creates a temporary EpisodicN",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
    "title": "OpenAI Python drops earlier assistant replies from memory uploads when history contains ChatCompletionMessage objects",
    "url": "https://github.com/supermemoryai/supermemory/issues/2002",
    "date": "2026-12-13T17:46:27Z",
@@ -1582,6 +1757,29 @@
    "project": "Supermemory",
    "summary": "已关闭的问题。旧问题近期有更新（2026-12-23）。Replace all info from old accounts GDA.77alexander, and acknowledged the corruption n the company also have face to face customer service for developers world wide it just outrageous I'll be willing to finance it if need be in beginning",
    "topics": []
+  },
+  {
+   "title": "remove episode can store an empty summary for a surviving entity: the rebuild clears the summary, and its prompt allows the model to skip an entity with no summary",
+   "url": "https://github.com/getzep/graphiti/issues/2260",
+   "date": "2026-12-01T23:59:58Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Since #2025 (released in 0.31.2; read here on 0.32.1, and the code is the same on main ), remove episode rebuilds the summary of each surviving entity the removed episode mentioned ( graphiti.py , rebuild node summary ). It sets node.summary = '' (line 2753 in 0.32.1), then calls extract entity summ",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Benchmark Result Submission] SAWM & Basira Liquid Memory on LongMemEval-S: 98.4% / 98.6% (official GPT-4o judge), all 500 graded answers published",
+   "url": "https://github.com/xiaowu0162/LongMemEval/issues/61",
+   "date": "2026-11-28T16:59:04Z",
+   "type": "discussion",
+   "project": "LongMemEval",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。System: SAWM & Basira Liquid Memory, production Basira API (basira-api.sawm.io), deep recall of up to 320 memories. Reader: Claude Opus 5.5. Grading: the official evaluate qa.py , unchanged, GPT-4o judge, two independent passes: 98.4% (492/500) and 98.6% (493/500). With recall of up to 160 memories",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
   },
   {
    "title": "[Benchmark Result Submission] SAWM & Basira Liquid Memory on LoCoMo: 96% (categories 1-4, 1,540 questions), all graded answers published",
@@ -1659,6 +1857,17 @@
    ]
   },
   {
+   "title": "[Bug] Field(max length=N) on a list attribute is applied as a per-string length cap, dropping valid values",
+   "url": "https://github.com/getzep/graphiti/issues/2067",
+   "date": "2026-10-24T15:34:59Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。标签：scope:core。Before you file I searched existing issues and did not find a duplicate. I read the contributing guide and included a minimal reproduction. Affected component graphiti-core Bug description cap string attributes ( graphiti core/utils/maintenance/attribute utils.py ) takes the field-level max length f",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
    "title": "[Bug]: strands and claude-agent-sdk pinned to cognee<=1.1.2, mis-render 1.6 recall",
    "url": "https://github.com/topoteretes/cognee/issues/5890",
    "date": "2026-10-15T06:03:17Z",
@@ -1668,6 +1877,15 @@
    "topics": [
     "记忆检索"
    ]
+  },
+  {
+   "title": "Upgrade 1.4.x → 1.6.x with existing Kuzu/Ladybug graph DB: Database open fails — catalog-registered JSON extension missing from ~/.lbdb",
+   "url": "https://github.com/topoteretes/cognee/issues/5736",
+   "date": "2026-10-12T19:23:13Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。Summary Upgrading a self-hosted deployment from cognee/cognee:1.4.1 to cognee/cognee:1.6.3 with an existing Kuzu/Ladybug graph database makes the graph DB fail to open at startup. The Ladybug engine auto-loads the JSON extension that is registered in the existing database's catalog , from ~/.lbdb/ex",
+   "topics": []
   },
   {
    "title": "[Feature]: Deterministic source provenance tracking for long-term memory extraction and merge",
@@ -1682,6 +1900,15 @@
     "记忆检索",
     "长期记忆"
    ]
+  },
+  {
+   "title": "OpenAI LLM: support custom default headers (needed for OpenCode Go / session-header relays)",
+   "url": "https://github.com/mem0ai/mem0/issues/7526",
+   "date": "2026-10-01T13:12:21Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python、stale。Component Python SDK Description Use Case mem0 cannot be used with OpenCode Zen/Go as its LLM backend. OpenCode Go ( https://opencode.ai/zen/go/v1 , OpenAI-compatible) rejects every request that does not carry a stable x-opencode-session header: HTTP 400 {\"type\":\"error\",\"error\":{\"type\":\"MissingSessi",
+   "topics": []
   },
   {
    "title": "mem0-ts: fastembed ^2.1.0 downloads models from a Qdrant GCS bucket that is being shut down",
@@ -1710,6 +1937,15 @@
    "type": "discussion",
    "project": "Mem0",
    "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale、vector-store。Component sdk-python ( mem0/memory/main.py — safe deepcopy config / is sensitive field ) Description TL;DR: safe deepcopy config() redacts the boolean switch use azure credential because of the credential suffix, which makes the pydantic reconstruction throw and silently degrade the config to a plai",
+   "topics": []
+  },
+  {
+   "title": "TypeScript: Gemini Embedding 2 batches collapse to one vector and lose memories",
+   "url": "https://github.com/mem0ai/mem0/issues/7488",
+   "date": "2026-09-28T16:56:42Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-typescript、stale。Component TypeScript SDK Summary GoogleEmbedder.embedBatch() passes a string array as contents to /genai . For gemini-embedding-2 , the SDK normalizes that array into one multipart content item and the API returns one combined vector, not one vector per text. Mem0 then assigns undefined to su",
    "topics": []
   },
   {
@@ -1756,6 +1992,19 @@
   },
   {
    "title": "Request for review: open, matched memory benchmark protocol",
+   "url": "https://github.com/getzep/graphiti/issues/1925",
+   "date": "2026-09-25T13:42:24Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。Hello Graphiti maintainers, I maintain Agent Memory, an OSS local memory SDK. We are preparing a public benchmark suite and explicitly do not want to publish a \"better than Graphiti\" claim without a configuration you consider fair. The proposed protocol keeps these tracks separate: - retrieval: one",
+   "topics": [
+    "记忆评测与基准",
+    "知识图谱记忆",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "Request for review: open, matched memory benchmark protocol",
    "url": "https://github.com/mem0ai/mem0/issues/7453",
    "date": "2026-09-25T13:42:11Z",
    "type": "discussion",
@@ -1775,6 +2024,26 @@
    "summary": "开放中的问题。旧问题近期有更新（2026-12-30）。标签：sdk-python、stale。Description normalize facts is meant to turn LLM fact extraction output into a list of strings. It already unwraps list items shaped like {\"fact\": \"...\"} / {\"text\": \"...\"} . Two shapes still go wrong: 1. The full response object {\"facts\": [\"User likes Python\"]} is iterated as dict keys , so the resu",
    "topics": [
     "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "AzureOpenAIStructuredLLM: constructor crashes on None/dict/BaseLlmConfig (AttributeError/TypeError) because azure kwargs is accessed without AzureOpenAIConfig conversion",
+   "url": "https://github.com/mem0ai/mem0/issues/7428",
+   "date": "2026-09-23T20:44:36Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python、stale。Component Python SDK Summary AzureOpenAIStructuredLLM. init crashes on every config form except an already-built AzureOpenAIConfig : the class's own declared default ( config: Optional[BaseLlmConfig] = None ), any dict config, and any plain BaseLlmConfig all raise — AttributeError: 'BaseLlmConfig' o",
+   "topics": []
+  },
+  {
+   "title": "LLMReranker scores reasoning models by numbers inside , ranking relevant memories last",
+   "url": "https://github.com/mem0ai/mem0/issues/7426",
+   "date": "2026-09-23T18:55:16Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：sdk-python、stale。Component Python SDK Description Summary LLMReranker. extract score (mem0/reranker/llm reranker.py) takes the first number anywhere in the LLM response. Reasoning models (qwen3, deepseek-r1, served via Ollama, vLLM, Together, etc.) return a ... block before the answer, so any number mentioned while",
+   "topics": [
+    "记忆检索"
    ]
   },
   {
@@ -1811,6 +2080,26 @@
    "topics": []
   },
   {
+   "title": "semaphore gather leaves sibling queries running after search failure",
+   "url": "https://github.com/getzep/graphiti/issues/1860",
+   "date": "2026-09-09T10:33:45Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。What happened On current main ( eaa4128681bc53487138a4bbc22d58336ebe70d2 , 0.30.2), semaphore gather() returns the first child exception without cancelling and awaiting the other children. This affects the nested fan-out in Graphiti.search() : if one configured hybrid-search query raises, another qu",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[Bug]: Integration cards ignore active agent connections until a session exists",
+   "url": "https://github.com/topoteretes/cognee/issues/4957",
+   "date": "2026-09-07T10:37:58Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Description The dashboard and Integrations page infer whether Claude Code or Codex is connected only from rows returned by the sessions endpoint. A freshly registered agent connection can be active before it has produced a Q&A/session row, so the UI still renders Connect agent even though GET /api/v",
+   "topics": []
+  },
+  {
    "title": "Python V3 add returns failed fallback vector inserts as successful memories",
    "url": "https://github.com/mem0ai/mem0/issues/7201",
    "date": "2026-09-01T13:37:43Z",
@@ -1822,6 +2111,17 @@
    ]
   },
   {
+   "title": "[Bug] Edge cross-encoder reranking drops distinct edges with identical fact text",
+   "url": "https://github.com/getzep/graphiti/issues/1816",
+   "date": "2026-09-01T08:31:24Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Summary edge search() silently drops distinct EntityEdge results when two candidate edges have identical fact text and the cross-encoder reranker is enabled. The cross-encoder path builds a one-to-one mapping: fact to uuid map = {edge.fact: edge.uuid for edge in rrf edges} Later edges overwrite earl",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
    "title": "feat: Add native OpenCode local plugin support",
    "url": "https://github.com/MemTensor/MemOS/issues/2188",
    "date": "2026-07-30T01:53:02Z",
@@ -1829,6 +2129,17 @@
    "project": "MemOS",
    "summary": "已关闭的问题。旧问题近期有更新（2026-12-29）。标签：status:stale、area:plugin、status:needs-triage。Feature Request: OpenCode Local Plugin Support Problem Currently /memos-local-plugin only supports OpenClaw and Hermes Agent . There is no native plugin or adapter for OpenCode (v1.18.9+), which is a widely used open-source AI coding agent. OpenCode users can only integrate MemOS via the M",
    "topics": []
+  },
+  {
+   "title": "RFC: allow explicit MCP reranker provider configuration",
+   "url": "https://github.com/getzep/graphiti/issues/1697",
+   "date": "2026-07-28T04:59:59Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-30）。Problem After #1637, the MCP server automatically selects a reranker from the configured LLM provider, then the embedder provider, and finally local BGE. That fixes the hard OpenAI dependency, but operators cannot explicitly choose a different available reranker or force the local option. This matte",
+   "topics": [
+    "记忆检索"
+   ]
   },
   {
    "title": "Security: OWASP Agent Memory Guard for memory poisoning defense (ASI06)",
