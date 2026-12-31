@@ -1,0 +1,21 @@
+---
+import { business, businessLink } from '../../lib/business';
+import '../../styles/business.css';
+interface Props { current?: string }
+const { current } = Astro.props;
+const links = [
+  ['', '商业观察', '观察'], ['timeline', '时间线', '动态'], ['companies', '公司档案', '公司'], ['customers', '客户与合作', '客户'],
+  ['funding', '融资记录', '融资'], ['#partners', '潜在合作机会', '机会'],
+];
+---
+<header class="biz-nav">
+  <nav aria-label="商业动态">
+    {links.map(([path, name, short]) => (
+      <a href={path.startsWith('#') ? businessLink() + path : businessLink(path)}
+         aria-current={current === path ? 'page' : undefined} aria-label={name}>
+        <span>{name}</span><span class="biz-short">{short}</span>
+      </a>
+    ))}
+  </nav>
+  <time datetime={business.date}>核验于 {business.date.replaceAll('-', '.')}</time>
+</header>

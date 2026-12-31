@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/business/Nav.astro';
+import Filters from '../../components/business/Filters.astro';
+import { business, companies, businessLink, companyLink } from '../../lib/business';
+import { withBase } from '../../lib/content';
+---
+
+<Base title="公司库 · 商业观察" description="查阅国内外记忆产品的商业主体、买方、产品、具名关系和融资记录。">
+  <div class="biz" data-issue={business.date}>
+    <Nav current="companies" />
+    <header class="bl-head">
+      <h1>公司库</h1>
+      <p>从产品找到背后的公司。进入档案可以核对收费方式、客户证据和合作条件。</p>
+    </header>
+    <Filters view="companies" total={companies.length} />
+    <section id="biz-results" aria-label="公司档案目录">
+      {companies.map((company) => (
+        <article class="bl-row" data-company={company.slug} data-region={company.region} data-kind={company.kind}
+          data-search={[company.name, company.slug, company.location, ...company.products.map((p) => p.name)].join(' ')}>
+          <header>
+            <div class="bl-meta">{company.region} · {company.kind}</div>
+            <h2><a href={companyLink(company.slug)}>{company.name}</a></h2>
+            <small>{company.location}</small>
+            <time datetime={company.verified}>{company.verified} 核验</time>
+          </header>
+          <div>
+            <h3>{company.profile}</h3>
+            <p>{company.verdict}</p>
+            <div class="bl-links">
+              <a href={companyLink(company.slug)}>公司档案 →</a>
+              {company.customers.length > 0 &&
+                <a href={businessLink('customers') + '?company=' + company.slug}>具名关系 {company.customers.length}</a>}
+              {company.funding.length > 0 &&
+                <a href={businessLink('funding') + '?company=' + company.slug}>融资记录 {company.funding.length}</a>}
+            </div>
+          </div>
+          <div class="bl-side">
+            <small>核心产品</small>
+            <ul>
+              {company.products.map((product) => (
+                <li>
+                  {product.service
+                    ? <a class="biz-link" href={withBase('/services/' + product.service + '/')}>{product.name} →</a>
+                    : <a href={product.url} rel="noreferrer" target="_blank" title={product.label}>{product.name} ↗</a>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>

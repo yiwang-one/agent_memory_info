@@ -12,10 +12,12 @@ import { researchModules, verifyDeployment } from './verify-agent-deployment.mjs
 const target = 'https://github.com/yiwang-one/agent_memory_info.git';
 const main = 'refs/heads/main';
 const catalog = 'data/agent-catalog.json';
-const scope = [catalog, 'data/agents', 'data/agent-observations', 'data/research'];
+const scope = [catalog, 'data/agents', 'data/agent-observations', 'data/research', 'data/business'];
 const parts = ['brief', 'month', 'quarter', 'half', 'questions'];
 const services = ['mem0', 'memos', 'openviking', 'tdb-memory', 'zep', 'letta', 'hindsight', 'supermemory'];
-const usage = '用法：node scripts/publish-agent-edition.mjs [--dry-run] YYYY-MM-DD [--services] [--papers] [slug ...]';
+const business = ['overview', 'china', 'global-a', 'global-b'];
+const sectionNames = { services: '记忆服务', papers: '论文', business: '商业动态' };
+const usage = '用法：node scripts/publish-agent-edition.mjs [--dry-run] YYYY-MM-DD [--services] [--papers] [--business] [slug ...]';
 const beijing = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 const stat = file => lstatSync(file, { throwIfNoEntry: false });
 
@@ -42,12 +44,16 @@ function allowedPaths(root, date, slugs, modules) {
   const allowed = new Set(products.map(item => item.slug));
   ensure(slugs.every(slug => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && allowed.has(slug)), '未列入清单的产品');
   const paths = [...parts.map(key => dir + '/' + key + '.json'), ...new Set(slugs.map(slug => 'data/agents/' + slug + '.json'))];
-  if (modules.length) folder(join(data, 'research'));
+  if (modules.includes('services') || modules.includes('papers')) folder(join(data, 'research'));
   if (modules.includes('services')) {
     folder(join(data, 'research', 'services'));
     paths.push('data/research/services.json', ...services.map(slug => 'data/research/services/' + slug + '.json'));
   }
   if (modules.includes('papers')) paths.push('data/research/papers.json', 'data/research/subjects.json');
+  if (modules.includes('business')) {
+    folder(join(data, 'business'));
+    paths.push(...business.map(name => 'data/business/' + name + '.json'));
+  }
   return paths;
 }
 
@@ -58,7 +64,7 @@ function publicFile(root, path, date) {
   const key = /(?:\bgh[pousr]_\w{22,}|\bgithub_pat_\w{20,}|\bsk-[a-z\d_-]{20,}|\bAKIA[A-Z\d]{16}|-----BEGIN [\w ]*PRIVATE KEY|https?:\/\/[^/\s]+:[^/\s]+@|(?:api[_-]?key|access[_-]?token|client_secret|password)["']?\s*[:=]\s*["']?[\w./+-]{8,})/i;
   const local = /(?:file:\/\/\/|\b[a-z]:[\\/]+(?:users|project|software|documents and settings)[\\/]+|(?:^|["'\s(])\/(?:Users|home)\/[\w.-]+\/|https?:\/\/(?:localhost|127\.0\.0\.1)(?=[/:]))/i;
   ensure(!key.test(text) && !local.test(text), '疑似凭据或本机路径，停止发布：' + path);
-  if (path.startsWith('data/research/')) {
+  if (path.startsWith('data/research/') || path.startsWith('data/business/')) {
     let issue;
     try {
       issue = JSON.parse(text.replace(/^\uFEFF/, ''))?.date;
@@ -132,7 +138,7 @@ export function publishAgentEdition(root, args, { remote = target, today, build 
         git('diff', '--no-renames', '--name-only', '-z', parent, '--', ...scope),
         git('ls-files', '--others', '-z', '--', ...scope),
       ].join('').split('\0').filter(Boolean);
-      ensure(changes.every(path => paths.includes(path)), '存在未授权的核心 Agent 或研究资料变动');
+      ensure(changes.every(path => paths.includes(path)), '存在未授权的核心 Agent、研究资料或商业动态变动');
       return new Map(paths.map(path => [path, publicFile(root, path, date)]));
     }
     baseline();
@@ -154,7 +160,7 @@ export function publishAgentEdition(root, args, { remote = target, today, build 
     let sha = parent;
     let status = dry ? 'dry-run' : 'unchanged';
     if (!dry && tree !== git('rev-parse', parent + '^{tree}')) {
-      const sections = ['核心 Agent 技术观察', ...modules.map(name => name === 'services' ? '记忆服务' : '论文')];
+      const sections = ['核心 Agent 技术观察', ...modules.map(name => sectionNames[name])];
       sha = git('commit-tree', tree, '-p', parent, '-m', '忆术：更新' + sections.join('、') + ' ' + date);
       record('pushing ' + sha);
       // 只推确切提交。拒绝非快进，远端拒绝时本地分支及暂存区仍原样。

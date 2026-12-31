@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/business/Nav.astro';
+import Cite from '../../components/business/Cite.astro';
+import Trial from '../../components/business/Trial.astro';
+import { companies, business, businessLink, type Company } from '../../lib/business';
+import { serviceLink } from '../../lib/research';
+export const getStaticPaths = () => companies.map(company => ({ params: { slug: company.slug }, props: { company } }));
+interface Props { company: Company }
+const { company: c } = Astro.props;
+const query = '?company=' + c.slug;
+---
+<Base title={c.name + ' · 公司档案'} description={c.profile}>
+  <div class="biz" data-issue={business.date}>
+    <Nav current="companies" />
+    <header class="biz-profile">
+      <div class="biz-kicker">{c.region} · {c.location}　/　{c.kind}</div>
+      <h1>{c.name}</h1>
+      <p class="biz-intro">{c.profile}</p>
+      <p>{c.verdict}</p>
+      <div class="biz-links"><time datetime={c.verified}>档案核验于 {c.verified}</time>
+        <a href="#customers">查客户与付费 ↓</a><a href="#funding">融资记录 ↓</a><a href="#opportunity">潜在合作 ↓</a>
+      </div>
+    </header>
+    <div class="biz-columns">
+      <div>
+        <section class="biz-section" id="products">
+          <div class="biz-head"><h2>核心产品</h2></div>
+          {c.products.map(p => (
+            <article class="biz-entry">
+              <h3>{p.name}</h3>
+              <p>{p.use}</p>
+              <div class="biz-links">
+                {p.service && <a href={serviceLink(p.service)}>技术架构与接入 →</a>}
+                <Cite source={p} />
+              </div>
+            </article>
+          ))}
+        </section>
+        <section class="biz-section" id="sales">
+          <div class="biz-head"><h2>商业化进展</h2></div>
+          {c.sales.map(s => (
+            <article class="biz-entry biz-pair">
+              <b>{s.type}</b>
+              <div><p>{s.fact}</p><Cite source={s} /></div>
+            </article>
+          ))}
+        </section>
+        <section class="biz-section" id="customers">
+          <div class="biz-head"><h2>客户与合作</h2>
+            {c.customers.length > 0 && <a href={businessLink('customers') + query}>按关系筛选 →</a>}
+          </div>
+          {c.customers.map(r => (
+            <article class="biz-entry">
+              <small>{r.status}　/　{r.proof}</small>
+              <h3>{r.name} · {r.product}</h3>
+              <p>{r.use}</p>
+              <div class="biz-links">
+                <span>付费 · {r.payment}</span>
+                {r.scaleUrl ? <a href={r.scaleUrl} rel="noreferrer" target="_blank">用量 · {r.scale} ↗</a> : <span>用量 · {r.scale}</span>}
+                <Cite source={r} />
+              </div>
+            </article>
+          ))}
+          {!c.customers.length && <p>尚未核实可公开列出的具名客户或合作关系。</p>}
+        </section>
+        <section class="biz-section" id="funding">
+          <div class="biz-head"><h2>融资记录</h2>
+            <a href={businessLink('funding')}>跨公司查询 →</a>
+          </div>
+          {c.funding.map(f => (
+            <article class="biz-entry">
+              <small><time datetime={f.date}>{f.date}</time>　{f.round}</small>
+              <h3>{f.amount}</h3>
+              <p>投资方 · {f.investors}</p>
+              <p>{f.scope}</p>
+              <Cite source={f} />
+            </article>
+          ))}
+          {!c.funding.length && <p>暂无可核实的相关轮次。母公司的其他融资不计入。</p>}
+        </section>
+      </div>
+      <aside>
+        <section class="biz-section" id="opportunity">
+          <div class="biz-head"><h2>潜在合作机会</h2><small>待验证的假设</small></div>
+          <Trial item={c.opportunity} />
+          <div class="biz-links"><a href={businessLink() + '#partners'}>本期优先验证的方向 →</a></div>
+        </section>
+        <section class="biz-section">
+          <div class="biz-head"><h2>待核实的问题</h2></div>
+          <p>{c.limits}</p>
+        </section>
+        <section class="biz-section" id="events">
+          <div class="biz-head"><h2>关键动态</h2></div>
+          {c.events.map(e => (
+            <article class="biz-entry">
+              <small><time datetime={e.date}>{e.date}</time>　{e.type}</small>
+              <h3>{e.title}</h3><p>{e.impact}</p><Cite source={e} />
+            </article>
+          ))}
+          {!c.events.length && <p>尚未核实可独立列出的商业事件。</p>}
+        </section>
+      </aside>
+    </div>
+    <div class="biz-links"><a href={businessLink('companies')}>← 返回公司库</a><a href={businessLink()}>本期观察 →</a></div>
+  </div>
+</Base>

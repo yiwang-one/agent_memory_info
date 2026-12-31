@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-31",
+  "companies": [
+    {
+      "slug": "mem0",
+      "name": "Mem0",
+      "region": "海外",
+      "location": "美国旧金山（YC S24）",
+      "kind": "创业公司",
+      "verified": "2026-12-31",
+      "profile": "面向开发者与客服团队的托管记忆层，卖点是单遍抽取、身份作用域与低token召回",
+      "verdict": "已平台化并改两段式定价，2400万美元融资有官方公告；具名客户全部为厂商博客案例且无付款证据，注册主体是Embedchain, Inc.（DBA Mem0），平台真实收入与客户数未披露。",
+      "products": [
+        {
+          "name": "Mem0 Platform",
+          "service": "mem0",
+          "use": "托管记忆API：按用户/Agent/应用/会话作用域存取，单遍ADD抽取，语义+BM25+实体并行召回；图记忆、用户画像、Dream整理、SSO与私有部署在Custom档",
+          "label": "Mem0 官方定价页",
+          "url": "https://mem0.ai/pricing"
+        },
+        {
+          "name": "Mem0 OSS",
+          "service": "mem0",
+          "use": "Apache-2.0开源SDK与自托管服务器，向量库可插拔；图记忆等高级结构不在开源版，开源与托管体验割裂，高分基准仅测托管闭源优化",
+          "label": "Mem0 GitHub 仓库",
+          "url": "https://github.com/mem0ai/mem0"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "Free加Custom两段（2026-12-31官方定价页核实，美元）：Free首30天每月1万adds、1千retrievals，自带LLM key为5万adds、1万retrievals，超量按量计费并设月度上限；Custom按量谈定，解锁图记忆、Dream、SSO、审计与本地部署，价格面议",
+          "label": "Mem0 官方定价页",
+          "url": "https://mem0.ai/pricing"
+        },
+        {
+          "type": "业务规模",
+          "fact": "官网首页自报1B+ API调用、250K+开发者、70K+ GitHub stars（2026-12-31核验），无时间区间与付费免费拆分，均为厂商口径",
+          "label": "Mem0 官网首页",
+          "url": "https://mem0.ai/"
+        }
+      ],
+      "customers": [
+        {
+          "name": "Sunflower",
+          "product": "Mem0 Platform",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "戒瘾数字健康应用Sunflower把Mem0 Platform接入AI陪伴做跨会话记忆，CEO Koby Conrad具名称一天完成集成、token用量降约70-80%（2025-05-16发布、页面2026-10-05更新）；8万+用户与日2万+条消息是应用全量口径，非Mem0接入量，无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Mem0 官方博客 Sunflower 案例",
+          "url": "https://mem0.ai/blog/how-sunflower-scaled-personalized-recovery-support-to-80-000-users-with-mem0"
+        },
+        {
+          "name": "RevisionDojo",
+          "product": "Mem0 Platform",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "辅导平台RevisionDojo的CTO Michael Tong具名称周末完成集成、token成本降40%，课堂工具按学生历史拉取记忆；官方博客案例，数字为厂商口径，无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Mem0 官方博客 RevisionDojo 案例",
+          "url": "https://mem0.ai/blog/how-revisiondojo-enhanced-personalized-learning-with-mem0"
+        },
+        {
+          "name": "Opennote",
+          "product": "Mem0 Platform",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "AI学习伴侣Opennote联合创始人Abhi Arya的证言出现在官网Customers栏（每提示少40%token）；仅一句具名证言，无详细案例页，无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Mem0 官网首页 Customers 栏",
+          "url": "https://mem0.ai/"
+        }
+      ],
+      "funding": [
+        {
+          "date": "2025-10-28",
+          "round": "A 轮",
+          "amount": "A轮2000万美元为TechCrunch拆分口径，官方公告仅称Seed加A轮合计2400万美元（其中种子390万美元为此前未公告）",
+          "investors": "Basis Set Ventures领投，Peak XV Partners、GitHub Fund、Y Combinator、Kindred Ventures参投",
+          "scope": "公司整体；官方公告未拆分两轮金额，TechCrunch拆分为A轮2000万美元加未公告种子390万美元，种子日期未核实故不单列；本轮后未核到新融资",
+          "label": "Mem0 官方 Series A 公告页",
+          "url": "https://mem0.ai/series-a"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-09-23",
+          "type": "产品",
+          "title": "插件群统一检索策略发布",
+          "impact": "OpenClaw 1.2.1、OpenCode 0.4.1、Pi 0.3.2、DeepSeek 0.3.2等插件统一召回策略，扩展编码与Agent工具链入口；属产品节奏信号，非商业合同",
+          "label": "Mem0 GitHub Releases",
+          "url": "https://github.com/mem0ai/mem0/releases"
+        },
+        {
+          "date": "2025-05-16",
+          "type": "客户",
+          "title": "Sunflower 具名案例发布",
+          "impact": "首个带量化结果的具名生产案例（一天集成、token降约70-80%），支撑开发者自助采用叙事；数字均为厂商与客户自报",
+          "label": "Mem0 官方博客",
+          "url": "https://mem0.ai/blog/how-sunflower-scaled-personalized-recovery-support-to-80-000-users-with-mem0"
+        }
+      ],
+      "opportunity": {
+        "title": "个人陪伴与辅导类应用的零摩擦自助接入",
+        "scenario": "买方是AI陪伴、辅导类小团队；Mem0 Free档首30天模型调用由平台承担、终端用户数不限、自助发key，若召回质量稳定可替代自建记忆管线；成立条件是开源与托管质量差可接受且超量账单低于自建成本",
+        "pilot": "同一会话语料分组对照Mem0 Platform与自建向量RAG（对照组另设需人工开通的注册流程），指标为接入完成率、7日召回命中准确率、每轮增量token成本；失效条件为记忆污染致任务成功率下降或密钥滥用引发安全事件",
+        "stop": "出现记忆污染导致主流程答错，或按量账单超过同等规模自建基础设施成本",
+        "label": "Sunflower 具名案例",
+        "url": "https://mem0.ai/blog/how-sunflower-scaled-personalized-recovery-support-to-80-000-users-with-mem0"
+      },
+      "limits": "平台客户数、收入与付费转化未披露；1B+ API调用仅首页自报；官方Series A公告自称被AWS选为其新Agent SDK独家记忆供应商，AWS侧文档未证实；官网客户墙多为图片、名单未读全；2026-10定价改制缺官方存档页。下轮核平台changelog增量、Custom档成交线索与具名企业客户。"
+    },
+    {
+      "slug": "zep",
+      "name": "Zep",
+      "region": "海外",
+      "location": "美国（Zep Software, Inc.，特拉华州法人，YC 2024）",
+      "kind": "创业公司",
+      "verified": "2026-12-31",
+      "profile": "面向AI产品团队的企业Agent上下文层，卖点是双时间轴知识图谱与治理合规",
+      "verdict": "从记忆单品转向企业上下文层，按量计费与SOC 2 Type II、BYOC齐备；具名案例真实但全为厂商官网口径，融资只有第三方数据库与研究报道且互相冲突，公司从未官方披露，自报近100万美元ARR未审计。",
+      "products": [
+        {
+          "name": "Zep Cloud",
+          "service": "zep",
+          "use": "托管上下文与记忆API：双时间轴时序知识图谱、每用户一图、ABAC治理与审计，v4 Context API自报p95检索低于100毫秒；Enterprise支持客户VPC内部署与自带密钥",
+          "label": "Zep 官方定价页",
+          "url": "https://www.getzep.com/pricing"
+        },
+        {
+          "name": "Graphiti",
+          "service": "zep",
+          "use": "Apache-2.0开源时序知识图谱库，2026-12-17发布1.0稳定API；可自托管的Community Edition服务器已于2025年4月停维，开源主要作为云端获客入口",
+          "label": "Graphiti 1.0 发布公告",
+          "url": "https://www.getzep.com/blog/graphiti-release-announcement/"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "Free then Metered加Enterprise（2026-12-31官方定价页核实，美元）：每月1万条消息免费、超出每千条1.25美元；业务数据5MB免费、超出每MB 2.50美元；不收消息与数据存储费；Enterprise限额与SLA面议",
+          "label": "Zep 官方定价页",
+          "url": "https://www.getzep.com/pricing"
+        },
+        {
+          "type": "收入披露",
+          "fact": "451Research报告（Zep官网转载，2026-04-10）称Zep自报接近100万美元ARR（2024年口径）、多数客户为Pre-IPO公司且财富500占比在升；第三方研究口径，未经审计",
+          "label": "451Research Coverage Initiation: Zep",
+          "url": "https://www.getzep.com/downloads/451Research_Reprint_ZepSoftware_10APR2026.pdf"
+        },
+        {
+          "type": "商业路径",
+          "fact": "定价页挂初创5000美元订阅抵扣申请入口；Emerging计划面向融资100万至1000万美元阶段公司，年费约1.3万美元（官网页，2026-12-31档案复核）",
+          "label": "Zep for Emerging Companies",
+          "url": "https://www.getzep.com/emerging/"
+        }
+      ],
+      "customers": [
+        {
+          "name": "Athena Intelligence",
+          "product": "Zep Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "自主决策AI公司Athena用Zep Cloud构建对话助手Tia，创始人Brendon Geils与平台工程师具名；案例称集成到生产上线约两周、Athena内部评测上下文准确率提升97%、重复输入减少91%、冗余任务减少45%，页面无日期，均为厂商与客户自报，无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Zep Case Study: Athena Intelligence",
+          "url": "https://www.getzep.com/customers/athena-intelligence/"
+        },
+        {
+          "name": "FlockX",
+          "product": "Zep Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "位置社交产品FlockX用Zep为AI sidekick维护用户偏好与群组共享图（Group Graphs），官网具名案例；详情页无量化结果，列表页仍标互动提升85%、响应加快60%但详情页不含该数字，以详情页为准；无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Zep Case Study: FlockX",
+          "url": "https://www.getzep.com/customers/flockx/"
+        },
+        {
+          "name": "Jaimee AI",
+          "product": "Zep Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "女性情绪陪伴应用Jaimee AI用Zep的记忆、情感分析与SOC 2合规能力，联合创始人Sreyna Rath、Camilla Cooke具名，案例称已上架应用商店并推进企业试点；列表页自报留存90%、日互动增75%，详情页无对应数字；无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Zep Case Study: Jaimee AI",
+          "url": "https://www.getzep.com/customers/jaimee-ai/"
+        }
+      ],
+      "funding": [
+        {
+          "date": "2024-03-05",
+          "round": "加速器",
+          "amount": "50万美元",
+          "investors": "Engineering Capital、Root Ventures、Y Combinator",
+          "scope": "公司整体；第三方融资数据库口径，非公司官方公告",
+          "label": "Caplight：Zep AI funding history",
+          "url": "https://www.caplight.com/company/getzep"
+        },
+        {
+          "date": "2023-11-17",
+          "round": "种子轮",
+          "amount": "180万美元",
+          "investors": "Engineering Capital、Step Function VC、Y Combinator",
+          "scope": "公司整体；累计口径冲突：451Research（官网转载）称2024年入YC后扩展至740万美元，PitchBook记录合计约230万美元，Caplight拆分180万加50万，公司未官方披露；本轮未核到后续轮次",
+          "label": "Caplight：Zep AI funding history",
+          "url": "https://www.caplight.com/company/getzep"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-17",
+          "type": "产品",
+          "title": "Graphiti 1.0 稳定 API 发布",
+          "impact": "单一稳定API、并发摄取与实体类型层级收口，开源侧为云版图记忆铺路；属工程里程碑而非商业披露",
+          "label": "Zep 官方博客",
+          "url": "https://www.getzep.com/blog/graphiti-release-announcement/"
+        },
+        {
+          "date": "2026-12-01",
+          "type": "产品",
+          "title": "内容策略上线",
+          "impact": "在事实持久化前过滤用户提供的敏感内容，面向合规敏感买方；changelog本轮复读仅到2026-10-01，具体上线日以博客为准待复核",
+          "label": "Zep 官方博客",
+          "url": "https://www.getzep.com/blog/sensitive-data-agent-context/"
+        }
+      ],
+      "opportunity": {
+        "title": "受监管行业Agent的上下文合规验证",
+        "scenario": "买方是法律、金融、医疗领域已过SOC 2门槛的AI应用公司，Zep Cloud的ABAC、审计日志、双时间轴失效处理与BYOC是卖点；成立条件是治理确实是采购理由且客户愿按消息量持续付费",
+        "pilot": "同一任务集分组跑开启内容策略与ABAC的Zep Cloud对未开治理的默认图，指标为敏感信息泄漏率、错误率、千次调用端到端延迟与成本；失效条件为通用RAG加权限中间层以明显更低成本达到同等合规水平",
+        "stop": "通用RAG加权限中间层达到同等合规且成本显著更低",
+        "label": "Athena Intelligence 具名案例",
+        "url": "https://www.getzep.com/customers/athena-intelligence/"
+      },
+      "limits": "总客户数、调用量与收入未披露；融资存在740万、230万、280万美元多种冲突口径且无官方公告；Select Customers客户墙为图片未读全；列表页Athena证言署名Sarah Johnson CTO与详情页人员清单不符，以详情页为准；Graphiti star数三种口径未统一；Setup Agent与后量子迁移计划本轮未能复读。下轮核公司官方融资口径与changelog增量。"
+    },
+    {
+      "slug": "letta",
+      "name": "Letta",
+      "region": "海外",
+      "location": "美国旧金山（Jackson Square，实体注册名官网未披露）",
+      "kind": "创业公司",
+      "verified": "2026-12-31",
+      "profile": "面向Agent产品团队的有状态Agent平台，卖点是记忆块分层记忆与云端托管",
+      "verdict": "以研究叙事带动产品，具名案例真实（Bilt、11x、Kognitos）但全为厂商官网口径；开发重心转向自家Letta Code、服务器主仓库2026-10-18后停更，注册主体名未在任何官方页披露，云端收入未披露。",
+      "products": [
+        {
+          "name": "Letta Cloud",
+          "service": "letta",
+          "use": "托管有状态Agent与记忆API：核心记忆块、召回记忆、档案记忆三层，ADE调试环境、Conversations API与Context Repositories；按credits计费，可自带API key",
+          "label": "Letta 官方定价文档",
+          "url": "https://docs.letta.com/pricing"
+        },
+        {
+          "name": "Letta Code",
+          "service": "letta",
+          "use": "记忆优先的自家编码Agent CLI，高频迭代（v0.34.108，2026-12-18）；与通用编码Agent直接竞争，模糊了记忆API业务边界",
+          "label": "Letta Code 产品页",
+          "url": "https://www.letta.com/agent/"
+        },
+        {
+          "name": "Letta OSS",
+          "service": "letta",
+          "use": "Apache-2.0服务器可自托管；主仓库最后推送2026-10-18、最新release 0.16.8（2026-05-14），维护放缓，重心转向Letta Code仓库",
+          "label": "letta-ai/letta 仓库",
+          "url": "https://github.com/letta-ai/letta"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "Free 0美元（3个有状态Agent、每记忆仓库5MiB）；Pro 20美元/月含20美元credits（20个Agent、50MiB）；Teams Pro 20美元/席/月；Enterprise按量定制（2026-12-31官方定价页核实，美元）；云沙箱每小时0.24/0.47/0.70美元，服务端工具0.00015美元/秒",
+          "label": "Letta 官方定价文档",
+          "url": "https://docs.letta.com/pricing"
+        },
+        {
+          "type": "业务规模",
+          "fact": "未披露平台客户数与收入；仅单客户口径：Bilt自报超百万个按权益定制的推荐Agent运行、峰值数千万实例，11x自报opt-in客户从3家增至85家，均无时间点与口径定义",
+          "label": "Letta 官网案例页",
+          "url": "https://www.letta.com/case-studies/bilt/"
+        }
+      ],
+      "customers": [
+        {
+          "name": "Bilt",
+          "product": "Letta Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "房租积分与社区商业平台Bilt用Letta记忆块做个性化推荐：Anthropic批处理让记忆Agent写入共享块、快模型实时推理，CTO Kosta Krauth与首席工程师Andrew Fitz具名；自报超百万推荐Agent、峰值数千万实例；页面无日期，数字为自报，无付款证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Letta Case Study: Bilt",
+          "url": "https://www.letta.com/case-studies/bilt/"
+        },
+        {
+          "name": "11x",
+          "product": "Letta Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "B2B销售自动化公司11x在Letta Cloud上构建Alice Deep Research Agent（检索Pinecone知识库并展示推理），Head of Growth Keith Fearon等具名称72小时建成并直接带上生产，opt-in客户从3家增至85家；案例无日期，85家是其自有产品客户数而非Letta接入量",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Letta Case Study: 11x",
+          "url": "https://www.letta.com/case-studies/11x/"
+        },
+        {
+          "name": "Kognitos",
+          "product": "Letta Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "企业自动化公司Kognitos用Letta为一家物流客户构建经营分析Agent（跨4000余表自主检索推理），Vansh Khanna具名称一天原型转生产就绪；案例称客户因此批准近50万美元扩容，但那是Kognitos自身合同收入，不构成Letta的付费证据",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Letta Case Study: Kognitos",
+          "url": "https://www.letta.com/case-studies/kognitos/"
+        }
+      ],
+      "funding": [
+        {
+          "date": "2024-09-24",
+          "round": "种子轮",
+          "amount": "1000万美元",
+          "investors": "Felicis领投，Sunflower Capital、Essence VC参投，天使含Jeff Dean、Clem Delangue、Cristobal Valenzuela等",
+          "scope": "公司整体；官方新闻稿2024-09-24发布，TechCrunch 2024-09-23先行报道；本轮未核到后续轮次，PitchBook最新交易仍为该1000万美元",
+          "label": "Letta 官方新闻稿（PR Newswire）",
+          "url": "https://www.prnewswire.com/news-releases/berkeley-ai-research-lab-spinout-letta-raises-10m-seed-financing-led-by-felicis-to-build-ai-with-memory-302257004.html"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-18",
+          "type": "产品",
+          "title": "Letta Code v0.34.108 发布",
+          "impact": "修复子Agent分叉上下文排序并把分叉简报上限提到5000字符，印证开发重心在自家编码Agent而非记忆服务器",
+          "label": "GitHub Releases",
+          "url": "https://github.com/letta-ai/letta-code/releases/tag/v0.34.108"
+        },
+        {
+          "date": "2025-12-16",
+          "type": "产品",
+          "title": "Letta Code 发布",
+          "impact": "自报Terminal-Bench模型无关开源Agent第一，标志从记忆API厂商转向第一方Agent产品，与通用编码Agent正面竞争；跑分为厂商自报",
+          "label": "Letta 官方博客",
+          "url": "https://www.letta.com/blog/"
+        }
+      ],
+      "opportunity": {
+        "title": "Bilt 式每用户记忆块推荐方案的复制",
+        "scenario": "买方是需要个性化但不接受微调成本的消费应用团队；Letta分层记忆架构（强模型批处理整理共享块、快模型实时推理）已有Bilt具名生产先例；成立条件是质量与成本同时优于微调和纯RAG",
+        "pilot": "同一交易数据集分组跑Letta记忆块架构、微调模型与向量RAG，固定评测集与模型版本，比较推荐质量、每千次推理成本与更新延迟；失效条件为质量差距小于2个百分点且成本优势低于30%",
+        "stop": "记忆块方案相对微调与RAG无同时的质量加成本优势",
+        "label": "Bilt 具名案例",
+        "url": "https://www.letta.com/case-studies/bilt/"
+      },
+      "limits": "注册法律实体名未在官网、隐私政策与仓库LICENSE（仅Letta authors）披露；Letta Cloud客户总数、托管Agent数与收入未披露；Bilt数千万实例无时间点与口径定义；Kognitos的50万美元扩容是客户对Kognitos的合同，不是Letta收入；Hunt Club案例正文未逐篇核实；第三方监测称12-22有v0.34.111未在GitHub确认。下轮核实体注册信息与案例发布日期。"
+    },
+    {
+      "slug": "supermemory",
+      "name": "Supermemory",
+      "region": "海外",
+      "location": "美国旧金山",
+      "kind": "创业公司",
+      "verified": "2026-12-31",
+      "profile": "面向Agent与App开发者的托管记忆API，卖点是事实图谱、用户画像与自研整理模型",
+      "verdict": "规模数字全部自报（10万+组织、月万亿token）且未找到任何具名生产客户与付款证据；定价透明、SOC 2 Type II齐备，Learner-1显示自研小模型是成本抓手，但引擎闭源、主体口径混杂（官网隐私页仍署创始人个人）。",
+      "products": [
+        {
+          "name": "Supermemory Cloud",
+          "service": "supermemory",
+          "use": "托管记忆与上下文API：从对话文档抽取可更新派生会遗忘的事实图、维护用户画像，含SuperRAG、连接器与编码Agent插件；记忆引擎闭源，运行于官方云或Scale与Enterprise档自有基础设施",
+          "label": "About supermemory",
+          "url": "https://supermemory.ai/about/"
+        },
+        {
+          "name": "supermemory local",
+          "service": "supermemory",
+          "use": "免费自托管二进制，上限1万存储文档，本地嵌入可配Ollama完全离线；非开源，退路弱于同价对手",
+          "label": "About supermemory 自托管问答",
+          "url": "https://supermemory.ai/about/"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "Free 0美元（月100万token处理加1万次检索）、Pro 19美元（200万token加10万次）、Scale 399美元（8000万token加2000万次）、Enterprise定制；Pro与Scale超量按每千token 0.01美元、每千次检索0.10美元（2026-12-31官方定价页核实，美元）；About页FAQ另称Free每月含5美元额度，两处口径待统一",
+          "label": "Supermemory 官方定价页",
+          "url": "https://supermemory.ai/pricing"
+        },
+        {
+          "type": "业务规模",
+          "fact": "About页自报10万+组织、数千万终端用户、月1万亿+token（页面自注2026-11-06复核），Learner-1博客称Cloud日新增记忆数十万条（2026-12-22）；均无付费免费拆分，无法交叉核验",
+          "label": "About supermemory",
+          "url": "https://supermemory.ai/about/"
+        },
+        {
+          "type": "商业路径",
+          "fact": "Startup Program提供1000美元Pro credits（6个月）加团队协作（官方定价页，2026-12-31核验）",
+          "label": "Supermemory 官方定价页",
+          "url": "https://supermemory.ai/pricing"
+        }
+      ],
+      "customers": [],
+      "funding": [
+        {
+          "date": "2025-10-06",
+          "round": "种子轮",
+          "amount": "公司自报300万美元，TechCrunch报道260万美元，两口径不一致",
+          "investors": "Susa Ventures、Browder Capital、SF1.vc共同领投；官方天使名单为Dane Knecht、Theo Browne、David Cramer、Julian Weisser等，TechCrunch另列Jeff Dean、Logan Kilpatrick，官方名单未见",
+          "scope": "公司整体；官方博客2025-10-06发布，TechCrunch同日报道260万美元且金额口径不一致，未见公司澄清；本轮未核到后续轮次",
+          "label": "supermemory 官方博客融资公告",
+          "url": "https://supermemory.ai/blog/supermemory-raises-3-million-and-building-the-best-memory-engine-for-llms/"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-22",
+          "type": "产品",
+          "title": "Learner-1 梦境模型发布",
+          "impact": "自研离线记忆整理模型，自报94.3%准确率、以远低于前沿模型的成本达到记忆基准SOTA，并称已在Cloud上线一个多月、日新增记忆数十万条；全部厂商自报、无独立复现，指向其成本竞争策略",
+          "label": "Introducing Learner-1",
+          "url": "https://supermemory.ai/learner-1/"
+        }
+      ],
+      "opportunity": {
+        "title": "高token消费平台的离线整理降本",
+        "scenario": "买方是月token量巨大、记忆质量要求中等的AI邮件客户端、陪伴与客服产品；Learner-1式异步小模型整理若替代实时大模型抽取，可直接压缩推理账单；成立条件是离线整理延迟在偏好快速变化场景可接受",
+        "pilot": "同一对话流分组跑实时大模型抽取对Learner-1离线整理，固定评测集，比较事实准确率、画像更新延迟与每百万token端到端成本；失效条件为离线延迟导致偏好变化场景答错",
+        "stop": "质量差距超过5个百分点，或画像更新延迟超出交互场景容忍",
+        "label": "Learner-1 发布页",
+        "url": "https://supermemory.ai/learner-1/"
+      },
+      "limits": "未找到具名生产客户案例与付款证据，官方融资博客仅单方提及企业客户Cluely、Composio与开源项目Scira AI（2025-10-06，无使用细节，未列入customers）；10万+组织与月万亿token无法交叉核验，口径可能含历史与免费用户；法律主体名仅见Stripe应用市场开发者名Supermemory Inc.，官网隐私页仍署创始人个人（2024旧版）；融资300万与260万美元差异未由公司澄清；Company Brain连接源与上线日期未逐条核changelog；Learner-1模型规模与训练细节未披露。下轮核主体注册信息与具名客户线索。"
+    }
+  ]
+}

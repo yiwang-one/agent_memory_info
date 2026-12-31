@@ -7,10 +7,10 @@ import { setTimeout as wait } from 'node:timers/promises';
 const site = 'https://yiwang-one.github.io/agent_memory_info/agents/';
 const validSha = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 
-const sections = ['services', 'papers'];
+const sections = ['services', 'papers', 'business'];
 export function researchModules(flags) {
   if (new Set(flags).size !== flags.length || flags.some(flag => !sections.some(name => flag === '--' + name))) {
-    throw Error('研究模块参数仅支持 --services 和 --papers，各限一次');
+    throw Error('研究模块参数仅支持 --services、--papers 和 --business，各限一次');
   }
   return flags.map(flag => flag.slice(2));
 }

@@ -20,6 +20,7 @@ const overview = 'data/research/services.json';
 const details = ['mem0', 'memos', 'openviking', 'tdb-memory', 'zep', 'letta', 'hindsight', 'supermemory']
   .map(name => 'data/research/services/' + name + '.json');
 const papers = ['data/research/papers.json', 'data/research/subjects.json'];
+const business = ['overview', 'china', 'global-a', 'global-b'].map(name => 'data/business/' + name + '.json');
 
 function fixture(t) {
   const parent = realpathSync(tmpdir());
@@ -242,5 +243,57 @@ test('拒绝研究模块缺稿、错误期次、额外文件、已暂存改动�
   git('add', '--', details[0]);
   assert.throws(() => run(both), /暂存/);
   assert.equal(git('diff', '--cached', '--name-only'), details[0]);
+  unchanged();
+});
+
+test('商业动态可单独选择或与论文、服务、指定产品同发，只带正式四稿', t => {
+  const { write, run, unchanged, upstream, base, live } = fixture(t);
+  write('.state/business/draft.json', { private: true });
+  for (const file of business) write(file, { date: today });
+  assert.throws(() => run(), /未授权/);
+  assert.equal(run(['--dry-run', today, '--business']).status, 'dry-run');
+  unchanged();
+  const first = run([today, '--business']);
+  assert.deepEqual(first.modules, ['business']);
+  assert.deepEqual(upstream('diff', '--name-only', base, first.sha).split('\n').sort(),
+    [...files(today), ...business].sort());
+  assert.match(upstream('show', '-s', '--format=%s', first.sha), /商业动态/);
+  for (const file of [overview, ...papers]) write(file, { date: today });
+  for (const file of details) write(file, { date: previous });
+  write(business[2], { date: today, revision: 2 });
+  write(alpha, { slug: 'alpha', revision: 2 });
+  assert.throws(() => run([today, '--papers', '--services', 'alpha']), /未授权/);
+  assert.throws(() => run([today, '--business', 'alpha']), /未授权/);
+  const all = run([today, '--papers', '--business', 'alpha', '--services']);
+  assert.deepEqual(all.modules, ['papers', 'business', 'services']);
+  assert.deepEqual(upstream('diff', '--name-only', first.sha, all.sha).split('\n').sort(),
+    [overview, ...papers, ...details, business[2], alpha].sort());
+  assert.equal(run([today, '--business']).status, 'unchanged');
+  assert.equal(live(), all.sha);
+});
+
+test('商业动态逐份核对期次，拒绝缺稿、附加文件、敏感信息、构建期间被替换和已有暂存', t => {
+  const { root, write, git, run, unchanged } = fixture(t);
+  const args = [today, '--business'];
+  assert.throws(() => run([...args, '--business']), /模块参数/);
+  for (const file of business) write(file, { date: today });
+  for (const [i, date] of [previous, '2027-01-02', '2026-02-30', undefined].entries()) {
+    write(business[i], { date });
+    assert.throws(() => run(args), /日期不符/);
+    write(business[i], { date: today });
+  }
+  const extra = 'data/business/extra.json';
+  write(extra, { date: today });
+  assert.throws(() => run(args), /未授权/);
+  unlinkSync(join(root, extra));
+  unlinkSync(join(root, business[3]));
+  assert.throws(() => run(args), /文件缺失/);
+  write(business[3], { date: today, private: 'D:/Users/sample/debug.txt' });
+  assert.throws(() => run(args), /本机路径/);
+  write(business[3], { date: today });
+  assert.throws(() => run(args, () => write(business[1], { date: today, revision: 2 })), /构建过程中/);
+  git('add', '--', business[1]);
+  assert.throws(() => run(args), /暂存/);
+  assert.equal(git('diff', '--cached', '--name-only'), business[1]);
   unchanged();
 });

@@ -1,0 +1,184 @@
+---
+import { companies } from '../../lib/business';
+import '../../styles/business-library.css';
+
+interface Props {
+  view: 'companies' | 'customers' | 'funding' | 'timeline';
+  total: number;
+  rounds?: string[];
+  months?: string[];
+  topics?: string[];
+}
+
+const { view, total, rounds = [], months = [], topics = [] } = Astro.props;
+const customers = view === 'customers';
+const statuses = ['生产使用', '签约', '试点', '生态合作'];
+const proofs = ['客户披露', '联合公告', '厂商案例', '公开采购', '媒体报道'];
+const search = {
+  companies: '搜索公司或产品',
+  customers: '搜索使用方、公司或产品',
+  funding: '搜索公司、产品或投资方',
+  timeline: '搜索公司、产品或事件',
+}[view];
+const unit = { companies: '家公司', customers: '条具名关系', funding: '条融资记录', timeline: '条动态' }[view];
+---
+
+<form id="biz-filters" role="search" aria-label="筛选记录" data-pagefind-ignore hidden>
+  <div class="bl-controls" data-view={view}>
+    <input type="search" name="q" aria-label={search} placeholder={search} aria-controls="biz-results" />
+    <select name="company" aria-label="公司">
+      <option value="">全部公司</option>
+      {companies.map((company) => <option value={company.slug}>{company.name}</option>)}
+    </select>
+    <select name="region" aria-label="公司地区">
+      <option value="">全部地区</option>
+      <option>国内</option>
+      <option>海外</option>
+    </select>
+    <select name="kind" aria-label="公司类型">
+      <option value="">全部类型</option>
+      <option>创业公司</option>
+      <option>平台厂商</option>
+      <option>其他企业</option>
+    </select>
+    {customers && (
+      <>
+        <select name="proof" aria-label="证据类型">
+          <option value="">全部证据</option>
+          {proofs.map((proof) => <option>{proof}</option>)}
+        </select>
+        <select name="payment" aria-label="付费信息">
+          <option value="">全部付费情况</option>
+          <option>已公开付费</option>
+          <option value="未披露">付费未披露</option>
+        </select>
+      </>
+    )}
+    {view === 'funding' && (
+      <select name="round" aria-label="融资轮次">
+        <option value="">全部轮次</option>
+        {rounds.map((round) => <option>{round}</option>)}
+      </select>
+    )}
+    {view === 'timeline' && (
+      <>
+        <select name="topic" aria-label="事件类型">
+          <option value="">全部事件</option>
+          {topics.map((type) => <option>{type}</option>)}
+        </select>
+        <select name="month" aria-label="披露月份">
+          <option value="">全部月份</option>
+          {months.map((month) => <option>{month}</option>)}
+        </select>
+      </>
+    )}
+  </div>
+
+  {customers && (
+    <div class="bl-status">
+      <div role="radiogroup" aria-label="关系状态">
+        {['', ...statuses].map((status) => (
+          <label>
+            <input type="radio" name="status" value={status} checked={!status} />
+            <span>{status || '全部'} <b></b></span>
+          </label>
+        ))}
+      </div>
+      <label><input type="checkbox" name="scale" value="yes" /> 仅看已披露用量</label>
+    </div>
+  )}
+</form>
+<div class="bl-tools" data-pagefind-ignore>
+  <p id="biz-count" role="status" data-unit={unit}>{total ? '共 ' + total + ' ' + unit : '本期暂无公开记录。'}</p>
+  <div hidden>
+    <button type="reset" form="biz-filters">清除筛选</button>
+    <button type="button" id="biz-share">复制筛选链接</button>
+    <span role="status"></span>
+  </div>
+</div>
+<input id="biz-url" aria-label="筛选链接，请手动复制" readonly hidden />
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#biz-filters')!;
+  const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select'));
+  const count = document.querySelector<HTMLElement>('#biz-count')!;
+  const tools = document.querySelector<HTMLElement>('.bl-tools > div')!;
+  const share = tools.querySelector<HTMLButtonElement>('#biz-share')!;
+  const notice = tools.querySelector('span')!;
+  const address = document.querySelector<HTMLInputElement>('#biz-url')!;
+  const normalize = (text: string) => text.normalize('NFKC').toLowerCase();
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('#biz-results > article'), (row) => ({
+    row,
+    company: row.dataset.company ?? row.dataset.customer ?? row.dataset.funding ?? row.dataset.activity,
+    text: normalize(row.dataset.search ?? ''),
+  }));
+  const radios = form.querySelectorAll<HTMLInputElement>('[name=status]');
+
+  function render(save = true) {
+    const values = new FormData(form);
+    const words = normalize(String(values.get('q') ?? '')).split(/\s+/).filter(Boolean);
+    const selected = values.get('status');
+    const fields = ['region', 'kind', 'proof', 'payment', 'scale', 'round', 'month', 'topic'];
+    const matches = rows.filter(({ row, company, text }) =>
+      (!values.get('company') || values.get('company') === company) &&
+      fields.every((key) => !values.get(key) || row.dataset[key] === values.get(key)) &&
+      words.every((word) => text.includes(word))
+    );
+    for (const radio of radios) {
+      const n = matches.filter(({ row }) => !radio.value || row.dataset.status === radio.value).length;
+      radio.parentElement!.querySelector('b')!.textContent = String(n);
+    }
+    const visible = new Set(matches
+      .filter(({ row }) => !selected || row.dataset.status === selected)
+      .map(({ row }) => row));
+    for (const { row } of rows) row.hidden = !visible.has(row);
+    count.textContent = !rows.length ? '本期暂无公开记录。' : visible.size
+      ? '显示 ' + visible.size + ' ' + count.dataset.unit
+      : '没有匹配的记录，请调整筛选条件。';
+    address.hidden = true;
+    notice.textContent = '';
+    if (!save) return;
+    const url = new URL(location.href);
+    for (const key of ['q', 'company', 'status', ...fields]) {
+      const value = String(values.get(key) ?? '').trim();
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const field of controls) {
+      const value = params.get(field.name) ?? '';
+      if (field instanceof HTMLSelectElement) {
+        field.value = value;
+        if (field.selectedIndex < 0) field.selectedIndex = 0;
+      } else if (field.type === 'radio' || field.type === 'checkbox') {
+        field.checked = field.value === value;
+      } else field.value = value;
+    }
+    if (radios.length && !form.querySelector('[name=status]:checked')) radios[0].checked = true;
+    render(false);
+  }
+
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      notice.textContent = '已复制';
+    } catch {
+      address.value = location.href;
+      address.hidden = false;
+      address.select();
+      notice.textContent = '请复制所选链接';
+    }
+  });
+  form.addEventListener('input', () => render());
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  form.addEventListener('reset', () => setTimeout(() => render(), 0));
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('popstate', restore);
+  restore();
+  form.hidden = false;
+  tools.hidden = false;
+</script>

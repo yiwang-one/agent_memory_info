@@ -33,7 +33,9 @@ test('不接受错误期次、坏链接和未完成的部署', async () => {
 
 test('只回读所选研究首页，同时核对提交和出刊日', async () => {
   const base = '/agent_memory_info/';
-  for (const modules of [['services'], ['papers'], ['services', 'papers']]) {
+  const all = ['services', 'papers', 'business'];
+  for (const modules of [['services'], ['papers'], ['business'], ['services', 'papers'],
+    ['services', 'business'], ['business', 'papers'], all]) {
     const checked = [];
     await verifyDeployment(sha, date, { ...mock, modules, request: async url => {
       checked.push(url.pathname);
@@ -42,9 +44,9 @@ test('只回读所选研究首页，同时核对提交和出刊日', async () =>
     assert.deepEqual(checked, ['agents/', 'agents/catalog/', 'agents/observe/' + date + '/',
       ...modules.map(name => name + '/')].map(path => base + path));
   }
-  for (const name of ['services', 'papers']) {
+  for (const name of all) {
     for (const stale of [page.replace(sha, 'a'.repeat(64)), page.replace(date, '2026-12-30')]) {
-      await assert.rejects(verifyDeployment(sha, date, { ...mock, modules: ['services', 'papers'],
+      await assert.rejects(verifyDeployment(sha, date, { ...mock, modules: all,
         request: async url => new Response(url.pathname === base + name + '/' ? stale :
           url.pathname.endsWith('catalog/') ? directory : page) }), /部署尚未确认/);
     }
@@ -53,7 +55,8 @@ test('只回读所选研究首页，同时核对提交和出刊日', async () =>
 
 test('复查参数仅允许指定模块各一次', async () => {
   assert.deepEqual(researchModules(['--papers', '--services']), ['papers', 'services']);
-  for (const flags of [['--all'], ['papers'], ['--services', '--services']]) {
+  assert.deepEqual(researchModules(['--business', '--services', '--papers']), ['business', 'services', 'papers']);
+  for (const flags of [['--all'], ['papers'], ['--services', '--services'], ['--business', '--business']]) {
     assert.throws(() => researchModules(flags), /模块参数/);
   }
   await assert.rejects(verifyDeployment(sha, date, { ...mock, modules: ['../other'], request: assert.fail }), /模块参数/);

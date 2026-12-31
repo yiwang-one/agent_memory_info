@@ -4,9 +4,11 @@ import Nav from '../../components/services/Nav.astro';
 import Evidence from '../../components/services/Evidence.astro';
 import { services, type Service, serviceLink, papers, subjectLabels, relations } from '../../lib/research';
 import { withBase } from '../../lib/content';
+import { companies, companyLink } from '../../lib/business';
 export const getStaticPaths = () => services.map(service => ({ params: { slug: service.slug }, props: { service } }));
 interface Props { service: Service }
 const { service: s } = Astro.props;
+const vendors = companies.filter(c => c.products.some(p => p.service === s.slug));
 const guides = papers.papers.filter(p => p.services.includes(s.slug));
 const index = services.findIndex(item => item.slug === s.slug);
 const next = services[(index + 1) % services.length];
@@ -20,7 +22,11 @@ const next = services[(index + 1) % services.length];
         <h1>{s.name}</h1>
         <p class="svc-intro">{s.intro}</p>
         <p>{s.verdict}</p>
-        <div class="svc-links"><a href={serviceLink('compare') + '?left=' + s.slug}>与其他产品对比 →</a><a href="#sources">核验依据 ↓</a></div>
+        <div class="svc-links">
+          <a href={serviceLink('compare') + '?left=' + s.slug}>与其他产品对比 →</a>
+          {vendors.map(c => <a href={companyLink(c.slug)}>{c.name} 商业档案 →</a>)}
+          <a href="#sources">核验依据 ↓</a>
+        </div>
       </section>
       <aside>
         <h2>近期变化</h2>

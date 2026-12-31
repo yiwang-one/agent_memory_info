@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/business/Nav.astro';
+import Filters from '../../components/business/Filters.astro';
+import Cite from '../../components/business/Cite.astro';
+import { business, companies, companyLink } from '../../lib/business';
+
+const rows = companies.flatMap(c => [...c.events, ...c.funding].map(item => ({
+  c, item,
+  topic: 'round' in item ? '融资' : item.type,
+  month: item.date.slice(0, 7),
+  title: 'round' in item ? item.round + ' · ' + item.amount : item.title,
+}))).sort((a,b) => b.item.date.localeCompare(a.item.date));
+const months = [...new Set(rows.map(row => row.month))];
+const topics = [...new Set(rows.map(row => row.topic))];
+---
+<Base title="商业时间线" description="按披露月份、地区和公司回看 Agent 记忆商业动态与融资公告。">
+  <div class="biz" data-issue={business.date}>
+    <Nav current="timeline" />
+    <header class="bl-head">
+      <h1>商业时间线</h1>
+      <p>按公开披露时间回看公司动态和融资。只有月份的记录不推定具体日期。</p>
+    </header>
+    <Filters view="timeline" total={rows.length} {months} {topics} />
+    <section id="biz-results" aria-label="商业事件与融资">
+      {rows.map(({ c, item, month, topic, title }) => (
+        <article class="bl-row" data-activity={c.slug} data-topic={topic} data-month={month}
+          data-kind={c.kind} data-region={c.region}
+          data-search={[c.name,c.slug,...c.products.map(p => p.name),title,topic,'round' in item ? item.investors : item.impact].join(' ')}>
+          <header>
+            <time datetime={item.date}>{item.date}</time>
+            <h2><a href={companyLink(c.slug)}>{c.name}</a></h2>
+            <small>{c.region} · {topic}</small>
+          </header>
+          <div>
+            <h3>{title}</h3>
+            <p>{'round' in item ? item.scope : item.impact}</p>
+            <Cite source={item} />
+          </div>
+          <div class="bl-side">
+            {'round' in item ? <><small>投资方</small><p>{item.investors}</p></> :
+              <a class="biz-link" href={companyLink(c.slug) + '#products'}>产品与商业化 →</a>}
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>

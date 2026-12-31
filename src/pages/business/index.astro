@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/business/Nav.astro';
+import Cite from '../../components/business/Cite.astro';
+import Trial from '../../components/business/Trial.astro';
+import { business as issue, businessLink, byCompany, companies, companyLink } from '../../lib/business';
+
+const relations = companies.flatMap(c => c.customers.map(r => ({ c, r })));
+const production = relations.filter(({ r }) => r.status === '生产使用');
+const paid = relations.filter(({ r }) => r.payment === '已公开付费').length;
+const measured = relations.filter(({ r }) => r.scaleUrl).length;
+const customers = businessLink('customers');
+const recent = companies.flatMap(c => c.events.map(e => ({ c, e }))).sort((a,b) => b.e.date.localeCompare(a.e.date));
+const funding = companies.flatMap(c => c.funding.map(f => ({ c, f }))).sort((a,b) => b.f.date.localeCompare(a.f.date));
+---
+<Base title="商业动态 · Agent 记忆公司与客户" description={issue.summary}>
+  <div class="biz" data-issue={issue.date}>
+    <Nav current="" />
+    <div class="biz-lead">
+      <section>
+        <div class="biz-kicker">创业公司与商业动态</div>
+        <h1>{issue.title}</h1>
+        <p class="biz-intro">{issue.summary}</p>
+        <div class="biz-pair"><b>昨日</b><p>{issue.yesterday}</p></div>
+        <div class="biz-pair"><b>近 30 天</b><p>{issue.month}</p></div>
+        <details class="biz-coverage"><summary>核验范围与局限</summary><p>{issue.coverage}</p></details>
+      </section>
+      <aside>
+        <div class="biz-head"><h2>谁在实际使用</h2><a href={customers + '?status=生产使用'}>生产案例 {production.length} 条 →</a></div>
+        <p class="biz-note">上线与付费分别核实。未披露不代表没有发生。</p>
+        {production.slice(0, 4).map(({ c, r }) => (
+          <a class="biz-client" href={customers + '?company=' + c.slug + '&status=生产使用&q=' + encodeURIComponent(r.name)}>
+            <strong>{r.name}</strong><span>{r.product}</span>
+            <small>{r.proof} · {r.payment === '未披露' ? '付费未披露' : r.payment}</small>
+          </a>
+        ))}
+        {!production.length && <p>本期未查到有据可核的具名生产案例。</p>}
+        <div class="biz-links">
+          <a href={customers}>全部关系 {relations.length} 条 →</a>
+          {paid ? <a href={customers + '?payment=已公开付费'}>已披露付费 {paid} 条 →</a> : <span>暂无付费披露</span>}
+          {measured ? <a href={customers + '?scale=yes'}>已披露用量 {measured} 条 →</a> : <span>暂无用量披露</span>}
+        </div>
+      </aside>
+    </div>
+    <div class="biz-columns">
+      <div>
+        <section class="biz-section" id="highlights">
+          <div class="biz-head"><h2>值得关注的变化</h2><a href={businessLink('companies')}>查看 {companies.length} 家公司 →</a></div>
+          {issue.highlights.map(item => (
+            <article class="biz-entry">
+              <h3>{item.title}</h3><p>{item.text}</p>
+              <div class="biz-links">
+                {item.companies.map(slug => <a href={companyLink(slug)}>{byCompany(slug).name} →</a>)}
+                <Cite source={item} />
+              </div>
+            </article>
+          ))}
+        </section>
+        <section class="biz-section" id="partners">
+          <div class="biz-head"><h2>潜在合作机会</h2><small>按验证优先级排列 · 均为假设</small></div>
+          {issue.partners.map(byCompany).map(c => (
+            <article class="biz-entry biz-bet">
+              <a class="biz-link" href={companyLink(c.slug) + '#opportunity'}>{c.name} →</a>
+              <div><Trial item={c.opportunity} compact /></div>
+            </article>
+          ))}
+        </section>
+      </div>
+      <aside>
+        <section class="biz-section" id="funding">
+          <div class="biz-head"><h2>融资披露</h2><a href={businessLink('funding')}>全部记录 →</a></div>
+          {funding.slice(0, 4).map(({ c, f }) => (
+            <article class="biz-entry">
+              <small><time datetime={f.date}>{f.date}</time>　{f.round}</small>
+              <a class="biz-amount" href={companyLink(c.slug) + '#funding'}><b>{c.name}</b><strong>{f.amount}</strong></a>
+              <Cite source={f} />
+            </article>
+          ))}
+          {!funding.length && <p>覆盖范围内尚无可核实的融资披露。</p>}
+        </section>
+        <section class="biz-section" id="events">
+          <div class="biz-head"><h2>公司动态</h2><a href={businessLink('timeline')}>完整时间线 →</a></div>
+          {recent.slice(0, 6).map(({ c, e }) => (
+            <article class="biz-entry">
+              <small><time datetime={e.date}>{e.date}</time>　{c.name} · {e.type}</small>
+              <a href={companyLink(c.slug) + '#events'}>{e.title}</a>
+            </article>
+          ))}
+          {!recent.length && <p>本期未核到可列出的商业事件。</p>}
+        </section>
+        {!!issue.watch.length && (
+          <section class="biz-section">
+            <div class="biz-head"><h2>新候选</h2><small>尚未建立档案</small></div>
+            {issue.watch.map(w => <article class="biz-entry"><h3>{w.name}</h3><p>{w.reason}</p><Cite source={w} /></article>)}
+          </section>
+        )}
+      </aside>
+    </div>
+  </div>
+</Base>

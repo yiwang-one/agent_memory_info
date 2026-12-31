@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/business/Nav.astro';
+import Filters from '../../components/business/Filters.astro';
+import { business, companies, companyLink } from '../../lib/business';
+
+const rows = companies.flatMap((company) => company.customers.map((customer) => ({ company, customer })));
+---
+
+<Base title="客户关系 · 商业观察" description="按使用方、公司、产品及原始依据，核对具名客户上线、签约、试点、生态合作、公开付费及真实用量。">
+  <div class="biz" data-issue={business.date}>
+    <Nav current="customers" />
+    <header class="bl-head">
+      <h1>客户关系</h1>
+      <p>每条记录对应一个具名使用方和一款产品。上线、签约、付费与用量分别核对。</p>
+      <details class="biz-note">
+        <summary>如何理解关系和规模</summary>
+        <p>生产使用指有证据表明已上线。签约仍需核对部署进展，试点只说明小范围验证，生态合作仅代表合作关系。</p>
+        <p>付费需有直接付款或采购金额证据。用量只列该产品在该使用方的实际接入规模。未披露的记录仍可能有付费或生产负载。</p>
+      </details>
+    </header>
+    <Filters view="customers" total={rows.length} />
+    <section id="biz-results" aria-label="具名关系与用量">
+      {rows.map(({ company, customer }) => (
+        <article class="bl-row" data-customer={company.slug} data-region={company.region} data-kind={company.kind}
+          data-status={customer.status} data-proof={customer.proof} data-payment={customer.payment}
+          data-scale={customer.scaleUrl ? 'yes' : 'no'}
+          data-search={[company.name, company.slug, customer.name, customer.product].join(' ')}>
+          <header>
+            <div class="bl-meta">
+              <strong>{customer.status}</strong>
+              <span>{customer.proof}</span>
+            </div>
+            <h2>{customer.name}</h2>
+            <small>{customer.product}</small>
+            <a class="biz-link" href={companyLink(company.slug)}>{company.name} →</a>
+          </header>
+          <div>
+            <p>{customer.use}</p>
+            <a class="bl-cite" href={customer.url} target="_blank" rel="noreferrer">{customer.label} ↗</a>
+          </div>
+          <div class="bl-side">
+            <div class="bl-payment"><small>付费</small><span>{customer.payment}</span></div>
+            <small>该产品接入用量</small>
+            <p>{customer.scale}</p>
+            {customer.scaleUrl && <a class="bl-cite" href={customer.scaleUrl} target="_blank" rel="noreferrer">用量出处 ↗</a>}
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>

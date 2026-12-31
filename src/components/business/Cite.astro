@@ -1,0 +1,5 @@
+---
+interface Props { source: { label: string; url: string } }
+const { source } = Astro.props;
+---
+<a class="biz-cite" href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>

@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-31",
+  "companies": [
+    {
+      "slug": "memory-tensor",
+      "name": "记忆张量",
+      "region": "国内",
+      "location": "上海",
+      "kind": "创业公司",
+      "verified": "2026-12-31",
+      "profile": "面向Agent开发团队与产业企业，靠MemOS开源加托管与MemT记忆原生模型差异化",
+      "verdict": "商业化最激进的国内记忆创业公司：云服务有定价页、Pre-A引入华为荣耀等产业方、仙乐健康有上市公司联合公告；但调用量与客户数均自报，收入与付费转化无法确认。",
+      "products": [
+        {
+          "name": "MemOS 记忆操作系统",
+          "service": "memos",
+          "use": "给Agent应用提供长期记忆的写入检索与托管API，Apache 2.0开源加MemOS Cloud托管，另以插件交付OpenClaw、Hermes、DeepSeek Harness；自托管依赖Neo4j加Qdrant重栈",
+          "label": "MemOS Cloud 官方定价页",
+          "url": "https://memos.openmem.net/pricing"
+        },
+        {
+          "name": "MemT-1.0 记忆原生模型",
+          "service": "",
+          "use": "在Transformer内做原生记忆计算、推理不再回灌历史原文，Flash与Nano已开源，Pro与英伟达联合研发；商业版计划经百度千帆、阿里云百炼等模型广场分发",
+          "label": "亿欧报道MemT商业化合作意向",
+          "url": "https://www.iyiou.com/news/202612141149102"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "MemOS Cloud分档订阅（美元计价，2026-12-31核验）：Free每月0美元含5万次add、2万次search、10个知识库；Starter原价19美元、Pro原价286美元，当前均限时0美元需申请；Enterprise面议含私有化部署；促销档何时转付费未披露",
+          "label": "MemOS Cloud 官方定价页",
+          "url": "https://memos.openmem.net/pricing"
+        },
+        {
+          "type": "业务规模",
+          "fact": "厂商自报（2026-12-15虎嗅专访）：云服务每天200多万次调用、一半来自企业；2026年商业化规模较上年翻番，收入约七成来自标准化产品加前置部署工程师、三成为API调用；2024年最早两个订单落地，大部分订单自开源社区转化",
+          "label": "虎嗅专访熊飞宇",
+          "url": "https://m.huxiu.com/article/4913078.html"
+        },
+        {
+          "type": "商业路径",
+          "fact": "模型商业化走云厂商模型市场分发：2026-12-04宣布百度智能云战略合作（商业版上架千帆与词元所）、12-08与火山引擎达成MemT商业化合作意向、12-15宣布MemT商业版接入阿里云百炼，均为合作宣布而非已成交付费，单价未披露",
+          "label": "新浪财经转载百度智能云联合公告",
+          "url": "https://cj.sina.com.cn/articles/view/5953466437/162dab0450670bjj2z"
+        }
+      ],
+      "customers": [
+        {
+          "name": "仙乐健康",
+          "product": "MemOS 记忆操作系统",
+          "status": "签约",
+          "proof": "客户披露",
+          "use": "创业板上市CDMO企业2025-07-28在世界人工智能大会宣布与记忆张量战略合作，基于MemOS构建AI研发中枢、GMP规范私有化算力集群，配方数据迁移MemVault并共建精准营养AI联合实验室；后续上线深度、范围与付费未见双方披露",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "中国证券报报道（东方财富转载）",
+          "url": "https://finance.eastmoney.com/a/202507293470142266.html"
+        }
+      ],
+      "funding": [
+        {
+          "date": "2026-09-04",
+          "round": "Pre-A+",
+          "amount": "未披露",
+          "investors": "东方富海领投，上国投孚腾资本追加，要弘创投、无锡新尚资本跟投",
+          "scope": "公司整体，2026-09-04澎湃披露，资金投入记忆原生基座大模型Metis；累计融资额与估值未披露",
+          "label": "澎湃新闻",
+          "url": "https://m.thepaper.cn/newsDetail_forward_34006766"
+        },
+        {
+          "date": "2026-07",
+          "round": "Pre-A",
+          "amount": "近亿元人民币（公司披露口径）",
+          "investors": "华为哈勃、荣耀战投、商汤国香、深创投、和玉资本",
+          "scope": "公司整体，2026年7月完成（凤凰网7-23转载硅星人报道；虎嗅专访另称产业方2026年5月进入，口径并存），产业方进入被公司解读为认可记忆技术的产业应用价值",
+          "label": "硅星人（凤凰网转载）",
+          "url": "https://ishare.ifeng.com/c/s/8uzvKbvn4Kt"
+        },
+        {
+          "date": "2025-06",
+          "round": "天使轮",
+          "amount": "近亿元人民币（公司披露口径）",
+          "investors": "孚腾资本、中金资本、徐汇资本、算丰信息、壁仞科技",
+          "scope": "公司整体，公司2024年底于上海成立，天使轮于2025年6月完成",
+          "label": "硅星人（凤凰网转载）",
+          "url": "https://ishare.ifeng.com/c/s/8uzvKbvn4Kt"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-15",
+          "type": "合作",
+          "title": "MemT商业版宣布接入阿里云百炼",
+          "impact": "记忆原生模型商业化再下一城，用户在百炼模型广场可直接调用并宣称完成阿里云异构算力适配；仍属合作宣布，可调用状态与分成未披露",
+          "label": "界面新闻",
+          "url": "https://m.jiemian.com/article/15448495_sina.html"
+        },
+        {
+          "date": "2026-12-08",
+          "type": "合作",
+          "title": "与火山引擎达成MemT商业化合作意向",
+          "impact": "MemT接入火山模型服务体系并与火山记忆产品做联合方案；意向级合作，注意火山自身也在售卖Mem0托管与OpenViking，竞合关系并存",
+          "label": "亿欧",
+          "url": "https://www.iyiou.com/news/202612141149102"
+        },
+        {
+          "date": "2026-11-23",
+          "type": "产品",
+          "title": "与英伟达联合研发的MemT-1.0-Pro开源",
+          "impact": "总参数554B，11项记忆评测均分53.08（厂商口径），强化模型加系统叙事并为商业版铺路；开源日虎嗅写11-23、亿欧写11-22口径并存；联合研发深度未见英伟达署名原文",
+          "label": "虎嗅专访熊飞宇",
+          "url": "https://m.huxiu.com/article/4913078.html"
+        }
+      ],
+      "opportunity": {
+        "title": "MemT商业版云市场上架的分发试点",
+        "scenario": "对象是已用千帆或百炼模型广场的企业Agent团队，场景为长会话个性化任务改用记忆原生模型，买方价值是砍掉历史上下文回灌的token账单；成立条件是商业版真正可调用且同任务质量与成本不劣于通用基模加外挂记忆层",
+        "pilot": "选1至2个长程个性化场景做A/B：对照组通用模型加MemOS外挂，实验组MemT商业版API；指标为任务成功率、每轮输入token、召回延迟与月度账单成本",
+        "stop": "商业版上架跳票，或外挂层调优后在质量与成本上追平即停",
+        "label": "阿里云百炼合作公告",
+        "url": "https://m.jiemian.com/article/15448495_sina.html"
+      },
+      "limits": "云服务月调用量超5000万次（澎湃口径）、每天200多万次调用（虎嗅口径）、500余家企业客户、签约数千万元均为厂商自报，无独立来源；MemOS Cloud促销档转付费与实际收入未披露；仙乐健康付费与上线深度未披露；Metis据硅星人与虎嗅仍处7B以下小模型实验、从头预训练计划2027年上半年启动。下轮观察定价页付费档生效、千帆与百炼实际可调用状态、仙乐健康后续公告。"
+    },
+    {
+      "slug": "volcengine-openviking",
+      "name": "火山引擎",
+      "region": "国内",
+      "location": "北京（字节跳动云服务品牌）",
+      "kind": "平台厂商",
+      "verified": "2026-12-31",
+      "profile": "面向方舟与Agent开发者，靠OpenViking托管上下文库与Mem0托管线差异化",
+      "verdict": "记忆商业化在云厂商中最完整：OpenViking托管个人版与企业版已上线、Mem0托管2026-11起正式计费、方舟Agent Plan企业版内置记忆；但外部具名客户与用量均未公开。",
+      "products": [
+        {
+          "name": "OpenViking 上下文数据库",
+          "service": "openviking",
+          "use": "把记忆、资源、技能统一为viking://目录树的托管上下文数据库，个人版与企业版分档，插件覆盖Claude Code、Cursor等主流编码Agent；开源自部署免费，商业BYOC需license",
+          "label": "火山引擎 OpenViking 产品页",
+          "url": "https://www.volcengine.com/product/openviking-service"
+        },
+        {
+          "name": "记忆库 Mem0（托管）",
+          "service": "mem0",
+          "use": "兼容开源Mem0生态的托管记忆项目服务，为LLM应用提供持久化记忆层，2025-12-09公测、2026-11-02起正式计费；与OpenViking同厂双线并行，面向存量Mem0用户",
+          "label": "火山引擎记忆库 Mem0 计费说明",
+          "url": "https://docs.volcengine.com/docs/mem0/billing-instructions?lang=zh"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "OpenViking托管个人版前50个文件免费、企业版按需开通（页面未列单价，需商务）；Understanding多模态解析API按4.8元人民币每百万token计费（README口径，2026-12-31核验）；托管实例完整价目未公开",
+          "label": "火山引擎 OpenViking 产品页",
+          "url": "https://www.volcengine.com/product/openviking-service"
+        },
+        {
+          "type": "收费方式",
+          "fact": "记忆库Mem0（人民币）：Credit消耗1.12元每百万Credit（覆盖LLM输入输出与Embedding折算），记忆存储0.0025元每万条每小时，2026-11-02起正式计费；文档更新于2026-12-03，公测期免费",
+          "label": "火山引擎记忆库 Mem0 计费说明",
+          "url": "https://docs.volcengine.com/docs/mem0/billing-instructions?lang=zh"
+        }
+      ],
+      "customers": [],
+      "funding": [],
+      "events": [
+        {
+          "date": "2026-12-24",
+          "type": "产品",
+          "title": "OpenViking v0.6.0发布",
+          "impact": "SuperAgent合入主仓库并接飞书、Slack、微信等渠道，新增buckets命名空间与会话图片入记忆，pgvector改异步连接池；迭代节奏快但移除旧接口对存量部署有破坏面",
+          "label": "GitHub Release",
+          "url": "https://github.com/volcengine/OpenViking/releases/tag/v0.6.0"
+        },
+        {
+          "date": "2026-11-02",
+          "type": "定价",
+          "title": "记忆库Mem0结束免费公测正式计费",
+          "impact": "国内云厂商对开源Mem0生态的托管变现落地，单价公开；与自家OpenViking形成双记忆线，客户分流策略未官方说明",
+          "label": "火山引擎公测通知文档",
+          "url": "https://docs.volcengine.com/docs/mem0/public-beta-launch?lang=zh"
+        }
+      ],
+      "opportunity": {
+        "title": "方舟存量Agent客户的双记忆线迁移验证",
+        "scenario": "对象是火山方舟上已用记忆库Mem0的团队，场景是长程编码与多Agent协作负载从扁平记忆升级到OpenViking目录树；买方价值是上下文可审计与token账单下降（产品页自报长对话输入token降34%至90%），成立条件是迁移改造量可控且召回质量不降",
+        "pilot": "同一Agent负载双跑：对照组Mem0托管，实验组OpenViking企业版；指标为每任务输入token、召回准确率、迁移人日与月账单",
+        "stop": "企业版按需报价超出客户预算，或目录组织维护成本抵消token节省即停",
+        "label": "火山引擎 OpenViking 产品页效果数据",
+        "url": "https://www.volcengine.com/product/openviking-service"
+      },
+      "limits": "具名外部客户、托管实例数、调用量与记忆业务收入均未披露，企业版价格需商务洽谈；方舟Agent Plan内置OpenViking属同厂商产品线而非外部客户证明；记忆业务在火山整体收入中的占比无从查证。下轮核企业版定价细则、BYOC license价格与可引用的企业案例。"
+    },
+    {
+      "slug": "tencent-cloud-tdb",
+      "name": "腾讯云",
+      "region": "国内",
+      "location": "深圳",
+      "kind": "平台厂商",
+      "verified": "2026-12-31",
+      "profile": "面向Agent团队与腾讯云数据库客户，靠Proxy零改造接入与团队记忆治理差异化",
+      "verdict": "商业化刚起步：按量计费单价已公布（存储加Credit两计费项、小时结算），但产品入口仍是白名单与申请试用，具名客户、实例数与收入均未公开，v3团队版未发正式版。",
+      "products": [
+        {
+          "name": "TencentDB Agent Memory",
+          "service": "tdb-memory",
+          "use": "把对话文档代码沉淀为Chat Memory、Skill、Wiki、CodeGraph四类可治理记忆资产，Proxy改base URL零代码接入，托管版归入腾讯云数据库AI服务按量售卖；开源版MIT口径自部署",
+          "label": "腾讯云 Agent 记忆服务产品页",
+          "url": "https://cloud.tencent.com/product/agm"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "托管版按量计费（人民币，先使用后付费，小时结算）：记忆数据存储0.02元每万条每小时、模型调用0.01元每Credit（Token按系数折算），记忆条数默认上限2000万（计费概述页口径）；公测白名单限免已于2026-08-15截止，正式商业化仅支持按量；定价页更新于2026-07-07，2026-12-31核验",
+          "label": "腾讯云数据库 AI 服务计费定价文档",
+          "url": "https://cloud.tencent.com/document/product/1813/133513"
+        },
+        {
+          "type": "商业路径",
+          "fact": "开源仓库（2026-05-14全球开源）向腾讯云托管版导流，托管开通需白名单或申请试用，数据面提供官方Python SDK；未见公开定价之外的收入或客户披露",
+          "label": "腾讯云 Agent 记忆服务产品页",
+          "url": "https://cloud.tencent.com/product/agm"
+        }
+      ],
+      "customers": [],
+      "funding": [],
+      "events": [
+        {
+          "date": "2026-05-14",
+          "type": "产品",
+          "title": "TencentDB Agent Memory 宣布全球开源",
+          "impact": "把团队记忆引擎以开源换生态，适配清单覆盖Claude Code、CodeBuddy、OpenClaw等九类编码Agent，为托管版获客；开源到付费转化的漏斗数据未公开",
+          "label": "腾讯新闻官方公告",
+          "url": "https://news.qq.com/rain/a/20260514A03ZVV00"
+        },
+        {
+          "date": "2026-07-07",
+          "type": "定价",
+          "title": "托管版按量计费定价文档发布",
+          "impact": "记忆条数与Credit两项独立计量出账，标志从公测免费转向正式商业化；单价在云厂商记忆服务中属低位，但真实账单规模无从验证",
+          "label": "腾讯云计费定价文档（页面更新时间）",
+          "url": "https://cloud.tencent.com/document/product/1813/133513"
+        }
+      ],
+      "opportunity": {
+        "title": "Proxy零改造接入抢占存量企业Agent栈",
+        "scenario": "对象是不愿改代码的存量Agent团队（尤其已用腾讯云数据库的企业），场景为经Proxy换base URL给现有Agent批量补团队记忆；买方价值是接入零改造加四级可见性满足审计，成立条件是Proxy层延迟与故障面可接受且按量账单低于自建",
+        "pilot": "对照组为逐客户端SDK集成：同一负载分别经Proxy与原生SDK接入跑一周，指标为接入改动行数、每请求附加延迟、团队记忆复用命中率",
+        "stop": "Proxy成为单点故障源，或协议兼容破坏上游流式输出即停",
+        "label": "TencentDB Agent Memory 官方README Proxy章节",
+        "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+      },
+      "limits": "具名生产客户、托管实例数、调用量与收入均未披露；v3团队版能力仍在默认开发分支未发正式版，商用边界不清；PersonaMem提升47.85%至76.10%为厂商自报未见第三方复现；README声明MIT与GitHub API返回Other不一致。下轮核v3发版、计费文档单价调整与元宝或CodeBuddy使用方侧接入证据。"
+    },
+    {
+      "slug": "evermind",
+      "name": "EverMind",
+      "region": "国内",
+      "location": "未披露（盛大集团孵化团队）",
+      "kind": "其他企业",
+      "verified": "2026-12-31",
+      "profile": "面向Agent开发者与个人用户，靠EverOS开源加云订阅与盛大陈天桥背书差异化",
+      "verdict": "产品线齐（EverOS、EverMe、Raven）且基准自报SOTA，云端已有每月24.99美元Pro档；但查无外部融资轮次，独立公司主体未证实（盛大集团称其为孵化团队），具名客户为零。",
+      "products": [
+        {
+          "name": "EverOS",
+          "service": "",
+          "use": "面向开发者的Agent记忆基础设施：记忆以可读Markdown存储、Memory Bank可视管理、自进化Skill记忆，Apache 2.0自部署加EverOS Cloud托管（官方Python SDK已发）；LoCoMo 94.74%为自报",
+          "label": "EverMind 官网产品页",
+          "url": "https://evermind.ai/"
+        },
+        {
+          "name": "EverMe",
+          "service": "",
+          "use": "跨Agent跨设备的个人记忆中枢，先同步各Agent信息再做可视化图谱管理，接入新Agent时像记忆网盘一样嵌入；已出macOS桌面客户端",
+          "label": "EverMind 官网 EverMe 章节",
+          "url": "https://evermind.ai/"
+        }
+      ],
+      "sales": [
+        {
+          "type": "收费方式",
+          "fact": "EverOS自部署0美元（Apache 2.0），EverOS Cloud免费档0美元、Pro档每月24.99美元、Enterprise面议（美元计价；EverMind官方博客2026-12-09自查口径核验，属竞对对比文非独立定价页）",
+          "label": "EverMind 官方博客定价对比",
+          "url": "https://evermind.ai/blogs/evermind-vs-honcho"
+        },
+        {
+          "type": "商业路径",
+          "fact": "以开源社区加盛大背书获客，云订阅与个人应用EverMe并行验证，未见公开的企业签约或渠道分销披露；开发者侧GitHub组织EverMind-AI的EverOS仓库13916 star（官网2026-12-31口径）",
+          "label": "EverMind 官网",
+          "url": "https://evermind.ai/"
+        }
+      ],
+      "customers": [],
+      "funding": [],
+      "events": [],
+      "opportunity": {
+        "title": "EverMe个人记忆网盘嵌入AI穿戴硬件",
+        "scenario": "对象是AI眼镜、吊坠等穿戴硬件厂商，场景为把跨设备个人记忆作为硬件的差异化卖点由EverMe承接；买方价值是用户换App不丢记忆、数据主权归用户，成立条件是端侧低功耗同步与隐私合规方案可交付",
+        "pilot": "与1家硬件厂商联调：对照组设备自带记忆，实验组接EverMe；指标为同步成功率、跨设备召回准确率、每活跃用户月度云成本",
+        "stop": "硬件厂商坚持自建记忆或云成本超出货机预算即停",
+        "label": "EverMind 官网可穿戴用例",
+        "url": "https://evermind.ai/"
+      },
+      "limits": "商业主体未核实：CEO邓亚峰在智源社区演讲称EverMind为盛大集团孵化团队，未查到独立工商注册与股权结构；无外部融资披露，盛大投入金额未披露；付费用户数、Cloud收入、具名客户均无公开资料；LoCoMo官网94.74%与README 94.61%两个自报口径并存。下轮核EverMind公司主体工商信息、独立定价页与首个具名客户公告。"
+    },
+    {
+      "slug": "qianzhen-digital",
+      "name": "谦贞数字",
+      "region": "国内",
+      "location": "杭州",
+      "kind": "创业公司",
+      "verified": "2026-12-31",
+      "profile": "面向AI陪伴、游戏与智能终端厂商，靠含长期记忆的Emergi心智系统自研验证差异化",
+      "verdict": "两轮融资合计超千万元且有电魂网络、海康系等产业方，个人Agent产品Akasi已上线；但记忆只是心智系统一层，无具名付费客户、无公开定价，商业化处自研产品验证期。",
+      "products": [
+        {
+          "name": "Emergi 心智系统",
+          "service": "",
+          "use": "长期智能体的心智引擎：九层结构把人格、记忆、人际关系、决策分层组织，双内核负责情境推断与心理状态演化，已发技术白皮书；对外以SDK/API与行业合作推进，无公开定价",
+          "label": "36氪融资报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        },
+        {
+          "name": "Akasi",
+          "service": "",
+          "use": "垂直个人智能体产品，2026-11上线：笔记文档深度讨论、转播客、知识图谱关联，可选性格桌宠形态在长期相处中沉淀用户记忆；上线后留存与付费未披露",
+          "label": "36氪融资报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        }
+      ],
+      "sales": [
+        {
+          "type": "业务规模",
+          "fact": "多角色社交养成游戏乌托以原创角色持续人格与记忆为核心，截至2026-10预约人数超32万（公司自报口径，预约不等于付费用户），2026-12-02经36氪披露",
+          "label": "36氪首发报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        },
+        {
+          "type": "商业路径",
+          "fact": "自研产品（乌托、Akasi）验证心智系统，同步向游戏互动娱乐、具身智能与智能终端等第三方开放SDK/API与行业合作；合作方未具名，收费方式未公开",
+          "label": "36氪首发报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        }
+      ],
+      "customers": [],
+      "funding": [
+        {
+          "date": "2026-04",
+          "round": "战略融资",
+          "amount": "未披露（36氪标题口径两轮合计超千万元人民币）",
+          "investors": "电魂网络独家投资",
+          "scope": "公司整体，2026-12-02宣布时回溯披露；资金用于Emergi研发、产品开发与Emergi Lab研究",
+          "label": "36氪首发报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        },
+        {
+          "date": "2025-12",
+          "round": "天使轮",
+          "amount": "未披露",
+          "investors": "海康威视生态核心科技企业、杭州高新金投5050基金",
+          "scope": "公司整体，公司2023年成立于浙江杭州，聚焦智能体人格与心智研究",
+          "label": "36氪首发报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-11",
+          "type": "产品",
+          "title": "个人智能体产品Akasi正式上线",
+          "impact": "心智系统从游戏场景扩展到个人效率与成长场景，长期记忆与人格演化首次面向C端独立产品交付；实际用户量与付费转化未披露",
+          "label": "36氪报道",
+          "url": "https://36kr.com/p/4093081500729865"
+        }
+      ],
+      "opportunity": {
+        "title": "Emergi记忆层向具身智能终端授权",
+        "scenario": "对象是杭州滨江具身智能与智能终端厂商（5050基金明确表态联动区域产业生态），场景为机器人或终端设备需要随相处成长的人格与长期记忆；买方价值是免自建心智层，成立条件是SDK在端侧算力下延迟与功耗可接受",
+        "pilot": "与1家终端厂商联调：对照组设备内置简单记忆，实验组接Emergi SDK；指标为长期相处后个性化任务成功率、端侧内存与延迟开销、授权成本",
+        "stop": "白皮书能力无法在端侧复现，或厂商更愿接通用记忆API即停",
+        "label": "36氪报道中的具身智能合作方向",
+        "url": "https://36kr.com/p/4093081500729865"
+      },
+      "limits": "公司全称、股权与实控人未经工商渠道核验，创始人王金鹏背景仅36氪转述；收入、付费客户、SDK/API定价均未披露；乌托32万预约为公司自报；心智系统与纯记忆服务的边界待观察，白皮书性能未见第三方复现。下轮核工商主体、Emergi白皮书原文与首个具名合作方。"
+    }
+  ]
+}

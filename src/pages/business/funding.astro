@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/business/Nav.astro';
+import Filters from '../../components/business/Filters.astro';
+import { business, companies, companyLink } from '../../lib/business';
+
+const rows = companies
+  .flatMap((company) => company.funding.map((funding) => ({ company, funding })))
+  .sort((a, b) => b.funding.date.localeCompare(a.funding.date));
+const rounds = [...new Set(rows.map(({ funding }) => funding.round))];
+---
+
+<Base title="融资记录 · 商业观察" description="按公告日期查阅融资轮次、原币金额、投资方、融资主体及披露口径，追溯原始公告。">
+  <div class="biz" data-issue={business.date}>
+    <Nav current="funding" />
+    <header class="bl-head">
+      <h1>融资记录</h1>
+      <p>按公告日期从近到远排列，每轮保留披露的原币金额。只有月份的公告保留到月。</p>
+      <details class="biz-note">
+        <summary>融资金额如何比较</summary>
+        <p>当轮金额与累计融资、估值分开看，各币种不合计。公司整体融资中有多少投入记忆业务，还需查看具体披露范围。</p>
+      </details>
+    </header>
+    <Filters view="funding" total={rows.length} rounds={rounds} />
+    <section id="biz-results" aria-label="按公告日期排列的融资记录">
+      {rows.map(({ company, funding }) => (
+        <article class="bl-row bl-funding" data-funding={company.slug} data-region={company.region} data-kind={company.kind}
+          data-round={funding.round}
+          data-search={[company.name, company.slug, funding.investors, ...company.products.map((p) => p.name)].join(' ')}>
+          <header>
+            <time datetime={funding.date}>{funding.date}</time>
+            <h2><a href={companyLink(company.slug)}>{company.name}</a></h2>
+            <small>{company.region} · {company.kind}</small>
+          </header>
+          <div>
+            <div class="bl-amount"><strong>{funding.amount}</strong><span>{funding.round}</span></div>
+            <p>{funding.scope}</p>
+            <a class="bl-cite" href={funding.url} target="_blank" rel="noreferrer">{funding.label} ↗</a>
+          </div>
+          <div class="bl-side">
+            <small>投资方</small>
+            <p>{funding.investors}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import type { Company } from '../../lib/business';
+import Cite from './Cite.astro';
+interface Props { item: Company['opportunity']; compact?: boolean }
+const { item, compact } = Astro.props;
+---
+<h3>{item.title}</h3>
+<p>{item.scenario}</p>
+<details class="biz-trial" open={!compact}>
+  <summary>验证方法与放弃条件</summary>
+  <div class="biz-pair"><b>怎么验证</b><p>{item.pilot}</p></div>
+  <div class="biz-pair"><b>何时放弃</b><p>{item.stop}</p></div>
+  <Cite source={item} />
+</details>

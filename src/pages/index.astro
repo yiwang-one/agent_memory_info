@@ -16,6 +16,7 @@ import { withBase } from '../lib/content';
 import { catalog } from '../lib/agents';
 import { latest } from '../lib/observations';
 import { overview, papers, subjectLabels } from '../lib/research';
+import { business } from '../lib/business';
 const agentStory = latest.brief.yesterday[0] ?? latest.brief.week[0];
 const sections = [
   { label: '核心 Agent', path: '/agents/', date: latest.brief.date,
@@ -25,6 +26,8 @@ const sections = [
     more: '查接入方与规模', to: '/services/adoptions/' },
   { label: '论文研究', path: '/papers/', date: papers.date, title: papers.title, description: papers.summary,
     more: '按方向查论文', to: '/papers/library/' },
+  { label: '商业动态', path: '/business/', date: business.date, title: business.title, description: business.summary,
+    more: '查公司与客户', to: '/business/companies/' },
 ];
 const ranges = Object.keys(periods) as Period[];
 const issues = monitor.sources.filter((s) => s.status !== 'ok').length;
@@ -40,7 +43,7 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
   <div class="wrap front" data-pagefind-ignore>
     <header class="edition">
       <h1>Agent 记忆观察</h1>
-      <a href={withBase('/services/#bets')}>技术与商业机会 →</a>
+      <a href={withBase('/business/#partners')}>潜在合作机会 →</a>
     </header>
     <section class="research" aria-label="最新研究">
       {sections.map((s, i) => (
@@ -225,11 +228,11 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
   }
   .research {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-block: 1.5px solid var(--text);
     padding: 24px 0;
   }
-  .research article { display: flex; flex-direction: column; padding: 0 clamp(14px, 2vw, 26px); }
+  .research article { display: flex; flex-direction: column; padding: 0 clamp(14px, 1.5vw, 21px); overflow-wrap: anywhere; }
   .research article + article { border-left: 1px solid var(--rule); }
   .research article:first-child { padding-left: 0; }
   .research article:last-child { padding-right: 0; }
@@ -237,7 +240,7 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
   .research-feature h2 {
     margin-top: 9px;
     overflow-wrap: anywhere;
-    font: 650 20px/1.5 var(--sans);
+    font: 650 19px/1.5 var(--sans);
     text-wrap: balance;
   }
   .research a:hover, .edition a:hover { color: var(--accent); }
@@ -262,6 +265,13 @@ const channels = ['paper', 'release', 'pr', 'benchmark', 'product', 'blog', 'dis
   .shortlist small, .shortlist time { flex-shrink: 0; font-size: 12px; color: var(--pine); }
   .shortlist time { margin-left: auto; color: var(--dim); font-family: var(--mono); }
   .feed-edition h2 { font: 650 21px/1.4 var(--serif); }
+  @media (min-width: 746px) and (max-width: 1050px) {
+    .research { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+    .research article { padding: 18px 22px; }
+    .research article:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .research article:nth-child(even) { padding-right: 0; }
+    .research article:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  }
   @media(max-width: 745px) {
     .shortlist { grid-template-columns: 1fr; gap: 16px; }
     .shortlist section > a { flex-wrap: wrap; gap: 2px 12px; }
