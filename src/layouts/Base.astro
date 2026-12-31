@@ -14,6 +14,8 @@ const {
 } = Astro.props;
 const title = pageTitle.endsWith(' · 忆术') ? pageTitle : pageTitle + ' · 忆术';
 const agentSite = (Astro.url.pathname + '/').startsWith(withBase('/agents/'));
+const revision = process.env.GITHUB_SHA ?? '';
+const showRevision = agentSite && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(revision);
 ---
 
 <!doctype html>
@@ -23,6 +25,7 @@ const agentSite = (Astro.url.pathname + '/').startsWith(withBase('/agents/'));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {showRevision && <meta name="yishu-release" content={revision} />}
     <meta name="color-scheme" content={agentSite ? 'light dark' : 'light'} />
     {agentSite && <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e1e" />}
     <meta name="theme-color" content={agentSite ? '#fdfcf9' : '#fcfbf7'} />
