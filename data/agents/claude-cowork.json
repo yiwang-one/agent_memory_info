@@ -3,28 +3,98 @@
   "name": "Claude Cowork",
   "company": "Anthropic",
   "category": "Work",
-  "updated": "2027-01-01",
-  "verifiedThrough": "2026-12-29",
+  "updated": "2027-01-02",
+  "verifiedThrough": "2026-12-31",
   "version": "公开文档",
   "summary": "记忆是账号级主题笔记，聊天与云端任务共享；项目记忆单独一层，本机运行的会话不使用与聊天共享的跨会话记忆。",
   "architecture": "核心是云端优先：任务在 Anthropic 隔离环境执行，会话与文件随账号走，桌面应用只是触达本机文件夹和浏览器的桥梁。指令、记忆、技能都从 claude.ai 账号同步，不读本机 Claude Code 配置，知识与执行边界统一在云端。",
-  "coverage": "本轮核到两条官方更新线：产品 changelog 最新为 2026-12-22，桌面端更新日志到 2026-12-29 的 v20.10192.1，12 月 30 日至 31 日未见新条目；另读了两篇帮助中心原文，补齐记忆默认值与项目记忆归属。帮助页写记忆在个人计划默认开启，Team 与 Enterprise 由所有者控制，2026-10-31 之后新建组织的成员默认开启，旧组织成员中未选择者在 2027-01-19 统一开启，属已写明的计划而非已生效事实。同页写明项目记忆随项目删除、不受组织自定义保留期约束，Team 与 Enterprise 的隐身会话仍进标准导出并遵守组织保留策略；项目存在 Claude 账号里，Team 与 Enterprise 可共享，未开启合一的组织里从本机文件夹建的经典项目仍只留本机。项目记忆的存储位置与结构未公开；云端沙箱的文件保留细节、Cowork 与 Claude Duet 的架构关系未见文档；隐身会话与预制项目在个人计划上的默认值和灰度范围未核实。",
+  "coverage": "产品 changelog 核到 2027-01-02，最新仍是 12-22；桌面端 changelog 核到 12-31 的 v20.12914.0；两篇记忆帮助页（账号记忆默认值、项目记忆）与上次措辞一致，2027-01-19 旧组织默认开启未改期。",
   "overviewTrend": "12 月下旬记忆边界一扩一收：项目外的聊天也带记忆，同时新增默认关闭的隐身会话把整段对话排除在记忆、历史与搜索之外；文档另写明旧组织未选择者将于 2027-01-19 统一开启记忆。",
   "sources": [
-    {"id": "preview", "title": "Introducing Cowork 研究预览", "label": "Preview", "url": "https://website.claude.com/blog/cowork-research-preview"},
-    {"id": "enterprise", "title": "Making Claude Cowork ready for enterprise", "label": "Enterprise", "url": "https://websitemain.claude.com/blog/cowork-for-enterprise"},
-    {"id": "unified", "title": "Cowork 与 chat 合并为一", "label": "Unified", "url": "https://claude.com/resources/articles/cowork-is-now-claude"},
-    {"id": "get-started", "title": "Get started with Claude Cowork", "label": "Get started", "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"},
-    {"id": "overview", "title": "Cowork 与 chat 合一体验总览", "label": "Overview", "url": "https://claude.com/docs/cowork/overview"},
-    {"id": "projects", "title": "Cowork 项目文档", "label": "Projects", "url": "https://claude.com/docs/cowork/guide/projects"},
-    {"id": "memory", "title": "聊天搜索与记忆机制", "label": "Memory", "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"},
-    {"id": "proj-memory", "title": "Cowork 项目记忆与账号记忆的关系", "label": "Project memory", "url": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"},
-    {"id": "changelog", "title": "Claude 官方更新日志", "label": "Changelog", "url": "https://claude.com/changelog"},
-    {"id": "desktop-changelog", "title": "Claude 桌面端更新日志", "label": "Desktop changelog", "url": "https://claude.com/docs/cowork/changelog"},
-    {"id": "proj-msg", "title": "项目互发消息（12-22）", "label": "Project messaging", "url": "https://claude.com/changelog/projects-can-message-each-other"},
-    {"id": "verify-code", "title": "浏览器任务查找验证码（12-18）", "label": "Verification codes", "url": "https://claude.com/changelog/claude-finds-verification-codes"},
-    {"id": "saved-logins", "title": "浏览器任务保存登录（12-18）", "label": "Saved logins", "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"},
-    {"id": "files-conn", "title": "文件经连接器传输 GA（12-18）", "label": "Files via connectors", "url": "https://claude.com/changelog/files-now-work-with-connectors"}
+    {
+      "id": "preview",
+      "title": "Introducing Cowork 研究预览",
+      "label": "Preview",
+      "url": "https://website.claude.com/blog/cowork-research-preview"
+    },
+    {
+      "id": "enterprise",
+      "title": "Making Claude Cowork ready for enterprise",
+      "label": "Enterprise",
+      "url": "https://websitemain.claude.com/blog/cowork-for-enterprise"
+    },
+    {
+      "id": "unified",
+      "title": "Cowork 与 chat 合并为一",
+      "label": "Unified",
+      "url": "https://claude.com/resources/articles/cowork-is-now-claude"
+    },
+    {
+      "id": "get-started",
+      "title": "Get started with Claude Cowork",
+      "label": "Get started",
+      "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
+    },
+    {
+      "id": "overview",
+      "title": "Cowork 与 chat 合一体验总览",
+      "label": "Overview",
+      "url": "https://claude.com/docs/cowork/overview"
+    },
+    {
+      "id": "projects",
+      "title": "Cowork 项目文档",
+      "label": "Projects",
+      "url": "https://claude.com/docs/cowork/guide/projects"
+    },
+    {
+      "id": "memory",
+      "title": "聊天搜索与记忆机制",
+      "label": "Memory",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    },
+    {
+      "id": "proj-memory",
+      "title": "Cowork 项目记忆与账号记忆的关系",
+      "label": "Project memory",
+      "url": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
+    },
+    {
+      "id": "changelog",
+      "title": "Claude 官方更新日志",
+      "label": "Changelog",
+      "url": "https://claude.com/changelog"
+    },
+    {
+      "id": "desktop-changelog",
+      "title": "Claude 桌面端更新日志",
+      "label": "Desktop changelog",
+      "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+      "id": "proj-msg",
+      "title": "项目互发消息（12-22）",
+      "label": "Project messaging",
+      "url": "https://claude.com/changelog/projects-can-message-each-other"
+    },
+    {
+      "id": "verify-code",
+      "title": "浏览器任务查找验证码（12-18）",
+      "label": "Verification codes",
+      "url": "https://claude.com/changelog/claude-finds-verification-codes"
+    },
+    {
+      "id": "saved-logins",
+      "title": "浏览器任务保存登录（12-18）",
+      "label": "Saved logins",
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+    },
+    {
+      "id": "files-conn",
+      "title": "文件经连接器传输 GA（12-18）",
+      "label": "Files via connectors",
+      "url": "https://claude.com/changelog/files-now-work-with-connectors"
+    }
   ],
   "nodes": [
     {
@@ -35,7 +105,11 @@
       "question": "办公任务的口径和步骤怎样跨会话稳定生效？",
       "how": "全局指令在设置里配置，合一体验下并入 Instructions for Claude，作用于每个会话；项目指令随 Cowork 项目附加到该项目每个会话；技能写下某类任务的做法，任务出现时按步骤执行。",
       "tradeoff": "指令是上下文不是强制配置。Cowork 只加载 claude.ai 账号启用的技能，不读本机 Claude Code 的 ~/.claude 目录，本机写好的技能要重新在 Customize 里添加。",
-      "refs": ["get-started", "overview", "projects"],
+      "refs": [
+        "get-started",
+        "overview",
+        "projects"
+      ],
       "topic": "instructions-and-skills"
     },
     {
@@ -46,7 +120,11 @@
       "question": "一次交代过的背景怎样不进下一次任务的开头？",
       "how": "Claude 在对话中自行把值得记的写成一个个主题条目，也可明说 remember this。云端 Cowork 任务与聊天、Duet 共用同一份记忆，任务里出现的信息会带回聊天。每个项目另有自己的记忆库。桌面端 12 月 24 日把记忆扩到项目之外的聊天，12 月 29 日又加默认关闭的隐身会话，把整段对话排除在记忆、历史与搜索之外。帮助页写明个人计划默认开启，Team 与 Enterprise 由所有者控制，旧组织成员中未选择者将在 2027-01-19 统一开启。",
       "tradeoff": "本机运行的 Cowork 会话不使用与聊天共享的跨会话记忆，任务中产生的记忆只留在该任务。敏感话题默认不存，证件号等类别永不保存。重置记忆不可撤销，删除会话不会删掉由它生成的记忆条目。隐身会话只保证不写入，退出或崩溃重启后在本机删除，内容仍会发给模型提供方，Team 与 Enterprise 的隐身会话仍进标准导出并遵守组织保留策略；项目记忆随项目删除，不受组织自定义保留期约束。管理员可在 Setup 整体关闭记忆或禁用内置 mcp__memory 工具。",
-      "refs": ["memory", "get-started", "desktop-changelog"],
+      "refs": [
+        "memory",
+        "get-started",
+        "desktop-changelog"
+      ],
       "topic": "memory-layers"
     },
     {
@@ -57,7 +135,11 @@
       "question": "重复性领域工作怎样免去每次重新搭上下文？",
       "how": "项目捆绑可读写本机文件夹、常驻指令、参考链接和项目记忆库，会话在项目里启动即带上这些。可以把 claude.ai 项目链进来借用其知识，但不合并存储。",
       "tradeoff": "项目存在 Claude 账号里，Team 与 Enterprise 可共享；未开启 Chat 与 Cowork 合一的组织里，从本机文件夹建的经典项目仍只留本机。归档项目只移出界面元数据，本机文件夹不动；本地项目迁入账号时会带走一份记忆副本（若记忆开着），账号侧后续更新不回流本机。",
-      "refs": ["projects", "overview", "proj-memory"],
+      "refs": [
+        "projects",
+        "overview",
+        "proj-memory"
+      ],
       "topic": "memory-layers"
     },
     {
@@ -68,7 +150,11 @@
       "question": "多股工作怎样同时推进而不互相丢失？",
       "how": "Claude 把复杂工作拆成子代理并行执行，用户可在过程中插话改向。定时任务在云端运行，设备关机也照常跑。12 月 22 日起项目之间可在 beta 里互发消息。",
       "tradeoff": "Always ask 的连接器工具在定时任务里可能等不到批准而直接跳过该工具收尾。合一体验下会话不能从早期节点分叉。",
-      "refs": ["get-started", "proj-msg", "overview"],
+      "refs": [
+        "get-started",
+        "proj-msg",
+        "overview"
+      ],
       "topic": "cloud-vs-local"
     },
     {
@@ -79,7 +165,11 @@
       "question": "过去说过的信息和外部系统的数据怎样按需取回？",
       "how": "聊天搜索用 RAG 以工具调用形式检索历史对话；项目内会话只检索本项目。连接器（Google Drive、Microsoft 365、Slack 等）在 claude.ai 账号配置一次，会话开始时同步给云端线程。",
       "tradeoff": "搜索不含旧的 Cowork 任务；用过 Personal Finance 关联账号的聊天被排除在搜索和记忆外。网络出口限制不约束 web fetch、网页搜索和 MCP。",
-      "refs": ["memory", "get-started", "overview"],
+      "refs": [
+        "memory",
+        "get-started",
+        "overview"
+      ],
       "topic": "memory-layers"
     },
     {
@@ -90,7 +180,10 @@
       "question": "一个任务的现场能延续到什么范围？",
       "how": "云端会话和文件随 Claude 账号保存，网页、桌面、手机打开的是同一会话，可关盖继续跑。删除任务立即移出历史，后端存储 30 天内删除。",
       "tradeoff": "依赖本机文件或浏览器的部分只在桌面应用开着时可触达，任务会卡在这一步。记忆开关在任务开始时定死，中途不能改。",
-      "refs": ["get-started", "overview"],
+      "refs": [
+        "get-started",
+        "overview"
+      ],
       "topic": "cloud-vs-local"
     },
     {
@@ -101,11 +194,25 @@
       "question": "代理式执行的能力和风险边界画在哪里？",
       "how": "Claude 在 Anthropic 服务器的隔离环境运行代码和 shell 命令；本机文件夹、内置浏览器和 computer use 通过开着的 Claude Desktop 触达。Manual、Auto、Skip 三档控制何时征求批准，Auto 对多数动作跑自动风险检查。",
       "tradeoff": "Auto 的检查可能漏判，Always allow 的连接器工具不经检查（破坏性工具除外）。Skip 无任何检查。使用浏览器时检查用的截图 Anthropic 可留存。ZDR 组织开不了合一体验。",
-      "refs": ["get-started", "overview"],
+      "refs": [
+        "get-started",
+        "overview"
+      ],
       "topic": "cloud-vs-local"
     }
   ],
   "events": [
+    {
+      "id": "desktop-memory-safety-check",
+      "date": "2026-12-31",
+      "version": "v20.12914.0",
+      "title": "桌面端对写入记忆做自动安全校验",
+      "summary": "保存到记忆的内容先过一遍自动安全检查，未通过的不写入。",
+      "body": "12 月 31 日桌面端 v20.12914.0 写明对 Claude 标签页保存进记忆的内容加自动安全检查，未通过的条目不落库；同版修复保存文件夹指令会覆盖所有项目个人指令的问题。官方没给检查覆盖的类别、拦截率与失败后的提示方式，也没说明检查由本机还是服务端执行。",
+      "refs": [
+        "desktop-changelog"
+      ]
+    },
     {
       "id": "incognito-chats",
       "date": "2026-12-29",
@@ -113,7 +220,9 @@
       "title": "隐身会话不进记忆与搜索",
       "summary": "桌面端新增默认关闭的隐身会话，开启后该对话不进历史、记忆、搜索与遥测。",
       "body": "官方写明隐身会话在用户退出或崩溃重启时于本机删除，模型提供方仍会收到发送的内容。同一版本加入 managedProjects：预制项目连同指令按人各复制一份，管理员后续改动只到达未被人修改过的副本。影响是记忆的排除粒度从单条记忆细化到整段会话，但只覆盖写入与留存，不改变服务端已收到的内容。",
-      "refs": ["desktop-changelog"]
+      "refs": [
+        "desktop-changelog"
+      ]
     },
     {
       "id": "memory-outside-projects",
@@ -122,7 +231,9 @@
       "title": "记忆扩到项目外的聊天",
       "summary": "项目之外的聊天也带记忆，包括此前已开始的聊天，政府版除外。",
       "body": "用户可在设置或新聊天的加号菜单关闭，管理员可在 Setup 里整体关闭记忆，或把内置 mcp__memory 工具列入禁用清单。影响是账号记忆覆盖面从项目内扩到全部会话，同时把记忆开关下放到个人与组织两级；该版本文档未说明默认值与灰度范围。",
-      "refs": ["desktop-changelog"]
+      "refs": [
+        "desktop-changelog"
+      ]
     },
     {
       "id": "proj-messaging",
@@ -131,7 +242,9 @@
       "title": "项目之间可互发消息",
       "summary": "一个项目可以给你的其他项目发消息，Pro、Max、Ultra 上 beta。",
       "body": "项目各有独立记忆与文件夹，互发消息意味着跨项目的信息流转不再只靠账号级记忆中转。边界：beta 阶段，个人计划先行。",
-      "refs": ["proj-msg"]
+      "refs": [
+        "proj-msg"
+      ]
     },
     {
       "id": "browser-credentials",
@@ -140,7 +253,10 @@
       "title": "浏览器任务补凭证治理",
       "summary": "Claude 可在任务中从邮箱找两步验证码经确认后代填，PIN 和 API key 改走安全表单。",
       "body": "同日上线云端浏览器保存登录（beta），登录一次后续任务自动登录。用户也可拒绝代填自己输入。影响是把代理浏览最危险的凭证环节从聊天文本里移出来。",
-      "refs": ["verify-code", "saved-logins"]
+      "refs": [
+        "verify-code",
+        "saved-logins"
+      ]
     },
     {
       "id": "files-connector-ga",
@@ -149,7 +265,9 @@
       "title": "文件经连接器收发 GA",
       "summary": "可让 Claude 把产出文件发送到受支持的已连接应用，也能从应用取回文件。",
       "body": "此前文件只在会话侧下载上传，GA 后文件流转进入连接器边界，受连接器权限与组织管控约束。",
-      "refs": ["files-conn"]
+      "refs": [
+        "files-conn"
+      ]
     },
     {
       "id": "memory-defaults",
@@ -158,7 +276,10 @@
       "title": "记忆与聊天搜索默认开",
       "summary": "10 月 31 日后新建的 Team 和 Enterprise 组织默认开记忆，12 月 8 日后新建默认开聊天搜索。",
       "body": "未选择的成员将在 2027 年 1 月 19 日被默认开启记忆，合一体验将在 2027 年 2 月 1 日对未关闭的 CMEK 组织默认开启。按月记录，精确生效范围依组织设置。",
-      "refs": ["memory", "overview"]
+      "refs": [
+        "memory",
+        "overview"
+      ]
     },
     {
       "id": "unified-claude",
@@ -167,7 +288,10 @@
       "title": "Cowork 与聊天合并入口",
       "summary": "不再预选 Chat 或 Cowork，任何对话可接多步任务并产出 Docs、Slides、Design。",
       "body": "官方理由是用户抱怨的是决定任务归属哪里，且两边上下文不互通。10 月 23 日企业版 GA、11 月 12 日 Team GA。合并后旧 Cowork 任务、项目、连接器、技能原样保留。",
-      "refs": ["unified", "overview"]
+      "refs": [
+        "unified",
+        "overview"
+      ]
     },
     {
       "id": "cowork-enterprise",
@@ -176,7 +300,9 @@
       "title": "企业全量与组织管控上线",
       "summary": "Cowork 在全部付费计划 GA，带来角色权限、组预算、OTel 事件与按工具管控。",
       "body": "OpenTelemetry 事件覆盖工具与连接器调用、文件读写和技能使用，并记录每个 AI 动作是人工还是自动批准，可入 Splunk 等 SIEM。早期信号是多数用量来自非工程部门。",
-      "refs": ["enterprise"]
+      "refs": [
+        "enterprise"
+      ]
     },
     {
       "id": "cowork-preview",
@@ -185,28 +311,52 @@
       "title": "Cowork 研究预览发布",
       "summary": "Claude Code 的代理架构去掉终端，Max 订阅者在 macOS 上授权一个文件夹即可用。",
       "body": "官方描述为 Claude Code for the rest of your work，起点是本机文件夹沙箱，随后预告跨设备同步与 Windows。当时无云端执行与账号记忆，与当前形态差异大。",
-      "refs": ["preview"]
+      "refs": [
+        "preview"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）产品 changelog 与桌面端更新日志均无新条目，最新仍是 12 月 29 日的 v20.10192.1；本轮从帮助中心补到记忆默认值与项目记忆归属，属文档而非新版本。",
+      "summary": "2027-01-01 无新产品条目，产品 changelog 仍停在 12-22；前一日桌面端补了记忆写入的安全检查，属于写入前拦截而非召回策略。",
       "events": [],
       "refs": [
-      "changelog",
-      "desktop-changelog",
-      "proj-memory"
+        "desktop-changelog",
+        "memory"
       ]
     },
     "month": {
-      "summary": "近 30 天先补浏览器凭证治理与项目间协作，12 月下旬转向记忆边界：12 月 24 日记忆扩到项目外聊天并把开关下放到个人与管理员两级，12 月 29 日可用隐身会话把整段对话排除在记忆与搜索外。覆盖面扩大的同时提供更细的排除粒度，代价是用户要判断哪类对话该隐身。",
-      "events": ["incognito-chats", "memory-outside-projects", "proj-messaging", "browser-credentials", "files-connector-ga"],
-      "refs": ["changelog", "desktop-changelog", "proj-msg"]
+      "summary": "近30天主线是记忆边界：12-24 把账号记忆扩到项目外，12-29 隐身会话仍进导出，12-31 桌面端给写入加自动安全检查；默认值方面个人计划默认开、旧组织 2027-01-19 统一切换。",
+      "events": [
+        "desktop-memory-safety-check",
+        "incognito-chats",
+        "memory-outside-projects",
+        "proj-messaging",
+        "browser-credentials",
+        "files-connector-ga"
+      ],
+      "refs": [
+        "changelog",
+        "desktop-changelog",
+        "proj-msg"
+      ]
     },
     "half": {
       "summary": "近半年从独立工作台走向统一入口：9 月 16 日 Cowork 与聊天合并，10 至 11 月企业版和 Team 跟进 GA；同期记忆与聊天搜索在新组织默认开启，12 月起补上凭证与跨项目机制，下旬又把记忆扩到项目外并给出隐身会话。产品重心从能不能代理执行转向记忆共享与组织治理下的可控性。",
-      "events": ["unified-claude", "memory-defaults", "incognito-chats", "memory-outside-projects", "proj-messaging", "browser-credentials"],
-      "refs": ["unified", "memory", "changelog", "desktop-changelog"]
+      "events": [
+        "unified-claude",
+        "memory-defaults",
+        "incognito-chats",
+        "memory-outside-projects",
+        "proj-messaging",
+        "browser-credentials"
+      ],
+      "refs": [
+        "unified",
+        "memory",
+        "changelog",
+        "desktop-changelog"
+      ]
     }
   },
   "topics": [
@@ -237,7 +387,12 @@
           "text": "12 月 24 日桌面端把记忆扩到项目之外的聊天，含此前已开始的聊天（政府版除外），个人可在设置或新聊天加号菜单关闭，管理员可在 Setup 整体关闭或禁用内置 mcp__memory 工具。12 月 29 日加入默认关闭的隐身会话，该对话不进历史、记忆、搜索与遥测，并在退出或崩溃重启时于本机删除，模型提供方仍收到内容。两者合起来说明记忆的开关粒度从单条记忆细化到整段会话，但隐身只作用于写入与留存，不改变已发送内容的服务端处理。"
         }
       ],
-      "refs": ["memory", "projects", "get-started", "desktop-changelog"]
+      "refs": [
+        "memory",
+        "projects",
+        "get-started",
+        "desktop-changelog"
+      ]
     },
     {
       "id": "cloud-vs-local",
@@ -262,7 +417,11 @@
           "text": "Cowork 尊重组织的网络出口权限，但 web fetch、网页搜索、artifacts 和 MCP（含 Claude in Chrome）不受其约束，web fetch 在服务端运行、限于搜索结果和用户给出的 URL。企业可按工具限制连接器读写能力，管理员可整体关闭自动批准与网页搜索。"
         }
       ],
-      "refs": ["get-started", "overview", "enterprise"]
+      "refs": [
+        "get-started",
+        "overview",
+        "enterprise"
+      ]
     },
     {
       "id": "instructions-and-skills",
@@ -287,7 +446,12 @@
           "text": "判断一条口径走哪层：先问是否每个会话都要（是指令）、是否某类任务的固定步骤（是技能）、是否关于人的变动事实（是记忆）。审计时导出 OTel 事件核对动作批准方式，在设置里逐项检查主题记忆，项目侧核对 Use account memory 开关状态。"
         }
       ],
-      "refs": ["overview", "get-started", "enterprise", "memory"]
+      "refs": [
+        "overview",
+        "get-started",
+        "enterprise",
+        "memory"
+      ]
     }
   ],
   "insight": {
@@ -295,13 +459,29 @@
     "lead": "假设对每周重复的任务（周报、例会材料），云端 Cowork 的账号记忆比只靠项目指令更少需要重新交代，但会带入过期事实。",
     "scenario": "用户每周一让 Cowork 写周报，涉及汇报对象、口径偏好和数据源。反面证据：稳定约定写进项目指令即可覆盖，记忆反而可能保留已改名的汇报对象这类过期条目；本机执行的会话不使用与聊天共享的跨会话记忆，同一任务两种结果。",
     "groups": [
-      {"name": "A 关记忆", "text": "任务开始时在加号菜单关掉记忆，仅项目指令提供上下文，用于识别模型自行猜中的情况。"},
-      {"name": "B 指令覆盖", "text": "把全部约定写进项目指令，记忆开启但不依赖，记录指令字数与维护成本。"},
-      {"name": "C 账号记忆", "text": "不写项目指令，先在聊天里自然交代一次，再在云端 Cowork 直接起任务，看记忆是否命中。"},
-      {"name": "D 项目记忆", "text": "约定只沉淀在项目记忆（关掉 Use account memory 并清空指令），检验项目层与账号层的差别。"}
+      {
+        "name": "A 关记忆",
+        "text": "任务开始时在加号菜单关掉记忆，仅项目指令提供上下文，用于识别模型自行猜中的情况。"
+      },
+      {
+        "name": "B 指令覆盖",
+        "text": "把全部约定写进项目指令，记忆开启但不依赖，记录指令字数与维护成本。"
+      },
+      {
+        "name": "C 账号记忆",
+        "text": "不写项目指令，先在聊天里自然交代一次，再在云端 Cowork 直接起任务，看记忆是否命中。"
+      },
+      {
+        "name": "D 项目记忆",
+        "text": "约定只沉淀在项目记忆（关掉 Use account memory 并清空指令），检验项目层与账号层的差别。"
+      }
     ],
     "criteria": "指标为首次运行时的澄清提问次数与首稿被要求修正的处数；随后变更约定（如汇报对象改名），记录各组继续沿用旧值的轮数。C 与 D 若不优于 B，账号记忆在此场景价值有限；若 C 频繁命中过期事实，说明记忆需要像配置一样治理。B 与 D 相当则项目层够用。以上为未执行方案。",
     "server": "服务器侧机会：若记忆确实降低澄清轮次，可在企业侧用 OTel 事件与 Analytics API 量化记忆命中对任务轮次和用量的影响，进而提供记忆过期与审计工具。前提是记忆的读写事件可导出、任务轮次可归因；本轮未见官方量化数据。",
-    "refs": ["memory", "get-started", "enterprise"]
+    "refs": [
+      "memory",
+      "get-started",
+      "enterprise"
+    ]
   }
 }

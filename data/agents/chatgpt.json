@@ -3,19 +3,44 @@
   "name": "ChatGPT",
   "company": "OpenAI",
   "category": "Personal",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-23",
   "version": "公开文档",
   "summary": "记忆是账户级服务端画像：可编辑摘要、显式条目与聊天历史引用三层各有开关和删除语义，按需取用而非每轮全查。",
   "architecture": "对话与文件在云端，个人上下文（记忆、指令、Library、连接应用）按账户汇聚；Projects 划定上下文容器，共享即切项目内隔离记忆；dot 把产品扩展为常驻代理，Skydive 把执行伸进本机，三种执行边界并存。",
-  "coverage": "官方 release notes 最新带日期条目仍是 2026-12-23（ChatGPT 与 Codex 的声音层），12 月 24 日至 31 日无带日期条目；Business release notes 最新为 12 月 22 日，同期亦无新条目。Memory 帮助页仍只标相对时间（约两日前更新），没有版本号或具体日期，无法据此认定 12 月下旬有实质改动；正文列明来源可含过往聊天、已保存记忆、自定义指令、Library 文件与连接应用，用到个人上下文时回答下方可能出现 Sources 面板，关闭参考聊天历史后相关信息在 30 天内从系统删除。2026 年 7 月至 11 月未逐条核验。dot 的持续执行架构、存储位置与保留期、dot 产物是否回流记忆系统均未在官方文档核到。",
+  "coverage": "release notes 与 Business release notes 核到 2027-01-02，两者顶部都停在 12-23 与 12-22，12-24 之后无带日期条目；记忆帮助页只有相对更新时间，本轮读到删除并关闭记忆、青少年账号家长控制与 Sources 面板三条表述，但无法确定其上线日期，也不作为已发生事件。",
   "overviewTrend": "12 月的主线是 dot 常驻化：独立邮箱、旁听会议、手表入口，个人上下文来源从聊天扩到邮件与会议。",
   "sources": [
-    {"id": "memory", "title": "Memory in ChatGPT 帮助文档", "label": "Memory", "url": "https://help.openai.com/en/articles/8590148-memory-faq"},
-    {"id": "release-notes", "title": "ChatGPT Release Notes", "label": "Release notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
-    {"id": "projects", "title": "Projects in ChatGPT 帮助文档", "label": "Projects", "url": "https://help.openai.com/en/articles/10169521"},
-    {"id": "custom-instructions", "title": "ChatGPT Custom Instructions 帮助文档", "label": "Custom instructions", "url": "https://help.openai.com/en/articles/8096356"},
-    {"id": "business-release-notes", "title": "ChatGPT Business Release Notes", "label": "Business notes", "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"}
+    {
+      "id": "memory",
+      "title": "Memory in ChatGPT 帮助文档",
+      "label": "Memory",
+      "url": "https://help.openai.com/en/articles/8590148-memory-faq"
+    },
+    {
+      "id": "release-notes",
+      "title": "ChatGPT Release Notes",
+      "label": "Release notes",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+      "id": "projects",
+      "title": "Projects in ChatGPT 帮助文档",
+      "label": "Projects",
+      "url": "https://help.openai.com/en/articles/10169521"
+    },
+    {
+      "id": "custom-instructions",
+      "title": "ChatGPT Custom Instructions 帮助文档",
+      "label": "Custom instructions",
+      "url": "https://help.openai.com/en/articles/8096356"
+    },
+    {
+      "id": "business-release-notes",
+      "title": "ChatGPT Business Release Notes",
+      "label": "Business notes",
+      "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
+    }
   ],
   "nodes": [
     {
@@ -26,7 +51,10 @@
       "question": "怎样让用户主动写下的偏好稳定进入每次对话？",
       "how": "Custom instructions 立即应用于所有聊天，长文本字段 1500 字符上限，全套餐四端可用；项目指令仅在本项目生效且覆盖全局 custom instructions。",
       "tradeoff": "指令是上下文不是强制配置；更新只影响未来会话，旧聊天保留旧版本；无对应 API，API 场景需自行用 system message 等效。",
-      "refs": ["custom-instructions", "projects"],
+      "refs": [
+        "custom-instructions",
+        "projects"
+      ],
       "topic": "memory-layers"
     },
     {
@@ -37,7 +65,9 @@
       "question": "一次说过的偏好怎样不靠复述进入下次对话？",
       "how": "开启后 ChatGPT 从过往聊天、saved memories、custom instructions、Library 文件、连接应用（如 Gmail）中选取相关信息；memory summary 提供可编辑总览，可输入纠正、划词纠正或标记不再提及。Improved Memory 持续更新更宽的摘要，旧版是显式条目列表，可切换。",
       "tradeoff": "摘要不含全部记忆；删除原聊天不删派生的 saved memory；关掉历史引用后派生记忆 30 日内删除但原聊天保留；可用性与控制项随套餐、地区、平台变化。",
-      "refs": ["memory"],
+      "refs": [
+        "memory"
+      ],
       "topic": "memory-layers"
     },
     {
@@ -48,7 +78,10 @@
       "question": "有限窗口里怎样决定带哪些个人上下文？",
       "how": "官方 FAQ 明确不是每轮回答都检索历史，只在可能改善回答时查找相关上下文；用到个人上下文时回答下方可能出现 Sources 面板，可打开、纠正、标记相关与否；12-14 起复杂任务自动从 Instant 切到高推理档位。",
       "tradeoff": "Sources 未必列出影响回答的全部因素；分享链接不含记忆来源；记忆随上下文变化，不保证保留每个细节。",
-      "refs": ["memory", "release-notes"],
+      "refs": [
+        "memory",
+        "release-notes"
+      ],
       "topic": "scope-and-sources"
     },
     {
@@ -59,7 +92,10 @@
       "question": "怎样把一次性问答变成跨天跟进的任务？",
       "how": "12 月发布记录：dot 可获独立邮箱接收转发任务并代发邮件、读回复；经许可旁听会议转写并产出纪要待办存入 ChatGPT Space；Apple Watch 应用可收消息与发起应用内语音；Agent 模式与 Deep research 承担会话内多步任务。",
       "tradeoff": "会议旁听限 Business/Enterprise 的 macOS 桌面端且 Enterprise 需管理员开启；手表应用排除 Enterprise/Edu/Healthcare 与 SSO 工作区；dot 持续运行的内部机制未公开。",
-      "refs": ["release-notes", "business-release-notes"],
+      "refs": [
+        "release-notes",
+        "business-release-notes"
+      ],
       "topic": "dots-always-on"
     },
     {
@@ -70,7 +106,11 @@
       "question": "怎样把外部与个人数据带进回答？",
       "how": "记忆可改写搜索查询（如位置、饮食偏好）；Gmail 等连接应用提供内容；Projects 支持粘贴 Google Drive、Slack 链接作来源；12-09 起可连接 Labcorp、Quest 化验结果。",
       "tradeoff": "断开应用只阻止未来访问，不删除已使用该内容的历史聊天；项目内添加的 Google Drive 不预先同步；托管工作区的音视频与应用权限依管理员设置。",
-      "refs": ["memory", "projects", "release-notes"],
+      "refs": [
+        "memory",
+        "projects",
+        "release-notes"
+      ],
       "topic": "scope-and-sources"
     },
     {
@@ -81,7 +121,10 @@
       "question": "会话状态延续到什么范围，哪里断开？",
       "how": "聊天存于账户、跨设备继续；聊天移入项目即继承项目指令与文件上下文；共享项目自动启用 project-only memory，与项目外上下文双向隔离；临时聊天开始前选择是否用个性化，之后不可改，且不创建更新记忆。",
       "tradeoff": "关闭 Memory 不删聊天历史；临时聊天保存后转为普通聊天并纳入个性化；GPT 生成的聊天不能移入项目；删除与记忆更新传播有延迟。",
-      "refs": ["memory", "projects"],
+      "refs": [
+        "memory",
+        "projects"
+      ],
       "topic": "scope-and-sources"
     },
     {
@@ -92,7 +135,9 @@
       "question": "哪些动作发生在云端，哪些在本机？",
       "how": "12-14 起 medium 及以上推理可在云端创建编辑文件并用内置浏览器操作网页；Skydive 在 Mac 应用内授权后指认控件、代改本机应用内容，随时可停；dot 旁听用本机音频但不以太会者身份入会。",
       "tradeoff": "Skydive 面向 EEA/英国/瑞士之外的 Pro 与全球 Business Premium 席位；Intel Mac 桌面支持 2027-01-15 终止；声音生成不经 API 提供。",
-      "refs": ["release-notes"],
+      "refs": [
+        "release-notes"
+      ],
       "topic": "dots-always-on"
     }
   ],
@@ -104,7 +149,10 @@
       "title": "dot 旁听会议并出纪要",
       "summary": "经全员许可用本机音频转写，可会中私聊提问，纪要与待办存入 ChatGPT Space。",
       "body": "限 Business/Enterprise 的 macOS 桌面端，Enterprise 需管理员开启；不以太会者身份入会。给 dot 增加了会议这一新的上下文来源。",
-      "refs": ["release-notes", "business-release-notes"]
+      "refs": [
+        "release-notes",
+        "business-release-notes"
+      ]
     },
     {
       "id": "live-12-voice",
@@ -113,7 +161,9 @@
       "title": "Live 1.2 与视频屏幕共享",
       "summary": "语音模型升级，Plus/Pro 可在 iOS/Android 通话中共享摄像头或屏幕，新增 15 个音色。",
       "body": "Free/Go 仅音频；开视频不加快 Plus/Pro/Business 用量消耗。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "unified-chat-work",
@@ -122,7 +172,9 @@
       "title": "Chat 与 Work 合并为一处",
       "summary": "取消双标签，复杂任务自动从 Instant 切高推理，可在云端建文件并用内置浏览器操作网页；与 Codex 共享用量。",
       "body": "Plus/Pro/Business 起灰度，Enterprise 由管理员按角色开放；Instant 文本对话不限次。意义是能力分层从入口改为推理档位。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "skydive-mac",
@@ -131,7 +183,9 @@
       "title": "Skydive 接管 Mac 操作",
       "summary": "在 Mac 应用内授权屏幕查看与应用交互后，ChatGPT 可指认控件并代改文档，随时可停。",
       "body": "面向 EEA/英国/瑞士之外的 Pro 与全球 Business Premium 席位。是本轮核到的首个本机 GUI 代操作入口。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "gpt-63-astra",
@@ -140,7 +194,9 @@
       "title": "GPT-6.3 Astra 分阶段上线",
       "summary": "编码、视觉设计与分析改进，Work 与 Codex 支持上传视频与音频理解；Advanced/Standard Voice 退役改用 GPT-Live。",
       "body": "各端与套餐可见性不同，同一账户在 Work 与 Codex 的音视频权限也可能不同。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "dot-email",
@@ -149,27 +205,46 @@
       "title": "dot 获得独立邮箱",
       "summary": "可转发邮件给 dot 派活，dot 能代发邮件并读回复比价；先 Pro/Business，12-15 起 Plus。",
       "body": "只有本人能给 dot 下指令，默认抄送本人；Enterprise 预览期默认关闭。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）release notes 无带日期条目，最新为 12 月 23 日；Memory 帮助页只标约两日前更新，无法据此认定 12 月 31 日有变化。",
+      "summary": "2027-01-01 无带日期的新条目，release notes 顶部仍为 12-23、Business 仍为 12-22；记忆帮助页无绝对日期，新增的删除并关闭与家长控制两条只能作为现行口径记录。",
       "events": [],
       "refs": [
-      "release-notes",
-      "memory"
+        "memory",
+        "release-notes"
       ]
     },
     "month": {
-      "summary": "12-02 起可核到的更新围绕两条线：dot 获得邮箱、旁听会议、手表等常驻入口，个人上下文来源从聊天扩到邮件与会议；Chat/Work 合并把能力分层从入口改为推理档位。",
-      "events": ["unified-chat-work", "dot-email", "dot-meetings", "gpt-63-astra", "skydive-mac"],
-      "refs": ["release-notes", "business-release-notes"]
+      "summary": "近30天可核的仍是 12-08 邮件、12-14 统一工作上下文与 12-22 会议纪要三类扩展，记忆本身没有带日期的机制变更；记忆帮助页口径在本月补出删除并关闭记忆与青少年账号家长控制。",
+      "events": [
+        "unified-chat-work",
+        "dot-email",
+        "dot-meetings",
+        "gpt-63-astra",
+        "skydive-mac"
+      ],
+      "refs": [
+        "release-notes",
+        "business-release-notes"
+      ]
     },
     "half": {
       "summary": "本轮仅系统核到 12 月发布记录，7 至 11 月未逐条核验。可核片段显示 ChatGPT 从单次问答工具转向常驻个人代理：dot 系列入口、Skydive 本机操作、项目内建记忆与共享项目隔离。走向是把跟进类任务默认化，代价是隐私面扩大。",
-      "events": ["dot-email", "dot-meetings", "skydive-mac", "unified-chat-work"],
-      "refs": ["release-notes", "projects"]
+      "events": [
+        "dot-email",
+        "dot-meetings",
+        "skydive-mac",
+        "unified-chat-work"
+      ],
+      "refs": [
+        "release-notes",
+        "projects"
+      ]
     }
   },
   "topics": [
@@ -196,7 +271,10 @@
           "text": "个人账户开启 Improve the model for everyone 后，聊天与记忆内容可能用于改进模型；Business、Enterprise、Edu、Healthcare 默认不用于训练。受监管工作区（Healthcare、Regulated Workspace）里 improved memory 默认关闭，需管理员按角色放开，且该功能不在 BAA 覆盖内，不应输入 PHI。"
         }
       ],
-      "refs": ["memory", "custom-instructions"]
+      "refs": [
+        "memory",
+        "custom-instructions"
+      ]
     },
     {
       "id": "scope-and-sources",
@@ -221,7 +299,10 @@
           "text": "项目文件与 Google Drive、Slack 链接是来源而非记忆：Drive 链接在项目内不预先同步、按需取；把回答保存为项目来源是显式动作。与之相对，记忆是系统自动维护的，两者一个可审计、一个会漂移，长期项目里重要结论应落为文件或来源而不是指望记忆。"
         }
       ],
-      "refs": ["projects", "memory"]
+      "refs": [
+        "projects",
+        "memory"
+      ]
     },
     {
       "id": "dots-always-on",
@@ -246,7 +327,10 @@
           "text": "dot 的持续执行运行在哪里、上下文保留多久、dot 的产物是否回流到用户的记忆系统，本轮读到的官方页面均未说明；dot 于 2026 年 9 月底发布的说法仅见于第三方报道，未核到官方原文，不采信为事实。"
         }
       ],
-      "refs": ["release-notes", "business-release-notes"]
+      "refs": [
+        "release-notes",
+        "business-release-notes"
+      ]
     }
   ],
   "insight": {
@@ -254,13 +338,29 @@
     "lead": "假设开启 improved memory 并配合 Sources 面板纠正，比只写 custom instructions 更少出现「说过的偏好又忘或又用错」。",
     "scenario": "跨周个人项目（如装修谈判）里反复声明预算区间、材料红线等偏好。反面证据：custom instructions 每次注入、行为确定，而摘要可能省略细节、Sources 不列全部因素、记忆本身随上下文漂移，过期记忆反而会把错误偏好带进新对话；「不再提及」不删源，纠正语义复杂。",
     "groups": [
-      {"name": "A 无个性化", "text": "关闭 Memory 与历史引用，也不写指令，用来识别模型自行猜中的比例。"},
-      {"name": "B 仅 custom instructions", "text": "把全部偏好写进 1500 字符指令，Memory 关闭，衡量静态指令的召回与维护成本。"},
-      {"name": "C improved memory", "text": "只在对话里自然提及，靠摘要与 Sources 面板做纠正和不再提及，记录摘要是否覆盖。"},
-      {"name": "D legacy saved memories", "text": "逐条显式要求记住并用条目列表管理，对比自动摘要与显式条目的差异。"}
+      {
+        "name": "A 无个性化",
+        "text": "关闭 Memory 与历史引用，也不写指令，用来识别模型自行猜中的比例。"
+      },
+      {
+        "name": "B 仅 custom instructions",
+        "text": "把全部偏好写进 1500 字符指令，Memory 关闭，衡量静态指令的召回与维护成本。"
+      },
+      {
+        "name": "C improved memory",
+        "text": "只在对话里自然提及，靠摘要与 Sources 面板做纠正和不再提及，记录摘要是否覆盖。"
+      },
+      {
+        "name": "D legacy saved memories",
+        "text": "逐条显式要求记住并用条目列表管理，对比自动摘要与显式条目的差异。"
+      }
     ],
     "criteria": "任务分三类：新会话召回、偏好更新后的旧值弃用、标记不再提及后的抑制。每组重复多次、固定模型与地区设置，统计首轮命中率、过期引用率与纠正所需轮次。若 C 的过期引用率显著高于 B，说明自动记忆带来维护成本；若 B 在字符上限内放不下而命中率下滑，说明记忆层有增量价值；C 与 D 差距若主要在写入遗漏而非召回失败，问题在摘要环节。以上均为未执行的方案。",
     "server": "服务器侧机会在于记忆摘要的更新时机与存储规模：先核清摘要是随请求内联还是异步批处理，测量摘要更新频率、条目规模与命中率的关联；机会成立的前提是 Sources 面板能把命中情况变成可采集指标，否则无法归因。",
-    "refs": ["memory", "custom-instructions", "projects"]
+    "refs": [
+      "memory",
+      "custom-instructions",
+      "projects"
+    ]
   }
 }

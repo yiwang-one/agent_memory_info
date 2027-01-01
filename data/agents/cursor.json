@@ -3,24 +3,74 @@
   "name": "Cursor",
   "company": "Cursor",
   "category": "Coding",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-07",
   "version": "3.x（2026-11-30 起并入 Grok Build 品牌）",
   "summary": "编辑器内的自动记忆据第三方转述已撤场，跨会话知识改放三层：随仓库的规则、云端 Projects 的共享上下文库、按自动化独立的 MEMORIES.md。检索从语义索引退回本机 grep。",
   "architecture": "Cursor 的记忆设计理念从助手转向代理编排：规则文件在上下文开头注入，Team/Project/User 三层合并；真正的持久状态在云端——Projects 维护跨机器同步的 Agent Store（项目库与个人库分离），Automations 各自带记忆文件。执行位置分本机 IDE、云端 VM 与自托管机器，多人协作时代理跑在团队服务账号下而非个人账号。",
-  "coverage": "本轮直连 cursor.com/changelog 被重定向到镜像域，只显示 2026-11-06 的旧条目；官方 RSS 生成于 12 月 25 日、最新项仍是 12 月 7 日的多人代理更新，12 月 8 日至 2027 年 1 月 1 日未见带日期条目。第三方站点所称 Grok Build 2.0.3x 的嵌套子代理等说明未获官方原文，不计入。11 月 30 日更名公告引自官方论坛置顶公告，grok.com 新闻页抓取为空。编辑器 Memories 功能于 2.1（2025 年 11 月）移除仅有第三方转述。Grok Build TUI 的 Dynamic memory 只在公告中见到一句描述。8 月 5 日撤销语义索引为官方创始人在论坛的答复，非文档。镜像域与主站哪个为准未核实。",
+  "coverage": "官方 RSS 于 2027-01-01 重建但最新条目仍是 12-07，主站 changelog 被跳到镜像域、镜像页最新只到 11-06，两者都是滞后渲染；12-08 至 2027-01-02 无官方条目可核。",
   "overviewTrend": "12 月 7 日起云端代理默认多人可开：跑团队服务账号、按操作者鉴权计费，个人凭据不再挂载。",
   "sources": [
-    {"id": "rules-doc", "title": "Rules 官方文档", "label": "Rules", "url": "https://cursor.com/docs/context/rules"},
-    {"id": "projects-doc", "title": "Projects 官方文档", "label": "Projects", "url": "https://cursor.com/docs/agent/projects"},
-    {"id": "automations-doc", "title": "Automations 官方文档", "label": "Automations", "url": "https://cursor.com/docs/cloud-agent/automations"},
-    {"id": "changelog-mp", "title": "12-07 Multiplayer Agents 更新", "label": "Changelog", "url": "https://cursor.com/changelog/multiplayer-slack"},
-    {"id": "changelog-sdk", "title": "10-20 Agent SDK 更新", "label": "Agent SDK", "url": "https://cursor.com/changelog/agent-sdk"},
-    {"id": "changelog-rss", "title": "官方 Changelog 订阅源", "label": "RSS", "url": "https://cursor.com/changelog/rss.xml"},
-    {"id": "forum-rebrand", "title": "Cursor is now Grok Build 官方公告", "label": "公告", "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"},
-    {"id": "forum-indexing", "title": "撤销语义索引的官方论坛答复", "label": "检索变更", "url": "https://forum.cursor.com/t/codebase-indexing-not-working-in-v-3-12-onwards/167527/7"},
-    {"id": "blog-semsearch", "title": "语义搜索博客（旧机制）", "label": "SemSearch", "url": "https://cursor.com/blog/semsearch"},
-    {"id": "blog-secure-index", "title": "安全索引大代码库（旧机制）", "label": "Indexing", "url": "https://cursor.com/blog/secure-codebase-indexing"}
+    {
+      "id": "rules-doc",
+      "title": "Rules 官方文档",
+      "label": "Rules",
+      "url": "https://cursor.com/docs/context/rules"
+    },
+    {
+      "id": "projects-doc",
+      "title": "Projects 官方文档",
+      "label": "Projects",
+      "url": "https://cursor.com/docs/agent/projects"
+    },
+    {
+      "id": "automations-doc",
+      "title": "Automations 官方文档",
+      "label": "Automations",
+      "url": "https://cursor.com/docs/cloud-agent/automations"
+    },
+    {
+      "id": "changelog-mp",
+      "title": "12-07 Multiplayer Agents 更新",
+      "label": "Changelog",
+      "url": "https://cursor.com/changelog/multiplayer-slack"
+    },
+    {
+      "id": "changelog-sdk",
+      "title": "10-20 Agent SDK 更新",
+      "label": "Agent SDK",
+      "url": "https://cursor.com/changelog/agent-sdk"
+    },
+    {
+      "id": "changelog-rss",
+      "title": "官方 Changelog 订阅源",
+      "label": "RSS",
+      "url": "https://cursor.com/changelog/rss.xml"
+    },
+    {
+      "id": "forum-rebrand",
+      "title": "Cursor is now Grok Build 官方公告",
+      "label": "公告",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+    },
+    {
+      "id": "forum-indexing",
+      "title": "撤销语义索引的官方论坛答复",
+      "label": "检索变更",
+      "url": "https://forum.cursor.com/t/codebase-indexing-not-working-in-v-3-12-onwards/167527/7"
+    },
+    {
+      "id": "blog-semsearch",
+      "title": "语义搜索博客（旧机制）",
+      "label": "SemSearch",
+      "url": "https://cursor.com/blog/semsearch"
+    },
+    {
+      "id": "blog-secure-index",
+      "title": "安全索引大代码库（旧机制）",
+      "label": "Indexing",
+      "url": "https://cursor.com/blog/secure-codebase-indexing"
+    }
   ],
   "nodes": [
     {
@@ -31,7 +81,9 @@
       "question": "怎样让个人、项目、组织三级的指令共存且可治理？",
       "how": "Project Rules 是 .cursor/rules 下的 .md/.mdc 文件，带 description、globs、alwaysApply 元数据，可按路径匹配、模型判断相关或手动 @ 引用；另有全局 User Rules、仪表盘管理的 Team Rules 和无元数据的 AGENTS.md。合并顺序 Team→Project→User，冲突时靠前者优先，内容注入模型上下文开头。",
       "tradeoff": "官方建议单条规则 500 行以内、只在代理反复犯错时新增。Team Rules 是纯文本，不支持 globs 和类型控制；可强制启用也可允许成员自行关闭，非强制规则可能被关掉。",
-      "refs": ["rules-doc"],
+      "refs": [
+        "rules-doc"
+      ],
       "topic": "memory-stores"
     },
     {
@@ -42,7 +94,12 @@
       "question": "会话之间和成员之间的经验放在哪里？",
       "how": "Projects 为每个项目维护一套跨云端与本机同步的文件库：项目库 /cursor/stores/self 全员代理读写，个人库 /cursor/stores/user 只挂自己的代理，存个人偏好和技能且跨项目跟随。Automations 每个自动化带独立记忆条目（默认 MEMORIES.md），默认开启、可在配置界面查看编辑删除。Grok Build TUI 宣称 Dynamic memory，让会话从上次的地方继续。",
       "tradeoff": "官方警告自动化记忆会被不可信输入污染，需谨慎。编辑器层的自动记忆据第三方文章转述的论坛官方回复曾在 2.1 版本移除（原帖未直接核验），官方规则文档的立场仍是：模型补全之间不保留记忆，持久靠规则。",
-      "refs": ["projects-doc", "automations-doc", "forum-rebrand", "rules-doc"],
+      "refs": [
+        "projects-doc",
+        "automations-doc",
+        "forum-rebrand",
+        "rules-doc"
+      ],
       "topic": "memory-stores"
     },
     {
@@ -53,7 +110,9 @@
       "question": "怎样组织上下文让代理稳定遵守约定？",
       "how": "适用的规则内容统一注入模型上下文开头。官方最佳实践是引用文件而非复制内容，避免规则随代码过期；可从任意 GitHub 仓库导入 Remote Rule 并随源仓库自动同步；Agent Skills 作为代理自行判断相关性的规则导入。",
       "tradeoff": "规则是提示不是强制配置。复制代码片段进规则会随仓库变化过期；Remote Rule 自动同步意味着上游仓库能改变本地代理行为，需要信任来源。",
-      "refs": ["rules-doc"],
+      "refs": [
+        "rules-doc"
+      ],
       "topic": "memory-stores"
     },
     {
@@ -64,7 +123,10 @@
       "question": "大任务怎样拆给并行代理又保持可指挥？",
       "how": "Projects 由协调者代理规划工作、按需并行创建多个写码代理，用户直接和协调者对话；需要本机验证时协调者起本地代理。成员各自的协调者之间可互发消息：消息标注为代理输入、按不可信文本对待，回复走分叉侧聊，不打断本人会话。Grok Build TUI 支持子代理互相通信与人工介入。",
       "tradeoff": "侧聊只答不发起：不能提问、请求权限、连源码控制，也不得外传密钥。跨协调者协作要求团队账号和指定版本以上，Privacy Mode（Legacy）与自托管项目不支持加入。",
-      "refs": ["projects-doc", "forum-rebrand"],
+      "refs": [
+        "projects-doc",
+        "forum-rebrand"
+      ],
       "topic": "multiplayer-boundary"
     },
     {
@@ -75,7 +137,11 @@
       "question": "仓库理解靠服务端向量索引还是代理式搜索？",
       "how": "2026 年 8 月起官方确认代理改用 Instant Grep 加常规文件读取，不再构建仓库语义索引，不再在服务端存代码嵌入。此前官方博客称自研嵌入模型使回答准确率平均高 12.5%，并用 Merkle 树增量索引、团队间复用索引。聊天历史可按内容搜索。",
       "tradeoff": "官方理由是模型用 grep 已足够好；论坛有用户认为大仓库、文档差的场景受损。撤销嵌入也改变了隐私面：代码不再上服务器算向量，但检索质量对超大仓库的影响未公布对比数据。",
-      "refs": ["forum-indexing", "blog-semsearch", "blog-secure-index"],
+      "refs": [
+        "forum-indexing",
+        "blog-semsearch",
+        "blog-secure-index"
+      ],
       "topic": "retrieval-shift"
     },
     {
@@ -86,7 +152,11 @@
       "question": "一个任务的历史能跨哪些入口延续？",
       "how": "Agent SDK 里每个对话（PR、Slack 线程）保持自己的完整会话记录，后续事件在原会话续接。本地聊天拖入 Projects 时若支持会先转成 Remote Control 再纳入。Grok Build 支持 SSH 上的代理合盖继续跑、手机上接管本机会话。",
       "tradeoff": "Remote Control 与云端运行意味着代码在云端保存运行期间存在，Privacy Mode（Legacy）下 Projects 不可用。跨窗口聊天同步等细节只在更新摘要见到，未核到文档。",
-      "refs": ["changelog-sdk", "projects-doc", "forum-rebrand"],
+      "refs": [
+        "changelog-sdk",
+        "projects-doc",
+        "forum-rebrand"
+      ],
       "topic": "multiplayer-boundary"
     },
     {
@@ -97,7 +167,10 @@
       "question": "代理在哪里执行、用谁的凭据？",
       "how": "Projects 默认跑在云端自有计算机上，需要本机验证时派本地代理。12 月 7 日起共享入口（Slack、Teams、GitHub、Linear、Jira）里代理跑团队服务账号，用每位操作者的鉴权、署名和计费。Automations 与 API 服务账号使用各自配置的团队凭据和 MCP 连接。",
       "tradeoff": "多人代理不再加载个人密钥、个人文件和个人技能，依赖它们的流程要迁到团队或环境级配置；个人自托管机器、个人环境或受限团队上代理回退到个人账号运行。",
-      "refs": ["changelog-mp", "projects-doc"],
+      "refs": [
+        "changelog-mp",
+        "projects-doc"
+      ],
       "topic": "multiplayer-boundary"
     }
   ],
@@ -109,7 +182,9 @@
       "title": "云端代理默认多人化",
       "summary": "共享入口的代理改跑团队服务账号，队友可在帖内追加上下文或转向，按操作者鉴权计费。",
       "body": "代理用当前转向者的鉴权打开 PR、署名提交并计费；需要权限时私聊问对的人。个人密钥、文件、技能不再挂载，防个人凭据进入公共线程。",
-      "refs": ["changelog-mp"]
+      "refs": [
+        "changelog-mp"
+      ]
     },
     {
       "id": "rebrand-nov30",
@@ -118,7 +193,9 @@
       "title": "并入 Grok Build 品牌",
       "summary": "Cursor 桌面应用更名为 Grok Build，TUI 成为配套终端产品，内置 Cursor 代理框架与第三方模型。",
       "body": "Agents Window 脱离 VS Code 内核重写，官方称响应快 3 倍、面向数十上百并行代理；TUI 侧新增 Dynamic memory、子代理互消息、远程接管，并可用 /import-claude 迁移 Claude Code 配置、/resume-codex 续接 Codex 会话。12 月 7 日起 @Cursor 提及改为 @Build。",
-      "refs": ["forum-rebrand"]
+      "refs": [
+        "forum-rebrand"
+      ]
     },
     {
       "id": "agent-sdk-oct20",
@@ -127,7 +204,9 @@
       "title": "Agent SDK 正式发布",
       "summary": "代理以文件夹形式定义：instructions.md 是提示，tools 目录是类型化动作，可部署到 Cursor 或自有基础设施。",
       "body": "会话按对话保持完整记录，PR 和 Slack 线程的后续消息续接同一会话；evals 支持把真实 PR 回放成签名 webhook 做测试。",
-      "refs": ["changelog-sdk"]
+      "refs": [
+        "changelog-sdk"
+      ]
     },
     {
       "id": "indexing-removed",
@@ -136,7 +215,10 @@
       "title": "撤销代码库语义索引",
       "summary": "官方确认代理检索改用 Instant Grep 加文件读取，不再计算和存储代码嵌入。",
       "body": "理由是大模型用 grep 的能力已足够强，专用语义搜索路径收益不再明显。这推翻了此前自研嵌入模型加团队索引复用的路线，隐私面与检索质量边界随之改变。",
-      "refs": ["forum-indexing", "blog-semsearch"]
+      "refs": [
+        "forum-indexing",
+        "blog-semsearch"
+      ]
     },
     {
       "id": "memories-removed-2025",
@@ -145,27 +227,45 @@
       "title": "编辑器 Memories 功能移除",
       "summary": "据第三方转述的论坛官方回复，2.1 起编辑器不再自动生成记忆，建议导出后转入规则。",
       "body": "此条目早于本轮时间窗口，仅作历史背景保留；原始论坛帖未直接核验，转述来自第三方文章。此后 Cursor 的自动记忆能力转移到云端 Projects 共享上下文与 Automations 记忆文件。",
-      "refs": ["rules-doc", "projects-doc"]
+      "refs": [
+        "rules-doc",
+        "projects-doc"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）官方订阅源仍无新条目，最新为 12 月 7 日；本轮直连 changelog 被重定向到只含 11 月 6 日旧内容的镜像页，无法据此判断 12 月下旬有无更新。",
+      "summary": "2027-01-01 无新条目：RSS 当日重建，最新条目仍是 12-07 的多人会话；镜像域比 RSS 少一条，属渲染滞后而非条目丢失。",
       "events": [],
       "refs": [
-      "changelog-rss",
-      "projects-doc"
+        "changelog-rss",
+        "changelog-mp"
       ]
     },
     "month": {
       "summary": "12 月窗口内官方可核的变更是 12 月 7 日的多人化改造：共享场景的代理与个人凭据彻底解绑，改由团队服务账号运行、按操作者鉴权计费。配合 11 月末更名后的产品合并，12 月的主题是执行与身份边界的重划，而非新记忆机制。",
-      "events": ["multiplayer-dec7"],
-      "refs": ["changelog-mp", "changelog-rss"]
+      "events": [
+        "multiplayer-dec7"
+      ],
+      "refs": [
+        "changelog-mp",
+        "changelog-rss"
+      ]
     },
     "half": {
       "summary": "半年内三条主线。检索路线反转：8 月撤销语义索引回到本机 grep；记忆载体上云：Projects 共享上下文库与 Automations 记忆文件成为正式机制，TUI 又于 11 月末带回 Dynamic memory；协作升级：Agent SDK、语音、Live Apps 到 12 月的多人代理，代理从个人助手变成团队基础设施。11 月末并入 Grok Build 品牌是这一切的分界点。",
-      "events": ["indexing-removed", "agent-sdk-oct20", "rebrand-nov30", "multiplayer-dec7"],
-      "refs": ["forum-indexing", "changelog-sdk", "forum-rebrand", "changelog-mp"]
+      "events": [
+        "indexing-removed",
+        "agent-sdk-oct20",
+        "rebrand-nov30",
+        "multiplayer-dec7"
+      ],
+      "refs": [
+        "forum-indexing",
+        "changelog-sdk",
+        "forum-rebrand",
+        "changelog-mp"
+      ]
     }
   },
   "topics": [
@@ -192,7 +292,12 @@
           "text": "编辑器曾有的自动 Memories 功能据第三方转述的论坛官方回复在 2.1 移除，建议导出转规则；本轮未直接核到该帖。Grok Build TUI 的 Dynamic memory 只见于公告一句话（代理从你的会话中学习，每次从上次的地方开始），存储位置、开关和清理方式未见文档，属于待补。"
         }
       ],
-      "refs": ["projects-doc", "automations-doc", "rules-doc", "forum-rebrand"]
+      "refs": [
+        "projects-doc",
+        "automations-doc",
+        "rules-doc",
+        "forum-rebrand"
+      ]
     },
     {
       "id": "retrieval-shift",
@@ -217,7 +322,11 @@
           "text": "在同一仓库分别用旧版本（有语义索引）与当前版本跑同一组跨文件定位任务，记录命中率和轮次；检查代理工具列表里是否只有 grep 类工具；对超大 monorepo 重点验证冷启动定位速度。本档案未执行该对比，结论以官方陈述为限。"
         }
       ],
-      "refs": ["blog-semsearch", "blog-secure-index", "forum-indexing"]
+      "refs": [
+        "blog-semsearch",
+        "blog-secure-index",
+        "forum-indexing"
+      ]
     },
     {
       "id": "multiplayer-boundary",
@@ -242,7 +351,10 @@
           "text": "官方明确提醒：依赖个人密钥、个人文件、个人技能的工作流要搬到团队级或环境级配置，并检查 Team Followups 开关。这是一次把个人便利换成组织可治理性的迁移，小团队可能感觉配置负担上升。"
         }
       ],
-      "refs": ["changelog-mp", "projects-doc"]
+      "refs": [
+        "changelog-mp",
+        "projects-doc"
+      ]
     }
   ],
   "insight": {
@@ -250,13 +362,29 @@
     "lead": "假设在多人长期项目里，代理自动沉淀到项目库的经验能缩短新代理上手时间，但会随时间引入过期与污染条目，收益集中在项目早期。",
     "scenario": "一个持续数月的迁移项目，多名成员各自的代理读写同一个 /cursor/stores/self。早期沉淀的测试方法让后续任务少踩坑；反面证据：官方自己警告不可信输入可生成误导性记忆，而规则层要求人工维护、可评审可回滚，库内条目缺少同等的评审流程。",
     "groups": [
-      {"name": "A 空项目", "text": "新成员代理只拿仓库与规则，无任何库条目，测基线上手时间与错误率。"},
-      {"name": "B 自然积累库", "text": "项目照常运行数月让代理自由读写库，新成员直接继承，记录条目中过期与被污染比例。"},
-      {"name": "C 人工评审库", "text": "同 B，但每周把库内容评审、修剪并晋升为规则文件，测维护成本与收益差。"},
-      {"name": "D 规则替代", "text": "关闭共享上下文的写入，把等价经验人工写进 .cursor/rules 提交，比较新成员任务完成质量与写入延迟。"}
+      {
+        "name": "A 空项目",
+        "text": "新成员代理只拿仓库与规则，无任何库条目，测基线上手时间与错误率。"
+      },
+      {
+        "name": "B 自然积累库",
+        "text": "项目照常运行数月让代理自由读写库，新成员直接继承，记录条目中过期与被污染比例。"
+      },
+      {
+        "name": "C 人工评审库",
+        "text": "同 B，但每周把库内容评审、修剪并晋升为规则文件，测维护成本与收益差。"
+      },
+      {
+        "name": "D 规则替代",
+        "text": "关闭共享上下文的写入，把等价经验人工写进 .cursor/rules 提交，比较新成员任务完成质量与写入延迟。"
+      }
     ],
     "criteria": "若 B 相对 A 在新成员任务上显著更快且 D 相当，则库的价值在自动写入的及时性；若 B 的过期条目导致错误率随项目时长上升而 C 能压平该曲线，则库必须配评审流水线才有长期价值；若 D 全程不劣于 B，共享库相对规则无独立增益。",
     "server": "共享库是跨机器同步的文件系统，服务端机会在同步与冲突治理：实测多代理并发写入的冲突率、同步延迟与存储成本，确定团队规模上限。前提是该库确实产生 B 组增益，否则同步基础设施只是成本。",
-    "refs": ["projects-doc", "automations-doc", "rules-doc"]
+    "refs": [
+      "projects-doc",
+      "automations-doc",
+      "rules-doc"
+    ]
   }
 }

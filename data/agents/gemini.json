@@ -3,21 +3,56 @@
   "name": "Gemini",
   "company": "Google",
   "category": "Personal",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-14",
   "version": "公开文档",
   "summary": "记忆的主体是聊天历史本身而非独立条目库：2026 年 3 月把 Past chats 改名 memory，个性化靠连接 Gmail、Photos 等自家应用数据。",
   "architecture": "以单一 Google 账号为数据底座：历史聊天、Gmail、Photos、搜索、密码与支付都可按需接入；Agent 把执行放进硬件隔离云虚拟机，Live 把语音变成任务交接入口，网页、移动与桌面五端共享同一份个人上下文。",
-  "coverage": "blog.google 的 Gemini 集合页与 Gemini App 产品页最新带日期文章仍是 2026-12-14 的代理发布，12 月 15 日至 2027 年 1 月 1 日无新 Gemini App 产品文章；12 月 29 日只有年终汇总，属回顾而非变更。support.google.com 的 Memory 与记忆摘要帮助页本轮再次抓取为空（页面需脚本渲染），记忆功能的年龄、账号与活动保存条件仍未核到官方原文，第三方转述不作为依据。11 月 9 日第三方报道的 Memory summary 灰度未获官方确认。App 内上下文压缩与保留期细节未公开。Gemini CLI 属另一产品线，其 nightly 版本不据此推断 App 变化。",
+  "coverage": "blog.google 的 Gemini 集合页核到 2027-01-02，12-15 之后只有 12-29 的年终回顾，无产品变更；support.google.com 的记忆帮助页与 gemini.google 的发行说明本轮仍返回空内容，18 岁以上与个人账号条件的官方原文仍未取到，只有第三方转述，不计入判断。",
   "overviewTrend": "12 月 14 日 Agent 标签页与 Live 代理化同时上线免费开放，Gemini 从问答工具转为常驻执行者。",
   "sources": [
-    {"id": "agent", "title": "Meet the new Gemini agent 官方博客", "label": "Gemini agent", "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"},
-    {"id": "live", "title": "The biggest upgrade to Gemini Live yet 官方博客", "label": "Gemini Live", "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"},
-    {"id": "connected-apps", "title": "Hand off more to-dos with new connected apps 官方博客", "label": "Connected apps", "url": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/"},
-    {"id": "controls", "title": "We're updating controls in the Gemini app 官方博客", "label": "History controls", "url": "https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/"},
-    {"id": "pi", "title": "Gemini introduces Personal Intelligence 官方博客", "label": "Personal Intelligence", "url": "https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence/"},
-    {"id": "import", "title": "Bring your AI memories and chat history to Gemini 官方博客", "label": "Memory import", "url": "https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/"},
-    {"id": "cli-releases", "title": "Gemini CLI GitHub Releases", "label": "CLI releases", "url": "https://github.com/google-gemini/gemini-cli/releases"}
+    {
+      "id": "agent",
+      "title": "Meet the new Gemini agent 官方博客",
+      "label": "Gemini agent",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+    },
+    {
+      "id": "live",
+      "title": "The biggest upgrade to Gemini Live yet 官方博客",
+      "label": "Gemini Live",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+    },
+    {
+      "id": "connected-apps",
+      "title": "Hand off more to-dos with new connected apps 官方博客",
+      "label": "Connected apps",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/"
+    },
+    {
+      "id": "controls",
+      "title": "We're updating controls in the Gemini app 官方博客",
+      "label": "History controls",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/"
+    },
+    {
+      "id": "pi",
+      "title": "Gemini introduces Personal Intelligence 官方博客",
+      "label": "Personal Intelligence",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence/"
+    },
+    {
+      "id": "import",
+      "title": "Bring your AI memories and chat history to Gemini 官方博客",
+      "label": "Memory import",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/"
+    },
+    {
+      "id": "cli-releases",
+      "title": "Gemini CLI GitHub Releases",
+      "label": "CLI releases",
+      "url": "https://github.com/google-gemini/gemini-cli/releases"
+    }
   ],
   "nodes": [
     {
@@ -28,7 +63,9 @@
       "question": "用户怎样把偏好稳定地传给后续对话？",
       "how": "官方博客示范当场纠正（Remember, I prefer window seats），并支持对单条回答做免个性化重生成；第三方教程显示设置里有自定义指示入口，但官方帮助页本轮未取到，不作为已核验事实。",
       "tradeoff": "纠正进入的是上下文而非强制配置；官方承认存在过度个性化与错误关联，关系变化等细微语境会判断失误。",
-      "refs": ["pi"],
+      "refs": [
+        "pi"
+      ],
       "topic": "memory-fabric"
     },
     {
@@ -39,7 +76,10 @@
       "question": "说过的偏好靠什么在下一次被想起？",
       "how": "2026 年 3 月官方把 Past chats 改名为 memory，即历史聊天本身可被后续对话引用；同月起支持从其他 AI 应用导入：复制建议提示词让旧应用生成偏好摘要、粘贴回 Gemini 存入上下文，也可上传聊天记录 ZIP 续接。Live 挂断后继续的任务在 Memory 开启时记得进度。",
       "tradeoff": "11 月第三方报道的记忆摘要（查看编辑删除）未核到官方帮助页；记忆的年龄与活动保存前提未核实；历史引用依赖活动保存开启。",
-      "refs": ["import", "live"],
+      "refs": [
+        "import",
+        "live"
+      ],
       "topic": "memory-fabric"
     },
     {
@@ -50,7 +90,9 @@
       "question": "个人数据怎样进入回答而不失控？",
       "how": "Personal Intelligence 一键连接 Gmail、Photos、YouTube 与搜索，默认关闭、逐应用授权；Gemini 会尝试说明用了哪个来源以便核对；临时聊天完全不带个性化；敏感话题（如健康）不做主动推断。",
       "tradeoff": "官方承认过度个性化：几百张球场照片可能被推断为爱高尔夫；beta 限美区 Pro/Ultra 个人账号，Workspace 与教育账户不可用。",
-      "refs": ["pi"],
+      "refs": [
+        "pi"
+      ],
       "topic": "memory-fabric"
     },
     {
@@ -61,7 +103,10 @@
       "question": "怎样把跨应用的杂活整体交出去？",
       "how": "12-14 起 Agent 标签页在美国、加拿大、澳大利亚、韩国免费开放：早晨主动汇总优先级与日程冲突，全天只在值得提醒时打断；后台跨 Gmail、Calendar、网页办事，可代打电话比价、经 Google Pay 结账；Live 支持边说边并行多任务，挂断锁屏后继续执行完成再通知。官方称 Chat 与 Tasks 将逐步合并。",
       "tradeoff": "Agent 仅 4 国先行；第三方转述官方脚注称 Live 任务能力暂不含英国与欧洲经济区，未核到原文；关键动作需语音或单点确认。",
-      "refs": ["agent", "live"],
+      "refs": [
+        "agent",
+        "live"
+      ],
       "topic": "agent-runtime"
     },
     {
@@ -72,7 +117,9 @@
       "question": "Google 体系外的个人数据怎么进来？",
       "how": "官方称已上线 70 多个连接应用，12-10 新增 Any.do、ReadAI、GoDaddy、Realtor.com、Calm、Cost Plus Drugs 等；聊天里 @ 提及或点名应用即可调用；Apple Health 等健康数据官方称即将接入。",
       "tradeoff": "连接授权与断开在设置里管理；应用能取到什么取决于各家接口，深度未核实；健康类接入尚未上线。",
-      "refs": ["connected-apps"],
+      "refs": [
+        "connected-apps"
+      ],
       "topic": "agent-runtime"
     },
     {
@@ -83,7 +130,10 @@
       "question": "会话状态与数据留存怎样被用户控制？",
       "how": "11-16 新控制：保留聊天历史的同时可单独退出用于生成式 AI 训练；若关闭 History，新聊天仍会保留约两个月用于应答、反馈处理与安全防护；保留期可改、可随时手动查看删除；Live 顶部活动管理器实时展示步骤进度，转写查看依赖 History 开启。",
       "tradeoff": "关闭历史不等于立即删除，约两个月的安全留存独立于用户设置；训练退出的生效范围与延迟未核到细则。",
-      "refs": ["controls", "live"],
+      "refs": [
+        "controls",
+        "live"
+      ],
       "topic": "agent-runtime"
     },
     {
@@ -94,7 +144,9 @@
       "question": "哪些动作在端上，哪些在云上？",
       "how": "Agent 跨移动、网页、macOS 与 Windows；后台网页操作运行在专用硬件隔离虚拟机（Google Cloud Agent Compute Engine）；登录经 Google Password Manager 代填而不暴露密码；Live 用本机摄像头与屏幕共享，处理在云端。",
       "tradeoff": "闭源产品，内部实现不推定；购买与代登录属于高权限动作，边界依赖确认机制，失败案例未核实。",
-      "refs": ["agent"],
+      "refs": [
+        "agent"
+      ],
       "topic": "agent-runtime"
     }
   ],
@@ -106,7 +158,10 @@
       "title": "Gemini agent 与 Live 代理化",
       "summary": "Agent 标签页在四国免费上线，Live 支持并行任务、摄像头屏幕共享与挂断后续跑，70+ 语言。",
       "body": "一个连续对话承载问答与后台杂活；主动晨报与关键节点提醒；后台网页工作在硬件隔离虚拟机；经许可可代登录、代打电话、Google Pay 结账。",
-      "refs": ["agent", "live"]
+      "refs": [
+        "agent",
+        "live"
+      ]
     },
     {
       "id": "connected-apps-70",
@@ -115,7 +170,9 @@
       "title": "连接应用扩到 70 多个",
       "summary": "新增 Any.do、ReadAI、GoDaddy、Realtor.com、Calm、Cost Plus Drugs 等，@ 提及即可调用。",
       "body": "官方称 Apple Health 等健康应用即将接入；连接管理在设置页。个人上下文来源从 Google 自家扩展到第三方。",
-      "refs": ["connected-apps"]
+      "refs": [
+        "connected-apps"
+      ]
     },
     {
       "id": "history-controls",
@@ -124,7 +181,9 @@
       "title": "历史保留与训练解耦",
       "summary": "新设置允许保留聊天历史同时退出模型训练；关闭 History 后新聊天仍保留约两个月。",
       "body": "数周内全球灰度；保留期可调、可手动删除。记忆与训练用途第一次被拆成两个独立开关。",
-      "refs": ["controls"]
+      "refs": [
+        "controls"
+      ]
     },
     {
       "id": "memory-import",
@@ -133,7 +192,9 @@
       "title": "记忆与聊天可跨产品导入",
       "summary": "从其他 AI 应用导入偏好摘要与聊天记录 ZIP；Past chats 功能改名为 memory。",
       "body": "导入靠建议提示词让旧应用生成摘要再粘贴回；改名把历史聊天直接定义为记忆载体。",
-      "refs": ["import"]
+      "refs": [
+        "import"
+      ]
     },
     {
       "id": "personal-intelligence",
@@ -142,27 +203,45 @@
       "title": "Personal Intelligence 美区 beta",
       "summary": "一键连接 Gmail、Photos、YouTube 与搜索做个性化回答，限美区 Pro/Ultra 个人账号。",
       "body": "默认关闭、逐应用授权；不直接拿邮箱与相册训练；官方同时承认过度个性化与时间敏感性不足，附方法论文档。",
-      "refs": ["pi"]
+      "refs": [
+        "pi"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）没有新的 Gemini App 产品公告；12 月 29 日的年终汇总属回顾而非变更，记忆帮助页本轮仍抓取为空，账号与年龄条件未核到原文。",
+      "summary": "2027-01-01 无可核变更：集合页最近一条是 12-29 的年终回顾；记忆帮助页与发行说明页仍抓不到正文，年龄与账号条件仍是缺口。",
       "events": [],
       "refs": [
-      "agent",
-      "controls"
+        "controls",
+        "pi"
       ]
     },
     "month": {
       "summary": "12-02 以来最重要的变化是 12-14 的 Agent 标签页与 Live 代理化：免费、常驻、跨 Google 应用后台执行，把 Gemini 从问答改造成执行者；12-10 连接应用破 70 个补上了第三方数据面。",
-      "events": ["agent-live-launch", "connected-apps-70"],
-      "refs": ["agent", "live", "connected-apps"]
+      "events": [
+        "agent-live-launch",
+        "connected-apps-70"
+      ],
+      "refs": [
+        "agent",
+        "live",
+        "connected-apps"
+      ]
     },
     "half": {
       "summary": "6 月底以来可核到的官方节奏：1 月 Personal Intelligence 打通自家数据、3 月记忆改名并开放导入、11 月历史与训练控制解耦、12 月代理化免费开放。走向是以账号数据为底座的全天候个人代理，治理侧靠逐应用授权与确认动作兜底。",
-      "events": ["agent-live-launch", "history-controls", "connected-apps-70"],
-      "refs": ["agent", "controls", "pi", "import"]
+      "events": [
+        "agent-live-launch",
+        "history-controls",
+        "connected-apps-70"
+      ],
+      "refs": [
+        "agent",
+        "controls",
+        "pi",
+        "import"
+      ]
     }
   },
   "topics": [
@@ -189,7 +268,11 @@
           "text": "博客明确列出两类错误：过度个性化（把无关话题强行关联）与语境不敏感（几百张球场照片被推断为爱高尔夫，实际是陪儿子）。官方给的补救是当场纠正、点踩反馈与免个性化重生成，并承认该领域仍在研究中，附方法论文档。"
         }
       ],
-      "refs": ["import", "pi", "controls"]
+      "refs": [
+        "import",
+        "pi",
+        "controls"
+      ]
     },
     {
       "id": "agent-runtime",
@@ -214,7 +297,11 @@
           "text": "代理在虚拟机里的会话保留期、失败重试策略、跨任务记忆是否回流 memory 系统，官方材料未说明；Live 任务能力对英国与欧洲经济区的排除仅见第三方转述官方脚注，未核到原文。"
         }
       ],
-      "refs": ["agent", "live", "controls"]
+      "refs": [
+        "agent",
+        "live",
+        "controls"
+      ]
     },
     {
       "id": "memory-fabric2",
@@ -239,7 +326,10 @@
           "text": "官方承诺回答会说明用了哪个来源，用户可要求补充出处、点踩错误关联、用临时聊天做对照。研究记忆效果时，临时聊天与免个性化重生成就是产品自带的对照组开关。"
         }
       ],
-      "refs": ["pi", "controls"]
+      "refs": [
+        "pi",
+        "controls"
+      ]
     }
   ],
   "insight": {
@@ -247,13 +337,30 @@
     "lead": "假设开启 Personal Intelligence 后，涉及凭证、日程与照片事实的个人任务成功率显著高于只靠聊天历史记忆的对照组，而错误关联率随之上升。",
     "scenario": "场景是家庭杂务类任务：查常用车的轮胎规格并下单、按既有行程订餐厅并写进日历。反面证据：官方承认过度个性化会把无关信息拉进回答；连接需 Pro/Ultra 且限地区；邮箱里的旧信息可能给出过期结论，而 memory 只靠历史对话也可能碰巧答对。",
     "groups": [
-      {"name": "A 无个性化", "text": "临时聊天，不带历史与连接应用，测模型通用能力与自行猜中的比例。"},
-      {"name": "B 仅历史记忆", "text": "开启 Memory、不连任何应用，测对话内信息的召回。"},
-      {"name": "C 历史加连接应用", "text": "Memory 加 Gmail、Photos 连接，测结构化个人数据的增量。"},
-      {"name": "D C 加显式纠正", "text": "在 C 基础上对错误关联当场纠正并观察后续会话是否收敛。"}
+      {
+        "name": "A 无个性化",
+        "text": "临时聊天，不带历史与连接应用，测模型通用能力与自行猜中的比例。"
+      },
+      {
+        "name": "B 仅历史记忆",
+        "text": "开启 Memory、不连任何应用，测对话内信息的召回。"
+      },
+      {
+        "name": "C 历史加连接应用",
+        "text": "Memory 加 Gmail、Photos 连接，测结构化个人数据的增量。"
+      },
+      {
+        "name": "D C 加显式纠正",
+        "text": "在 C 基础上对错误关联当场纠正并观察后续会话是否收敛。"
+      }
     ],
     "criteria": "指标：任务首轮完成率、需复述的字段数、错误个人关联率、纠正后再犯率。若 C 相对 B 的完成率提升但错误关联率同步升，个性化收益与噪声同源，需靠来源面板治理；若 D 相对 C 无改善，说明现场纠正对连接数据无效，问题在检索而非指令。以上均为未执行方案。",
     "server": "服务器侧机会在代理执行底座：隔离虚拟机按任务计费，若个人任务的成功率与虚拟机驻留时长强相关，可评估更廉价的可抢占实例跑非实时杂务；前提是官方公开或实验可控地度量驻留与重试成本。",
-    "refs": ["pi", "live", "agent", "controls"]
+    "refs": [
+      "pi",
+      "live",
+      "agent",
+      "controls"
+    ]
   }
 }

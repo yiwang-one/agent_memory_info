@@ -3,21 +3,56 @@
   "name": "元宝",
   "company": "腾讯",
   "category": "Personal",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-31",
   "version": "公开文档",
   "summary": "记忆是账号级共享资产：小元与元宝互相参考同一份记忆信息，但对话记录与产品资产原则上不同步，个性化设置双向生效。",
   "architecture": "一套元宝账号贯穿 App、PC、网页、小程序、浏览器插件与小元 App，另与腾讯元器共用账号体系；记忆、事项、健康档案存账号，会话留各产品；执行形态从对话延伸到腾讯会议问元宝与 AI 健康服务。",
-  "coverage": "本轮核到元宝隐私政策在 2026-12-31 更新并当日生效（档案此前依据 12 月 17 日版本），小元隐私保护指引维持 12 月 30 日更新生效，用户服务协议为 12 月 29 日更新、2027-01-05 生效。12 月 31 日版正文在 1.7 节后被截断，抓到的目录与 1.2 至 1.7 节未见独立记忆条目，记忆明文仍只在小元指引 1.5 节，因此不判定新版与记忆相关的改动。未读到元宝 App 内记忆功能的独立帮助页，条目化查看粒度、刷新周期、容量上限未核实。元宝接入微信公众号内容检索未核到官方功能文档原文，不作为事实写入。Hy4.1 flash 发布细节来自媒体报道，未读公告原文。",
+  "coverage": "元宝隐私政策（12-31 更新并生效）、小元隐私保护指引（12-30）与用户服务协议（12-29 更新、2027-01-05 生效）核到 2027-01-02，三份日期均未变，隐私政策 1.7 之后仍无独立记忆条目；客户端版本日志与 App 内记忆帮助页无公开入口，端内版本变化不可核。",
   "overviewTrend": "12 月底三天内连更三份法律文本，12-30 生效的小元指引把跨端记忆共享写成明文，记忆治理先于功能宣传。",
   "sources": [
-    {"id": "xiaoyuan-privacy", "title": "小元隐私保护指引（2026-12-30 更新生效）", "label": "小元指引", "url": "https://privacy.qq.com/document/preview/9794ae556aad4f0288e5b465bf553483"},
-    {"id": "yb-privacy", "title": "元宝隐私政策（2026-12-17 更新）", "label": "元宝隐私政策", "url": "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413"},
-    {"id": "yb-privacy-1231", "title": "元宝隐私政策（2026-12-31 更新生效）", "label": "Privacy 12-31", "url": "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413"},
-    {"id": "yb-terms", "title": "元宝用户服务协议（2026-12-29 更新，2027-01-05 生效）", "label": "用户协议", "url": "https://rule.tencent.com/rule/202403110001"},
-    {"id": "meeting-privacy", "title": "腾讯会议问元宝功能隐私说明", "label": "会议元宝", "url": "https://privacy.qq.com/document/preview/4467add90f9d4baaabd790cb1cb08b26"},
-    {"id": "yuanqi-kb", "title": "腾讯元器公众号知识库指引", "label": "元器知识库", "url": "https://yuanqi.tencent.com/guide/wechat-official-account-knowledge-base"},
-    {"id": "hy41-news", "title": "混元 Hy4.1 flash 发布报道（转述官方）", "label": "Hy4.1 flash", "url": "https://g.pconline.com.cn/x/2188/21880881.html"}
+    {
+      "id": "xiaoyuan-privacy",
+      "title": "小元隐私保护指引（2026-12-30 更新生效）",
+      "label": "小元指引",
+      "url": "https://privacy.qq.com/document/preview/9794ae556aad4f0288e5b465bf553483"
+    },
+    {
+      "id": "yb-privacy",
+      "title": "元宝隐私政策（2026-12-17 更新）",
+      "label": "元宝隐私政策",
+      "url": "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413"
+    },
+    {
+      "id": "yb-privacy-1231",
+      "title": "元宝隐私政策（2026-12-31 更新生效）",
+      "label": "Privacy 12-31",
+      "url": "https://privacy.qq.com/document/preview/eb9be56572ab4886b6ca124e72abf413"
+    },
+    {
+      "id": "yb-terms",
+      "title": "元宝用户服务协议（2026-12-29 更新，2027-01-05 生效）",
+      "label": "用户协议",
+      "url": "https://rule.tencent.com/rule/202403110001"
+    },
+    {
+      "id": "meeting-privacy",
+      "title": "腾讯会议问元宝功能隐私说明",
+      "label": "会议元宝",
+      "url": "https://privacy.qq.com/document/preview/4467add90f9d4baaabd790cb1cb08b26"
+    },
+    {
+      "id": "yuanqi-kb",
+      "title": "腾讯元器公众号知识库指引",
+      "label": "元器知识库",
+      "url": "https://yuanqi.tencent.com/guide/wechat-official-account-knowledge-base"
+    },
+    {
+      "id": "hy41-news",
+      "title": "混元 Hy4.1 flash 发布报道（转述官方）",
+      "label": "Hy4.1 flash",
+      "url": "https://g.pconline.com.cn/x/2188/21880881.html"
+    }
   ],
   "nodes": [
     {
@@ -28,7 +63,9 @@
       "question": "怎样把偏好和待办明确交给产品？",
       "how": "小元指引写明可记住并总结对话中提及或用户主动要求记住的有用细节，作为回复生成的背景参考；事项信息保存在账号下，可经对话编辑、删除后云端同步删除。",
       "tradeoff": "记忆条目与自动总结混在同一开关下，官方未说明显式指令与自动提炼的优先级；无自定义指令字段可核。",
-      "refs": ["xiaoyuan-privacy"],
+      "refs": [
+        "xiaoyuan-privacy"
+      ],
       "topic": "cross-app-memory"
     },
     {
@@ -39,7 +76,10 @@
       "question": "一次说过的信息在哪些入口被想起？",
       "how": "12-30 生效的小元指引第 1.5 节：小元记住并总结交互细节，用户可在侧边栏-账号设置-记忆开关关闭或重开，并在同页查阅管理；明确写「为保证服务一致性与连续性，生成回复时会参考你在元宝的记忆信息」，即记忆跨端共享。",
       "tradeoff": "对话记录与产品资产原则上不跨应用同步，记忆同步但历史不同步；记忆的刷新节奏、容量与删除传播时延官方文本未述。",
-      "refs": ["xiaoyuan-privacy", "yb-privacy"],
+      "refs": [
+        "xiaoyuan-privacy",
+        "yb-privacy"
+      ],
       "topic": "cross-app-memory"
     },
     {
@@ -50,7 +90,10 @@
       "question": "偏好画像靠对话还是靠行为记录？",
       "how": "元宝隐私政策：个性化推荐收集设备信息（Android ID、OAID、IDFV）与点击、收藏、搜索、浏览、下载、分享行为记录，声明去标识化、不用身份信息；小元的内容推荐同时使用历史对话、事项任务与记忆信息。",
       "tradeoff": "关闭个性化推荐仅停基于个人特征的推送，内容数量不减但相关度降；小元的个性化设置与元宝双向同步生效。",
-      "refs": ["yb-privacy", "xiaoyuan-privacy"],
+      "refs": [
+        "yb-privacy",
+        "xiaoyuan-privacy"
+      ],
       "topic": "governance-docs"
     },
     {
@@ -61,7 +104,11 @@
       "question": "元宝怎样从问答扩展到替用户办事？",
       "how": "元宝与腾讯元器按统一账号策略关联手机号并同步头像昵称，但资产与对话记录不互相同步；腾讯会议会中会后问元宝基于转写、云录制与授权内容返回结果；小元提供绑定第三方健康应用后的 AI 健康问答与趋势解读。",
       "tradeoff": "元器建的智能体与元宝记忆是否互通未核到说明；会议场景的对话记录存在腾讯会议账号下的云空间，不在元宝侧。",
-      "refs": ["yb-privacy", "meeting-privacy", "xiaoyuan-privacy"],
+      "refs": [
+        "yb-privacy",
+        "meeting-privacy",
+        "xiaoyuan-privacy"
+      ],
       "topic": "governance-docs"
     },
     {
@@ -72,7 +119,10 @@
       "question": "个人数据从哪些口子进来，怎么管？",
       "how": "小元可经用户同意从第三方电商拉取订单集中查看（声明仅作入口不另作他用）；健康数据经单独授权从华为运动健康、Apple Health、vivo、荣耀读取，官方明文承诺不用于营销、商业推送或模型训练；相册搜索与识别在安卓由端侧模型本地完成，iOS 调用系统能力。",
       "tradeoff": "第三方健康应用是独立个人信息处理者；解绑后停止导入、健康档案不再主动更新；元宝内对话搜索记录可单独清除。",
-      "refs": ["xiaoyuan-privacy", "yb-privacy"],
+      "refs": [
+        "xiaoyuan-privacy",
+        "yb-privacy"
+      ],
       "topic": "cross-app-memory"
     },
     {
@@ -83,7 +133,10 @@
       "question": "会话延续到哪里断开？",
       "how": "小元与元宝可互登同一账号、账号信息双向同步，但指引明文「原则上产品之间的资产、对话记录不会相互同步」；会议问元宝的对话记录存于腾讯会议账号的云存储空间，可在历史对话查看管理。",
       "tradeoff": "记忆连续而历史割裂：换一个应用要重新交代上下文；删除单条对话的操作路径在各应用独立进行。",
-      "refs": ["xiaoyuan-privacy", "meeting-privacy"],
+      "refs": [
+        "xiaoyuan-privacy",
+        "meeting-privacy"
+      ],
       "topic": "cross-app-memory"
     },
     {
@@ -94,7 +147,11 @@
       "question": "哪些处理在端上，哪些在云？",
       "how": "用户协议与隐私政策声明服务覆盖网页、PC 客户端、小程序、浏览器插件及创新形态，各关联版本使用统一元宝账号；相册识别类任务明示端侧完成；语音交互收集语音转文本，视频交互收集图像与转写文本，声明不涉及声纹提取。",
       "tradeoff": "不同版本功能有差异，无该功能的版本不收集对应信息；会议转写的声纹聚类为匿名处理、中间数据进程结束即删。",
-      "refs": ["yb-terms", "xiaoyuan-privacy", "yb-privacy"],
+      "refs": [
+        "yb-terms",
+        "xiaoyuan-privacy",
+        "yb-privacy"
+      ],
       "topic": "model-iteration"
     }
   ],
@@ -106,7 +163,9 @@
       "title": "小元指引明文跨端记忆",
       "summary": "小元隐私保护指引更新生效，第 1.5 节定义记忆开关、查阅管理与参考元宝记忆信息。",
       "body": "同日生效文本还明确个性化设置跨应用双向同步、资产与对话记录原则上不同步。记忆第一次被写成跨元宝与小元的账号级条款。",
-      "refs": ["xiaoyuan-privacy"]
+      "refs": [
+        "xiaoyuan-privacy"
+      ]
     },
     {
       "id": "terms-refresh",
@@ -115,7 +174,9 @@
       "title": "元宝用户协议改版",
       "summary": "服务协议 12-29 更新、2027-01-05 生效，服务范围列明网页、PC、小程序、浏览器插件等形态。",
       "body": "与 12-17 隐私政策更新构成月底连续治理动作；具体变更点对比需逐条 diff，本轮未展开。",
-      "refs": ["yb-terms"]
+      "refs": [
+        "yb-terms"
+      ]
     },
     {
       "id": "hy41-flash",
@@ -124,7 +185,9 @@
       "title": "混元 Hy4.1 flash 开源",
       "summary": "距 Hy4 flash 一个多月再发新版，公测反馈称提速 25%、总 Token 消耗降三成以上，主打办公、前端编程与电脑操作。",
       "body": "媒体报道转述官方公众号信息：将 WorkBuddy Harness 引入强化学习训练，参数量约为旗舰 Hy4 四分之一。元宝端内是否已切换该模型未核到官方说明。",
-      "refs": ["hy41-news"]
+      "refs": [
+        "hy41-news"
+      ]
     },
     {
       "id": "yb-privacy-refresh",
@@ -133,7 +196,9 @@
       "title": "元宝隐私政策更新",
       "summary": "更新个性化推荐、搜索记录、声纹聚类匿名化与团队账号等条款，声明最小必要处理。",
       "body": "个性化推荐依赖设备与行为信息、可关；会议场景声纹聚类全程匿名、中间数据不保留；与元器的账号关联规则同文载明。",
-      "refs": ["yb-privacy"]
+      "refs": [
+        "yb-privacy"
+      ]
     },
     {
       "id": "hy4-flash-yuanbao",
@@ -142,27 +207,46 @@
       "title": "元宝全量上线 Hy4 flash",
       "summary": "元宝官方账号宣布全量上线混元 Hy4 flash，支持快速回答与深度思考双模式。",
       "body": "转述自腾讯新闻所载元宝官方账号 11-17 消息；模型 11-16 发布。元宝自此进入 Hy 系列双档位形态。",
-      "refs": ["hy41-news"]
+      "refs": [
+        "hy41-news"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）元宝隐私政策更新并当日生效，小元隐私保护指引维持 12 月 30 日版本；新版正文只读到 1.7 节且无独立记忆条目，未判定与记忆相关的改动。",
+      "summary": "2027-01-01 无新文本：隐私政策仍是 12-31 版，用户协议 12-29 更新、2027-01-05 才生效；端内是否有版本变化无公开页面可核。",
       "events": [],
       "refs": [
-      "yb-privacy-1231",
-      "xiaoyuan-privacy"
+        "yb-privacy-1231",
+        "yb-terms"
       ]
     },
     "month": {
-      "summary": "12-02 以来元宝侧最重要的动作是治理文本：12-17 隐私政策、12-29 用户协议、12-30 小元指引接连更新，记忆、健康数据与跨端同步边界被逐条写清；模型侧 Hy4.1 flash 于 12-24 开源但元宝端内应用未核到官方确认。",
-      "events": ["xiaoyuan-memory-clause", "terms-refresh", "yb-privacy-refresh", "hy41-flash"],
-      "refs": ["xiaoyuan-privacy", "yb-terms", "hy41-news"]
+      "summary": "近30天三次文本调整（12-17 隐私政策、12-29 用户协议、12-30 小元指引）都只界定记忆的跨端参考与用途，未给条数、保留期与删除时延；协议 2027-01-05 生效后需再核对条款与功能的对应。",
+      "events": [
+        "xiaoyuan-memory-clause",
+        "terms-refresh",
+        "yb-privacy-refresh",
+        "hy41-flash"
+      ],
+      "refs": [
+        "xiaoyuan-privacy",
+        "yb-terms",
+        "hy41-news"
+      ]
     },
     "half": {
       "summary": "6 月底以来可核到的主线：11 月模型换代（Hy4 flash 发布并全量上线元宝）与腾讯会议集成深化，12 月转向账号级记忆与健康数据等个人上下文的规则固化。走向是借微信生态账号体系把记忆做成跨产品资产，风险在多应用间的一致性仍靠条款而非机制保证。",
-      "events": ["hy4-flash-yuanbao", "xiaoyuan-memory-clause", "hy41-flash"],
-      "refs": ["hy41-news", "xiaoyuan-privacy", "meeting-privacy"]
+      "events": [
+        "hy4-flash-yuanbao",
+        "xiaoyuan-memory-clause",
+        "hy41-flash"
+      ],
+      "refs": [
+        "hy41-news",
+        "xiaoyuan-privacy",
+        "meeting-privacy"
+      ]
     }
   },
   "topics": [
@@ -189,7 +273,10 @@
           "text": "在元宝要求记住一条信息、开小元新会话询问是否知道，可验证共享方向；反向测试元宝是否引用小元独有对话可验证历史隔离。删除记忆后在两端分别提问，观察传播时延。以上为建议步骤，本轮未执行。"
         }
       ],
-      "refs": ["xiaoyuan-privacy", "meeting-privacy"]
+      "refs": [
+        "xiaoyuan-privacy",
+        "meeting-privacy"
+      ]
     },
     {
       "id": "governance-docs",
@@ -214,7 +301,12 @@
           "text": "12-17、12-29、12-30 三连更新显示功能扩张（健康、会议、跨端）与文本约束同步推进。限制是文本只承诺处理边界，记忆的准确性、推断错误与删除传播延迟仍无量化说明。"
         }
       ],
-      "refs": ["yb-privacy", "xiaoyuan-privacy", "meeting-privacy", "yb-terms"]
+      "refs": [
+        "yb-privacy",
+        "xiaoyuan-privacy",
+        "meeting-privacy",
+        "yb-terms"
+      ]
     },
     {
       "id": "model-iteration",
@@ -235,7 +327,9 @@
           "text": "上述数字来自媒体报道的官方公众号内容，本轮未读到混元官方公告原文，未核验评测方法与对照组；Hy4.1 flash 是否已进入元宝、以何种档位提供，官方页面未核到，元宝端内当前模型状态应视为未验证。"
         }
       ],
-      "refs": ["hy41-news"]
+      "refs": [
+        "hy41-news"
+      ]
     }
   ],
   "insight": {
@@ -243,13 +337,29 @@
     "lead": "假设元宝与小元共享记忆但隔离历史的设计，在跨端续办任务时比整体同步历史慢于用户预期，记忆摘要丢失了续办所需的细节而非偏好。",
     "scenario": "在元宝里规划好一次旅行（含预算、酒店候选、否决理由），切到小元继续问「上次那个酒店多少钱」。条款预测：偏好类（预算习惯）经记忆可达，具体数字与决策链在历史里、不同步。反面证据：若小元能答对，说明记忆总结的粒度比条款措辞更宽；若元宝反过来引用小元独有对话，则隔离承诺有例外。",
     "groups": [
-      {"name": "A 偏好类问题", "text": "只测被总结的偏好（饮食、作息、称呼），验证记忆共享的正向通路。"},
-      {"name": "B 细节类问题", "text": "测历史原文中的具体数字、名单、否决理由，预期失败并记录失败形态（答不出、编造、串端）。"},
-      {"name": "C 会议旁路", "text": "同一事实放进会议问元宝的记录，验证第三存储位是否被元宝或小元间接引用。"},
-      {"name": "D 关闭记忆", "text": "关掉记忆开关重跑 A、B，确认剩余命中全部来自当前会话，并验证连接器类数据读取是否如豆包式豁免（元宝文本未述，需实测）。"}
+      {
+        "name": "A 偏好类问题",
+        "text": "只测被总结的偏好（饮食、作息、称呼），验证记忆共享的正向通路。"
+      },
+      {
+        "name": "B 细节类问题",
+        "text": "测历史原文中的具体数字、名单、否决理由，预期失败并记录失败形态（答不出、编造、串端）。"
+      },
+      {
+        "name": "C 会议旁路",
+        "text": "同一事实放进会议问元宝的记录，验证第三存储位是否被元宝或小元间接引用。"
+      },
+      {
+        "name": "D 关闭记忆",
+        "text": "关掉记忆开关重跑 A、B，确认剩余命中全部来自当前会话，并验证连接器类数据读取是否如豆包式豁免（元宝文本未述，需实测）。"
+      }
     ],
     "criteria": "以首轮命中率与错误引用率对比 A 与 B 的差距：差距大说明摘要只承载偏好、跨端续办需人工复述，产品应在切换点提示导入上下文；若 B 出现编造而非拒答，记忆总结存在过度提炼风险；若 D 组仍有命中，条款与实际行为不符。均为未执行方案。",
     "server": "服务器侧机会在记忆的写入侧总结：若跨端共享只传摘要，摘要生成的触发频率与压缩率决定存储与推理成本，可评估按端分别维护摘要与统一维护一份的成本差；前提是能观测摘要更新与实际引用的命中关系。",
-    "refs": ["xiaoyuan-privacy", "meeting-privacy", "yb-privacy"]
+    "refs": [
+      "xiaoyuan-privacy",
+      "meeting-privacy",
+      "yb-privacy"
+    ]
   }
 }

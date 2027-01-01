@@ -3,36 +3,176 @@
   "name": "OpenClaw",
   "company": "OpenClaw 开源项目",
   "category": "常驻型",
-  "updated": "2027-01-01",
-  "verifiedThrough": "2026-12-31",
-  "version": "v2026.12.25",
+  "updated": "2027-01-02",
+  "verifiedThrough": "2027-01-01",
+  "version": "v2026.12.27（预发布 v2027.1.1-beta.1）",
   "summary": "记忆是工作区里的 Markdown 文件加一份 SQLite 索引。启动只装三份小文件，细节靠检索取回；压缩前先静默写一轮笔记，长对话靠结构化检查点延续。",
   "architecture": "核心理念是记忆即可编辑文件。Gateway 作为本机控制面统一保存会话、工具和渠道连接，每个代理各有工作区、状态目录和会话库。指令、精选记忆、每日笔记、待办意图分四层进入上下文；网络内容写入的记忆一律标为不可信。工具默认跑在宿主机，沙箱需另开。",
-  "coverage": "本轮核到 12 月 31 日两次发布：中午的 v2026.12.24 与 20:40 的 v2026.12.25，两者都按版本号日期命名。12.24 让 resume 打开超过七天的会话、分叉找回跨压缩边界的一轮、记忆导入按所选代理；12.25 让长轮次在每次摘要前保存记忆笔记、旧消息被摘要后持久思考继续工作、后台记忆写入重试期间等待中的聊天可恢复、看护文件夹启动时也能搜索已存记忆。官方发行说明索引页仍写最新版为 12 月 21 日，未同步 12 月下旬的四次发布（12.22、12.23、12.24、12.25）；12.22 与 12.23 仍只确认存在、未读正文。12.24 的兼容项表列出 memory-manager-sync-status 等三个记忆同步标记将在 2027 年首个稳定版移除，属计划而非已发生。源码仍按 v2026.12.21 标签阅读了 7 个文件，未在本机运行；沙箱实现、嵌入模型默认维度与 Postgres 检索差异未读。",
+  "coverage": "GitHub releases 与 CHANGELOG 原文核到 2027-01-02：12-26、12-27 两个稳定版均在 01-01 发布，另有 01-01 的 v2027.1.1-beta.1 预发布；12.22 与 12.23 正文已补读，均无记忆机制条目。三个记忆同步标记的移除仍属兼容期计划（截止 2026-12-31 的插件 SDK 同步接口），beta.1 中仍逐条列出，未实际移除。发行索引页本轮未再核。",
   "overviewTrend": "12 月把长对话的处理从反复缩短旧摘要改成结构化检查点，并把离开时的自动摘要和记忆刷新设为默认，记忆写入开始有固定时机。",
   "sources": [
-    {"id": "memory", "title": "记忆总览", "label": "Memory", "url": "https://docs.openclaw.ai/concepts/memory"},
-    {"id": "memory-architecture", "title": "记忆架构：分层、来源与召回", "label": "Architecture", "url": "https://docs.openclaw.ai/concepts/memory-architecture"},
-    {"id": "compaction", "title": "压缩与检查点", "label": "Compaction", "url": "https://docs.openclaw.ai/concepts/compaction"},
-    {"id": "session", "title": "会话管理", "label": "Session", "url": "https://docs.openclaw.ai/concepts/session"},
-    {"id": "multi-agent", "title": "多代理路由", "label": "Multi-agent", "url": "https://docs.openclaw.ai/concepts/multi-agent"},
-    {"id": "provenance", "title": "记忆来源与删除", "label": "Provenance", "url": "https://docs.openclaw.ai/concepts/memory-provenance"},
-    {"id": "releases", "title": "发行说明索引", "label": "Releases", "url": "https://docs.openclaw.ai/releases"},
-    {"id": "v2026-12-24", "title": "v2026.12.24 发行说明（12-31 发布）", "label": "v2026.12.24", "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24"},
-    {"id": "v2026-12-25", "title": "v2026.12.25 发行说明（12-31 发布）", "label": "v2026.12.25", "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25"},
-    {"id": "v2026-12-21", "title": "v2026.12.21 发行说明", "label": "v2026.12.21", "url": "https://docs.openclaw.ai/releases/2026.12.21"},
-    {"id": "v2026-12-20", "title": "v2026.12.20 发行说明", "label": "v2026.12.20", "url": "https://docs.openclaw.ai/releases/2026.12.20"},
-    {"id": "v2026-12-12", "title": "v2026.12.12 发行说明原文", "label": "v2026.12.12", "url": "https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.12.md"},
-    {"id": "v2026-12-9", "title": "v2026.12.9 发行说明原文", "label": "v2026.12.9", "url": "https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.9.md"},
-    {"id": "v2026-8-1", "title": "v2026.8.1（OpenClaw 2.0）发行说明", "label": "v2026.8.1", "url": "https://docs.openclaw.ai/releases/2026.8.1"},
-    {"id": "readme", "title": "仓库 README", "label": "README", "url": "https://github.com/openclaw/openclaw"},
-    {"id": "src-flush-plan", "title": "源码 flush-plan.ts", "label": "flush-plan.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/flush-plan.ts"},
-    {"id": "src-bootstrap", "title": "源码 bootstrap-budget.ts", "label": "bootstrap-budget.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/src/agents/bootstrap-budget.ts"},
-    {"id": "src-bootstrap-limits", "title": "源码 embedded-agent-helpers/bootstrap.ts", "label": "bootstrap.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/src/agents/embedded-agent-helpers/bootstrap.ts"},
-    {"id": "src-hybrid", "title": "源码 memory/hybrid.ts", "label": "hybrid.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory/hybrid.ts"},
-    {"id": "src-decay", "title": "源码 memory/temporal-decay.ts", "label": "temporal-decay.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory/temporal-decay.ts"},
-    {"id": "src-corpus", "title": "源码 memory-corpus.ts", "label": "memory-corpus.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory-corpus.ts"},
-    {"id": "src-deadline", "title": "源码 memory/search-deadline.ts", "label": "search-deadline.ts", "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory/search-deadline.ts"}
+    {
+      "id": "memory",
+      "title": "记忆总览",
+      "label": "Memory",
+      "url": "https://docs.openclaw.ai/concepts/memory"
+    },
+    {
+      "id": "memory-architecture",
+      "title": "记忆架构：分层、来源与召回",
+      "label": "Architecture",
+      "url": "https://docs.openclaw.ai/concepts/memory-architecture"
+    },
+    {
+      "id": "compaction",
+      "title": "压缩与检查点",
+      "label": "Compaction",
+      "url": "https://docs.openclaw.ai/concepts/compaction"
+    },
+    {
+      "id": "session",
+      "title": "会话管理",
+      "label": "Session",
+      "url": "https://docs.openclaw.ai/concepts/session"
+    },
+    {
+      "id": "multi-agent",
+      "title": "多代理路由",
+      "label": "Multi-agent",
+      "url": "https://docs.openclaw.ai/concepts/multi-agent"
+    },
+    {
+      "id": "provenance",
+      "title": "记忆来源与删除",
+      "label": "Provenance",
+      "url": "https://docs.openclaw.ai/concepts/memory-provenance"
+    },
+    {
+      "id": "releases",
+      "title": "发行说明索引",
+      "label": "Releases",
+      "url": "https://docs.openclaw.ai/releases"
+    },
+    {
+      "id": "v2026-12-24",
+      "title": "v2026.12.24 发行说明（12-31 发布）",
+      "label": "v2026.12.24",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24"
+    },
+    {
+      "id": "v2026-12-25",
+      "title": "v2026.12.25 发行说明（12-31 发布）",
+      "label": "v2026.12.25",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25"
+    },
+    {
+      "id": "v2026-12-21",
+      "title": "v2026.12.21 发行说明",
+      "label": "v2026.12.21",
+      "url": "https://docs.openclaw.ai/releases/2026.12.21"
+    },
+    {
+      "id": "v2026-12-20",
+      "title": "v2026.12.20 发行说明",
+      "label": "v2026.12.20",
+      "url": "https://docs.openclaw.ai/releases/2026.12.20"
+    },
+    {
+      "id": "v2026-12-12",
+      "title": "v2026.12.12 发行说明原文",
+      "label": "v2026.12.12",
+      "url": "https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.12.md"
+    },
+    {
+      "id": "v2026-12-9",
+      "title": "v2026.12.9 发行说明原文",
+      "label": "v2026.12.9",
+      "url": "https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.9.md"
+    },
+    {
+      "id": "v2026-8-1",
+      "title": "v2026.8.1（OpenClaw 2.0）发行说明",
+      "label": "v2026.8.1",
+      "url": "https://docs.openclaw.ai/releases/2026.8.1"
+    },
+    {
+      "id": "readme",
+      "title": "仓库 README",
+      "label": "README",
+      "url": "https://github.com/openclaw/openclaw"
+    },
+    {
+      "id": "src-flush-plan",
+      "title": "源码 flush-plan.ts",
+      "label": "flush-plan.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/flush-plan.ts"
+    },
+    {
+      "id": "src-bootstrap",
+      "title": "源码 bootstrap-budget.ts",
+      "label": "bootstrap-budget.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/src/agents/bootstrap-budget.ts"
+    },
+    {
+      "id": "src-bootstrap-limits",
+      "title": "源码 embedded-agent-helpers/bootstrap.ts",
+      "label": "bootstrap.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/src/agents/embedded-agent-helpers/bootstrap.ts"
+    },
+    {
+      "id": "src-hybrid",
+      "title": "源码 memory/hybrid.ts",
+      "label": "hybrid.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory/hybrid.ts"
+    },
+    {
+      "id": "src-decay",
+      "title": "源码 memory/temporal-decay.ts",
+      "label": "temporal-decay.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory/temporal-decay.ts"
+    },
+    {
+      "id": "src-corpus",
+      "title": "源码 memory-corpus.ts",
+      "label": "memory-corpus.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory-corpus.ts"
+    },
+    {
+      "id": "src-deadline",
+      "title": "源码 memory/search-deadline.ts",
+      "label": "search-deadline.ts",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/extensions/memory-core/src/memory/search-deadline.ts"
+    },
+    {
+      "id": "v2026-12-26",
+      "title": "v2026.12.26 发行说明（记忆导入、Doctor 软链、清理前置条件）",
+      "label": "OpenClaw v2026.12.26",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26"
+    },
+    {
+      "id": "v2026-12-27",
+      "title": "v2026.12.27 发行说明（无记忆条目，列兼容截止日期）",
+      "label": "OpenClaw v2026.12.27",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27"
+    },
+    {
+      "id": "v2027-1-1-beta",
+      "title": "v2027.1.1-beta.1 预发布说明（Knowledge 与跨分支共享转录）",
+      "label": "OpenClaw v2027.1.1-beta.1",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1"
+    },
+    {
+      "id": "changelog-1222",
+      "title": "2026.12.22 变更日志全文（无记忆条目）",
+      "label": "OpenClaw CHANGELOG 2026.12.22",
+      "url": "https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.22.md"
+    },
+    {
+      "id": "changelog-1223",
+      "title": "2026.12.23 变更日志全文（无记忆条目）",
+      "label": "OpenClaw CHANGELOG 2026.12.23",
+      "url": "https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.23.md"
+    }
   ],
   "nodes": [
     {
@@ -43,7 +183,12 @@
       "question": "一个人写的常驻指令怎样进入每个会话，超长了怎么办？",
       "how": "代理工作区根目录的 AGENTS.md、SOUL.md、USER.md 在会话开始时注入。每个文件默认上限 20000 字符，合计 60000，USER.md 固定 4000。AGENTS.md 超限时不是简单截断，而是抽出含 must、never、security 等关键词的行做摘要，再按头部 45%、摘要 35%、尾部 15% 拼接，并向模型附带截断警告。",
       "tradeoff": "文件能写进什么没有校验，文档明确说 MEMORY.md 和 USER.md 不检查是否被植入指令。接近上限 85% 时只记为近限状态，不会阻止下一次写入。",
-      "refs": ["memory", "memory-architecture", "src-bootstrap", "src-bootstrap-limits"],
+      "refs": [
+        "memory",
+        "memory-architecture",
+        "src-bootstrap",
+        "src-bootstrap-limits"
+      ],
       "topic": "bootstrap-and-budget"
     },
     {
@@ -54,7 +199,12 @@
       "question": "一次对话里学到的东西怎样变成下次会话能看到的内容？",
       "how": "代理在工作中或压缩前的静默刷新里写入文件。刷新提示词要求只写当日笔记、已存在则只追加，并把 MEMORY.md、SOUL.md、AGENTS.md 视为只读；无内容时回复静默标记。每条索引记忆记录来源为 owner、agent、untrusted 或 system，工具返回网络内容后同轮写入一律算 untrusted。",
       "tradeoff": "刷新由会话模型执行，失败不阻断压缩但也不留笔记。每日笔记不会自动升入 MEMORY.md，默认心跳不做这件事。memory forget 只能删有来源会话记录的条目，手写笔记和无来源文本要人工处理。",
-      "refs": ["memory", "memory-architecture", "provenance", "src-flush-plan"],
+      "refs": [
+        "memory",
+        "memory-architecture",
+        "provenance",
+        "src-flush-plan"
+      ],
       "topic": "bootstrap-and-budget"
     },
     {
@@ -65,7 +215,12 @@
       "question": "一条持续数周的主会话怎样在有限窗口里保住目标、约束和未完成事项？",
       "how": "请求前若将超过窗口的 85%，或在历史达到 12.8 MiB、8000 条时，用模型生成约 6000 token 的检查点，含目标、待办、进行中、下一步、已完成、决策、约束、精确标识符、未验证九节，用户消息逐字保留，最近 20000 token 不摘要。压缩前在距上限 4000 token 或转录达 2 MiB 时先执行记忆刷新。",
       "tradeoff": "检查点是模型写的，文档称其为尽力而为。压缩失败时不写检查点、历史原样保留，当轮改用缩短副本并提示。闲置摘要要求上次请求至少 150000 token 且模型支持保活，会产生未被使用的费用。",
-      "refs": ["compaction", "v2026-12-9", "v2026-12-12", "src-flush-plan"],
+      "refs": [
+        "compaction",
+        "v2026-12-9",
+        "v2026-12-12",
+        "src-flush-plan"
+      ],
       "topic": "recall-and-compaction"
     },
     {
@@ -76,7 +231,11 @@
       "question": "同一个人或一个团队让多个代理分工时，记忆和会话在哪里分开？",
       "how": "每个代理有自己的工作区、agentDir 和 openclaw-agent.sqlite，渠道账号或会话通过 binding 路由到某个代理。团队预设让协调者委派给研究员、撰写者和审阅者，allowAgents 限制可启动的代理。代理默认可读取彼此会话，可用 tools.sessions.visibility 和 agentToAgent 收窄。",
       "tradeoff": "工作区只是默认工作目录不是沙箱，绝对路径可触达宿主其他文件。每个代理只搜自己的记忆和会话，共享参考笔记要把文件夹加进各自的 memory.search.extraPaths。子代理各自消耗模型额度。",
-      "refs": ["multi-agent", "readme", "v2026-12-12"],
+      "refs": [
+        "multi-agent",
+        "readme",
+        "v2026-12-12"
+      ],
       "topic": "agent-isolation"
     },
     {
@@ -87,7 +246,14 @@
       "question": "把细节留在笔记和转录里之后，代理怎样在需要时找回来？",
       "how": "内置引擎用 SQLite 做关键词、向量和混合检索。合并结果先按当前项目加权，再做半衰期 30 天的时间衰减，最后用 MMR 去冗余；MEMORY.md、USER.md 和不带日期的笔记不衰减。记忆检索有 30 秒期限，超时返回部分结果并带警告。转录检索走 sessions_search 和 sessions_history。",
       "tradeoff": "触发词只对 MEMORY.md 和 USER.md 条目生效，每日笔记和转录不会自动进入普通轮次。项目记忆每次回复默认只在问到过去且首轮无强匹配时才深挖。嵌入服务不可用时语义检索失败，关键字检索仍可用。",
-      "refs": ["memory-architecture", "memory", "src-hybrid", "src-decay", "src-corpus", "src-deadline"],
+      "refs": [
+        "memory-architecture",
+        "memory",
+        "src-hybrid",
+        "src-decay",
+        "src-corpus",
+        "src-deadline"
+      ],
       "topic": "recall-and-compaction"
     },
     {
@@ -98,7 +264,10 @@
       "question": "来自十几个聊天渠道的消息怎样落成可续接的会话？",
       "how": "Gateway 按消息来源选会话：私信默认共享主会话，群和房间各自隔离，定时任务每次新会话。会话与转录写入代理目录下的 SQLite，敏感值在保存前脱敏。默认不自动重置，可选每日或闲置重置；普通会话闲置 30 天归档，未归档上限 5000 条，每代理磁盘预算 10 GB。隐身会话只在内存，24 小时或重启即消失。",
       "tradeoff": "多人可私信同一代理时必须开 dmScope 隔离，否则上下文互相可见。重启恢复无法证明外部动作只执行一次。归档展开超过 4 GiB 会打不开。",
-      "refs": ["session", "multi-agent"],
+      "refs": [
+        "session",
+        "multi-agent"
+      ],
       "topic": "agent-isolation"
     },
     {
@@ -109,11 +278,39 @@
       "question": "常驻代理能读写本机文件时，记忆边界和执行边界在哪里重合？",
       "how": "Gateway 在用户自己的设备上运行，可个人使用也可多人共用，配置是唯一区别。主会话的工具默认直接在宿主机运行，沙箱、Docker 或 Podman 需另行开启；沙箱只读或无工作区访问时跳过记忆刷新。v2026.12.21 加入保存 SSH 连接在其他机器执行命令。",
       "tradeoff": "工作区不是硬沙箱。SSH 远程账户默认在该代理的所有使用者间共享，文档提醒保存前检查权限。Codex 运行时的应用服务仍会把消息写入自己的诊断库，隐身会话也不例外。",
-      "refs": ["readme", "multi-agent", "session", "memory", "v2026-12-21"],
+      "refs": [
+        "readme",
+        "multi-agent",
+        "session",
+        "memory",
+        "v2026-12-21"
+      ],
       "topic": "agent-isolation"
     }
   ],
   "events": [
+    {
+      "id": "v2026-12-26",
+      "date": "2027-01-01",
+      "version": "v2026.12.26",
+      "title": "重跑安装与软链记忆目录的处理",
+      "summary": "多代理重跑安装时记忆导入跟随已选代理，记忆目录是软链时跳过清理。",
+      "body": "1 月 1 日 13:54 发布的 v2026.12.26 写明多代理环境下重跑 setup 时记忆导入使用已选中的代理；Doctor 遇到某代理记忆文件夹是符号链接时继续其他修复、不动被链接文件，并把该工作区的 Dreaming 旧数据清理延后，直到 memory、memory/.dreams 与会话语料目录都是普通文件夹。代价是软链部署的清理永远延后，收益是不会误删外链目录。",
+      "refs": [
+        "v2026-12-26"
+      ]
+    },
+    {
+      "id": "v2027-1-1-beta",
+      "date": "2027-01-01",
+      "version": "v2027.1.1-beta.1",
+      "title": "预发布把历史检索改成 Knowledge",
+      "summary": "预发布用 Knowledge 取代过去的聊天搜索，并让分支共享长会话转录而不复制。",
+      "body": "2027 年 1 月 1 日的预发布写明用 Knowledge 取代 past-chat 搜索，随对话变化持续从全部历史里学习；同时试验 session.transcriptStorage: v2，让分叉出的会话共享同一份长转录而不是各复制一份。前者把检索对象从消息日志换成知识层，后者把分支成本从拷贝改成引用，官方都没给知识层与原始记录的一致性和分叉后的写入归属。",
+      "refs": [
+        "v2027-1-1-beta"
+      ]
+    },
     {
       "id": "v2026-12-25",
       "date": "2026-12-31",
@@ -121,7 +318,10 @@
       "title": "摘要前先写记忆笔记",
       "summary": "12 月 31 日晚发布的 v2026.12.25 让长轮次在每次摘要前保存记忆笔记，并让持久思考跨摘要继续。",
       "body": "发行说明写明长轮次在每次摘要前保存记忆笔记，完整聊天可复用缓存对话做摘要而不丢模型尚未看过的图片；持久思考在旧消息被摘要后继续工作，CLI 聊天保留插件上下文引擎并在失败轮次后使用 CLI 自带压缩；等待中的聊天在后台记忆写入持续重试时恢复，看护文件夹启动期间也能搜索已存记忆。含义是记忆写入时机前移到摘要之前，避免摘要吞掉尚未记录的内容；代价是每轮摘要前多一次写入，重试与排队行为官方只给修复描述，未给失败率或时延数据。",
-      "refs": ["v2026-12-25", "releases"]
+      "refs": [
+        "v2026-12-25",
+        "releases"
+      ]
     },
     {
       "id": "v2026-12-24",
@@ -130,7 +330,10 @@
       "title": "会话恢复与记忆导入修正",
       "summary": "版本按 12 月 24 日命名、31 日发布：resume 可打开超过七天的会话键，记忆导入按所选代理执行。",
       "body": "同一版本让分叉会话能找到跨压缩边界的那一轮，未知代理 ID 不再回滚其他代理的记忆导入；协调者可在项目里启动 worker，sessions_create 用 projectId 取代 cwd。另有长聊天在已存历史或摘要请求过大时继续运行、重试保留近期工具结果并提示摘要曾缩短消息。影响是压缩与恢复链路的可寻址性提高，均为发行说明描述，未实测。",
-      "refs": ["v2026-12-24", "releases"]
+      "refs": [
+        "v2026-12-24",
+        "releases"
+      ]
     },
     {
       "id": "v2026-12-21",
@@ -139,7 +342,9 @@
       "title": "SSH 远程执行与自动修复",
       "summary": "管理员可保存 SSH 连接让代理在其他机器执行命令，自动化检查失败时原聊天的代理自动排查修复。",
       "body": "SSH 访问默认对所有使用该代理的人共享远程账户，Full 模式可免审批执行。自动修复要求监控自行上报失败且不指定目标聊天。对记忆的意义是执行范围扩到多台机器，但记忆仍留在本机工作区。",
-      "refs": ["v2026-12-21"]
+      "refs": [
+        "v2026-12-21"
+      ]
     },
     {
       "id": "v2026-12-20",
@@ -148,7 +353,9 @@
       "title": "记忆搜索与会话清理可靠性",
       "summary": "补丁版提升记忆搜索、聊天恢复和更新可靠性，SQLite 3.55 上加速历史清理、会话计数与归档选择。",
       "body": "修复 Bun 1.5 下误判超时导致旧聊天写入、归档或清理被阻塞的问题。156 个 PR，15 次直接提交。影响是会话库维护在大量聊天时更稳定。",
-      "refs": ["v2026-12-20"]
+      "refs": [
+        "v2026-12-20"
+      ]
     },
     {
       "id": "v2026-12-18",
@@ -157,7 +364,9 @@
       "title": "切换到 Knowledge 不丢记忆",
       "summary": "简化从内置记忆切换到 Knowledge 插件的路径，保留已有记忆；重建 /btw 与 /side 旁问。",
       "body": "旁问可读取已保存的对话和文件，问答不进入主对话历史。对记忆的意义是记忆引擎可替换而文件层保留，侧问不污染会话记录。",
-      "refs": ["releases"]
+      "refs": [
+        "releases"
+      ]
     },
     {
       "id": "v2026-12-12",
@@ -166,7 +375,9 @@
       "title": "离开时自动摘要并存记忆",
       "summary": "符合条件的长聊天在用户离开时自动生成摘要并把重要细节写入记忆，默认开启。",
       "body": "条件是上次请求至少 150000 token 且模型支持后台保活，即使用户不回来也可能产生费用。同版修复多代理分任务时结果丢失或重复。1278 个 PR。影响是记忆刷新有了第二个固定时机。",
-      "refs": ["v2026-12-12"]
+      "refs": [
+        "v2026-12-12"
+      ]
     },
     {
       "id": "v2026-12-9",
@@ -175,7 +386,10 @@
       "title": "结构化九节检查点",
       "summary": "内置压缩改为维护九节任务状态检查点，带限量精确引文和历史指针，不再反复缩短旧摘要。",
       "body": "移除了 postCompactionMaxChars、内置提供方侧压缩参数和旧插件压缩导出，需运行 doctor --fix 迁移。2752 次提交，1745 个 PR。影响是压缩后的状态从摘要文本变成可更新的任务记录。",
-      "refs": ["v2026-12-9", "compaction"]
+      "refs": [
+        "v2026-12-9",
+        "compaction"
+      ]
     },
     {
       "id": "v2026-11-10",
@@ -184,7 +398,9 @@
       "title": "捆绑 Knowledge 记忆插件",
       "summary": "发行索引记载该版加入带引用来源的 Deep Research 与捆绑的 Knowledge 记忆插件。",
       "body": "本轮只核到索引摘要，未读该版详细条目。影响是记忆引擎从内置一种扩展为可选项，后续版本提供切换路径。",
-      "refs": ["releases"]
+      "refs": [
+        "releases"
+      ]
     },
     {
       "id": "v2026-8-1",
@@ -193,44 +409,52 @@
       "title": "OpenClaw 2.0：会话迁入 SQLite",
       "summary": "会话与转录迁入 SQLite，符合条件的个人代理可召回其他私聊的相关上下文，并补齐记忆搜索、检查、导入和删除流程。",
       "body": "16977 个 PR，987 位贡献者。影响是会话从分散文件变为单库，记忆的可见工作流由此建立。该版按月记录。",
-      "refs": ["v2026-8-1"]
+      "refs": [
+        "v2026-8-1"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）两次发布：中午的 v2026.12.24 补会话可寻址性与记忆导入归属，20:40 的 v2026.12.25 把记忆笔记保存前移到每次摘要之前，并让持久思考跨摘要继续。",
+      "summary": "2027-01-01 连发两个稳定版与一个预发布：12.26 修记忆导入与软链清理，12.27 无记忆条目，beta 把聊天搜索换成 Knowledge 并让分叉共享转录。",
       "events": [
-      "v2026-12-25",
-      "v2026-12-24"
+        "v2027-1-1-beta",
+        "v2026-12-26"
       ],
       "refs": [
-      "v2026-12-25",
-      "releases",
-      "v2026-12-24"
+        "v2027-1-1-beta",
+        "v2026-12-26"
       ]
     },
     "month": {
-      "summary": "近 30 天的主线是长对话处理与可寻址性：12 月 9 日把压缩改成九节检查点，12 日把离开时的自动摘要和记忆刷新设为默认，20 日修记忆搜索与会话库维护，31 日的 v2026.12.24 让 resume 打开超过七天的会话、分叉找回跨压缩边界的一轮，同日 v2026.12.25 又把记忆笔记保存前移到每次摘要之前。写入从依赖代理自觉变成有固定时机，恢复也有了明确入口。",
+      "summary": "近30天从 12-09 的检查点式压缩一路改到 12-31 把记忆写入前移到摘要之前，01-01 的 beta 再动检索对象与分支存储；主线是把会话状态做成可寻址、可共享的结构，同时清退插件 SDK 里的同步读取接口。",
       "events": [
-      "v2026-12-25",
-      "v2026-12-24",
-      "v2026-12-9",
-      "v2026-12-12",
-      "v2026-12-20",
-      "v2026-12-18",
-      "v2026-12-21"
+        "v2027-1-1-beta",
+        "v2026-12-26",
+        "v2026-12-25",
+        "v2026-12-24"
       ],
       "refs": [
-      "releases",
-      "v2026-12-25",
-      "v2026-12-24",
-      "compaction"
+        "releases",
+        "v2026-12-25",
+        "v2026-12-24",
+        "compaction"
       ]
     },
     "half": {
       "summary": "近半年可分三段。8 月的 2.0 把会话迁入 SQLite 并建立记忆的可见工作流；9 到 11 月扩展多代理团队和可替换的记忆引擎；12 月集中于压缩结构、刷新时机与会话可寻址性。执行范围也从本机扩到远程 SSH。",
-      "events": ["v2026-8-1", "v2026-11-10", "v2026-12-9", "v2026-12-21", "v2026-12-24"],
-      "refs": ["releases", "v2026-8-1", "multi-agent"]
+      "events": [
+        "v2026-8-1",
+        "v2026-11-10",
+        "v2026-12-9",
+        "v2026-12-21",
+        "v2026-12-24"
+      ],
+      "refs": [
+        "releases",
+        "v2026-8-1",
+        "multi-agent"
+      ]
     }
   },
   "topics": [
@@ -257,7 +481,11 @@
           "text": "固定 v2026.12.21，准备一份 30000 字符的 AGENTS.md，前 40% 是不含关键词的说明，中间放一条含 never 的禁令，末尾是命令清单。启动会话后用 /context list 对比注入大小，再问代理那条禁令。预期禁令因摘要而保留，中间不含关键词的段落丢失。若禁令丢失，说明关键词表未覆盖该表述。"
         }
       ],
-      "refs": ["src-bootstrap", "src-bootstrap-limits", "memory"]
+      "refs": [
+        "src-bootstrap",
+        "src-bootstrap-limits",
+        "memory"
+      ]
     },
     {
       "id": "recall-and-compaction",
@@ -282,7 +510,14 @@
           "text": "刷新每次消耗一次会话模型的静默调用，产出可被后续所有会话搜到的笔记；回查转录只在需要时调用，但依赖代理主动使用工具，且隐身会话和未索引的转录不可用。文档没有给出两者的费用对比，本档案也未测量。"
         }
       ],
-      "refs": ["src-flush-plan", "src-hybrid", "src-decay", "src-corpus", "src-deadline", "compaction"]
+      "refs": [
+        "src-flush-plan",
+        "src-hybrid",
+        "src-decay",
+        "src-corpus",
+        "src-deadline",
+        "compaction"
+      ]
     },
     {
       "id": "agent-isolation",
@@ -307,7 +542,12 @@
           "text": "用 openclaw agents add 建两个代理，在各自工作区写一条不同事实，向代理甲询问乙的事实并用 memory_search 搜索。预期搜不到；再把乙的 memory 目录加入甲的 extraPaths 后重试，预期可搜到。随后在甲的会话里用 sessions_history 读乙的会话，预期能读到，除非设置 tools.agentToAgent.enabled 为 false。"
         }
       ],
-      "refs": ["multi-agent", "readme", "session", "v2026-12-21"]
+      "refs": [
+        "multi-agent",
+        "readme",
+        "session",
+        "v2026-12-21"
+      ]
     }
   ],
   "insight": {
@@ -315,13 +555,30 @@
     "lead": "假设在长任务里，开启压缩前刷新会让压缩后的会话更少重新读取文件和转录，但总 token 消耗高于只靠回查。",
     "scenario": "一条持续数小时的主会话，中间经过多次工具输出和文件修改，触发两到三次压缩。反面证据是刷新写入的是模型自选的要点，可能漏掉后来才需要的参数；回查转录能拿到原文但依赖模型主动调用工具，且每次回查把大段转录再次送入上下文。",
     "groups": [
-      {"name": "A 关闭刷新", "text": "设 agents.defaults.compaction.memoryFlush.enabled 为 false，压缩后只允许 sessions_search 和 sessions_history 回查。"},
-      {"name": "B 默认刷新", "text": "保持默认，距上限 4000 token 时触发刷新，保留回查工具。"},
-      {"name": "C 刷新且无回查", "text": "保持默认刷新，移除转录检索工具，观察仅靠笔记能回答多少问题。"},
-      {"name": "D 不压缩基线", "text": "用足够大的窗口关闭自动压缩，作为细节保留的上限参照，同时记录其上下文占用。"}
+      {
+        "name": "A 关闭刷新",
+        "text": "设 agents.defaults.compaction.memoryFlush.enabled 为 false，压缩后只允许 sessions_search 和 sessions_history 回查。"
+      },
+      {
+        "name": "B 默认刷新",
+        "text": "保持默认，距上限 4000 token 时触发刷新，保留回查工具。"
+      },
+      {
+        "name": "C 刷新且无回查",
+        "text": "保持默认刷新，移除转录检索工具，观察仅靠笔记能回答多少问题。"
+      },
+      {
+        "name": "D 不压缩基线",
+        "text": "用足够大的窗口关闭自动压缩，作为细节保留的上限参照，同时记录其上下文占用。"
+      }
     ],
     "criteria": "每组用同一脚本驱动会话，脚本包含固定的事实植入点，例如只在第 30 轮工具输出中出现过一次的版本号和路径。压缩后在新轮次询问这些事实，记录答对数、回查次数、每轮上下文 token 和总 token。B 若在答对数上接近 D 且总 token 低于 A，刷新有净收益；若 A 与 B 答对数相当而 B 的总 token 更高，刷新只是用成本换主动 recall；C 明显低于 A 则说明笔记覆盖不足。每配置至少重复 5 次，模型和版本固定。以上均为未执行的方案。",
     "server": "Gateway 侧的负载点是每次检索的 30 秒期限和嵌入调用。先在 SQLite 与 PostgreSQL 两种后端下测量 memory_search 随笔记数量增长的延迟，再测多代理并发检索时嵌入服务的排队。服务器侧机会成立的前提是检索延迟成为多代理场景的主要瓶颈，且能通过集中索引降低单位成功检索成本。",
-    "refs": ["src-flush-plan", "compaction", "src-corpus", "memory"]
+    "refs": [
+      "src-flush-plan",
+      "compaction",
+      "src-corpus",
+      "memory"
+    ]
   }
 }

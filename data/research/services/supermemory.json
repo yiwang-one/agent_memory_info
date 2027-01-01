@@ -2,12 +2,12 @@
   "slug": "supermemory",
   "name": "Supermemory",
   "vendor": "Supermemory（旧金山，创始人 Dhravya Shah，前身 Cloudflare AI 基础设施工程师）",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "kind": "开源与托管",
   "intro": "托管记忆与上下文 API，从对话和文档抽取可更新、可派生、会遗忘的事实图并维护用户画像，让任意模型跨会话记住用户。",
   "verdict": "Supermemory 自报十万级组织与月万亿 token 规模，但全部为厂商口径、无法交叉核验；12 月 22 日 Learner-1 显示自训小模型成为成本抓手。引擎闭源、缺具名生产案例，star 与跑分证明不了落地深度。",
-  "yesterday": "12 月 31 日无新 release，开源侧最新仍是 server-v0.0.9（2026-10-12），当日有一次文档提交；12 月 25 日的更新日志改了请求限速：Free 每分钟 60 次、Pro 300 次、Max 600 次、Scale 与 Enterprise 1000 次。",
-  "month": "12 月主线是自研模型与企业上下文：12 月 22 日发布 Learner-1 梦境模型（Prasanna AP、Dhravya Shah 署名），用于离线整理记忆与画像，自报 94.3% 准确率、以远低于前沿模型的成本达到记忆基准 SOTA，并称已在 Cloud 上线一个多月、日新增记忆数十万条；API changelog 显示 Company Brain 聚合 Granola、PostHog、Linear、GitHub、Sentry、Gmail、Notion、Plain 及多个 MCP 来源的企业上下文，具体上线日期未核。定价与融资无新变化，客户数与收入未披露。",
+  "yesterday": "2026-12-31 是 v3 与 v4 API 的计划关停日，此前公告指向 v5 与迁移命令 npx supermemory migrate，执行结果未见确认；更新日志 12 月仅四条，最新为 12-25 的按套餐限速。",
+  "month": "近30天主线是 12-25 的按套餐限速，Free 每分钟 60 次、Pro 300、Max 600、Scale 与 Enterprise 1000；定价页仍是 Free、Pro 19 美元、Scale 399 美元与 Enterprise，Max 档只出现在限速说明里。博客案例页有 Chatarmin 与 Adapta 等具名客户，均为厂商稿、无付款证据。",
   "architecture": [
     {
       "stage": "写入",
@@ -127,5 +127,5 @@
       "url": "https://supermemory.ai/product/"
     }
   ],
-  "limits": "10 万+ 组织与月万亿 token 的口径未细分（免费、试用与付费占比不明），未找到任何具名生产客户案例页；Company Brain 的连接源清单与上线日期需逐条核 changelog；Learner-1 的模型规模、权重与训练细节未披露；本地二进制与开源仓库的代码关系需源码对照；融资 300 万与 260 万美元差异待公司口径确认；定价页与 Hermes 官方目录本轮已核实（Hermes 收录属实，接入关系升级为官方可选），OpenClaw 官方文档是否收录其插件、状态页与 Company Brain 上线日期待下轮核。 2027-01-01 复核：更新日志出现定价页没有的 Max 档，需确认该档是否已上线及其价格；请求限速按套餐分层已实锤，但未说明超限后的退避策略。"
+  "limits": "2027-01-02 复核：定价页仍无 Max 档，档位只出现在限速与更新日志；v3/v4 关停是否按日执行未确认；具名客户存在但只有厂商稿，付款与用量未披露。"
 }

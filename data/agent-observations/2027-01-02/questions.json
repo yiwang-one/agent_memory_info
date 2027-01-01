@@ -1,0 +1,95 @@
+{
+  "date": "2027-01-02",
+  "items": [
+    {
+      "id": "Q01",
+      "title": "是否出现外接独立记忆服务的需求",
+      "position": "需求以插件位与平台接口形式存在，未形成默认路由；本期新增的反证是常驻代理自己长出了知识层，把外部检索挡在内置能力之内。",
+      "change": "较上期补充 1 月 1 日 OpenClaw 预发布用内置 Knowledge 取代聊天搜索，作为自建替代外接的反证，判断维持。",
+      "support": [
+        {"text": "12 月 28 日 canary 在插件目录新增 Claude-Mem 作为社区记忆提供方，并对提供方做披露审查与版本固定", "ref": "hermes-agent#canary-1228"},
+        {"text": "12 月 3 日 Agent Memory 经 API、SDK、MCP 开放给 Claude、ChatGPT、Copilot、Gemini 接入", "ref": "salesforce-agentforce#agent-identity"},
+        {"text": "12 月 17 日文件内容理解进入 Copilot Studio 与 Work IQ MCP 服务器，外部代理按租户权限取用同一份上下文", "ref": "microsoft-365-copilot#work-iq-context"}
+      ],
+      "counter": [
+        {"text": "1 月 1 日预发布用内置 Knowledge 取代过去的聊天搜索，并持续从全部历史学习，等于把检索层收回自建", "ref": "openclaw#v2027-1-1-beta"},
+        {"text": "默认内置的仍是本机 SQLite 加文件方案，外接记忆方要用户显式选择且同一时刻只生效一个", "ref": "openclaw#memory"},
+        {"text": "Codex 记忆是本机后台管线生成，官方定位为本机辅助回忆而非控制面，未提供外接入口", "ref": "codex#memories-docs"}
+      ],
+      "unknown": "插件目录与 MCP 接入的实际安装比例；是否有产品把外部记忆提供方设为默认；独立记忆厂商可核实的营收或部署规模。",
+      "revisit": "出现任一大产品默认路由到第三方记忆服务，或独立厂商公布生产级客户名单时上调；若内置知识层继续取代外部检索，判定需求以平台内置形态为主。"
+    },
+    {
+      "id": "Q02",
+      "title": "编程 Agent 长期记忆是否跟随执行环境迁往云端",
+      "position": "未跟随。执行环境在扩展，记忆默认留本机；托管到服务端的只有平台型产品与国内端云合一方案，跨环境读写仍无公开机制。",
+      "change": "较上期补齐 Claude Code 托管云文档全文无记忆表述、Codex 屏幕记忆本机未加密存储两条，判断维持。",
+      "support": [
+        {"text": "自动记忆在本机会话默认开启，非 Claude Tag 的自托管环境默认关闭；托管云会话文档全文无记忆表述", "ref": "claude-code#memory"},
+        {"text": "云端任务在 OpenAI 环境克隆仓库运行，记忆管线只处理本机状态库，云端不回读本机记忆", "ref": "codex#cloud-docs"},
+        {"text": "屏幕记忆以未加密形式存在本机，仅 ChatGPT Pro 与 macOS 可用，属可选研究预览", "ref": "codex#chronicle"}
+      ],
+      "counter": [
+        {"text": "10 月 28 日记忆 GA 后托管在 GitHub 服务端，跨十个入口含云端代理共享", "ref": "github-copilot#changelog-memory"},
+        {"text": "11 月 10 日端云三端记忆合一，编码记忆从本机文件变成账号级资产", "ref": "huawei-codearts-code#changelog"},
+        {"text": "Projects 维护跨云端与本机同步的共享上下文库，持久状态明确放云端", "ref": "cursor#projects-doc"}
+      ],
+      "unknown": "Claude Code 托管云会话的自动记忆默认值；码道与 Copilot 托管记忆的保留期；云端任务写入后是否回流本机。",
+      "revisit": "Claude Code 或 Codex 云端任务开始读取并写入跨环境记忆时改判；若默认保持本机且云端仍不读，维持原判断。"
+    },
+    {
+      "id": "Q03",
+      "title": "文件式记忆能否支撑长期复杂任务",
+      "position": "能支撑跨会话偏好与项目背景，但要靠索引、写入时序与可寻址性兜底；本期新增的硬上限说明容量仍是文件方案的第一约束。",
+      "change": "较上期补充方舟单条 100 KiB、单 Store 2000 条与码道个人 20 条、项目 200 条的上限，判断维持但边界更清楚。",
+      "support": [
+        {"text": "12 月 31 日的 v2026.12.25 让长轮次在每次摘要前保存记忆笔记，持久思考跨摘要继续，写入失败时等待中的聊天可恢复", "ref": "openclaw#v2026-12-25"},
+        {"text": "MEMORY.md 启动只加载前 200 行或 25KB，主题文件按需读取，文件层加索引加载策略可长期运行", "ref": "claude-code#memory"},
+        {"text": "1 月 1 日预发布试验 session.transcriptStorage: v2，让分叉会话共享长转录而不复制，降低文件式方案的存储与漂移", "ref": "openclaw#v2027-1-1-beta"}
+      ],
+      "counter": [
+        {"text": "记忆分个人级不超过 20 条、项目级不超过 200 条，总内容不超过 25KB，容量本身成为长期任务的硬约束", "ref": "huawei-codearts-code#memory-doc"},
+        {"text": "方舟给出单条 100 KiB、单 Store 最多 2000 条、单 Session 最多挂 10 个 Store，超限行为与淘汰顺序未写明", "ref": "doubao#ark-memory-doc"},
+        {"text": "MemCurrent 消融显示派生记忆通过率 66.1% 高于仅情景记忆 35.8%，价值在提炼结构而非原始文件", "ref": "databricks-genie#memcurrent"}
+      ],
+      "unknown": "文件记忆在数月尺度任务上的过期率与召回质量；硬上限触发后的实际淘汰策略；文件方案与数据库方案在同一任务集上的对照。",
+      "revisit": "出现同任务集上文件与结构化数据库的公开对比并显示明显差距时改判；若文件产品继续补索引与提炼层而未换载体，维持能支撑的判断。"
+    },
+    {
+      "id": "Q04",
+      "title": "上下文扩容会不会削弱长期记忆需求",
+      "position": "不会。扩容降低单会话压缩频率，但不解决跨会话延续；本期反而出现把长历史改造成知识层的动作，说明窗口不够用。",
+      "change": "较上期补充 1 月 1 日 OpenClaw 用 Knowledge 取代聊天搜索一条，判断维持。",
+      "support": [
+        {"text": "10 月 20 日开放 1M 上下文并配套占用可视化，同期记忆、经验、Wiki 三条线继续独立建设", "ref": "huawei-codearts-code#changelog"},
+        {"text": "官方称输入输出 token 比约 100 比 1、缓存命中与否成本差十倍，全量保留历史在经济上不可行", "ref": "manus#context-eng"},
+        {"text": "1 月 1 日预发布用 Knowledge 取代过去的聊天搜索，随对话变化持续从全部历史学习，而不是把历史直接塞进窗口", "ref": "openclaw#v2027-1-1-beta"}
+      ],
+      "counter": [
+        {"text": "撤销语义索引的官方理由是大模型用 grep 已够好，说明能力提升确实会淘汰部分专用组件", "ref": "cursor#forum-indexing"},
+        {"text": "把聊天历史本身命名为 memory、靠检索而非条目维护，可视为用长历史替代提炼记忆的路线", "ref": "gemini#import"},
+        {"text": "12 月 31 日的补丁让长聊天在已存历史或摘要请求过大时继续运行，等于用工程手段淡化窗口上限", "ref": "openclaw#v2026-12-24"}
+      ],
+      "unknown": "长上下文价格与缓存命中率的下降曲线；是否有产品因扩容关闭记忆功能；窗口内全量历史与记忆注入的对照实验。",
+      "revisit": "出现产品以长窗口替换记忆并公布效果不降的数据时改判；若扩容产品同期继续建设记忆线，维持互补判断。"
+    },
+    {
+      "id": "Q05",
+      "title": "多 Agent 协作是否催生共享记忆基础设施",
+      "position": "企业侧已成立：记忆被升为跨代理共享的受治理层；个体与开发侧仍以隔离为主，本期新增的写入校验与分支共享都在收紧而不是放开共享。",
+      "change": "较上期补充 12 月 31 日 Cowork 写入前安全校验与 1 月 1 日 OpenClaw 分支共享转录两条，判断维持。",
+      "support": [
+        {"text": "12 月 3 日 Agent Memory 成为跨代理共享的受治理记忆，按权限回写新事实与偏好", "ref": "salesforce-agentforce#agent-identity"},
+        {"text": "Work IQ 把数据、记忆、推理做成所有代理共用的智能层，动作按用户作用域执行并留审计", "ref": "microsoft-365-copilot#work-iq"},
+        {"text": "1 月 1 日预发布让分叉会话共享同一份长转录而不各自复制，跨分支共享同一份状态成为默认选项", "ref": "openclaw#v2027-1-1-beta"}
+      ],
+      "counter": [
+        {"text": "12 月 31 日桌面端对写入记忆的内容加自动安全检查，未通过的不保存，写入侧收紧而非放开", "ref": "claude-cowork#desktop-changelog"},
+        {"text": "12 月 17 日的 Orchestrate Beta 让每个子代理运行在严格限定自身任务的独立上下文窗口", "ref": "salesforce-agentforce#sf-orchestrate"},
+        {"text": "企业工作伙伴把按人按群物理隔离当卖点，100 人共用一个 Agent 互不串数据", "ref": "feishu-aily#enterprise"}
+      ],
+      "unknown": "共享记忆的过时事实传播率与权限门控实测；跨厂商共享协议是否形成；分支共享转录后各分支的写入隔离级别。",
+      "revisit": "共享记忆产品公开暴露过时事实跨代理传播事故，或隔离产品因重复交代问题改推受控共享时改判；接口侧生产接入扩大则加强现判断。"
+    }
+  ]
+}

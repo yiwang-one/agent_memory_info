@@ -1,101 +1,93 @@
 {
-  "date": "2027-01-01",
-  "title": "月末没有新机制，入口与计费在重排",
-  "summary": "12 月最后一周八款服务均无记忆机制级发布：OpenClaw、Hermes 侧的外接记忆位继续扩容，Zep 与 Supermemory 的计费页面出现与既有口径不一致的新档。客户与调用量仍全部自报，无可核的付费或部署规模。",
-  "coverage": "核验日 2027-01-01（北京时间），观察窗口 2026-12-02 至 2026-12-31，覆盖 mem0、memos、openviking、tdb-memory、zep、letta、hindsight、supermemory 八款及两个场外候选。一手来源为 GitHub releases 与 tags、厂商定价页、更新日志与文档。失败与口径注记：Zep 定价页同时存在 credits 制（Flex 125 美元/5 万 credits、Flex Plus 375 美元/20 万 credits）与按消息计费两种说法，未见迁移说明；Supermemory 12-25 更新日志出现定价页没有的 Max 档；Letta 的 letta-code 版本号到 v0.34.135 但 Releases 只到 v0.34.98，变更原文抓不到；TencentDB Agent Memory 的 license 字段与 README 的 MIT 声明冲突未解；memos 站内指 MemOS（记忆张量），与笔记应用 usememos/memos 不是同一产品。客户数与调用量均无独立来源。",
-  "yesterday": "12 月 31 日无可核的决策级变化：OpenViking 有一次 SuperAgent 表单提交，Letta Code 只提交版本号，其余六款无 release 或公告。",
-  "month": "12 月的主线是入口与计费而非机制：OpenClaw 把记忆写入排到摘要之前、Hermes 插件目录新增 Claude-Mem 并更新 AgentMemory 到 0.9.39，说明常驻代理的记忆后端正在插件化；Zep 定价页出现 credits 制新档，Supermemory 12-25 按套餐分层限速并开放自助 DPA/BAA。反证是八款在 12 月 24 日之后都没有记忆机制级发布，记忆张量与腾讯云的商业化披露仍停在旧稿。",
+  "date": "2027-01-02",
+  "title": "月末无新机制，计费口径与分发入口在重排",
+  "summary": "八款服务窗口内无一发布新机制：Zep 定价收敛为按消息与业务数据计费、Letta 改档位并按执行时长计价、Supermemory 卡在 API 迁移日，Mem0 只有一次依赖安全修复。可核变化都在计费与分发，能力面仍靠上月版本。",
+  "coverage": "核验日 2027-01-02，窗口 2026-12-30 至 2027-01-02。八款服务逐一查看 releases、提交流、定价页与文档；MemOS 与腾讯云 TDB 的客户侧证据仍缺，Supermemory 的 v3/v4 关停执行未确认，OpenViking 只有开发构建标签，Hindsight 客户页 404。",
+  "yesterday": "01-01 只有 Mem0 一次依赖安全修复与 Letta Code 的补丁连发；Zep、Hindsight、Supermemory、Memos、TDB 均无带日期变化，OpenViking 的提交集中在 SuperAgent 与存储 I/O，不构成记忆机制改动。",
+  "month": "近30天没有出现新机制，变化集中在商业口径：Zep 的 credits 档从定价页消失、Letta 从按席改为按档位与执行时长、Supermemory 的按套餐限速把 Max 档写进日志却没写进定价页。技术侧只有 OpenViking 12-24 的 v0.6.0 与 Hindsight 12-22 的 v1.4.1 两次正式版本，其余为补丁与打包层修复。",
   "signals": [
     {
-      "title": "记忆库是可被删改的生产资产，安全审查进采购门槛",
-      "text": "Mem0 复盘确认攻击者用内部密钥在 12-06 至 12-08 访问 721 个账户，读取少数账户记忆并删除两个账户记忆，12-09 止血并轮换密钥。对企业买方，这意味着托管记忆库与对话记录同级别的保密义务，采购问卷会加租户隔离与密钥管理项。反证与限制：影响面限于 721 账户，未证实底层模型供应商或全部租户受影响，事故也未证明架构性缺陷。",
-      "services": ["mem0"],
-      "label": "Mem0 官方事故复盘（2026-12-18）",
-      "url": "https://mem0.ai/blog/postmortem-december-2026-security-incident"
+      "title": "按消息与容量的计费口径收敛，但历史口径不统一",
+      "text": "Zep 定价页只剩每月 1 万条消息免费后每千条 1.25 美元、业务数据每 MB 2.50 美元与 Enterprise，此前并存的 credits 档不再出现；Mem0 仍是 Free 加 Custom 面议。对买方是预算可预测性提升，但同一厂商历史口径不一致、变更日期未公开，采购前必须按当前页面重算。",
+      "services": ["zep", "mem0"],
+      "label": "Zep 官方定价页",
+      "url": "https://www.getzep.com/pricing"
     },
     {
-      "title": "专用记忆小模型进入生产，跑分口径互不可信",
-      "text": "Supermemory 12-22 发布 Learner-1，称已在其云上运行，用自训小模型替代前沿大模型做记忆写入与整理，自报 94.3% 准确率、每任务成本约 0.028 美元（对照前沿模型写笔记 95.8% 至 98.5%、每任务 0.065 至 0.099 美元）；Hindsight 开源了 decision、rerank、embedding 三个记忆专用权重；记忆张量自报用自训小模型压低记忆 API 成本。买方链路是高频会话平台把记忆维护挪到便宜算力。反证与限制：各家基准均为自报且口径不一，成本节省未独立复测。",
-      "services": ["supermemory", "hindsight", "memos"],
-      "label": "Supermemory 官方 Learner-1 发布页（2026-12-22）",
-      "url": "https://supermemory.ai/learner-1/"
+      "title": "按档位与执行时长计价成为另一种切法",
+      "text": "Letta 定价页改为 Max Lite 每月 100 美元、Max 每月 200 美元与 API Plan 每月 20 美元起，并按工具执行时长计价。对照按消息计费的 Zep，同一次多步召回在两套单位下的成本排序会变。局限是页面未列 Teams 与 Enterprise 价格，旧档是否停售未核到。",
+      "services": ["letta", "zep"],
+      "label": "Letta 官方定价页",
+      "url": "https://www.letta.com/pricing"
     },
     {
-      "title": "云平台把记忆内置成平台能力，独立 API 层在中国先受压",
-      "text": "火山方舟把 OpenViking Context 作为 Agent Plan 企业版 Harness 层的记忆服务交付，OpenViking 采用 AGPL-3.0，12-24 的 v0.6.0 把 SuperAgent 合入主仓库并统一 Compile 流水线；腾讯云把 TencentDB Agent Memory 做成带控制台与 V3 API 的云数据库服务，开源团队记忆版 v2.0.4 停在 11-19，v3 能力只在团队分支。已在云平台上的企业会优先买捆绑方案。反证与限制：两家均未公开接入客户数与调用量，方舟接入属同厂商产品线内置；记忆张量 12-08 也与火山引擎达成 MemT 商业化合作意向，云平台正把独立记忆厂商纳入自己的分发面。",
-      "services": ["openviking", "tdb-memory"],
-      "label": "火山方舟 Agent 记忆文档",
-      "url": "https://docs.volcengine.com/docs/ark/agent-plan-enterprise-openviking-memory"
+      "title": "版本线密度与文档同步度决定自托管成本",
+      "text": "Letta Code 在 12-31 至 01-02 两天连发十个补丁版，而核心仓库 releases 仍停在 0.16.8；Mem0 的 SDK 停在 9 月，插件在 9 月统一改过检索策略。自托管团队若不区分两条版本线，会把补丁当成能力升级，升级评估也会失真。",
+      "services": ["letta", "mem0"],
+      "label": "letta-code 发行页",
+      "url": "https://github.com/letta-ai/letta-code/releases"
     },
     {
-      "title": "企业级交付分化为进客户 VPC 与给 Agent 直接调用的 API",
-      "text": "Zep v4 于 10-14 上线（12-11 更新），把上下文接口改成供 Agent 自主导航图的结构并定 2027-04-13 停 v3；另一侧借 Omnistrate 把服务标准化部署进客户自有 AWS VPC。本轮直读定价页又看到 credits 制新档，说明计费形态仍在调整，采购须按当前页面核对。对买方，受监管行业开始有可评估的私有化选项。反证与限制：财富 500 与部署提速八成均为厂商及合作方说法，无具名客户上线案例；v4 尚无第三方可核的采用数据。",
-      "services": ["zep"],
-      "label": "Zep 官方 v4 Context API 发布博客",
-      "url": "https://www.getzep.com/blog/zep-api-for-agents/"
+      "title": "托管计费可拆到存储与解析两项",
+      "text": "OpenViking 托管侧给出存储每小时 0.05 元、内容解析每百万 tokens 4.8 元，团队可以按会话量估算月成本，这是本批服务里少见的可核算口径。缺口是失败重试、跨区与删除后的计费规则未写，也没有按租户拆分的示例。",
+      "services": ["openviking"],
+      "label": "OpenViking 托管计费说明",
+      "url": "https://docs.volcengine.com/docs/vector-database-vikingdb/quick-start-openviking-team-agent-collaboration?lang=zh"
     },
     {
-      "title": "常驻代理把外部记忆方做成插件位",
-      "text": "Hermes 12 月 28 日 canary 在插件目录新增 Claude-Mem 作为社区记忆提供方并把 AgentMemory 更新到 0.9.39，此前已把 ByteRover 与 RetainDB 移出核心改为插件；这给独立记忆厂商提供了一个不依赖自建客户端的分发口。对买方，选择权增加但迁移路径未明。反证与限制：默认内置仍是本机 SQLite 加文件，官方未披露这些插件的安装量与使用分布，目录收录不等于采用，也不代表计费关系。",
-      "services": ["mem0", "zep", "hindsight"],
-      "label": "Hermes canary 发行说明（2026-12-28）",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T065539Z-v1.1.2"
+      "title": "API 迁移窗口是更换记忆服务的实际时机",
+      "text": "Supermemory 把 v3 与 v4 的关停日定在 12 月 31 日并提供迁移命令，迁移期内是竞品切入的窗口；但官方没有确认是否按期执行，更新日志 12 月只有四条，判断要等执行证据与迁移后的兼容反馈。",
+      "services": ["supermemory"],
+      "label": "Supermemory 更新日志",
+      "url": "https://supermemory.ai/changelog"
     }
   ],
   "bets": [
     {
-      "title": "受监管行业的 VPC 内记忆服务会有真实采购",
-      "buyer": "医疗、金融等不能把用户记忆送出网络边界的企业；不用模型厂商内置记忆，因为后者不可私有化且不可审计。",
-      "workload": "签约部署即在客户 VPC 内常驻运行抽取与图谱写入管线，查询期按会话峰值扩召回节点，负载随坐席或终端用户数线性增长。",
-      "test": "以 Zep 的 Omnistrate 路径为对照，固定同一客户语料，测部署人天、Recall@10 对照客户自建金标集、每百万次写入的 CPU 与存储成本，质量基线不低于其自报 SaaS 水平。",
-      "stop": "两个季度内无可具名复购案例，或私有部署运维成本吃掉与 SaaS 的价差时止损。",
-      "services": ["zep", "tdb-memory"]
-    },
-    {
-      "title": "小模型做记忆维护能把高频平台的记忆成本降一个量级",
-      "buyer": "客服、陪伴、编码助手等日均百万级会话的 Agent 平台，痛点是每次记忆读写都走前沿模型太贵。",
-      "workload": "空闲时段异步批量整理记忆（写入、去重、纠错），推理落在 CPU 或小 GPU 上，服务端负载集中在夜间批处理窗口。",
-      "test": "对照组为前沿模型直写记忆，固定 LongMemEval 类冲突消解任务集，指标为每百万 token 维护成本、记忆准确率与召回延迟，失效条件是准确率跌破对照组或省下的 token 费抵不过自托管推理成本。",
-      "stop": "第三方复测显示小模型在冲突与时效类任务明显劣化，或客户账单核算证明节省不抵运维。",
-      "services": ["supermemory", "memos", "hindsight"]
-    },
-    {
-      "title": "云平台内置记忆会吸走中小客户，独立厂商向两端逃逸",
-      "buyer": "已深度使用火山方舟或腾讯云数据库的企业存量客户，采购动机是账单合并与免额外供应商审查。",
-      "workload": "记忆抽取与召回作为平台计费项常驻服务端，负载随平台 Agent 实例数增长，无需单独签约。",
-      "test": "同一数据集上对比内置服务与 mem0、zep 的召回质量、每千次调用价格与迁移工时，基线是现有独立方案的账单与评测分。",
-      "stop": "内置服务连续两个季度无公开客户案例，或迁移工时高于换供应商，则该挤压判断不成立。",
-      "services": ["openviking", "tdb-memory", "mem0"]
-    },
-    {
-      "title": "插件位可能成为独立记忆厂商的主要分发口",
-      "buyer": "已用 OpenClaw、Hermes 等常驻代理的团队，想换记忆后端但不愿自建客户端与迁移脚本。",
-      "workload": "插件安装后记忆读写仍走服务端 API，负载集中在会话结束与压缩前的批量写入窗口。",
-      "test": "在同一代理上对比内置记忆与两家插件的召回质量、每次写入成本与迁移回滚时间，对照组为默认本机文件方案，失效条件是迁移丢历史或回切失败。",
-      "stop": "插件目录半年内仍无安装量或使用分布披露，且无厂商借该入口公布生产客户时降级观察。",
-      "services": ["hindsight", "zep", "mem0"]
-    },
-    {
-      "title": "Mem0 事故后企业采购会把密钥与租户隔离审计变成硬门槛",
-      "buyer": "把记忆库存放客户个人数据的企业安全团队，触发点是 12 月事故本身；不用无审计能力的低价 API。",
-      "workload": "审计与渗透测试为一次性服务负载，通过后转为年度复审；供应商侧持续负载是合规取证与租户级操作日志存储。",
-      "test": "以具备 SOC 2 与可导出操作日志的供应商为对照，验证租户隔离、密钥轮换演练与删除可证明性，指标为采购周期变化与供应商过审率。",
-      "stop": "90 天内未观察到采购问卷出现相关条目，或事故影响面被证明极小且无采购延迟，则撤回该判断。",
+      "title": "常驻代理的插件位会催生按任务计费的小型记忆网关",
+      "buyer": "同时接多个常驻代理的个人开发者与小团队，不愿为每个代理维护一套记忆",
+      "workload": "多代理共享同一份用户记忆、需要跨代理去重与冲突合并时产生服务端负载",
+      "test": "对照组为代理内置文件记忆；固定同一 harness 与模型，指标为跨代理召回准确率、每千次召回成本、去重后条目数与冲突解决正确率",
+      "stop": "代理自建知识层覆盖插件场景，或插件目录仍无可核安装分布",
       "services": ["mem0", "zep"]
+    },
+    {
+      "title": "存储配额而非召回质量成为企业采购的第一道门槛",
+      "buyer": "有多租户与合规要求的企业平台团队",
+      "workload": "按人按群隔离的长期记忆，条目增长后触发容量上限与淘汰",
+      "test": "以单条 100 KiB、单 Store 2000 条为基线，测超限淘汰策略对召回的影响、导出与迁移成本；失效条件是厂商支持无损导出并公开淘汰顺序",
+      "stop": "厂商公开按条目计费且提供无损导出与审计日志",
+      "services": ["tdb-memory", "memos"]
+    },
+    {
+      "title": "自托管记忆的升级负担会推动托管化",
+      "buyer": "中小规模自托管团队，缺少专职维护人力",
+      "workload": "版本线密集、补丁多、需要持续跟踪破坏性变更",
+      "test": "统计 30 天内两产品的发布次数与破坏性变更数，测一次升级的人力开销与回滚成功率；对照托管版的单位成本",
+      "stop": "项目方给出 LTS 通道与官方迁移脚本",
+      "services": ["letta", "mem0"]
+    },
+    {
+      "title": "合规材料自助化缩短中小客户的采购周期",
+      "buyer": "中小企业与独立软件团队",
+      "workload": "需要自助获取 DPA、BAA 与 SOC 2 报告以通过内部评审",
+      "test": "比较自助下载与走销售流程的签约周期，指标为材料获取时间、评审一次通过率与合同签署率",
+      "stop": "采购方不接受自助材料，或材料范围不覆盖实际处理的数据类型",
+      "services": ["supermemory", "hindsight"]
     }
   ],
   "watch": [
     {
-      "name": "claude-mem",
-      "reason": "编码 Agent 跨会话记忆插件，已进入 Hermes 插件目录并成为社区记忆提供方；第三方统计星数在 12 月下旬约 12.4 万，为本类最高，Apache-2.0 但把托管云、团队同步与企业功能划为商业区。升级跟踪时机：其托管云或团队版正式商用并披露客户，或在 Hermes 等代理里出现可核的安装量。热度只证明关注度，不证明付费采用。",
-      "label": "claude-mem 仓库",
-      "url": "https://github.com/thedotmack/claude-mem"
+      "name": "Exabase（M-1 记忆引擎）",
+      "reason": "宣称在 BEAM 各规模上用更小更便宜的模型取得高分，并称 M-1 已在 Fabric（30 万以上用户）生产使用，公开定价 Free 与每月 149 美元；升级跟踪的条件是出现独立复现或第二个具名客户，目前只有厂商新闻稿。",
+      "label": "Exabase 新闻稿",
+      "url": "https://www.prnewswire.com/news-releases/exabase-achieves-state-of-the-art-on-beam-memory-benchmark-at-every-scale-using-a-smaller-cheaper-model-302835412.html"
     },
     {
-      "name": "MemPalace",
-      "reason": "MIT 协议本地优先记忆系统，逐字存原文不摘要，按人、项目、话题分舱做限定域检索，检索后端可插拔（默认 ChromaDB），11-12 发 v3.11.0。升级跟踪时机：出现可核的企业使用或托管服务时。",
-      "label": "MemPalace 仓库",
-      "url": "https://github.com/MemPalace/mempalace"
+      "name": "MeMoon（HarnessRouter）",
+      "reason": "YC 发布，主打跨 32 个 harness 共享长期记忆，开源仓库约 4,652 星，定价含按次操作计费的长期记忆 Beta 档；升级跟踪的条件是出现具名生产客户或与某个 harness 的官方集成。",
+      "label": "YC 发布页",
+      "url": "https://www.ycombinator.com/launches/ZaR-memoon-by-harnessrouter-the-1-memory-for-ai-agents"
     }
   ]
 }

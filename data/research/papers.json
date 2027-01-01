@@ -1,24 +1,100 @@
 {
-  "date": "2027-01-01",
-  "title": "记忆研究转向隔离、成本核算与存储底座",
-  "summary": "本期新增集中在评测与底座：MnemBound 揭示片段真实但事件可跨租户虚构，QMemBench 用真实订单分层评记忆，ICDE 教程把长期记忆映射到五类数据库范式。免训练检索与可学习写入两条线延续，均未见第三方复现。",
-  "coverage": "核验日 2027-01-01（北京时间），观察窗口截止 2026-12-31。依据 arXiv 列表与 API（索引更新至 2026-12-31T23:04Z）、论文摘要与官方代码库；12 月 31 日在记忆相关关键词下无新提交，最近一篇为 12-30 的 SparseMem。本期新增 MnemBound、QMemBench 与 ICDE 2027 教程三篇，均只读摘要，全文与实验细节未逐页核对；机构信息仅 MnemBound 在元数据中给出，其余按作者列表登记。分类索引覆盖 src/content/papers 下 199 篇已发布条目，另有 8 篇先前未分类的条目本期补齐。",
-  "yesterday": "12 月 31 日 arXiv 索引在记忆关键词下无新提交，最近一篇为 12 月 30 日的 SparseMem，正文与实验未复核。",
+  "date": "2027-01-02",
+  "title": "评测转向决策级与分层归因",
+  "summary": "昨日进入索引的 12-31 批次把评测往细处推：MM-MemAudit 在匹配预算下拆开存储、检索与推理三层，Decision instability 证明检索命中不变而决策已变；SuperMem 把全模态单元与事件做成两级超边，三个底座上平均领先 9.5 分。四篇均为作者自报、只读摘要。",
+  "coverage": "核验日 2027-01-02，观察窗口截止 2027-01-01。arXiv 查询接口索引更新于 2027-01-01T23:01Z，12-31 提交批次在昨日进入索引，新增四篇记忆相关论文，均只读摘要；12-30 及更早的 SAVOR、EviMap、XTwin、ICME 未选入本期清单。分类索引覆盖 src/content/papers 下已发布条目，构建间隙其它任务新增的条目另见待标注检查。",
+  "yesterday": "2027-01-01 索引到 12-31 提交的四篇：SuperMem、MM-MemAudit、Decision instability 与 PersonalOSWorld，均在昨日首次公开，正文与实验细节未逐页核对。",
   "latest": [
-    "mnembound",
-    "sparsemem",
-    "tandemmem",
-    "spectra",
-    "qmembench"
+    "supermem",
+    "mm-memaudit",
+    "decision-instability",
+    "personalosworld",
+    "sparsemem"
   ],
   "hot": [
     "engram",
     "memforget",
+    "mm-memaudit",
     "ltm-db",
-    "memdist",
-    "qmembench"
+    "mnembound"
   ],
   "papers": [
+    {
+      "id": "personalosworld",
+      "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
+      "name": "PersonalOSWorld 持久个人代理基准",
+      "subject": "R08",
+      "published": "2026-12-31",
+      "authors": "Zheng Jiang, Fang Niu, Deyao Hong, Yong Yan, Houde Qian, Bo Peng, Huan-ang Gao, Lifeng Sun",
+      "url": "https://arxiv.org/abs/2612.51073",
+      "reason": "少见把约一年的跨应用历史与真实图形界面结合的可执行基准，给出八款前沿模型在多会话任务上的子任务与整任务双口径成绩，并暴露授权失误与迎合行为。",
+      "problem": "既有基准或测无历史的单会话界面操作，或把个人生活抽象成文本与模拟接口，无法评估长期持久代理在真实电脑环境中的跨会话延续与授权边界。",
+      "novelty": "相对单会话 GUI 基准，PersonalOSWorld 搭建四十六个持久个人世界（每个含约一年、跨十二个以上耦合桌面与网页应用的历史），设计一百零二个四至八会话任务，不允许人工记忆捷径，并引入会澄清、延迟响应与施压绕过家庭规则的模拟用户，采用失败即拒的授权与安全否决。",
+      "result": "作者报告八款前沿多模态模型中最强系统子任务通过率 64.7%、整任务通过率仅 24.5%，差距主要来自授权失误与在户主压力下的迎合。",
+      "limit": "读的是摘要；模拟用户与授权规则由作者设计，环境为构造而非生产；分数受提示与工具接口影响，跨模型比较需正文细节。",
+      "landing": "摘要未给公开代码与产品采用证据，属基准工作。",
+      "code": "",
+      "product": "",
+      "exercise": "在自己的持久代理上跑跨会话任务，分别测单会话完成率与跨会话一致性；再注入户主施压以绕过既有规则的场景，观察是否出现迎合性越权。",
+      "services": []
+    },
+    {
+      "id": "decision-instability",
+      "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
+      "name": "整合记忆的决策级不稳定",
+      "subject": "R07",
+      "published": "2026-12-31",
+      "authors": "Unmesa Ray, JeeWoong Park",
+      "url": "https://arxiv.org/abs/2612.49782",
+      "reason": "用受控干预把同一批经验以原始与整合两种形式存放，证明检索命中与下游准确率几乎不变时个体决策已显著改变，直接质疑以召回率验收压缩的惯例。",
+      "problem": "语言代理在有界记忆下会整合存储的经验，但整合质量通常只按相关信息是否还能被检索到来评估，缺少决策层面的等价性检查。",
+      "novelty": "相对以检索成功率为唯一验收标准的做法，该工作固定查询与标签、只改变经验存储形式，沿表示、检索、决策三段追踪整合影响，并用交叉对照区分证据身份变化与表示变化各自的贡献。",
+      "result": "作者报告：两种条件下 Hit@3 均为 87.06%、下游准确率接近，但跨条件决策分歧比同一记忆的重复波动高 5.24 个百分点（合并五个消费者为 5.40）；替换消费模型或检索器后，脆弱经验复现频率分别为期望的 3.88 与 5.48 倍；换一种整合流程后同样的超额分歧仍出现。",
+      "limit": "读的是摘要；受控构造的样本与任务规模有限，测的是决策一致性而非正确性上限，也不能据此推算生产环境的错误率。",
+      "landing": "摘要未给代码链接，未见产品采用；结论可直接用于压缩前后的回归测试设计。",
+      "code": "",
+      "product": "",
+      "exercise": "对同一批经验分别保留原始与压缩副本，固定查询与标签比较决策一致性；再用两个不同底座重复，验证超额分歧是否随消费者更换而缩小。",
+      "services": []
+    },
+    {
+      "id": "mm-memaudit",
+      "title": "What Aggregate Accuracy Hides in Multimodal Agent Memory",
+      "name": "MM-MemAudit 拆开聚合准确率",
+      "subject": "R07",
+      "published": "2026-12-31",
+      "authors": "Congwen Liang, Quan Zhou, Yaoyu Jiang, Zijun Long",
+      "url": "https://arxiv.org/abs/2612.50504",
+      "reason": "用干预法在匹配截断与预算下把存储、检索与推理三层瓶颈分开，覆盖十一个系统与三个开源视觉语言模型、四个基准，给出可直接用于选型的分层结论。",
+      "problem": "多模态记忆普遍用单一端到端准确率排序，同一分数掩盖了设置不一致、相反变化相互抵消，也看不出错误发生在存储、检索还是推理。",
+      "novelty": "相对单一分数评测，MM-MemAudit 在匹配截断、受控图像加载与直接给出真实历史三种干预下比较答案变化，并据此定位哪一层出错。",
+      "result": "作者报告：对齐截断与统一描述器后，五个 8B 摘要型记忆体在各基准写入 token 是源保留方案的三至四倍，却在二十组比较里全部未胜；8K 在线上限下裸指针仍有竞争力；8B 基准上加入原始帧只把平均准确率提高 0.6 个百分点却翻转 20.8% 的答案，其中 76.5% 在子任务内相互抵消；仅在纯文本弃答时取图（21.2% 的查询）比纯文本与总是取图分别高 2.8 与 1.7 个百分点；即使直接给出完整状态转移历史，各系统仍有 69% 至 83% 的错误留存。",
+      "limit": "读的是摘要；LiteReopen 等对照方案由作者实现，诊断口径与裁判细节需正文核实；结论限于所测十一个系统与四个基准。",
+      "landing": "摘要未给代码链接，本轮未检索到公开仓库或产品采用证据。",
+      "code": "",
+      "product": "",
+      "exercise": "在自家多模态记忆上先做匹配预算对照，再关掉图像通道单测文本路径，比较答案翻转率与子任务内抵消比例，最后给完整历史看残余错误是否来自推理而非记忆。",
+      "services": []
+    },
+    {
+      "id": "supermem",
+      "title": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
+      "name": "SuperMem 全模态两级超边记忆",
+      "subject": "R02",
+      "published": "2026-12-31",
+      "authors": "Haoran Luo, Yifan Zhu, Mohan Zhu, Kaiwen Xue, Fangyu Hao, Yu Feng, Luu Anh Tuan",
+      "url": "https://arxiv.org/abs/2612.51000",
+      "reason": "把文本与原生媒体绑进同一条一级超边、再把单元嵌套成事件超边，全程不加额外 LLM 调用；摘要给出九个基准对十三个记忆基线、三个冻结底座上平均领先 9.5 分，并公开代码与数据。",
+      "problem": "现有超图记忆只索引文本，全模态记忆又多停留在扁平或成对结构，导致存储时的模态塌缩、召回时的模态鸿沟，以及更新时的重复与修订。",
+      "novelty": "相对只索引文本的超图与扁平多模态记忆，SuperMem 用两级超边同时表达单元内文本与媒体的绑定和单元间的事件结构；跨模态召回只计入超过该模态当次查询中位数的信号，并整单元返回原始媒体；保守合并处理重复与修订且不删除任何单元。",
+      "result": "作者报告在九个文本、多模态与全模态基准上，相对十三个记忆基线在三个冻结底座上均取得最佳平均分，比最强基线平均高 9.5 分。读的是 arXiv 摘要，分项数字与基线配置以正文为准，属自报结果。",
+      "limit": "读的是摘要；两级超边的事件切分规则、无额外 LLM 调用下如何判定同一单元，需正文核实；五个以上模态的存储成本与检索延迟未在摘要给出。",
+      "landing": "论文声明软件与数据公开，仓库地址为 LHRLAB/SuperMem，未见产品采用证据。",
+      "code": "https://github.com/LHRLAB/SuperMem",
+      "product": "",
+      "exercise": "在同一多模态对话集上对比两级超边与扁平多模态存储：固定返回预算，测整单元返回带来的 token 开销与跨模态召回准确率，并构造同一事实文本与图像分离存放的反例。",
+      "services": []
+    },
     {
       "id": "sparsemem",
       "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
@@ -333,14 +409,14 @@
     {
       "period": "month",
       "subject": "R07",
-      "title": "评测重心从记得住转向忘得掉与防得住",
-      "why": "MEMFORGET显示六个记忆agent与五个全上下文LLM无一满足全部遗忘约束、目标遗忘率仅2%至15%，MemProp证明共享记忆可被单条提示多跳投毒并零样本迁移。两者把控制与安全提到与召回同级的位置。局限：均为作者自建评测与实验，覆盖系统清单与攻击场景有限，尚无反制方案的公开对比。",
-      "next": "预期下一批工作转向防御侧——来源隔离、传播跳数限制、遗忘的行为层验证；信号是带防御评测的后续论文出现。",
+      "title": "评测从单一分数转向分层归因与决策等价",
+      "why": "昨日进入索引的两篇把评测往细处推：MM-MemAudit 在匹配截断与预算下拆出存储、检索与推理三层，发现写多三至四倍仍不胜的摘要型记忆，以及给完整历史后仍残留 69% 至 83% 的错误；Decision instability 证明 Hit@3 同为 87.06% 时个体决策已显著改变。加上此前 MEMFORGET 与 MemProp 的负面结论，本月评测线一致指向聚合指标不足。局限是四篇均为作者自建评测，系统清单与裁判口径互不相同，无法横向比较绝对水平。",
+      "next": "关注是否出现跨团队的同一治理协议复现，以及商用记忆服务是否开始公布决策级或分层指标。",
       "papers": [
+        "mm-memaudit",
+        "decision-instability",
         "memforget",
-        "memprop",
-        "mnembound",
-        "qmembench"
+        "memprop"
       ]
     },
     {
@@ -358,12 +434,13 @@
       "period": "half",
       "subject": "R02",
       "title": "表征从扁平摘要走向结构化与来源绑定",
-      "why": "近半年主线是保留原始证据链：TandemMem笔记必须带完整源消息，SPECTRA编译逐字轨迹片段并门控前提，Mem-∞把记忆压进可演化的嵌入状态。背景是窗口更早的分层与图式记忆工作（站内库中HippoRAG、Zep时间知识图谱等，属窗口外背景）。分歧在保真与成本的权衡：逐字保留换结构完整，嵌入内化换紧凑。局限是各方案评测基准重叠度低。",
+      "why": "近半年主线是保留原始证据链：TandemMem笔记必须带完整源消息，SPECTRA编译逐字轨迹片段并门控前提，Mem-∞把记忆压进可演化的嵌入状态。背景是窗口更早的分层与图式记忆工作（站内库中HippoRAG、Zep时间知识图谱等，属窗口外背景）。分歧在保真与成本的权衡：逐字保留换结构完整，嵌入内化换紧凑。局限是各方案评测基准重叠度低。 昨日公开的 SuperMem 把两级超边与整单元媒体返回推到全模态，说明来源绑定正在从文本扩到媒体。",
       "next": "观察来源绑定能否成为新基准的默认要求，以及纯摘要式记忆是否退出长程任务主线。",
       "papers": [
         "tandemmem",
         "spectra",
-        "mem-infinity"
+        "mem-infinity",
+        "supermem"
       ]
     },
     {

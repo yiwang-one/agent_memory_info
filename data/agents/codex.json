@@ -3,26 +3,92 @@
   "name": "Codex",
   "company": "OpenAI",
   "category": "Coding",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-29",
   "version": "v0.180.0",
   "summary": "指令靠 AGENTS.md 分层随目录传递，经验靠默认关闭的本机 Memories 后台管线沉淀。执行边界由沙箱和审批策略定义，云端任务与本机记忆互不相通。",
   "architecture": "Codex 是 Rust 开源 CLI，状态集中在 CODEX_HOME：配置、历史、会话记录和记忆文件各占一处。启动时按全局、项目根到当前目录拼指令链；记忆是根会话启动时异步跑的两阶段管线（逐线程抽取、全局整合）。本地执行受沙箱与审批双层约束，云端任务在 OpenAI 环境克隆仓库运行，不回读本机记忆。",
-  "coverage": "官方 Releases 最新稳定版仍是 2026-12-23 的 v0.180.0；本轮核到 12 月 27 日至 28 日共十个 0.181.0-alpha 预发布（alpha.25 至 .34），正文只有版本号、没有变更说明，不能据此判断记忆机制变化；12 月 29 日至 2027 年 1 月 1 日无新 release。GitHub releases API 直接抓取在 15.6KB 处被截断，改用 releases.atom 与单版本页才拿到列表。7 月至 9 月的版本仅抽查；Chronicle 只核到文档入口存在，未细读；云端任务能否读本机记忆是按文档推断，未实测；memory v1 与 v2 的并存差异来自第三方描述。",
+  "coverage": "releases 与 atom 核到 2027-01-02，稳定版仍 v0.180.0，12-27 至 12-28 的 0.181.0-alpha 只有版本号，12-29 之后无 release。补读 Chronicle 文档：屏幕记忆为需主动开启的研究预览，仅 ChatGPT Pro 与 macOS，记忆以未加密形式存在本机，截屏临时文件超过 6 小时删除。",
   "overviewTrend": "12 月两条线：云端任务收进 codex exec 脚本化，合格会话的审批默认交给自动评审，人的干预点在后移。",
   "sources": [
-    {"id": "cli-docs", "title": "Codex CLI 官方文档", "label": "CLI", "url": "https://developers.openai.com/codex/cli/"},
-    {"id": "agents-md", "title": "AGENTS.md 自定义指令", "label": "AGENTS.md", "url": "https://developers.openai.com/codex/guides/agents-md"},
-    {"id": "memories-docs", "title": "Memories 官方文档", "label": "Memories", "url": "https://developers.openai.com/codex/memories"},
-    {"id": "config-advanced", "title": "高级配置", "label": "Config", "url": "https://developers.openai.com/codex/config-advanced"},
-    {"id": "config-reference", "title": "配置项参考", "label": "Reference", "url": "https://developers.openai.com/codex/config-reference"},
-    {"id": "memories-src", "title": "codex-rs/memories 源码说明", "label": "Source", "url": "https://github.com/openai/codex/blob/main/codex-rs/memories/README.md"},
-    {"id": "subagents", "title": "子代理文档", "label": "Subagents", "url": "https://developers.openai.com/codex/subagents"},
-    {"id": "cloud-docs", "title": "Codex 云端任务", "label": "Cloud", "url": "https://developers.openai.com/codex/cloud"},
-    {"id": "r-0-180", "title": "v0.180.0 发布说明", "label": "0.180.0", "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"},
-    {"id": "r-0-175", "title": "v0.175.0 发布说明", "label": "0.175.0", "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"},
-    {"id": "r-0-165", "title": "v0.165.0 发布说明", "label": "0.165.0", "url": "https://github.com/openai/codex/releases/tag/rust-v0.165.0"},
-    {"id": "releases", "title": "GitHub Releases", "label": "Releases", "url": "https://github.com/openai/codex/releases"}
+    {
+      "id": "cli-docs",
+      "title": "Codex CLI 官方文档",
+      "label": "CLI",
+      "url": "https://developers.openai.com/codex/cli/"
+    },
+    {
+      "id": "agents-md",
+      "title": "AGENTS.md 自定义指令",
+      "label": "AGENTS.md",
+      "url": "https://developers.openai.com/codex/guides/agents-md"
+    },
+    {
+      "id": "memories-docs",
+      "title": "Memories 官方文档",
+      "label": "Memories",
+      "url": "https://developers.openai.com/codex/memories"
+    },
+    {
+      "id": "config-advanced",
+      "title": "高级配置",
+      "label": "Config",
+      "url": "https://developers.openai.com/codex/config-advanced"
+    },
+    {
+      "id": "config-reference",
+      "title": "配置项参考",
+      "label": "Reference",
+      "url": "https://developers.openai.com/codex/config-reference"
+    },
+    {
+      "id": "memories-src",
+      "title": "codex-rs/memories 源码说明",
+      "label": "Source",
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/memories/README.md"
+    },
+    {
+      "id": "subagents",
+      "title": "子代理文档",
+      "label": "Subagents",
+      "url": "https://developers.openai.com/codex/subagents"
+    },
+    {
+      "id": "cloud-docs",
+      "title": "Codex 云端任务",
+      "label": "Cloud",
+      "url": "https://developers.openai.com/codex/cloud"
+    },
+    {
+      "id": "r-0-180",
+      "title": "v0.180.0 发布说明",
+      "label": "0.180.0",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+    },
+    {
+      "id": "r-0-175",
+      "title": "v0.175.0 发布说明",
+      "label": "0.175.0",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+    },
+    {
+      "id": "r-0-165",
+      "title": "v0.165.0 发布说明",
+      "label": "0.165.0",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.165.0"
+    },
+    {
+      "id": "releases",
+      "title": "GitHub Releases",
+      "label": "Releases",
+      "url": "https://github.com/openai/codex/releases"
+    },
+    {
+      "id": "chronicle",
+      "title": "屏幕记忆（Chronicle）机制与风险说明",
+      "label": "Codex Chronicle",
+      "url": "https://developers.openai.com/codex/memories/chronicle"
+    }
   ],
   "nodes": [
     {
@@ -33,7 +99,10 @@
       "question": "怎样让指令从个人偏好覆盖到子团队约定？",
       "how": "启动时先读 ~/.codex 下的 AGENTS.override.md 或 AGENTS.md，再从项目根向下走到当前目录，每个目录最多取一个文件，按根到近的顺序拼接，靠后的覆盖靠前。可配 project_doc_fallback_filenames 接纳其他文件名。",
       "tradeoff": "拼接总量默认 32 KiB（project_doc_max_bytes），超限截断，需拆到子目录。指令链每次运行重建，改文件要重启会话才生效。",
-      "refs": ["agents-md", "config-advanced"],
+      "refs": [
+        "agents-md",
+        "config-advanced"
+      ],
       "topic": "memory-pipeline"
     },
     {
@@ -44,7 +113,11 @@
       "question": "怎样让先前线程的偏好和踩坑进入后续线程？",
       "how": "开启后 Codex 把符合条件的历史线程转成记忆文件（摘要、持久条目、证据），存于 ~/.codex/memories。跳过活跃和过短线程，写入前脱敏，额度低于阈值时不消耗配额生成。/memories 可按线程控制读与写。",
       "tradeoff": "官方明确定位：团队必须遵守的规则放 AGENTS.md，Memories 只是本机辅助回忆，不是控制面，不建议手改记忆文件。欧洲经济区、英国、瑞士须显式开启。",
-      "refs": ["memories-docs", "config-reference"],
+      "refs": [
+        "memories-docs",
+        "config-reference",
+        "chronicle"
+      ],
       "topic": "memory-pipeline"
     },
     {
@@ -55,7 +128,10 @@
       "question": "长会话怎样在不爆窗的情况下继续？",
       "how": "接近窗口上限自动压缩历史，压缩提示词可用 compact_prompt 内联覆盖。v0.180.0 修复了回合开始前未把待输入文本计入压缩判断导致溢出的问题。Codex Recap 汇总的是保存在本设备的会话。",
       "tradeoff": "压缩省略的细节后续需要重读文件补回。model_context_window 需手工配置才能匹配非默认模型。",
-      "refs": ["r-0-180", "config-reference"],
+      "refs": [
+        "r-0-180",
+        "config-reference"
+      ],
       "topic": "local-vs-cloud"
     },
     {
@@ -66,7 +142,10 @@
       "question": "怎样把并行探索与执行拆给专职代理而不失控？",
       "how": "当前版本默认启用，仅在明确要求时派生。内置 default、worker、explorer，自定义代理是 ~/.codex/agents 或 .codex/agents 下的 TOML 配置层，可指定模型、推理档、沙箱和 MCP。agents.max_threads 默认 6，max_depth 默认 1。",
       "tradeoff": "子代理会话不触发记忆管线。父会话的运行时覆盖（如 /permissions、--yolo）在派生时重新施加，自定义文件里的不同默认值会被盖掉。多代理更耗 token，IDE 扩展暂不可见。",
-      "refs": ["subagents", "memories-src"],
+      "refs": [
+        "subagents",
+        "memories-src"
+      ],
       "topic": "memory-pipeline"
     },
     {
@@ -77,7 +156,10 @@
       "question": "怎样在仓库和记忆两处找到相关材料而不撑爆上下文？",
       "how": "CLI 通过读文件和执行命令定位代码。v0.180.0 把记忆搜索窗口过滤优化为线性时间，并让 codex exec 支持按调用控制是否读取记忆。线程搜索会忽略用户自己的 ripgrep 配置以保证行为一致。",
       "tradeoff": "官方文档没有描述向量索引或代码语义检索；是否有此类机制未核实。记忆读取按调用可控，但注入的是开发指令形式，不保证被遵守。",
-      "refs": ["r-0-180", "cli-docs"],
+      "refs": [
+        "r-0-180",
+        "cli-docs"
+      ],
       "topic": "memory-pipeline"
     },
     {
@@ -88,7 +170,11 @@
       "question": "会话历史存在哪、能续到什么范围？",
       "how": "默认把发给模型的消息记入 $CODEX_HOME/history.jsonl（UNIX 下权限 0600），会话 rollout 文件同存本机。v0.180.0 起回合进行中也能新开会话、按名称或 ID 续接线程。app-server 用 SQLite 存代理任务状态。",
       "tradeoff": "history.persistence 可设为 none，max_bytes 会丢弃最旧条目。断开的云端线程重开时靠对账避免重发已确认消息，本机与云端记录不互转。",
-      "refs": ["config-advanced", "r-0-180", "r-0-175"],
+      "refs": [
+        "config-advanced",
+        "r-0-180",
+        "r-0-175"
+      ],
       "topic": "local-vs-cloud"
     },
     {
@@ -99,7 +185,11 @@
       "question": "同一个任务在本地和云端分别受什么约束？",
       "how": "本地按 sandbox_mode（read-only、workspace-write、full-access）与 approval_policy 组合运行，工作目录内自动、目录外和网络需审批。云端任务在 OpenAI 环境后台并行跑，连接 GitHub 出 PR，环境自选仓库、安装步骤和工具，公网访问默认关。",
       "tradeoff": "Windows 官方仍是实验性，推荐 WSL。workspace-write 下 .git 与 .codex 保持只读，git commit 仍需出沙箱审批。云端任务不回读本机记忆。",
-      "refs": ["cli-docs", "config-advanced", "cloud-docs"],
+      "refs": [
+        "cli-docs",
+        "config-advanced",
+        "cloud-docs"
+      ],
       "topic": "local-vs-cloud"
     }
   ],
@@ -111,7 +201,9 @@
       "title": "审批默认自动评审",
       "summary": "符合条件的 workspace-write 会话默认走自动审批评审，显式选择与托管策略仍优先。",
       "body": "codex exec 新增按调用控制记忆读取、--effort、--service-tier 等开关；回合前压缩计入待输入文本减少溢出；修复 Linux 沙箱跨符号链接与挂载点的权限绕过。审批人从人变成模型评审，但沙箱边界不变。",
-      "refs": ["r-0-180"]
+      "refs": [
+        "r-0-180"
+      ]
     },
     {
       "id": "v0-175",
@@ -120,7 +212,9 @@
       "title": "云端任务收进 exec",
       "summary": "codex exec --cloud 可脚本化发起、续接云端线程并流式输出 JSON，旧的 codex cloud 与 codex apply 被移除。",
       "body": "同时把 -c/--config 限定为遗留键。影响是云端任务从独立子命令变成统一非交互入口，自动化流水线只需学 exec 一种形态。",
-      "refs": ["r-0-175"]
+      "refs": [
+        "r-0-175"
+      ]
     },
     {
       "id": "v0-165",
@@ -129,7 +223,9 @@
       "title": "Memory v2 对新档案默认开启",
       "summary": "全新 profile 默认启用 memory v2，并支持导入外部代理的记忆。",
       "body": "同一版本默认开启会话中切换推理档，新增 GCP Vertex AI 内置提供方。第三方报道称已有 memories 目录的机器不会被自动转换，同一版本的两台机器记忆形态可能不同，此细节未直接核到官方说明。",
-      "refs": ["r-0-165"]
+      "refs": [
+        "r-0-165"
+      ]
     },
     {
       "id": "subagents-default",
@@ -138,27 +234,45 @@
       "title": "子代理默认启用",
       "summary": "当前发布默认开启子代理工作流，内置三个角色，自定义代理按 TOML 配置层加载。",
       "body": "官方文档说明子代理仅在明确要求时派生、继承父会话沙箱、并发默认上限 6。按月记录，具体首发版本未逐一定位。",
-      "refs": ["subagents"]
+      "refs": [
+        "subagents"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）官方 Releases 无新条目，稳定版仍是 12 月 23 日的 v0.180.0；12 月 27 至 28 日的十个 alpha 预发布正文只有版本号，无法判断机制变化。",
+      "summary": "2027-01-01 无新 release，稳定版仍 v0.180.0；本轮读的是 Chronicle 文档，屏幕记忆按需开启、记忆在本机未加密存放，属机制说明不是新发布。",
       "events": [],
       "refs": [
-      "memories-docs",
-      "cloud-docs"
+        "memories-docs",
+        "chronicle"
       ]
     },
     "month": {
-      "summary": "近 30 天可核到两个稳定版。0.175 把云端任务收进 codex exec 并移除旧子命令，0.180 让合格会话的审批默认走自动评审、记忆读取变成每次调用可选项。自动化在两个方向同时推进：谁来批、记不记，都开始由策略默认值决定。",
-      "events": ["v0-180", "v0-175"],
-      "refs": ["releases", "r-0-180", "r-0-175"]
+      "summary": "近30天只有 12-23 的 v0.180.0 与更早的 0.175，之后全是 alpha；记忆侧变化集中在文档：屏幕记忆 Chronicle 为可选研究预览，记忆默认仍在本机文件，可关外部上下文写入。",
+      "events": [
+        "v0-180",
+        "v0-175"
+      ],
+      "refs": [
+        "releases",
+        "r-0-180",
+        "r-0-175"
+      ]
     },
     "half": {
       "summary": "半年内可核验的片段：10 月底 memory v2 对新 profile 默认开启并支持导入外部记忆，子代理工作流转为默认启用；12 月云端任务脚本化、审批自动评审成为默认。记忆、协作、审批三件事都从实验开关走向有默认值的正式机制。7 至 9 月仅抽查，存在空白。",
-      "events": ["v0-165", "subagents-default", "v0-180", "v0-175"],
-      "refs": ["r-0-165", "subagents", "r-0-180"]
+      "events": [
+        "v0-165",
+        "subagents-default",
+        "v0-180",
+        "v0-175"
+      ],
+      "refs": [
+        "r-0-165",
+        "subagents",
+        "r-0-180"
+      ]
     }
   },
   "topics": [
@@ -185,7 +299,12 @@
           "text": "由于抽取在下次启动时才跑，本次线程的纠正通常赶不上紧随其后的新线程；额度接近用尽时整合还会整体跳过。官方把 Memories 定位为本机辅助回忆，要求必须生效的约定写进 AGENTS.md。验证办法：开启后连续开两个线程核对记忆目录与 phase2_workspace_diff.md 是否更新，而不是只看回答口吻。"
         }
       ],
-      "refs": ["memories-src", "memories-docs", "config-reference", "agents-md"]
+      "refs": [
+        "memories-src",
+        "memories-docs",
+        "config-reference",
+        "agents-md"
+      ]
     },
     {
       "id": "sandbox-approvals",
@@ -210,7 +329,11 @@
           "text": "在 workspace-write 会话里要求执行 git commit，观察是否弹出出沙箱审批；用 codex --ask-for-approval never 验证指令链加载；对比 approvals_reviewer=user 与默认值下同一批危险命令的处置差异。自动评审的判定质量官方未公布基准，属于需自测的黑盒。"
         }
       ],
-      "refs": ["r-0-180", "config-advanced", "agents-md"]
+      "refs": [
+        "r-0-180",
+        "config-advanced",
+        "agents-md"
+      ]
     },
     {
       "id": "local-vs-cloud",
@@ -235,7 +358,14 @@
           "text": "Windows 本地支持仍是实验性；云端环境安装脚本的确定性与凭据处理未在本档案核验；云端任务能否通过其他通道（如企业共享配置）获得类似记忆的上下文，文档没有说明。"
         }
       ],
-      "refs": ["cloud-docs", "cli-docs", "memories-docs", "r-0-175", "r-0-180", "config-advanced"]
+      "refs": [
+        "cloud-docs",
+        "cli-docs",
+        "memories-docs",
+        "r-0-175",
+        "r-0-180",
+        "config-advanced"
+      ]
     }
   ],
   "insight": {
@@ -243,13 +373,30 @@
     "lead": "假设抽取延迟到下一次根会话启动才跑，使刚给出的纠正在紧接着的新线程里大概率缺席，而写进 AGENTS.md 的同一纠正立即可用。",
     "scenario": "开发者在线程 A 里纠正了 Codex 对某个测试命令的误用，几分钟后新开线程 B 处理同类任务。反面证据：若 B 的启动管线在注入前已完成 A 的抽取，或模型从上下文自行推断出正确命令，记忆缺席也不影响结果；且高频变化的约定写进 AGENTS.md 反而更难维护。",
     "groups": [
-      {"name": "A 记忆关闭", "text": "features.memories 保持默认关闭，线程 A 给出纠正后立刻新开线程 B 复测同一约定，记录首次动作正确率，用于识别模型自行猜中的基线。"},
-      {"name": "B 记忆开启", "text": "开启记忆，其余相同；同时核对 ~/.codex/memories 与状态数据库，区分未写入与未召回两种失败。"},
-      {"name": "C 写入规则", "text": "把同一纠正追加进 AGENTS.md 但不依赖记忆，验证指令链即时生效的预期，并记录维护成本。"},
-      {"name": "D 延迟窗口", "text": "开启记忆但把 B 的开启时间推迟到空闲阈值与管线完成之后，测量纠正开始可用的最小间隔。"}
+      {
+        "name": "A 记忆关闭",
+        "text": "features.memories 保持默认关闭，线程 A 给出纠正后立刻新开线程 B 复测同一约定，记录首次动作正确率，用于识别模型自行猜中的基线。"
+      },
+      {
+        "name": "B 记忆开启",
+        "text": "开启记忆，其余相同；同时核对 ~/.codex/memories 与状态数据库，区分未写入与未召回两种失败。"
+      },
+      {
+        "name": "C 写入规则",
+        "text": "把同一纠正追加进 AGENTS.md 但不依赖记忆，验证指令链即时生效的预期，并记录维护成本。"
+      },
+      {
+        "name": "D 延迟窗口",
+        "text": "开启记忆但把 B 的开启时间推迟到空闲阈值与管线完成之后，测量纠正开始可用的最小间隔。"
+      }
     ],
     "criteria": "若 B 与 A 在立即复测组无显著差异、而 D 在延迟后接近 C，则支持延迟假设；若 B 立即复测已明显好于 A，说明存在未见于文档的即时写入路径，假设被否定；若 C 稳定最优且维护成本可接受，则本机记忆在单人短周期场景增益有限。",
     "server": "记忆管线依赖本机状态数据库与空闲窗口，若组织在共享开发机上运行多个 CODEX_HOME，服务端机会在于集中调度抽取与整合、避免每机重复消耗配额。前提是实测抽取的模型调用成本随线程数增长可控，且整合锁不构成吞吐瓶颈；验证指标为纠正可用延迟与单位线程抽取成本。",
-    "refs": ["memories-src", "memories-docs", "agents-md", "r-0-180"]
+    "refs": [
+      "memories-src",
+      "memories-docs",
+      "agents-md",
+      "r-0-180"
+    ]
   }
 }

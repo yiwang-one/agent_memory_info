@@ -3,23 +3,68 @@
   "name": "WorkBuddy",
   "company": "Tencent",
   "category": "Work",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-29",
   "version": "v5.14.2（灰度中）",
   "summary": "记忆每晚从会话批量重生成、仅本人可见；项目指令与资料库在任务创建时自动注入，执行受工作空间沙箱约束。",
   "architecture": "本机桌面工作台为主，云端任务与云电脑是第二执行位，手机与鸿蒙端做远程入口。上下文由项目层（指令、连接器、专家、技能、资料库 RAG）、个人记忆与本地 .codebuddy 配置三层拼装；高风险动作在工作空间边界处拦截确认。",
-  "coverage": "更新日志核到 5.14.2（12 月 29 日，灰度中）：修的是受限模式未弹工作区信任提醒与长会话多轮后内存占用持续增长，属运行时资源问题，不是记忆机制；12 月 25 日的 5.14.1 为项目与频道合并后的列表刷新优化；12 月 30 日至 2027 年 1 月 1 日无新版本。记忆文档页脚仍停在 2026 年 7 月 8 日，与 12 月 23 日上线的单人项目记忆不是同一份说明，每晚重生成的具体提示与存储位置未公开；云端任务与云电脑的资源隔离细节未见文档；DAU 等运营数字来自第三方文章，未采信。",
+  "coverage": "更新日志核到 2027-01-02，顶部仍是 12-29 的 5.14.2（灰度中），12-30 之后无版本；记忆文档页脚仍为 2026-07-08，每晚整理当天会话与摘要重新生成的口径未变。",
   "overviewTrend": "12 月 23 日上线单人项目记忆并在对话流展示记忆引用状态，记忆从暗处设置变成任务里可见、可改的一等公民。",
   "sources": [
-    {"id": "product", "title": "产品介绍（定位与内测进展）", "label": "Product", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide"},
-    {"id": "changelog", "title": "WorkBuddy 更新日志", "label": "Changelog", "url": "https://www.workbuddy.cn/docs/workbuddy/Changelog"},
-    {"id": "memory", "title": "记忆功能文档", "label": "Memory", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Memory"},
-    {"id": "project", "title": "项目（团队协作）文档", "label": "Project", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project"},
-    {"id": "perm", "title": "默认权限与安全沙箱", "label": "Permissions", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Permission-Modes"},
-    {"id": "library", "title": "资料库文档", "label": "Library", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library"},
-    {"id": "setting", "title": "系统设置文档", "label": "Settings", "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Setting"},
-    {"id": "app-news", "title": "WorkBuddy APP 发布（2026-07-18）", "label": "App launch", "url": "https://cloud.tencent.com/developer/news/4277251"},
-    {"id": "tencent", "title": "腾讯云效率智能体工具集发布", "label": "Toolset", "url": "https://www.tencent.com/zh-cn/articles/2202350.html"}
+    {
+      "id": "product",
+      "title": "产品介绍（定位与内测进展）",
+      "label": "Product",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide"
+    },
+    {
+      "id": "changelog",
+      "title": "WorkBuddy 更新日志",
+      "label": "Changelog",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/Changelog"
+    },
+    {
+      "id": "memory",
+      "title": "记忆功能文档",
+      "label": "Memory",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Memory"
+    },
+    {
+      "id": "project",
+      "title": "项目（团队协作）文档",
+      "label": "Project",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project"
+    },
+    {
+      "id": "perm",
+      "title": "默认权限与安全沙箱",
+      "label": "Permissions",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Permission-Modes"
+    },
+    {
+      "id": "library",
+      "title": "资料库文档",
+      "label": "Library",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library"
+    },
+    {
+      "id": "setting",
+      "title": "系统设置文档",
+      "label": "Settings",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Setting"
+    },
+    {
+      "id": "app-news",
+      "title": "WorkBuddy APP 发布（2026-07-18）",
+      "label": "App launch",
+      "url": "https://cloud.tencent.com/developer/news/4277251"
+    },
+    {
+      "id": "tencent",
+      "title": "腾讯云效率智能体工具集发布",
+      "label": "Toolset",
+      "url": "https://www.tencent.com/zh-cn/articles/2202350.html"
+    }
   ],
   "nodes": [
     {
@@ -30,7 +75,10 @@
       "question": "团队口径怎样在每个任务里自动生效？",
       "how": "项目配置含对 AI 的全局指令，成员发起任务时自动拼入模型上下文；代码场景读取工作目录下 .codebuddy/ 的 rules、agents、skills、commands 与 CODEBUDDY.md 项目级记忆文件，可提交版本控制随团队共享，项目级优先于用户级。",
       "tradeoff": "指令是注入上下文而非强制策略；个人记忆条目不随仓库共享，与团队规范是两套。兼容 CODEBUDDY.md、AGENTS.md 与用户级 ~/.codebuddy 并存，同名冲突按优先级解。",
-      "refs": ["project", "changelog"],
+      "refs": [
+        "project",
+        "changelog"
+      ],
       "topic": "memory-and-context"
     },
     {
@@ -41,7 +89,10 @@
       "question": "跨任务的个人上下文靠什么延续？",
       "how": "默认开启，模型从会话中自动抽取事实信息、偏好习惯、人物关系、近期跟进事项形成记忆数据，每晚整理当天会话重新生成，仅本人可见；后续对话与任务执行时把相关记忆作为背景注入系统提示词。设置里可查看、对话式编辑、删除或一键关闭，还支持从其他 AI 导入记忆。",
       "tradeoff": "每晚重生成意味着当天新交代的偏好未必当晚前生效（官方未说明即时写入语义，未核实）。官方提示记忆可能有概括偏差与时效问题，依赖前需核验；关闭后已生成的输出不追溯撤回。",
-      "refs": ["memory", "changelog"],
+      "refs": [
+        "memory",
+        "changelog"
+      ],
       "topic": "memory-and-context"
     },
     {
@@ -52,7 +103,11 @@
       "question": "一个任务开工前已经知道多少东西？",
       "how": "创建任务自动注入项目指令、项目资料库（以 reference 形式、RAG 检索）与个人记忆；专家、技能、连接器的可选范围按项目置顶排序。12 月 17 日起长会话历史默认可保留并回放上限提到 2000 条；助理有自动截断上下文时间设置。",
       "tradeoff": "上下文截断设置曾有不生效的缺陷（11 月 30 日修复）；资料库内容以检索注入，未见全量常驻的说明，命中与否依赖检索质量。",
-      "refs": ["project", "changelog", "library"],
+      "refs": [
+        "project",
+        "changelog",
+        "library"
+      ],
       "topic": "memory-and-context"
     },
     {
@@ -63,7 +118,10 @@
       "question": "多智能体怎样分工并让人看见过程？",
       "how": "项目可挂专家，任务中召唤专家团并行处理子任务，成员执行收拢展示、详情页可查问答；自定义智能体支持多模型配置、发布后可切模型，企业智能体可被唤起并预填提示词。11 月 23 日起连接器、技能、专家统一为插件概念，在会话加号菜单管理。",
       "tradeoff": "专家团子任务曾出现积分重复累计、后台任务被误报中断等缺陷（12 月修复批次可见），多代理并行计费与状态的可靠性仍在补丁周期内。",
-      "refs": ["changelog", "project"],
+      "refs": [
+        "changelog",
+        "project"
+      ],
       "topic": "plugin-ecosystem"
     },
     {
@@ -74,7 +132,11 @@
       "question": "办公知识散在多个系统时怎样一次取用？",
       "how": "资料库统一管理个人资料与团队资料，可上传文件、创建文档网页，并接入腾讯文档、ima 知识库、乐享知识库等外部服务；项目资产库把任务产物沉淀回资料库供 RAG 调用。12 月 23 日资料库支持思维导图与流程图。",
       "tradeoff": "外部知识服务走连接器授权，公共授权与个人授权票据不共享；12 月 23 日起连接器与插件才支持云端与移动端调用，此前云端任务取不到这些资料源。",
-      "refs": ["library", "project", "changelog"],
+      "refs": [
+        "library",
+        "project",
+        "changelog"
+      ],
       "topic": "plugin-ecosystem"
     },
     {
@@ -85,7 +147,10 @@
       "question": "一次工作的现场归谁、活多久？",
       "how": "一个任务对应一个对话和一个工作空间；任务支持分享、转交、多人协作三种模式，产物权限由任务角色与项目角色叠加决定。12 月 9 日新增临时对话：继承主对话上下文、共享工作文件但不占主线。11 月 23 日支持查询冷归档中的云端任务与历史会话。",
       "tradeoff": "项目内定时任务是个人级，仅创建者可见管理；换机或数据迁移曾出现本地分组丢失（11 月 27 日修复），会话现场的可迁移性有补丁痕迹。",
-      "refs": ["project", "changelog"],
+      "refs": [
+        "project",
+        "changelog"
+      ],
       "topic": "local-vs-cloud"
     },
     {
@@ -96,7 +161,11 @@
       "question": "代理改文件跑命令的安全边界画在哪？",
       "how": "默认权限以任务工作空间为边界：常规读写直接执行，敏感路径写入、批量删除、脚本命令、网络访问停下确认；删除走回收站兜底，修改已有文件前自动备份（安全中心可开关）。完全访问权限关闭全部二次确认，作用于当前客户端所有任务、不跨设备。执行位分本机、云端任务（云沙箱）与云电脑，手机可远程发起本机任务。",
       "tradeoff": "官方明确完全访问只建议用于可恢复、可隔离的环境；风险判断从静态脚本分析改为执行时拦截，但拦截规则命中前的误操作仍可能发生，备份不等于回滚。",
-      "refs": ["perm", "changelog", "product"],
+      "refs": [
+        "perm",
+        "changelog",
+        "product"
+      ],
       "topic": "local-vs-cloud"
     }
   ],
@@ -108,7 +177,9 @@
       "title": "本地表格直接操作",
       "summary": "表格处理支持直接操作本地表格文件并导出 JSON / CSV。",
       "body": "灰度版本还优化联网搜索与网页读取速度，修复 Windows 升级后浏览器能力激活失败、长会话内存持续增长等问题。执行深度继续往本机文件里扎。",
-      "refs": ["changelog"]
+      "refs": [
+        "changelog"
+      ]
     },
     {
       "id": "project-memory",
@@ -117,7 +188,9 @@
       "title": "单人项目记忆上线",
       "summary": "项目获得独立记忆能力，对话流直观展示记忆的引用与更新状态。",
       "body": "同批：连接器与插件支持云端与移动端调用、安全中心新增数据安全管控策略、云服务资源点用量展示。记忆从纯个人层扩展到项目层，跨端知识通路打通。",
-      "refs": ["changelog"]
+      "refs": [
+        "changelog"
+      ]
     },
     {
       "id": "history-2000",
@@ -126,7 +199,9 @@
       "title": "长会话历史上限翻倍",
       "summary": "长会话默认可保留并回放的历史记录上限提升至 2000 条。",
       "body": "同批修复了历史上下文被异常裁剪导致积分消耗升高的问题——上下文管理缺陷直接转化为计费问题，说明会话历史与成本强耦合。",
-      "refs": ["changelog"]
+      "refs": [
+        "changelog"
+      ]
     },
     {
       "id": "temp-chat",
@@ -135,7 +210,9 @@
       "title": "临时对话与用量策略",
       "summary": "临时对话继承主上下文并共享工作文件；高级用量策略可按单模型设限额。",
       "body": "同批还有套件强制下发、自定义智能体多模型配置、移动端登录独立开关。个人版开始具备企业管控色彩。",
-      "refs": ["changelog"]
+      "refs": [
+        "changelog"
+      ]
     },
     {
       "id": "plugin-market",
@@ -144,7 +221,9 @@
       "title": "插件市场统一资产入口",
       "summary": "连接器、技能、专家整合为插件，会话加号菜单统一安装开关授权。",
       "body": "同时支持查询冷归档中的云端任务与历史会话。WorkBuddy 把资产分发从分散入口收敛为一个插件市场，生态化意图明显。",
-      "refs": ["changelog"]
+      "refs": [
+        "changelog"
+      ]
     },
     {
       "id": "app-launch",
@@ -153,7 +232,9 @@
       "title": "独立 APP 三端发布",
       "summary": "iOS、Android、鸿蒙同步上线，手机端可远程在电脑上发起任务。",
       "body": "APP 具备桌面端主要能力：Skills、专家与专家团、定时任务、项目、资料库连接腾讯文档与 ima。执行模式与 PC 一致分连接电脑与云端工作两种。",
-      "refs": ["app-news"]
+      "refs": [
+        "app-news"
+      ]
     },
     {
       "id": "internal-beta",
@@ -162,27 +243,45 @@
       "title": "腾讯内部体验测试启动",
       "summary": "官方文档记载 1 月 19 日启动内部测试，后成为超 12000 名员工的常态化工作台。",
       "body": "覆盖 HR、行政、运营、销售等岗位，产品定位是全场景职场 AI 智能体桌面工作台：单条指令、授权本地文件夹、自主规划执行多模态任务。公测具体日期本轮未核到官方原文。",
-      "refs": ["product"]
+      "refs": [
+        "product"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）更新日志无条目，最新为 12 月 29 日的 5.14.2（灰度中），内容为受限模式提醒与长会话内存占用，未涉及记忆机制。",
+      "summary": "2027-01-01 无新版本：更新日志顶部仍是 12-29 灰度的 5.14.2，记忆文档自 7 月起未更新。",
       "events": [],
       "refs": [
-      "changelog",
-      "memory"
+        "changelog",
+        "memory"
       ]
     },
     "month": {
       "summary": "近 30 天四个版本：临时对话与用量管控（12-09）、历史上限 2000 条（12-17）、单人项目记忆与连接器跨端（12-23）、本地表格直操（12-29）。记忆、上下文、执行深度三线并进，且修复条目密集暴露长会话与多代理计费的稳定性压力。",
-      "events": ["project-memory", "history-2000", "temp-chat", "local-spreadsheet"],
-      "refs": ["changelog"]
+      "events": [
+        "project-memory",
+        "history-2000",
+        "temp-chat",
+        "local-spreadsheet"
+      ],
+      "refs": [
+        "changelog"
+      ]
     },
     "half": {
       "summary": "近半年从桌面工作台扩成全端入口：7 月独立 APP 三端上线（含首个登陆鸿蒙的通用智能体），11 月插件市场把资产分发收敛，12 月记忆进项目层、连接器上云端。产品从单机代理转向跨端、带生态与管控的工作平台；腾讯云侧企业版 5.13.0 主打安全、AI 资产管理与开放。",
-      "events": ["app-launch", "plugin-market", "project-memory", "temp-chat"],
-      "refs": ["app-news", "changelog", "tencent"]
+      "events": [
+        "app-launch",
+        "plugin-market",
+        "project-memory",
+        "temp-chat"
+      ],
+      "refs": [
+        "app-news",
+        "changelog",
+        "tencent"
+      ]
     }
   },
   "topics": [
@@ -209,7 +308,11 @@
           "text": "官方使用建议直接承认记忆可能有概括偏差与时效问题，依赖记忆做重要判断前先核验。删除条目或关闭只停止后续使用，已生成输出不追溯。临时对话继承主对话上下文且共享工作文件，但记忆在临时对话中的读写行为未见说明。"
         }
       ],
-      "refs": ["memory", "project", "changelog"]
+      "refs": [
+        "memory",
+        "project",
+        "changelog"
+      ]
     },
     {
       "id": "local-vs-cloud",
@@ -234,7 +337,11 @@
           "text": "评估一个任务放哪跑：需要本机文件或连接器的放本机任务并保持默认权限；长时批处理先在小副本目录试跑，核对安全中心的备份与删除保护是否开启；跨端需求先确认连接器是否已完成可跨端授权。未见官方提供任务级一键回滚。"
         }
       ],
-      "refs": ["perm", "changelog", "app-news"]
+      "refs": [
+        "perm",
+        "changelog",
+        "app-news"
+      ]
     },
     {
       "id": "plugin-ecosystem",
@@ -259,7 +366,11 @@
           "text": "插件生态与本机沙箱耦合：浏览器操作与电脑操作插件曾在会话内无法按需发现安装（12 月 23 日修复），插件卸载勾选撤销授权曾不生效。未见官方公布插件审核与安全扫描机制的文档，第三方插件的行为边界依赖默认权限拦截兜底。"
         }
       ],
-      "refs": ["changelog", "project", "tencent"]
+      "refs": [
+        "changelog",
+        "project",
+        "tencent"
+      ]
     }
   ],
   "insight": {
@@ -267,13 +378,29 @@
     "lead": "假设记忆按晚批量重生成，当天会话里刚纠正的偏好在当晚重生成前对新任务不可见，形成可测量的当日断层。",
     "scenario": "用户上午告诉 WorkBuddy 汇报对象改名，下午新建任务问它该发给谁。文档写明每晚整理当天会话、摘要每晚重新生成，编辑走对话式增删——但显式记住是否即时写入未说明。反面证据：对话式编辑可能即时生效，只有自动抽取才是批处理；注入方式若含会话检索，当天信息可能经历史检索通道命中。",
     "groups": [
-      {"name": "A 当日新会话", "text": "上午在会话一纠正偏好，下午新建会话二直接提问，记录是否命中，验证当日断层是否存在。"},
-      {"name": "B 次日后", "text": "同样的纠正，等一晚重生成后次日新会话再问，作为 A 的对照基线。"},
-      {"name": "C 显式记住", "text": "用对话方式明确告诉它记住，再当日新会话验证，区分自动抽取与显式写入的生效时机。"},
-      {"name": "D 项目指令", "text": "把纠正写进项目指令，当日新任务验证注入是否即时，作为非记忆通道的对照。"}
+      {
+        "name": "A 当日新会话",
+        "text": "上午在会话一纠正偏好，下午新建会话二直接提问，记录是否命中，验证当日断层是否存在。"
+      },
+      {
+        "name": "B 次日后",
+        "text": "同样的纠正，等一晚重生成后次日新会话再问，作为 A 的对照基线。"
+      },
+      {
+        "name": "C 显式记住",
+        "text": "用对话方式明确告诉它记住，再当日新会话验证，区分自动抽取与显式写入的生效时机。"
+      },
+      {
+        "name": "D 项目指令",
+        "text": "把纠正写进项目指令，当日新任务验证注入是否即时，作为非记忆通道的对照。"
+      }
     ],
     "criteria": "若 A 多数未命中而 B 命中，断层存在且批处理是主因；若 C 当日即命中，显式写入是可用规避路径，断层只影响自动抽取；D 恒命中则说明稳定约定仍应走指令层。若 A 也多数命中，则注入含当日会话检索，假设被否定。以上为未执行方案，需在灰度全量、模型与版本固定的账号上重复多次。",
     "server": "服务器侧机会：若断层确认，平台可提供当日增量写入或任务前记忆刷新开关，代价是每晚批处理的服务成本模型改变；可用资源点用量与积分口径（记忆抽取自费）估算增量抽取的边际成本。",
-    "refs": ["memory", "changelog", "project"]
+    "refs": [
+      "memory",
+      "changelog",
+      "project"
+    ]
   }
 }

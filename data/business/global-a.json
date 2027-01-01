@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "companies": [
     {
       "slug": "mem0",
@@ -7,7 +7,7 @@
       "region": "海外",
       "location": "美国旧金山（YC S24）",
       "kind": "创业公司",
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "profile": "面向开发者与客服团队的托管记忆层，卖点是单遍抽取、身份作用域与低token召回",
       "verdict": "已平台化并改两段式定价，2400万美元融资有官方公告；具名客户全部为厂商博客案例且无付款证据，注册主体是Embedchain, Inc.（DBA Mem0），平台真实收入与客户数未披露。",
       "products": [
@@ -115,7 +115,7 @@
         "label": "Sunflower 具名案例",
         "url": "https://mem0.ai/blog/how-sunflower-scaled-personalized-recovery-support-to-80-000-users-with-mem0"
       },
-      "limits": "平台客户数、收入与付费转化未披露；1B+ API调用仅首页自报；官方Series A公告自称被AWS选为其新Agent SDK独家记忆供应商，AWS侧文档未证实；官网客户墙多为图片、名单未读全；2026-10定价改制缺官方存档页。下轮核平台changelog增量、Custom档成交线索与具名企业客户。"
+      "limits": "平台客户数、收入与付费转化未披露；1B+ API调用仅首页自报；官方Series A公告自称被AWS选为其新Agent SDK独家记忆供应商，AWS侧文档未证实；官网客户墙多为图片、名单未读全；2026-10定价改制缺官方存档页。下轮核平台changelog增量、Custom档成交线索与具名企业客户。 2027-01-02 复核：窗口内主分支仅一次依赖安全修复（01-01），releases 最新仍是 2026-09-25，定价页 Free 与 Custom 两档未变；博客最新 12-29，平台 changelog 自 2026-04 起未更新。"
     },
     {
       "slug": "zep",
@@ -123,7 +123,7 @@
       "region": "海外",
       "location": "美国（Zep Software, Inc.，特拉华州法人，YC 2024）",
       "kind": "创业公司",
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "profile": "面向AI产品团队的企业Agent上下文层，卖点是双时间轴知识图谱与治理合规",
       "verdict": "从记忆单品转向企业上下文层，按量计费与SOC 2 Type II、BYOC齐备；具名案例真实但全为厂商官网口径，融资只有第三方数据库与研究报道且互相冲突，公司从未官方披露，自报近100万美元ARR未审计。",
       "products": [
@@ -246,7 +246,7 @@
         "label": "Athena Intelligence 具名案例",
         "url": "https://www.getzep.com/customers/athena-intelligence/"
       },
-      "limits": "总客户数、调用量与收入未披露；融资存在740万、230万、280万美元多种冲突口径且无官方公告；Select Customers客户墙为图片未读全；列表页Athena证言署名Sarah Johnson CTO与详情页人员清单不符，以详情页为准；Graphiti star数三种口径未统一；Setup Agent与后量子迁移计划本轮未能复读。下轮核公司官方融资口径与changelog增量。 2027-01-01 复核：定价页读到 credits 制（Flex 125 美元/5 万 credits、Flex Plus 375 美元/20 万 credits）与按消息计费两套说法并存，未见迁移说明，采购前须以页面当前档位为准，下轮核清哪套生效。"
+      "limits": "总客户数、调用量与收入未披露；融资存在740万、230万、280万美元多种冲突口径且无官方公告；Select Customers客户墙为图片未读全；列表页Athena证言署名Sarah Johnson CTO与详情页人员清单不符，以详情页为准；Graphiti star数三种口径未统一；Setup Agent与后量子迁移计划本轮未能复读。下轮核公司官方融资口径与changelog增量。 2027-01-01 复核：定价页读到 credits 制（Flex 125 美元/5 万 credits、Flex Plus 375 美元/20 万 credits）与按消息计费两套说法并存，未见迁移说明，采购前须以页面当前档位为准，下轮核清哪套生效。 2027-01-02 复核：定价页本轮只剩每月 1 万条消息免费后每千条 1.25 美元、业务数据每 MB 2.50 美元与 Enterprise，上一轮记录的 Flex 125 美元与 Flex Plus 375 美元 credits 档在页面上已不出现，按页面撤销两套口径并存的说法；变更日期与旧档停售细节仍未公开。博客最新为 12-17 的 Graphiti 1.0。"
     },
     {
       "slug": "letta",
@@ -254,7 +254,7 @@
       "region": "海外",
       "location": "美国旧金山（Jackson Square，实体注册名官网未披露）",
       "kind": "创业公司",
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "profile": "面向Agent产品团队的有状态Agent平台，卖点是记忆块分层记忆与云端托管",
       "verdict": "以研究叙事带动产品，具名案例真实（Bilt、11x、Kognitos）但全为厂商官网口径；开发重心转向自家Letta Code、服务器主仓库2026-10-18后停更，注册主体名未在任何官方页披露，云端收入未披露。",
       "products": [
@@ -369,7 +369,7 @@
         "label": "Bilt 具名案例",
         "url": "https://www.letta.com/case-studies/bilt/"
       },
-      "limits": "注册法律实体名未在官网、隐私政策与仓库LICENSE（仅Letta authors）披露；Letta Cloud客户总数、托管Agent数与收入未披露；Bilt数千万实例无时间点与口径定义；Kognitos的50万美元扩容是客户对Kognitos的合同，不是Letta收入；Hunt Club案例正文未逐篇核实；第三方监测称12-22有v0.34.111未在GitHub确认。下轮核实体注册信息与案例发布日期。 2027-01-01 复核：letta-code 版本号到 v0.34.135（12-31），但 Releases 只到 v0.34.98（12-08），窗口内变更说明抓不到；主仓库仍停在 0.16.8（05-14）。"
+      "limits": "注册法律实体名未在官网、隐私政策与仓库LICENSE（仅Letta authors）披露；Letta Cloud客户总数、托管Agent数与收入未披露；Bilt数千万实例无时间点与口径定义；Kognitos的50万美元扩容是客户对Kognitos的合同，不是Letta收入；Hunt Club案例正文未逐篇核实；第三方监测称12-22有v0.34.111未在GitHub确认。下轮核实体注册信息与案例发布日期。 2027-01-01 复核：letta-code 版本号到 v0.34.135（12-31），但 Releases 只到 v0.34.98（12-08），窗口内变更说明抓不到；主仓库仍停在 0.16.8（05-14）。 2027-01-02 复核：letta-code 在 12-30 至 01-02 连发 v0.34.132 至 v0.34.144，核心仓库 releases 仍停在 0.16.8；定价页改为 Max Lite 每月 100 美元、Max 每月 200 美元与 API Plan 每月 20 美元起，并按工具执行时长计费，档案所记 Teams Pro 每席 20 美元在页面上未见，旧档是否停售未核到。"
     },
     {
       "slug": "supermemory",
@@ -377,9 +377,9 @@
       "region": "海外",
       "location": "美国旧金山",
       "kind": "创业公司",
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "profile": "面向Agent与App开发者的托管记忆API，卖点是事实图谱、用户画像与自研整理模型",
-      "verdict": "规模数字全部自报（10万+组织、月万亿token）且未找到任何具名生产客户与付款证据；定价透明、SOC 2 Type II齐备，Learner-1显示自研小模型是成本抓手，但引擎闭源、主体口径混杂（官网隐私页仍署创始人个人）。",
+      "verdict": "规模数字仍为自报（10 万以上组织、月万亿 token），但本轮核到五个具名案例（Chatarmin、Adapta、Scira、Montra、Flow），其中 Chatarmin 称把平均响应从 40 秒降到 12 秒、token 降 40% 至 50%；案例均为创始人署名的厂商稿，无付款证据。定价透明、SOC 2 Type II 齐备，引擎闭源，v3/v4 API 关停执行未确认。",
       "products": [
         {
           "name": "Supermemory Cloud",
@@ -416,7 +416,32 @@
           "url": "https://supermemory.ai/pricing"
         }
       ],
-      "customers": [],
+      "customers": [
+        {
+          "name": "Chatarmin",
+          "product": "Supermemory Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "案例称以 Supermemory 记忆层替换原有重型 RAG 管线，平均 AI 响应时间从 40 秒降到 12 秒、token 用量降 40% 至 50%；属应用侧收益口径，未给接入条目量与调用量。",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Supermemory 案例页 Chatarmin",
+          "url": "https://supermemory.ai/blog/chatarmin-memory-only/"
+        },
+        {
+          "name": "Adapta",
+          "product": "Supermemory Cloud",
+          "status": "生产使用",
+          "proof": "厂商案例",
+          "use": "案例称 Adapta 是面向中小企业的 AI 工作台，服务超过 10 万家企业，用 Supermemory 做跨会话记忆；企业数为应用侧规模，未给记忆层用量与付费。",
+          "payment": "未披露",
+          "scale": "未披露",
+          "scaleUrl": "",
+          "label": "Supermemory 案例页 Adapta",
+          "url": "https://supermemory.ai/blog/adapta-scaling-conversations/"
+        }
+      ],
       "funding": [
         {
           "date": "2025-10-06",
@@ -454,7 +479,7 @@
         "label": "Learner-1 发布页",
         "url": "https://supermemory.ai/learner-1/"
       },
-      "limits": "未找到具名生产客户案例与付款证据，官方融资博客仅单方提及企业客户Cluely、Composio与开源项目Scira AI（2025-10-06，无使用细节，未列入customers）；10万+组织与月万亿token无法交叉核验，口径可能含历史与免费用户；法律主体名仅见Stripe应用市场开发者名Supermemory Inc.，官网隐私页仍署创始人个人（2024旧版）；融资300万与260万美元差异未由公司澄清；Company Brain连接源与上线日期未逐条核changelog；Learner-1模型规模与训练细节未披露。下轮核主体注册信息与具名客户线索。 2027-01-01 复核：更新日志出现定价页没有的 Max 档，无法确认该档是否已上线及其价格；限速按套餐分层已实锤，未说明超限后的退避策略。"
+      "limits": "未找到具名生产客户案例与付款证据，官方融资博客仅单方提及企业客户Cluely、Composio与开源项目Scira AI（2025-10-06，无使用细节，未列入customers）；10万+组织与月万亿token无法交叉核验，口径可能含历史与免费用户；法律主体名仅见Stripe应用市场开发者名Supermemory Inc.，官网隐私页仍署创始人个人（2024旧版）；融资300万与260万美元差异未由公司澄清；Company Brain连接源与上线日期未逐条核changelog；Learner-1模型规模与训练细节未披露。下轮核主体注册信息与具名客户线索。 2027-01-01 复核：更新日志出现定价页没有的 Max 档，无法确认该档是否已上线及其价格；限速按套餐分层已实锤，未说明超限后的退避策略。 2027-01-02 复核：具名案例更正：博客 Case Study 标签下有五篇（Chatarmin 2026-06-10、Adapta 2026-06-12、Scira 2025-10-02、Montra 2025-08-21、Flow 2025-06-14），上一轮「无具名生产客户」不成立；但均为厂商稿、无付款与用量证据，Cluely 与 Composio 仍只出现在融资博客里。12-31 为 v3/v4 API 计划关停日，执行结果未见确认；更新日志 12 月仅四条。"
     }
   ]
 }

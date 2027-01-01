@@ -3,22 +3,68 @@
   "name": "豆包",
   "company": "字节跳动",
   "category": "Personal",
-  "updated": "2027-01-01",
-  "verifiedThrough": "2026-12-29",
+  "updated": "2027-01-02",
+  "verifiedThrough": "2026-12-30",
   "version": "公开文档",
   "summary": "记忆分两类：模型滚动刷新的自动摘要与随指令实时刷新的显式条目，总量有上限、删除非实时；执行分本地沙箱与云电脑两种环境。",
   "architecture": "同一豆包账号贯穿 App、PC、网页、小豆独立端与豆包工作端，连接器与记忆跨形态复用。工作任务可选本地电脑安全沙箱或云端隔离环境执行，AI 同事把代理做成可管理、可交接、有记忆的员工角色。",
-  "coverage": "本轮核到两条官方文本变化：隐私政策更新于 2026-12-21、生效于 2026-12-28，1.2.7 条把记忆功能写成为回复生成提供背景信息，写明可在客户端设置页开关、查阅与管理，机制说明指向记忆功能 FAQ；豆包工作 AI 同事更新日志最新仍为 12 月 28 日的会中实时语音互动，12 月 29 日至 2027 年 1 月 1 日无新条目。记忆 FAQ 仍只写「保存总量有一定限制」「刷新有特定频率和周期性」，条目上限数值与刷新周期长度仍未公开。火山方舟 Agent Plan 个人版 12 月 29 日只新增语音模型，与记忆无关。个人版 App 未找到官方功能更新日志；Seed 2.2 Preview 等仅见媒体报道，未核到公告原文。",
+  "coverage": "隐私政策核到 2027-01-02，仍是 12-21 更新、12-28 生效，1.2.7 条未变；记忆 FAQ 仍无上限数值与刷新周期；工作端 AI 同事日志停在 12-28。新增核到方舟 Managed Agents 的持久化记忆文档（页脚 12-30 更新），给出单条 100 KiB、单 Store 2000 条、单 Session 最多 10 个 Store 的具体上限与注入风险提示。",
   "overviewTrend": "12 月豆包工作的 AI 同事密集补管理面：会中语音、用量提醒、带记忆交接，代理正从能力竞赛转入治理竞赛。",
   "sources": [
-    {"id": "memory-faq", "title": "豆包记忆功能FAQ（官方）", "label": "记忆FAQ", "url": "https://www.doubao.com/legal/memory_faq"},
-    {"id": "privacy", "title": "豆包隐私政策（2026-12-28 生效）", "label": "Privacy", "url": "https://www.doubao.com/legal/privacy"},
-    {"id": "task-notice", "title": "豆包工作任务功能须知（官方）", "label": "工作任务须知", "url": "https://www.doubao.com/legal/DoubaoAgentModeNotice"},
-    {"id": "connector-notice", "title": "连接器使用须知（官方，2026-11-30 生效）", "label": "连接器须知", "url": "https://www.doubao.com/xiaodou/legal/xiaodou_connector"},
-    {"id": "coworker-updates", "title": "豆包工作 AI 同事更新日志（官方）", "label": "AI同事日志", "url": "https://www.doubao.com/work/docs/zh-cn/articles/962630724940-ai-coworker-updates"},
-    {"id": "work-task-doc", "title": "使用工作任务模式（豆包工作帮助中心）", "label": "工作任务文档", "url": "https://www.doubao.com/work/docs/zh-cn/articles/047323472965-work-task-mode"},
-    {"id": "ark-models", "title": "火山方舟模型列表（官方文档）", "label": "方舟模型", "url": "https://docs.volcengine.com/docs/82379/1330310"},
-    {"id": "ark-cache", "title": "火山方舟上下文存储与缓存原理（官方文档）", "label": "上下文缓存", "url": "https://docs.volcengine.com/docs/82379/1398933"}
+    {
+      "id": "memory-faq",
+      "title": "豆包记忆功能FAQ（官方）",
+      "label": "记忆FAQ",
+      "url": "https://www.doubao.com/legal/memory_faq"
+    },
+    {
+      "id": "privacy",
+      "title": "豆包隐私政策（2026-12-28 生效）",
+      "label": "Privacy",
+      "url": "https://www.doubao.com/legal/privacy"
+    },
+    {
+      "id": "task-notice",
+      "title": "豆包工作任务功能须知（官方）",
+      "label": "工作任务须知",
+      "url": "https://www.doubao.com/legal/DoubaoAgentModeNotice"
+    },
+    {
+      "id": "connector-notice",
+      "title": "连接器使用须知（官方，2026-11-30 生效）",
+      "label": "连接器须知",
+      "url": "https://www.doubao.com/xiaodou/legal/xiaodou_connector"
+    },
+    {
+      "id": "coworker-updates",
+      "title": "豆包工作 AI 同事更新日志（官方）",
+      "label": "AI同事日志",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/962630724940-ai-coworker-updates"
+    },
+    {
+      "id": "work-task-doc",
+      "title": "使用工作任务模式（豆包工作帮助中心）",
+      "label": "工作任务文档",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/047323472965-work-task-mode"
+    },
+    {
+      "id": "ark-models",
+      "title": "火山方舟模型列表（官方文档）",
+      "label": "方舟模型",
+      "url": "https://docs.volcengine.com/docs/82379/1330310"
+    },
+    {
+      "id": "ark-cache",
+      "title": "火山方舟上下文存储与缓存原理（官方文档）",
+      "label": "上下文缓存",
+      "url": "https://docs.volcengine.com/docs/82379/1398933"
+    },
+    {
+      "id": "ark-memory-doc",
+      "title": "方舟持久化记忆的条目与容量上限、注入风险提示",
+      "label": "火山方舟 持久化记忆",
+      "url": "https://docs.volcengine.com/docs/ark/persistent-memory?lang=zh"
+    }
   ],
   "nodes": [
     {
@@ -29,7 +75,10 @@
       "question": "怎样把偏好和工作方法固化下来复用？",
       "how": "对话里明确要求记住的信息保存为显式记忆条目，随指令实时刷新、可在设置面板逐条查阅删除；技能封装工作流程，含官方预置、企业上传、用户自建与本地 agents.skill 目录四类；AI 同事可由直属上级经对话维护安全规则。",
       "tradeoff": "自定义技能信息存账号下、本地技能不上云；显式记忆条数超上限时最近保存的自动覆盖最早的。",
-      "refs": ["memory-faq", "task-notice"],
+      "refs": [
+        "memory-faq",
+        "task-notice"
+      ],
       "topic": "two-layer-memory"
     },
     {
@@ -40,7 +89,10 @@
       "question": "说过的信息靠什么在下一次被想起？",
       "how": "开启后豆包从对话、已授权接入资料、执行结果、第三方返回信息中提炼总结形成记忆，滚动刷新、有特定频率和周期性；主动要求记住的走实时条目。询问时豆包基于历史对话给出记忆摘要，可要求更新修改。",
       "tradeoff": "官方明确模型不会记住所有细节、记忆可能含未经核实的推断；关闭开关不删已有记忆、删聊天记录也不删记忆；记忆删除后需一段时间才停止被参考；连接器数据读取不受记忆开关影响。",
-      "refs": ["memory-faq", "connector-notice"],
+      "refs": [
+        "memory-faq",
+        "connector-notice"
+      ],
       "topic": "two-layer-memory"
     },
     {
@@ -51,7 +103,10 @@
       "question": "哪些上下文进入回答，哪里被切断？",
       "how": "记忆作为回复与内容生成的背景信息参考；豆包工作里发送 /clear 停止当前任务群开新对话、不沿用旧内容；为群聊开启信息隔离后，AI 同事不在其他会话引用本群消息、也不写入全局记忆。",
       "tradeoff": "删除全部记忆但开关仍开时会重新形成新记忆；重开开关后未删除的旧记忆重新被参考，隔离与清除都是行为边界而非存储边界。",
-      "refs": ["memory-faq", "coworker-updates"],
+      "refs": [
+        "memory-faq",
+        "coworker-updates"
+      ],
       "topic": "two-layer-memory"
     },
     {
@@ -62,7 +117,10 @@
       "question": "怎样把杂活交给一个持续在岗的代理？",
       "how": "工作任务模式接入豆包 2.1 系列模型，自动拆解任务、调用工具、支持定时任务与飞书能力；AI 同事分团队成员与个人助理两类，可加下级智能体组建小队（最多三层）、可被设为审批人、多维表格与日程事件可触发自动任务。",
       "tradeoff": "自动任务达提醒值后仍继续执行只提醒不拦截；AI 同事能力可用性以企业配置与开放范围为准。",
-      "refs": ["coworker-updates", "work-task-doc"],
+      "refs": [
+        "coworker-updates",
+        "work-task-doc"
+      ],
       "topic": "agent-fleet"
     },
     {
@@ -73,7 +131,9 @@
       "question": "个人数据在别的应用里，怎样带进对话？",
       "how": "连接器可接设备功能（日历、联系人、提醒、位置、相册、短信、通知、健康数据）与外部服务（邮箱、网盘、抖音、飞书等），支持市场连接器与自配 MCP/API Key 的自定义连接器；调用时只按接口参数提取必要信息片段传输。",
       "tradeoff": "一方接入不等于全量读取，官方举例打车只传地点与联系信息；第三方按其隐私政策独立处理接收的信息；解除连接后已完成的处理不回滚。",
-      "refs": ["connector-notice"],
+      "refs": [
+        "connector-notice"
+      ],
       "topic": "local-cloud-boundary"
     },
     {
@@ -84,7 +144,11 @@
       "question": "会话状态延续到什么范围？",
       "how": "App、PC、网页、小豆独立端、豆包工作端同属豆包服务，可识别并展示同一账号已建立的连接，一端绑定其他端免重复流程；云电脑任务产物存云端供跨端查看下载；同账号手机可遥控电脑端会话。",
       "tradeoff": "豆包企业版升级豆包工作后原对话同步，但飞书客户端内的豆包与豆包客户端现有功能不受影响，边界按端划分；跨设备遥控可在设置关闭。",
-      "refs": ["connector-notice", "task-notice", "coworker-updates"],
+      "refs": [
+        "connector-notice",
+        "task-notice",
+        "coworker-updates"
+      ],
       "topic": "local-cloud-boundary"
     },
     {
@@ -95,11 +159,24 @@
       "question": "动作发生在本机还是云上，数据留在哪里？",
       "how": "本地模式首次使用安装安全沙箱并默认在沙箱内执行，提供始终询问、按需确认、全部允许三档授权；本地文件仅必需内容读取后上传推理、不持久化存储，屏幕截屏仅单次推理后即清除。云电脑在独立隔离环境执行，不默认访问本地数据，关机后任务继续。",
       "tradeoff": "本地浏览器操作复用豆包浏览器未过期 Cookie 自动登录；云电脑接管登录的 Cookie 被加密存储供后续任务复用，可一键关闭并清除；财产、身份认证等高风险动作强制人工确认。",
-      "refs": ["task-notice"],
+      "refs": [
+        "task-notice"
+      ],
       "topic": "local-cloud-boundary"
     }
   ],
   "events": [
+    {
+      "id": "ark-memory-limits",
+      "date": "2026-12-30",
+      "version": "文档更新",
+      "title": "方舟持久化记忆给出条目与容量上限",
+      "summary": "单条 Memory 上限 100 KiB、单 Store 2000 条、单 Session 最多挂 10 个 Store。",
+      "body": "12 月 30 日更新的方舟持久化记忆文档写明单条 Memory 内容上限 100 KiB（约 25K tokens）、单个 Store 最多 2000 条、单个 Session 最多挂载 10 个 Memory Store，并提示对不可信内容授予读写后，一次成功的注入可能把恶意内容写进 Store 并被后续会话当可信记忆读取。这套上限属开发者侧存储，与豆包 App 记忆 FAQ 里「总量有一定限制、超出后覆盖最早」不是同一对象。",
+      "refs": [
+        "ark-memory-doc"
+      ]
+    },
     {
       "id": "privacy-memory-1228",
       "date": "2026-12-28",
@@ -107,7 +184,9 @@
       "title": "隐私政策把记忆写成回复背景",
       "summary": "隐私政策 12 月 21 日更新、12 月 28 日生效，1.2.7 条明确记忆作为回复生成的背景信息，并给出开关与查阅入口。",
       "body": "该条把记忆从功能宣传改为可核查的数据处理说明：豆包可记住并总结聊天中提及或被要求记住的细节，生成回复时作为背景参考；用户可在客户端设置-记忆页面开关，并在开启时查阅与管理已记内容；机制细节指向记忆功能 FAQ。条款只界定用途与用户控制，未写条目上限、刷新周期与删除传播时延，也不承诺跨端同步。",
-      "refs": ["privacy"]
+      "refs": [
+        "privacy"
+      ]
     },
     {
       "id": "coworker-voice-meeting",
@@ -116,7 +195,9 @@
       "title": "AI 同事会中实时语音",
       "summary": "飞书会议中 AI 同事可开麦实时交流、记录进展、翻译对练，复杂任务派后台经弹幕反馈。",
       "body": "同版本加入日程邀请触发自动任务、群内设置协作方式；仅团队成员类型可用，需主持人开启 AI 总结并允许智能体入会。",
-      "refs": ["coworker-updates"]
+      "refs": [
+        "coworker-updates"
+      ]
     },
     {
       "id": "coworker-handover-memory",
@@ -125,7 +206,9 @@
       "title": "AI 同事交接保留记忆",
       "summary": "调整直属上级与部门无需重建，原有文件、记忆与自动化任务全部保留。",
       "body": "同期支持连接本机编程智能体（Claude Code、Codex、Trae、Qoder CN 等）代跑代码检查，单文件传输上限提至 100 MiB，企业可统一禁用本地设备连接。",
-      "refs": ["coworker-updates"]
+      "refs": [
+        "coworker-updates"
+      ]
     },
     {
       "id": "personal-assistant",
@@ -134,7 +217,9 @@
       "title": "个人助理类型 AI 同事",
       "summary": "创建仅供本人的 AI 同事，飞书私聊派活、云文档评论 @ 处理，可开主动工作日报与提醒。",
       "body": "以创建者身份整理待回复消息、梳理日程；同版本多维表格记录变更、邮件、群成员变动等事件均可触发自动任务，AI 同事可担任审批节点。",
-      "refs": ["coworker-updates"]
+      "refs": [
+        "coworker-updates"
+      ]
     },
     {
       "id": "connector-notice-live",
@@ -143,7 +228,9 @@
       "title": "连接器统一规则生效",
       "summary": "五端豆包服务共用连接与授权规则，跨端免重复绑定，凭证加密存储、禁用即删。",
       "body": "明确调用指令只提取必要信息片段、重要操作执行前确认、第三方独立处理数据；事件订阅类连接器支撑主动服务。",
-      "refs": ["connector-notice"]
+      "refs": [
+        "connector-notice"
+      ]
     },
     {
       "id": "group-isolation",
@@ -152,27 +239,46 @@
       "title": "群聊信息隔离入全局记忆",
       "summary": "开启隔离后 AI 同事不在其他会话引用本群消息，也不写入全局记忆。",
       "body": "同版本外部群默认仅被 @ 时回复、只用当前群上下文；记忆第一次被文档化为有作用域的全局存储。",
-      "refs": ["coworker-updates"]
+      "refs": [
+        "coworker-updates"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）未见新功能条目；12 月 21 日更新、12 月 28 日生效的隐私政策把记忆写成回复生成的背景信息来源，属条款层变化，机制细节仍只由 FAQ 承载。",
+      "summary": "2027-01-01 无政策或功能更新：隐私政策仍是 12-21 更新、12-28 生效，FAQ 仍无上限数值；前一天方舟记忆文档给出了条目与容量上限。",
       "events": [],
       "refs": [
-      "privacy",
-      "memory-faq"
+        "privacy",
+        "memory-faq"
       ]
     },
     "month": {
-      "summary": "12-02 以来可核到的官方条目集中在 AI 同事：12-10 个人助理上线、12-17 交接保留记忆并接入本机编程智能体、12-24 用量提醒、12-28 会中语音。代理获得组织属性：有岗位、有上级、有记忆、有预算提醒。",
-      "events": ["coworker-voice-meeting", "coworker-handover-memory", "personal-assistant"],
-      "refs": ["coworker-updates"]
+      "summary": "近30天先有 12-17 工作端交接记忆与 12-28 隐私条款生效，12-30 方舟侧才给出可核查的存储上限（100 KiB、2000 条、10 个 Store）；条款与参数仍分属两个产品面，App 侧上限与刷新周期仍无数值。",
+      "events": [
+        "ark-memory-limits",
+        "privacy-memory-1228",
+        "coworker-voice-meeting",
+        "coworker-handover-memory"
+      ],
+      "refs": [
+        "coworker-updates"
+      ]
     },
     "half": {
       "summary": "6 月底以来可核到的主线：11 月连接器统一规则与群聊记忆隔离补齐数据面治理，12 月 AI 同事补齐组织面管理。个人记忆机制（两类记忆、上限覆盖）本轮未见改动记录；方舟侧模型上下文已到 256K-1M 档并支持最长 7 天的上下文缓存，为长任务供底座。",
-      "events": ["connector-notice-live", "group-isolation", "coworker-handover-memory", "personal-assistant"],
-      "refs": ["connector-notice", "coworker-updates", "ark-models", "ark-cache"]
+      "events": [
+        "connector-notice-live",
+        "group-isolation",
+        "coworker-handover-memory",
+        "personal-assistant"
+      ],
+      "refs": [
+        "connector-notice",
+        "coworker-updates",
+        "ark-models",
+        "ark-cache"
+      ]
     }
   },
   "topics": [
@@ -199,7 +305,10 @@
           "text": "连接器须知写明：进入后续对话的第三方返回信息在记忆开启时可能被总结为记忆；去标识化后互动内容可能用于模型训练，可在设置-隐私与权限中关闭「帮助模型改进效果」。而连接器数据的读取访问不受记忆开关影响，即关掉记忆不等于断掉外部数据源。"
         }
       ],
-      "refs": ["memory-faq", "connector-notice"]
+      "refs": [
+        "memory-faq",
+        "connector-notice"
+      ]
     },
     {
       "id": "local-cloud-boundary",
@@ -224,7 +333,10 @@
           "text": "涉及财产资金、身份认证、敏感账号与高风险系统权限的任务动作强制人工确认；连接器侧重要操作默认只生成待提交内容。官方同时承认模型可能调错连接器、填错参数，重要权益事项以第三方页面最终结果为准。"
         }
       ],
-      "refs": ["task-notice", "connector-notice"]
+      "refs": [
+        "task-notice",
+        "connector-notice"
+      ]
     },
     {
       "id": "agent-fleet",
@@ -249,7 +361,11 @@
           "text": "AI 同事能力以企业配置与开放范围为准，个人免费用户可用范围未核实；个人版豆包 App 的记忆与工作任务是否共用同一存储，官方 FAQ 只说明服务覆盖各形态，未描述底层数据结构。"
         }
       ],
-      "refs": ["coworker-updates", "connector-notice", "memory-faq"]
+      "refs": [
+        "coworker-updates",
+        "connector-notice",
+        "memory-faq"
+      ]
     }
   ],
   "insight": {
@@ -257,13 +373,28 @@
     "lead": "假设偏好发生变更后，走「请记住」指令通道的新值在下个会话的生效率显著高于等自动摘要刷新的旧值弃用率。",
     "scenario": "个人场景如饮食偏好、常用地址变更后的一周内提问。反面证据：指令记忆受总量上限覆盖机制影响，可能挤掉其他条目；摘要刷新虽慢但会自然收敛；删除滞后使两种通道都有旧值残留窗口，官方 FAQ 本身就是不确定性的来源。",
     "groups": [
-      {"name": "A 关闭记忆", "text": "记忆开关关闭，测模型从当前对话自行推断的基线。"},
-      {"name": "B 仅自动摘要", "text": "不显式说记住，变更信息只在对话里提及，按刷新周期分当天、次日、一周三档测新值命中率与旧值残留率。"},
-      {"name": "C 显式指令", "text": "变更后立即下达记住指令，测实时生效与在条目上限压力下是否挤掉其他条目。"},
-      {"name": "D 指令加删除", "text": "C 基础上删除旧记忆条目，量化官方所述删除传播延迟的实际时长。"}
+      {
+        "name": "A 关闭记忆",
+        "text": "记忆开关关闭，测模型从当前对话自行推断的基线。"
+      },
+      {
+        "name": "B 仅自动摘要",
+        "text": "不显式说记住，变更信息只在对话里提及，按刷新周期分当天、次日、一周三档测新值命中率与旧值残留率。"
+      },
+      {
+        "name": "C 显式指令",
+        "text": "变更后立即下达记住指令，测实时生效与在条目上限压力下是否挤掉其他条目。"
+      },
+      {
+        "name": "D 指令加删除",
+        "text": "C 基础上删除旧记忆条目，量化官方所述删除传播延迟的实际时长。"
+      }
     ],
     "criteria": "每组固定同一模型入口与地区设置、重复多次。若 B 的旧值弃用中位时间明显长于 C 的生效时间，变更敏感场景应默认走指令通道；若 C 出现条目挤掉导致的旧偏好回潮，说明上限覆盖机制抵消了实时性；若 D 删除传播延迟以天计，隐私删除承诺与体验承诺需要分开评估。均为未执行方案。",
     "server": "服务器侧机会在摘要刷新调度：若刷新是周期批处理，可评估按变更信号触发的增量刷新对命中率与算力成本的权衡；前提是能观测刷新周期与请求命中关系，方舟侧上下文缓存最长 7 天的限制提示了会话态复用的成本结构。",
-    "refs": ["memory-faq", "ark-cache"]
+    "refs": [
+      "memory-faq",
+      "ark-cache"
+    ]
   }
 }

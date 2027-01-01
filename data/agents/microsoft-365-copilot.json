@@ -3,25 +3,86 @@
   "name": "Microsoft 365 Copilot",
   "company": "Microsoft",
   "category": "Work",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-17",
   "version": "公开文档（Current Channel）",
   "summary": "记忆挂在 Work IQ 层：保存的记忆、工作洞察、聊天推断三条通道统一开关，但 Cowork 和 Code 不用它们。",
   "architecture": "Work IQ 把 Microsoft 365 数据、记忆与推理统一成权限感知的智能层，经 A2A、MCP、REST 对外提供 Chat、Context、Tools、Workspaces 四类能力。动作按用户作用域执行，Rego 策略与调用审计集中收口，代理执行留在租户边界内。",
-  "coverage": "官方 release notes 最新批次仍是 2026-12-01（覆盖 11-17 至 12-01），12 月 2 日至 31 日官方未发布新批次，属未刊载而非确认无变化；同一文档的另一路径本次抓取顶部批次为 2026-03-24，两路径并存的原因未核实。本轮在记忆管理帮助页读到范围与保留语义：已保存记忆适用于 Copilot 应用内的 Chat 与 Word、Excel、PowerPoint、Teams、Outlook、Edge 内 Copilot、Copilot Workspaces 与 Learning Agent，不适用于 Copilot 应用内的 Cowork、Code 与 Autopilot；关闭已保存记忆不会自动删除既有记忆，关掉聊天历史后 30 天内重新打开会恢复被删记忆，临时聊天不保存但组织保留策略仍可能要求留存；保存期限本身仍未公开。Work IQ 记忆层结构与语义索引更新频率未公开；12 月 18 日至 31 日的产品更新未逐条核实。",
+  "coverage": "规范路径 release notes 核到 2027-01-02，顶部批次为 2026-12-15（覆盖 12-02 至 12-15），12-16 之后无新批次；旧路径顶部冻结在 2026-03-24，两者同标题同导语且目录有重叠，判定为同一文档的冻结副本，冻结原因未见说明。记忆管理帮助页已改用 WorkIQ 命名并出现「删除全部记忆」，但页面无更新时间。",
   "overviewTrend": "12 月 17 日把 Work IQ 的文件内容理解经 MCP 开放给 Copilot Studio 与外部代理，同期 Workspaces 分组与联邦写操作上线，代理式交付向租户内外的受治理入口同时延伸。",
   "sources": [
-    {"id": "work-iq", "title": "Work IQ 总览（扩展性文档）", "label": "Work IQ", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/"},
-    {"id": "work-iq-blog", "title": "Work IQ API 发布（2026-06-02）", "label": "Work IQ APIs", "url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/"},
-    {"id": "work-iq-context", "title": "Work IQ 内容理解对代理开放（12-17）", "label": "Work IQ context", "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/now-available-work-iq-context-enhancements-for-agents/4583052"},
-    {"id": "insidetrack", "title": "Inside Track：Work IQ 三层", "label": "Inside Track", "url": "https://www.microsoft.com/insidetrack/blog/intelligence-on-tap-how-work-iq-enables-ai-and-agents-at-microsoft/"},
-    {"id": "memory-manage", "title": "管理 Copilot 记忆", "label": "Memory", "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/manage-copilot-memory-in-microsoft-365-copilot"},
-    {"id": "personalize", "title": "个性化 Copilot 记住的内容", "label": "Personalization", "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers"},
-    {"id": "cowork", "title": "Copilot Cowork 总览", "label": "Cowork", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/"},
-    {"id": "cowork-card", "title": "Copilot Cowork 应用卡（负责任 AI）", "label": "App card", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/responsible-ai/copilot-cowork-application-card"},
-    {"id": "release-notes", "title": "Microsoft 365 Copilot 发布说明", "label": "Release notes", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"},
-    {"id": "roadmap-digest", "title": "Copilot 路线图摘要（已交付）", "label": "Roadmap digest", "url": "https://microsoft.github.io/Analytics-Hub/community/roadmap-digest/"},
-    {"id": "sp-dec", "title": "SharePoint 中 Copilot 的 12 月更新", "label": "SharePoint", "url": "https://techcommunity.microsoft.com/blog/spblog/whats-new-in-copilot-in-sharepoint-december-2026/4535424"}
+    {
+      "id": "work-iq",
+      "title": "Work IQ 总览（扩展性文档）",
+      "label": "Work IQ",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/"
+    },
+    {
+      "id": "work-iq-blog",
+      "title": "Work IQ API 发布（2026-06-02）",
+      "label": "Work IQ APIs",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/"
+    },
+    {
+      "id": "work-iq-context",
+      "title": "Work IQ 内容理解对代理开放（12-17）",
+      "label": "Work IQ context",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/now-available-work-iq-context-enhancements-for-agents/4583052"
+    },
+    {
+      "id": "insidetrack",
+      "title": "Inside Track：Work IQ 三层",
+      "label": "Inside Track",
+      "url": "https://www.microsoft.com/insidetrack/blog/intelligence-on-tap-how-work-iq-enables-ai-and-agents-at-microsoft/"
+    },
+    {
+      "id": "memory-manage",
+      "title": "管理 Copilot 记忆",
+      "label": "Memory",
+      "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/manage-copilot-memory-in-microsoft-365-copilot"
+    },
+    {
+      "id": "personalize",
+      "title": "个性化 Copilot 记住的内容",
+      "label": "Personalization",
+      "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers"
+    },
+    {
+      "id": "cowork",
+      "title": "Copilot Cowork 总览",
+      "label": "Cowork",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/"
+    },
+    {
+      "id": "cowork-card",
+      "title": "Copilot Cowork 应用卡（负责任 AI）",
+      "label": "App card",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/responsible-ai/copilot-cowork-application-card"
+    },
+    {
+      "id": "release-notes",
+      "title": "Microsoft 365 Copilot 发布说明",
+      "label": "Release notes",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+    },
+    {
+      "id": "roadmap-digest",
+      "title": "Copilot 路线图摘要（已交付）",
+      "label": "Roadmap digest",
+      "url": "https://microsoft.github.io/Analytics-Hub/community/roadmap-digest/"
+    },
+    {
+      "id": "sp-dec",
+      "title": "SharePoint 中 Copilot 的 12 月更新",
+      "label": "SharePoint",
+      "url": "https://techcommunity.microsoft.com/blog/spblog/whats-new-in-copilot-in-sharepoint-december-2026/4535424"
+    },
+    {
+      "id": "release-notes-legacy",
+      "title": "旧路径发行说明（停在 2026-03-24）",
+      "label": "Microsoft 365 Copilot release notes（legacy）",
+      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes"
+    }
   ],
   "nodes": [
     {
@@ -32,7 +93,11 @@
       "question": "个人口径与组织红线怎样同时约束 Copilot？",
       "how": "用户在设置里写自定义指令声明沟通偏好等要记住的信息；管理员在 Microsoft 365 管理中心控制连接器启停、部署组织级插件、设定数据保留策略。指令与策略分别作用于个人会话和全租户。",
       "tradeoff": "自定义指令与保存的记忆是两套机制，官方文档分别描述，未见冲突处理说明。管理员策略对 Cowork 插件和连接器写操作有效，但个人指令不受管理员审计粒度约束的细节未核实。",
-      "refs": ["personalize", "cowork", "release-notes"],
+      "refs": [
+        "personalize",
+        "cowork",
+        "release-notes"
+      ],
       "topic": "memory-and-personalization"
     },
     {
@@ -43,7 +108,10 @@
       "question": "Copilot 怎样跨会话记住你的角色、偏好和工作？",
       "how": "默认开启下，Copilot 从对话自动保存关键信息为条目，也可明说记住；另有从邮件、Teams 聊天、会议转录学出的工作洞察，和对历史聊天的推断。系统会合并相关记忆、更新过期项。问它 What do you know about me 可查它知道什么。",
       "tradeoff": "关闭保存的记忆会连带失去聊天历史个性化与工作洞察。彻底删除要两步（删条目＋关聊天历史），30 天内重开还会恢复。Cowork、Code、Autopilot 不使用这套记忆。",
-      "refs": ["memory-manage", "personalize"],
+      "refs": [
+        "memory-manage",
+        "personalize"
+      ],
       "topic": "memory-and-personalization"
     },
     {
@@ -54,7 +122,10 @@
       "question": "代理怎样拿到跨应用的实时工作上下文？",
       "how": "Work IQ 汇集 Word、Outlook、Teams、SharePoint 的非结构化信号和 Dynamics、Power Apps 的结构化数据，归入共享本体并持续构建语义理解；Context 域替代理组装好接地输入，代理不必自建检索管道。",
       "tradeoff": "上下文按用户权限裁剪，用户看不到的内容代理也拿不到。Work IQ 对自定义与第三方代理按量计费，与 Copilot 许可证分离，成本随调用变化。",
-      "refs": ["work-iq", "insidetrack"],
+      "refs": [
+        "work-iq",
+        "insidetrack"
+      ],
       "topic": "work-iq-layer"
     },
     {
@@ -65,7 +136,10 @@
       "question": "多代理怎样在组织内分工而不失控？",
       "how": "Copilot Studio 工作流 12 月起可插入代理节点，单步完成推理、调工具、返回结果；Work IQ 支持 A2A 协议做代理间协作与任务委派；用户侧可用多代理工作流编排多个代理接力。",
       "tradeoff": "代理经 Work IQ 触达 M365 时每次调用都被记录与评估，审计是内置的；但跨框架运行时的行为一致性文档未展开。",
-      "refs": ["work-iq", "release-notes"],
+      "refs": [
+        "work-iq",
+        "release-notes"
+      ],
       "topic": "cowork-and-agents"
     },
     {
@@ -76,7 +150,11 @@
       "question": "组织内外的知识怎样按需取回且不越权？",
       "how": "M365 内容经 Work IQ 语义理解检索；外部系统经企业连接器索引或联邦实时查询。Work IQ MCP 把数百种操作收敛为 10 个通用动词（fetch、create、update 等），资源路径定义对象，代理可在运行时发现数据结构。12 月 17 日起，文件级内容理解以公开预览进入 Copilot Studio 与 Work IQ MCP 服务器，代理可取到 AI 就绪文本、图片缩略图、目录与文件内语义检索。",
       "tradeoff": "12 月起联邦连接器支持写、改、删，但每个动作需用户明确确认且管理员可停用；连接器管控沿用管理中心既有的允许/封锁开关。内容理解按 Copilot Credits 计量，仅对持许可证的租户开放，官方称下一步才扩到站点、Teams 与邮件。",
-      "refs": ["work-iq", "release-notes", "work-iq-context"],
+      "refs": [
+        "work-iq",
+        "release-notes",
+        "work-iq-context"
+      ],
       "topic": "work-iq-layer"
     },
     {
@@ -87,7 +165,10 @@
       "question": "一次会话的余温留在哪里、多久？",
       "how": "聊天历史保留并用于后续推断；临时聊天完全不接入个性化，也不出现在历史里，但组织保留策略仍可能要求留存。Cowork 会话可打断、暂停、恢复、取消，每步可见。",
       "tradeoff": "关闭保存的记忆则聊天历史个性化不可用；已用于会话的记忆文本留在该聊天记录里，删记忆不删旧聊天。",
-      "refs": ["personalize", "cowork"],
+      "refs": [
+        "personalize",
+        "cowork"
+      ],
       "topic": "memory-and-personalization"
     },
     {
@@ -98,7 +179,11 @@
       "question": "代理式执行跑在哪里，边界谁守？",
       "how": "Copilot 与 Cowork 在用户的 Microsoft 365 权限内发邮件、建日程、写文件；Workspaces 用 SharePoint Embedded 给代理租户内的持久工作存储，管理中间数据与产出，支持跨代理交接。授权用少量宽权限加 Rego 策略引擎逐请求细判。",
       "tradeoff": "敏感动作逐个确认（Cowork 带风险等级指示），自动化程度受管理员策略限制；Work IQ 数据面覆盖 M365、Dynamics、Power Platform 与连接器，未接入的系统不在内。",
-      "refs": ["work-iq", "cowork", "cowork-card"],
+      "refs": [
+        "work-iq",
+        "cowork",
+        "cowork-card"
+      ],
       "topic": "cowork-and-agents"
     }
   ],
@@ -110,7 +195,10 @@
       "title": "Work IQ 内容理解向代理开放",
       "summary": "文件内容理解以公开预览进入 Copilot Studio 与 Work IQ MCP 服务器，外部代理按同一权限取用。",
       "body": "官方把 Work IQ 描述为由 context、memory、skills 三块组成，本轮开放的是 context：把文件解析成结构化模型再生成 AI 就绪文本，代理可拿到图片缩略图、目录和文件内语义检索。自报内部测试延迟约降一成、工具调用少 13%、文件下载少约 79%；跨六个行业准确率提升 17 个百分点是 SharePoint 侧数据。可用范围是持 Copilot 许可证并按 Copilot Credits 计费的租户，官方称下一步才扩到站点、Teams 与邮件。页面显示 12 月 17 日，文末标注发布于 12 月 16 日。",
-      "refs": ["work-iq-context", "work-iq"]
+      "refs": [
+        "work-iq-context",
+        "work-iq"
+      ]
     },
     {
       "id": "workspaces-sections",
@@ -119,7 +207,9 @@
       "title": "Workspaces 内容分组",
       "summary": "共享工作区可把文件与页面按 Planning、Research 等分区组织，全成员可见。",
       "body": "同批路线图摘要还显示工作区可链接 Copilot 项目并取其上下文文件辅助回答。按月粒度看，Workspaces 在向项目工作台的持久上下文容器演进。",
-      "refs": ["roadmap-digest"]
+      "refs": [
+        "roadmap-digest"
+      ]
     },
     {
       "id": "teams-redesign",
@@ -128,7 +218,9 @@
       "title": "Teams 内 Copilot 焕新",
       "summary": "Teams 的 Copilot 改为以聊天为中心的精简设计，与新 Copilot 应用一致。",
       "body": "覆盖 Windows、Web、Android、iOS、Mac，统一浏览、聊天与工作组织方式。影响是跨应用 Copilot 界面收敛，用户心智入口减少。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "federated-write",
@@ -137,7 +229,9 @@
       "title": "联邦连接器可写第三方",
       "summary": "Copilot 可在聊天内对第三方服务建、改、删内容，每动作需确认，管理员可停用。",
       "body": "此前联邦连接器只读。写操作用用户自己的第三方账户权限执行，管理中心可按连接器关停。Copilot 的代理动作半径从 M365 扩到外部 SaaS。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "cowork-service-plugin",
@@ -146,7 +240,10 @@
       "title": "Cowork 客服插件现成可用",
       "summary": "Cowork 内置客服插件：案例排优先级、结合 SLA 草拟回复、管理员启用。",
       "body": "配套文档显示经 Agent 365 工具网关连接 Dynamics 365 CX 的 MCP 服务器，人工审阅检查点保留。Cowork 的插件体系开始承接职能化场景。",
-      "refs": ["release-notes", "cowork"]
+      "refs": [
+        "release-notes",
+        "cowork"
+      ]
     },
     {
       "id": "studio-agent-node",
@@ -155,7 +252,9 @@
       "title": "工作流可嵌代理节点",
       "summary": "Copilot Studio 工作流新增代理节点，单步完成推理、调工具、返回结果。",
       "body": "此前需多步骤与人工衔接。影响是确定性流程与代理式推理可在同一工作流混合编排。",
-      "refs": ["release-notes"]
+      "refs": [
+        "release-notes"
+      ]
     },
     {
       "id": "sp-preview",
@@ -164,7 +263,9 @@
       "title": "SharePoint 生成先预览",
       "summary": "Copilot 生成的页面、卡片、HTML 可原位预览后再发布，修正版式与语气。",
       "body": "站点负责人可先要新闻卡片预览、要求改短标题再插入。代理产出从直接生效改为带确认关口。日期精确到月。",
-      "refs": ["sp-dec"]
+      "refs": [
+        "sp-dec"
+      ]
     },
     {
       "id": "work-iq-apis",
@@ -173,33 +274,50 @@
       "title": "Work IQ API 发布",
       "summary": "智能层以 Chat、Context、Tools、Workspaces 四域开放，代理经 A2A、MCP、REST 取用。",
       "body": "官方称 Context 域消除编排开销、MCP 收敛为 10 个通用工具、Workspaces 提供 SharePoint Embedded 持久存储；计费按量、独立于 Copilot 许可证。这是 Copilot 从应用转向平台层的标志。",
-      "refs": ["work-iq-blog", "work-iq"]
+      "refs": [
+        "work-iq-blog",
+        "work-iq"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）release notes 仍无新批次，最新批次为 12 月 1 日；官方在 12 月 2 日至 31 日没有发布新批次，无法判断其间有无变化。",
+      "summary": "2027-01-01 无新批次，规范路径顶部仍是 12-15 批次；该批次只含 Cowork 默认装销售技能插件等条目，无记忆机制变化。",
       "events": [],
       "refs": [
-      "release-notes",
-      "memory-manage"
+        "release-notes",
+        "memory-manage"
       ]
     },
     "month": {
-      "summary": "近 30 天可核条目偏少：12 月 17 日 Work IQ 文件内容理解对代理开放（公开预览），12 月内 SharePoint 生成内容改为先预览后发布。方向是给代理产出加组织与确认关口，同时把上下文能力经 MCP 交给外部代理。12 月上旬至中旬的逐条变更仍有抽样空白；12 月 2 日的 Workspaces 内容分组已随窗口前移移出本期。",
+      "summary": "近30天可核的是 12-01 联邦写入与 12-15 批次（Cowork 默认装销售技能插件），记忆侧没有机制条目；帮助页换成 WorkIQ 命名并给出删除全部记忆，保留期仍未公开。",
       "events": [
-      "work-iq-context-preview",
-      "sp-preview"
+        "work-iq-context-preview",
+        "sp-preview"
       ],
       "refs": [
-      "work-iq-context",
-      "memory-manage"
+        "work-iq-context",
+        "memory-manage"
       ]
     },
     "half": {
       "summary": "近半年可核的集中变化在 12 月初批次：联邦连接器从只读扩到写改删、Cowork 客服插件、Copilot Studio 工作流代理节点与 Teams 界面统一（12-01），Workspaces 内容分组（12-02）与 SharePoint 生成先预览后发布（12 月）补上组织与确认关口，12 月 17 日又把文件内容理解经 MCP 开放给外部代理。代理式执行的动作半径与治理同步外扩，Copilot 从问答助手转向带治理的委托工作系统；Work IQ 智能层是这些能力的共同底座。",
-      "events": ["federated-write", "cowork-service-plugin", "studio-agent-node", "teams-redesign", "workspaces-sections", "work-iq-context-preview", "sp-preview"],
-      "refs": ["release-notes", "work-iq", "roadmap-digest", "sp-dec", "work-iq-context"]
+      "events": [
+        "federated-write",
+        "cowork-service-plugin",
+        "studio-agent-node",
+        "teams-redesign",
+        "workspaces-sections",
+        "work-iq-context-preview",
+        "sp-preview"
+      ],
+      "refs": [
+        "release-notes",
+        "work-iq",
+        "roadmap-digest",
+        "sp-dec",
+        "work-iq-context"
+      ]
     }
   },
   "topics": [
@@ -230,7 +348,12 @@
           "text": "Work IQ 用量独立于 Copilot 许可证、按量计费并消耗共享 Copilot Credits，成本随代理活跃度浮动；长任务需要持久落点时用 SharePoint Embedded 工作区，仍在租户边界内。内容理解按同一计费口径对持许可证租户开放，官方称下一步才扩到站点、Teams 与邮件。未见文档说明 Work IQ 记忆的保留期与跨代理共享粒度。"
         }
       ],
-      "refs": ["work-iq", "work-iq-blog", "insidetrack", "work-iq-context"]
+      "refs": [
+        "work-iq",
+        "work-iq-blog",
+        "insidetrack",
+        "work-iq-context"
+      ]
     },
     {
       "id": "memory-and-personalization",
@@ -255,7 +378,11 @@
           "text": "官方明确保存的记忆适用于聊天、Office 内 Copilot、Edge、Workspaces 与 Learning Agent，不适用于 Copilot 应用内的 Cowork、Code、Autopilot。代理执行依赖的是 Work IQ 对组织数据的实时理解与用户权限，而非个人偏好条目；给 Cowork 交代偏好要靠自定义指令或技能，这是档案里最值得注意的断层。"
         }
       ],
-      "refs": ["memory-manage", "personalize", "cowork"]
+      "refs": [
+        "memory-manage",
+        "personalize",
+        "cowork"
+      ]
     },
     {
       "id": "cowork-and-agents",
@@ -280,7 +407,12 @@
           "text": "评估一个 Cowork 任务是否可托付：先在会话面板核对加载的技能与连接器；用风险指示和确认关口试跑写操作；管理员侧在管理中心按连接器关停写权限，并核对 Work IQ 调用日志中的批准记录。未见官方文档提供任务级回滚说明。"
         }
       ],
-      "refs": ["cowork", "cowork-card", "release-notes", "work-iq"]
+      "refs": [
+        "cowork",
+        "cowork-card",
+        "release-notes",
+        "work-iq"
+      ]
     }
   ],
   "insight": {
@@ -288,13 +420,29 @@
     "lead": "假设企业自建代理接入 Work IQ Context/MCP 后，跨邮件、会议、文件的任务成功率与引用正确率高于用同样数据自建 RAG 管道，代价是按量计费。",
     "scenario": "一个客服分诊代理需要案例历史、SLA 条款和最新邮件。反面证据：Work IQ 按用户权限裁剪，若代理服务身份与用户权限不一致会拿不到关键数据；自建管道可精细控制切片与排序；按量成本在高并发下可能超过自建索引摊销；未见官方对比数据。",
     "groups": [
-      {"name": "A 裸模型", "text": "不给任何组织数据，只用任务描述，测基线幻觉与拒答率。"},
-      {"name": "B 自建 RAG", "text": "导出同等范围的邮件、文档到自建向量索引，代理自行检索拼装上下文。"},
-      {"name": "C Work IQ", "text": "同一代理改经 Work IQ MCP/Context 取数，用户作用域执行，记录每次调用。"},
-      {"name": "D Work IQ＋记忆", "text": "在 C 上叠加保存的记忆与自定义指令通道，检验个性化对代理任务的边际作用（预期无，因 Cowork 不用记忆）。"}
+      {
+        "name": "A 裸模型",
+        "text": "不给任何组织数据，只用任务描述，测基线幻觉与拒答率。"
+      },
+      {
+        "name": "B 自建 RAG",
+        "text": "导出同等范围的邮件、文档到自建向量索引，代理自行检索拼装上下文。"
+      },
+      {
+        "name": "C Work IQ",
+        "text": "同一代理改经 Work IQ MCP/Context 取数，用户作用域执行，记录每次调用。"
+      },
+      {
+        "name": "D Work IQ＋记忆",
+        "text": "在 C 上叠加保存的记忆与自定义指令通道，检验个性化对代理任务的边际作用（预期无，因 Cowork 不用记忆）。"
+      }
     ],
     "criteria": "指标为任务成功率、引用可核验率、澄清轮次与单任务成本。C 显著优于 B 且成本可控，支持平台层价值；D 与 C 无差别则印证记忆通道与代理执行断层；C 因权限裁剪失败率高，则共享上下文的适用面收窄。以上为未执行方案。",
     "server": "服务器侧机会：若 C 成立，租户内代理负载集中到 Work IQ 端点，可按 Copilot Credits 消耗与审计日志量化容量与成本曲线；前提是 API 用量可观测、计费数据可导出到管理中心。",
-    "refs": ["work-iq", "work-iq-blog", "personalize"]
+    "refs": [
+      "work-iq",
+      "work-iq-blog",
+      "personalize"
+    ]
   }
 }

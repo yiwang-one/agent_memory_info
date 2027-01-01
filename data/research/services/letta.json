@@ -2,12 +2,12 @@
   "slug": "letta",
   "name": "Letta",
   "vendor": "Letta（前身 MemGPT，UC Berkeley Sky Computing Lab 团队创立）",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "kind": "开源与托管",
   "intro": "有状态 Agent 平台，把上下文当作 Agent 可自主读写的分层记忆：核心记忆块、召回记忆与档案记忆，支撑跨会话长期运行。",
   "verdict": "Letta 以研究叙事带动产品，记忆块与上下文仓库设计影响面广。但服务器开源仓库 2026-10-18 后无提交，开发重心转向自家 Letta Code；具名案例真实，数字均为厂商发布，云端规模未披露。",
-  "yesterday": "12 月 31 日活跃仓库 letta-ai/letta-code 提交版本号到 v0.34.135（22:42Z，chore: bump version），但该仓库 Releases 只到 v0.34.98（12-08），v0.34.99 之后无发布说明，无法确认改动内容；主仓库 letta-ai/letta 仍停在 0.16.8（05-14）。",
-  "month": "12 月主线是 Letta Code 的高频迭代：v0.34.108 修复子 Agent 分叉上下文排序并把分叉简报上限提到 5000 字符；第三方监测页记录 12 月 22 日有 v0.34.111 三笔改动（分叉子会话标记、后台刷新过期缓存密钥、遥测裁剪、Memory 读取显示 UTC 编辑时间），本轮 GitHub latest release 接口未见该版本，待核。服务器与云产品侧本月无新版本或公告；Conversations API（2026-01-21）、Context Repositories（2026-02-12）、Context Constitution（2026-04-02）为更早背景。客户数与收入无披露。",
+  "yesterday": "2027-01-01 至 01-02 letta-code 连续发布 v0.34.135 至 v0.34.144，最新一条为 01-01 22:56 UTC，均为补丁说明；核心仓库 releases 仍停在 0.16.8。定价页本轮改为 Max Lite 每月 100 美元、Max 每月 200 美元与 API Plan 每月 20 美元起，档案所记 Teams Pro 每席 20 美元在页面上未见。",
+  "month": "近30天版本线密度极高，12-31 至 01-02 两天十版，但说明多为提供方与队列修复；记忆侧以 memfs 与 git 记忆同步的编译时机为主。定价从按席转向按档位与按秒工具执行（每百万分之一秒 0.00015 美元量级）计费。",
   "architecture": [
     {
       "stage": "写入",
@@ -117,5 +117,5 @@
       "url": "https://www.wired.com/story/sleeptime-compute-chatbots-memory/"
     }
   ],
-  "limits": "Letta Cloud 客户总数、托管 Agent 数与收入未披露；Bilt 案例数千万 Agent 无时间点与口径定义（2026-12-31 复读案例页确认超百万 Agent 与数千万实例两处原话）；Kognitos 与 Hunt Club 案例经官网索引确认存在、正文未逐篇阅读核实；v0.34.111 及 12 月 22 日改动仅见第三方监测，需在 GitHub 标签与提交核实；主仓库沉寂是迁移到新仓库还是维护放缓，需查发布说明与贡献者流向；定价数字待直接抓官方文档页复核。 2027-01-01 复核：letta-code 的版本提交与 Releases 说明脱节，窗口内变更原文抓不到；PyPI letta 为 0.34.12（10-13）。主仓库沉寂是迁移还是维护放缓仍未定论。"
+  "limits": "2027-01-02 复核：letta 与 letta-code 两条版本线并存且不同步，releases 页与 letta-code 相差近二十个小版本；定价页未列 Teams Pro 与 Enterprise 价格，旧档是否停售未核到。"
 }

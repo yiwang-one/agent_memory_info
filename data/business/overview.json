@@ -1,40 +1,47 @@
 {
-  "date": "2027-01-01",
-  "title": "个人记忆硬件与欧洲合规层同时入场",
-  "summary": "本轮新增两家早期公司：WithEcho 以硬件加订阅做个人持久上下文，GraceX 以掩码与本地部署做受监管企业上下文层。存量十三家公司在 12 月最后一周无签约、付费或用量披露，变化集中在限速分层、计费档位与股东变更。",
-  "yesterday": "12 月 31 日无签约、付费或用量披露；当日可核的是 Letta Code 提交版本号与元宝隐私政策换版，都不构成商业进展。",
-  "month": "近 30 天商业侧可核的是三类动作：记忆张量 12-30 工商变更引入华为哈勃等股东、Supermemory 12-25 按套餐分层限速并开放自助 DPA 与 SOC 2、Zep 定价页出现 credits 制新档；同期八款记忆服务没有新签约公告，客户名单与调用量仍全部自报。反证是 Mem0、Cognee 等仍无付费证据，只能说明本轮没核到，不能推断行业没有需求。",
-  "coverage": "复核 china、global-a、global-b 三组共 15 家（新增 WithEcho 与 GraceX），窗口 2026-12-24 至 2026-12-31，来源为官网、定价页、GitHub 与媒体报道。缺口：多数公司无官方公告，融资与股东变更只有媒体或工商记录；GraceX 无定价与客户，WithEcho 无出货与留存数据；腾讯云文档不标发布日期；Zep 定价页两套口径未统一。",
+  "date": "2027-01-02",
+  "title": "记忆硬件首次给运营数据，定价口径在收敛",
+  "summary": "本期可核进展集中在三处：个人记忆硬件首次披露出货与付费转化，国内一家记忆公司自报付费客户过千并有港股公告佐证，海外两家服务商把定价收敛到按量与按档。融资仍以媒体口径为主，付款与用量几乎都未披露。",
+  "yesterday": "01-01 无公司公告或定价变更；唯一带日期的动作是 Letta Code 的补丁连发与 Supermemory v3/v4 API 关停日到期，两件的执行结果都未确认。",
+  "month": "近30天主线是渠道与定价：WithEcho 给出硬件出货约 4000 台与一成以上付费转化，质变科技把记忆平台包装成数字员工，红熊AI 自报千余家付费企业客户；海外 Zep 撤掉 credits 档、Letta 改按档位与工具执行时长、Supermemory 把 Max 档写进限速却不写进定价页。反证是所有付费与用量仍缺客户侧确认，融资多为媒体口径。",
+  "coverage": "复核 15 家已建档公司与 4 家新增候选（国内质变科技、红熊AI，海外 Exabase、MeMoon），窗口 2026-12-30 至 2027-01-02；价格、客户与融资按官网、公告与媒体报道分列，客户页 404、定价页不可读、端内版本无公开入口的项已在各公司 limits 注明。",
   "highlights": [
     {
-      "title": "个人记忆硬件出现完成轮次且已上线订阅的样本",
-      "text": "WithEcho 12 月 23 日完成数千万人民币天使轮，顺为资本与金山办公联合投资，资金明确投向持久化个人上下文与活记忆算法；硬件 2026 年 5 月底上市、7 月上线会员订阅。证据只有媒体报道，出货量、订阅规模与留存均未披露，因此只能说明有人愿意投这条路线，不能说明个人记忆硬件已被验证。",
+      "title": "个人记忆硬件首次给出出货与付费转化",
+      "text": "WithEcho 经媒体披露累计出货约 4000 台、全渠道退货率约 10%、首周留存 92%、超过一成高频用户付费且其中逾七成选 99 元档以上。这是记忆硬件少见的运营口径，但订阅收入与付费用户总数仍未披露，数据来自公司口径经媒体转述。",
       "companies": ["withecho"],
-      "label": "界面新闻报道（12-23）",
-      "url": "https://m.jiemian.com/article/15480412.html"
+      "label": "铅笔道报道（36氪转载）",
+      "url": "https://36kr.com/p/4121226579185665"
     },
     {
-      "title": "欧洲出现以合规为前提的企业记忆层",
-      "text": "GraceX 12 月 15 日宣布 770 万欧元 pre-seed，做法是把内部系统汇成 company brain，敏感值先在可信执行环境内掩码再交给外部模型，支持自有云与本地部署。官网只有等候名单与预约演示，没有定价与具名客户，商业化仍在最早期；它的意义是把合规与私有部署做成产品前提，与国内私有化路线可对照。",
-      "companies": ["gracex"],
-      "label": "融资报道（12-18）",
-      "url": "https://www.sesamers.com/funding/gracex-raise-7m-pre-seed-private-enterprise-ai-memory/"
+      "title": "国内出现带公告佐证的记忆客户关系",
+      "text": "红熊AI 自报付费企业客户超过 1000 家，并与飞扬国际在港股公告中约定以类脑记忆引擎构建文旅专属记忆库。付费客户数仍是厂商口径，公告只证明签约与建设，未证明上线、付款与续费，这在国内记忆公司里已是较强的一档证据。",
+      "companies": ["redbear-ai"],
+      "label": "飞扬国际公告",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202609101829237189_1.pdf"
     },
     {
-      "title": "股东变更不等于新一轮融资",
-      "text": "记忆张量 12 月 30 日工商变更新增深圳哈勃科技投资合伙企业等股东，注册资本增至 715 万元。这属第三方工商记录，公司与投资方均未发公告，未披露对应轮次、金额与估值；不能把它计入新融资，也不能据此推算估值。企业简介称与仙乐健康的 AI 配方工作台已投入日常研发，属自述，客户侧未确认。",
-      "companies": ["memory-tensor"],
-      "label": "企查查工商信息",
-      "url": "https://www.qcc.com/crun/9a94fdd974df0210e2d017704c342b2c.html"
+      "title": "海外定价口径收敛到按量计费",
+      "text": "Zep 定价页只剩每月 1 万条消息免费后每千条 1.25 美元与业务数据每 MB 2.50 美元，上一轮记录的 credits 档已不出现；Letta 改为 Max Lite 100 美元、Max 200 美元与 API Plan 20 美元起。对买方是预算可算，但两家都没公布旧档停售日期与迁移方式。",
+      "companies": ["zep", "letta"],
+      "label": "Zep 官方定价页",
+      "url": "https://www.getzep.com/pricing"
     },
     {
-      "title": "计费口径仍在变，采购须按当前页面核对",
-      "text": "Supermemory 12 月 25 日把请求限速改为按套餐分层（Free 60 次每分钟、Pro 300、Max 600、Scale 与 Enterprise 1000），并向 Scale 与 Enterprise 开放自助下载 DPA、BAA 与 SOC 2；但更新日志出现定价页没有的 Max 档。Zep 定价页同期出现 credits 制（Flex 125 美元含 5 万 credits）与按消息计费两套说法。对买方，采购前必须按页面当前档位核算，不能沿用旧口径。",
-      "companies": ["supermemory", "zep"],
-      "label": "Supermemory 更新日志（12-25）",
-      "url": "https://supermemory.ai/changelog"
+      "title": "Supermemory 的具名案例更正了此前判断",
+      "text": "上一轮记录「无具名生产客户」不成立：博客案例页有 Chatarmin、Adapta、Scira、Montra、Flow 五篇，Chatarmin 称响应时间从 40 秒降到 12 秒、token 降 40% 至 50%。但均为创始人署名的厂商稿，无付款证据，Cluely 与 Composio 仍只见于融资博客。",
+      "companies": ["supermemory"],
+      "label": "Supermemory 案例页",
+      "url": "https://supermemory.ai/blog/chatarmin-memory-only/"
     }
   ],
-  "partners": ["supermemory", "zep", "withecho", "memory-tensor", "gracex"],
-  "watch": []
+  "partners": ["redbear-ai", "withecho", "memorylake", "zep", "exabase"],
+  "watch": [
+    {
+      "name": "Sophon AI",
+      "reason": "12-29 启动 500 万美元种子轮，做记忆硬件样机与 B 端记忆 MaaS；升级跟踪的条件是样机出货、出现具名客户或公布定价，目前只有媒体报道。",
+      "label": "36氪报道",
+      "url": "https://36kr.com/p/4124410884657160"
+    }
+  ]
 }

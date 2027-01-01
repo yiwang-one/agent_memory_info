@@ -2,12 +2,12 @@
   "slug": "tdb-memory",
   "name": "TencentDB Agent Memory",
   "vendor": "腾讯云数据库团队（GitHub组织TencentCloud）",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "kind": "开源与托管",
   "intro": "面向Agent团队的分层记忆引擎，对话文档代码沉淀为四类可治理记忆资产，差异是Proxy零改造接入与团队面板。",
   "verdict": "把记忆做成带归属版本与ACL的团队资产是明确差异，L0到L3逐层蒸馏加BM25向量RRF回捞，官方适配覆盖九类编码Agent；但具名生产客户未公开，PersonaMem提升为厂商自报，v3团队版仍在默认开发分支未发版。",
-  "yesterday": "12 月 31 日无可核实的官方发布或提交。仓库身份本轮确认：TencentCloud/TencentDB-Agent-Memory，描述为面向 AI Agent 的团队级记忆中枢，含 Chat Memory、Skill、LLM-Wiki、Code-Graph 四类资产；最新正式版 v2.0.4 发布于 2026-11-19，默认分支仍为 feat/server_team，窗口内无提交。",
-  "month": "近30天（2026-12-02至12-31）无正式版本发布，主线在默认分支feat/server_team的v3服务器与团队版：Memory Core、Memory Hub、Proxy三件套，v3 API文档、v2到v3迁移工具与团队ACL已在分支成形，腾讯云托管版文档同步出现Memory Hub条目。窗口外背景：v2.0.4（11-18）加技能压缩包批量导入与可替换式自定义提示词，10-09宣布支持DeepSeek Harness桌面端。缺口：分支与正式版的差异何时发版无时间表。",
+  "yesterday": "2027-01-01 无新发布，最新仍是 v2.0.4（2026-11-18）；上一轮记录「窗口内无提交」不成立，12-30 默认分支有四次提交，含知识包入口对齐 tsdown 产物、面板新增分层 Wiki 页面树与 ChatMemory 刷新按钮。",
+  "month": "近30天没有发版，改动集中在控制面板与知识包打包层；接入方以腾讯自有 CodeBuddy 与云数据库 PostgreSQL 文档为主，未见外部具名生产客户或付费披露。",
   "architecture": [
     {
       "stage": "写入",
@@ -130,5 +130,5 @@
       "url": "https://news.qq.com/rain/a/20260514A03ZVV00"
     }
   ],
-  "limits": "具名生产客户与托管版部署量未公开，产品页仍以申请试用为主，未见上线案例；v3团队版能力全部来自feat/server_team默认分支，正式版边界与发版时间未确认；MIT声明与GitHub API返回的Other许可字段不一致，需回读LICENSE文件；官方开源公告链接为新闻域名，待换存证。v2.0.4更新日志标注版本日期2026-11-18、GitHub发布记录为11-19，两口径并存。下轮核LICENSE文本、v3发版动态、腾讯云计费文档定价数值与元宝或CodeBuddy使用方侧的接入证据。 2027-01-01 复核：GitHub API 的 license 字段仍返回 Other/NOASSERTION，与 README 的 MIT 声明不一致，需回读 LICENSE 文本；v3 能力只在团队分支，未发版。"
+  "limits": "2027-01-02 复核：v2.0.4 之后无 release，12-30 的提交只到面板与打包层；`https://cloud.tencent.com/product/agm` 未取到任何客户案例入口，客户侧证据仍缺。"
 }

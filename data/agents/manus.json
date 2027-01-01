@@ -3,27 +3,92 @@
   "name": "Manus",
   "company": "Butterfly Effect（独立代理实验室）",
   "category": "通用任务",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "verifiedThrough": "2026-12-28",
   "version": "Manus 2.0（2026-09-28 发布）",
   "summary": "记忆走显式确认路线：Project 更新要审批，知识条目据称经用户接受才写入（流程待核官方原文）；沙箱随任务擦除，跨会话延续全靠文件、知识、Project 与 Cloud Computer。",
   "architecture": "每个任务在云端隔离沙箱 VM 里跑模型无关的代理循环，靠上下文工程（KV 缓存、追加式上下文、todo 复述、可还原压缩）撑长任务。2.0 的 Cascade 引擎按需加载专业能力；Project 承载跨任务指令与文件，持久负载交给 Cloud Computer 与 Cue。",
-  "coverage": "本轮更正上一轮的覆盖结论：官方博客总列表页顶部 Recent posts 仍停在 2026-09-01，据此曾误判 11 月起无官方更新；按分类页核到 11 月 6 日的数据代理工程博客、11 月 16 日的 Godot 基金会赞助公告、12 月 7 日的 DesignArena 幻灯片榜第一、12 月 28 日的模型评估工程博客，12 月 29 日至 2027 年 1 月 1 日无新条目。知识库上限帮助页仍标 2025-12-09，Pro 100 与 Free 50 未变；窗口内无记忆或持久化新说明。docs/features/knowledge 本轮返回空。Cascade 实现细节、知识条目过期机制、Cue 代理间的记忆隔离、2.0 定价、12 月 28 日博客所称按阶段路由的具体模型均未核实。",
+  "coverage": "工程博客单篇可读到 12-28 的模型评测一篇，但英文总列表 Recent posts 仍停在 09-01、波兰语全量列表停在 12-08、工程分类只渲出一张卡片，12-28 之后是否有新文本轮不可核；知识库帮助页仍是 2025-12-09 版，Pro 100 条与 Free 50 条上限未变，docs/features/knowledge 返回 404。",
   "overviewTrend": "9 月底的 2.0 把“只加载项目需要的能力”立为架构主线，Cue 又把常驻代理推到带邮箱钱包的身份层。",
   "sources": [
-    {"id": "context-eng", "title": "AI 代理的上下文工程：构建 Manus 的经验", "label": "上下文工程博客", "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"},
-    {"id": "blog-eval", "title": "How Manus evaluates models across tasks（12-28）", "label": "Engineering", "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks"},
-    {"id": "blog-data-agent", "title": "How we built a data agent with Manus（11-06）", "label": "Engineering", "url": "https://manus.im/blog/how-we-built-a-data-agent"},
-    {"id": "manus2", "title": "Introducing Manus 2.0", "label": "2.0 发布博客", "url": "https://manus.im/blog/introducing-manus-2-0"},
-    {"id": "manus2-help", "title": "Manus 2.0 有什么新变化", "label": "2.0 帮助文档", "url": "https://help.manus.im/en/articles/17190150-what-is-new-in-manus-2-0"},
-    {"id": "schedules2", "title": "Scheduled Tasks 2.0 发布", "label": "定时任务 2.0", "url": "https://manus.im/blog/manus-schedules"},
-    {"id": "projects-learn", "title": "Project 能从每个任务学习", "label": "Project 自更新", "url": "https://manus.im/blog/manus-projects-self-updating"},
-    {"id": "projects-doc", "title": "Projects 功能文档", "label": "Projects 文档", "url": "https://manus.im/docs/features/projects"},
-    {"id": "skills-doc", "title": "Manus Skills 功能文档", "label": "Skills 文档", "url": "https://manus.im/docs/features/skills"},
-    {"id": "knowledge-limit", "title": "知识库达到上限怎么办", "label": "知识库上限", "url": "https://help.manus.im/en/articles/11813718-what-can-i-do-when-i-reach-the-knowledge-base-limit"},
-    {"id": "rebuilding", "title": "用 Manus 重建 Manus：改变了什么、坏了什么", "label": "内部实践博客", "url": "https://manus.im/blog/rebuilding-manus-with-manus"},
-    {"id": "independent", "title": "Manus 恢复独立运营", "label": "独立运营公告", "url": "https://manus.im/blog/manus-resumes-independent-operations"},
-    {"id": "bloglist", "title": "官方博客列表（含发布日期）", "label": "Blog", "url": "https://manus.im/blog"}
+    {
+      "id": "context-eng",
+      "title": "AI 代理的上下文工程：构建 Manus 的经验",
+      "label": "上下文工程博客",
+      "url": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
+    },
+    {
+      "id": "blog-eval",
+      "title": "How Manus evaluates models across tasks（12-28）",
+      "label": "Engineering",
+      "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks"
+    },
+    {
+      "id": "blog-data-agent",
+      "title": "How we built a data agent with Manus（11-06）",
+      "label": "Engineering",
+      "url": "https://manus.im/blog/how-we-built-a-data-agent"
+    },
+    {
+      "id": "manus2",
+      "title": "Introducing Manus 2.0",
+      "label": "2.0 发布博客",
+      "url": "https://manus.im/blog/introducing-manus-2-0"
+    },
+    {
+      "id": "manus2-help",
+      "title": "Manus 2.0 有什么新变化",
+      "label": "2.0 帮助文档",
+      "url": "https://help.manus.im/en/articles/17190150-what-is-new-in-manus-2-0"
+    },
+    {
+      "id": "schedules2",
+      "title": "Scheduled Tasks 2.0 发布",
+      "label": "定时任务 2.0",
+      "url": "https://manus.im/blog/manus-schedules"
+    },
+    {
+      "id": "projects-learn",
+      "title": "Project 能从每个任务学习",
+      "label": "Project 自更新",
+      "url": "https://manus.im/blog/manus-projects-self-updating"
+    },
+    {
+      "id": "projects-doc",
+      "title": "Projects 功能文档",
+      "label": "Projects 文档",
+      "url": "https://manus.im/docs/features/projects"
+    },
+    {
+      "id": "skills-doc",
+      "title": "Manus Skills 功能文档",
+      "label": "Skills 文档",
+      "url": "https://manus.im/docs/features/skills"
+    },
+    {
+      "id": "knowledge-limit",
+      "title": "知识库达到上限怎么办",
+      "label": "知识库上限",
+      "url": "https://help.manus.im/en/articles/11813718-what-can-i-do-when-i-reach-the-knowledge-base-limit"
+    },
+    {
+      "id": "rebuilding",
+      "title": "用 Manus 重建 Manus：改变了什么、坏了什么",
+      "label": "内部实践博客",
+      "url": "https://manus.im/blog/rebuilding-manus-with-manus"
+    },
+    {
+      "id": "independent",
+      "title": "Manus 恢复独立运营",
+      "label": "独立运营公告",
+      "url": "https://manus.im/blog/manus-resumes-independent-operations"
+    },
+    {
+      "id": "bloglist",
+      "title": "官方博客列表（含发布日期）",
+      "label": "Blog",
+      "url": "https://manus.im/blog"
+    }
   ],
   "nodes": [
     {
@@ -34,7 +99,10 @@
       "question": "怎样把团队的工作规范变成每个任务自动继承的东西？",
       "how": "Project 定义主指令与知识库文件，项目内每个新任务自动继承。Skills 是文件系统化的模块（元数据、SKILL.md、资源三层渐进披露），可让 Manus 从成功任务沉淀、本地上传、官方库或 GitHub 导入，对话里用 / 触发。",
       "tradeoff": "社区 Skill 可含代码与 shell 命令，官方要求用前审计；主指令改动下一条消息即生效，知识库文件改动只影响新建任务。",
-      "refs": ["projects-doc", "skills-doc"],
+      "refs": [
+        "projects-doc",
+        "skills-doc"
+      ],
       "topic": "memory-explicit"
     },
     {
@@ -45,7 +113,11 @@
       "question": "用户的偏好怎样跨任务生效又不被错误经验污染？",
       "how": "Manus 从对话中识别可复用偏好时据称先弹窗建议、用户接受才存为知识条目（此流程未核到官方帮助原文，待核实）；条目带作用域，任务相关时作为事件流入上下文。Project 层另有自更新：Manus 回顾会话、提出对指令/文件/技能的修改，批准后生效（官方博客核到）。",
       "tradeoff": "上限 Pro 100 条、Free 50 条，官方明确条目过多会拉低响应质量，要定期删；不主动触发回顾就不会更新。",
-      "refs": ["knowledge-limit", "projects-learn", "context-eng"],
+      "refs": [
+        "knowledge-limit",
+        "projects-learn",
+        "context-eng"
+      ],
       "topic": "memory-explicit"
     },
     {
@@ -56,7 +128,9 @@
       "question": "平均 50 次工具调用的任务怎样不丢目标不爆窗口？",
       "how": "提示前缀保持稳定、上下文只追加、序列化确定，以保 KV 缓存命中；网页只留 URL、文档只留路径即可从上下文丢弃，压缩可还原；持续重写 todo.md 把全局计划复述到上下文尾部；工具可用性用解码掩码控制而非增删定义。",
       "tradeoff": "不可逆压缩有丢关键信息的风险；掩码方案依赖对推理框架做 logit 干预；失败轨迹留在上下文会占窗口，官方认为换来的是更少的重复犯错。",
-      "refs": ["context-eng"],
+      "refs": [
+        "context-eng"
+      ],
       "topic": "context-engineering"
     },
     {
@@ -67,7 +141,11 @@
       "question": "多个常驻代理怎样分工又保持人来拍板？",
       "how": "Cue（9 月 28 日随 2.0 发布，邀请码内测）是独立应用，每个代理有独立邮箱、电话号码、钱包和电脑，在预算内付款、可代接电话留摘要；多个代理进群聊按角色互相交接。任务侧有 Collab 共享工作区与 Parallel Tasks 并行拆分。",
       "tradeoff": "Cue 需邀请码，不支持继续编辑旧 Manus Agents 建的网站；官方内部实验证明无判定标准的自主循环会失控（一个周末堆出 200 多个待决项）。",
-      "refs": ["manus2", "manus2-help", "rebuilding"],
+      "refs": [
+        "manus2",
+        "manus2-help",
+        "rebuilding"
+      ],
       "topic": "always-on"
     },
     {
@@ -78,7 +156,11 @@
       "question": "超出单窗口的大范围调研和外部系统数据怎么取？",
       "how": "Wide Research（2025 年 10 月）用并行子代理各查一路再汇总，解决“同时看几百个来源”的宽度问题。连接器经 MCP 接入 Gmail、Notion、Slack、HubSpot、Shopify 等，2025 年 11 月后从只读扩展到可写回；浏览器操作员代理用户真实浏览器登录态访问受限页面。",
       "tradeoff": "Wide Research 的并行机制在 2.0 的 Cascade 下有无变化未核实；Browser Operator 把代理暴露给用户账号数据，边界靠授权会话控制。",
-      "refs": ["context-eng", "manus2-help", "bloglist"],
+      "refs": [
+        "context-eng",
+        "manus2-help",
+        "bloglist"
+      ],
       "topic": "context-engineering"
     },
     {
@@ -89,7 +171,12 @@
       "question": "任务结束环境就没了，反复要做的工作怎样接着上次的状态？",
       "how": "每个任务新建隔离沙箱（独立 CPU、内存、虚拟盘），完成后安全擦除，因此不支持任务内删文件。Scheduled Tasks 2.0 可让定时运行选择“在同一任务里继续”，复用该任务的指令、文件、对话与结果；Branch（7 月）从既有上下文分出多个并行方向；Project 让新任务继承共享配置。",
       "tradeoff": "跨会话状态只有落到产出文件、知识条目或 Project 里的部分才幸存；每次擦除换来隐私与干净起点，代价是长周期工作要显式托管到 Cloud Computer。",
-      "refs": ["knowledge-limit", "schedules2", "bloglist", "projects-doc"],
+      "refs": [
+        "knowledge-limit",
+        "schedules2",
+        "bloglist",
+        "projects-doc"
+      ],
       "topic": "always-on"
     },
     {
@@ -100,7 +187,11 @@
       "question": "需要全天候在线或碰本机文件的工作在哪执行？",
       "how": "默认全托管云沙箱（VS Code 加 Ubuntu 容器）。Cloud Computer（4 月 30 日推出，2.0 并入）是可购买的专属环境，当游戏服务器或自动化的常驻之家，仪表盘可看 CPU/内存/存储。Computer Use 让 Manus 在本机一个可见的独立工作区里操作用户批准的文件、浏览器与应用；Remote Control 从手机语音指挥本机并直播画面。",
       "tradeoff": "Cloud Computer 是额外付费资源；模型层刻意保持无关（官方称“做船不做桩”），能力上限随上游模型波动；本机执行靠授权范围划界。",
-      "refs": ["manus2", "manus2-help", "bloglist"],
+      "refs": [
+        "manus2",
+        "manus2-help",
+        "bloglist"
+      ],
       "topic": "always-on"
     }
   ],
@@ -112,7 +203,9 @@
       "title": "官方说明按任务阶段路由模型",
       "summary": "12 月 28 日工程博客写把任务各阶段路由到最合适的模型，未涉及记忆机制。",
       "body": "博客讲内部如何跨任务评测模型，并称 Manus 把任务的每个阶段交给更合适的模型。文中没有说明路由决策是否参考历史记忆、是否按用户或项目维度保存偏好，也未给切换模型的成本数据。这条只用于说明官方在 12 月下旬仍在持续发布工程内容，与记忆无关，不计入观察。",
-      "refs": ["blog-eval"]
+      "refs": [
+        "blog-eval"
+      ]
     },
     {
       "id": "m-data-agent-1106",
@@ -121,7 +214,9 @@
       "title": "数据代理称项目知识库自动更新",
       "summary": "11 月 6 日工程博客写数据代理把项目知识库自动维护，属 Project 内知识随任务更新的官方表述。",
       "body": "该文讲用 Manus 搭数据代理服务各团队决策，文中一句写道知识库在 Manus 项目内自动更新，未给更新频率、条目上限或人工审核环节。它与 5 月 Project 自更新回顾会话、改动须批准的机制不是同一层：前者是项目知识库的维护，后者是指令与技能的改动审核。本轮只读博客正文，未实测知识库写入路径。",
-      "refs": ["blog-data-agent"]
+      "refs": [
+        "blog-data-agent"
+      ]
     },
     {
       "id": "rebuilding",
@@ -130,7 +225,9 @@
       "title": "官方公开内部 AI 原生实践",
       "summary": "首席产品官复盘工程、产品、市场三线的人机协作，含失败案例。",
       "body": "内部工具 Mono 不合并仓库，做单一入口加代理手册，带架构决策记录；三个代理分任分诊、干活、验证，人负责拍板；审查机器人替代了排队但没替代人的决定；无判定标准的自主循环周末造出 200 多个待决项。",
-      "refs": ["rebuilding"]
+      "refs": [
+        "rebuilding"
+      ]
     },
     {
       "id": "manus2",
@@ -139,7 +236,10 @@
       "title": "2.0 发布：Cascade 与 Cue",
       "summary": "重写代理引擎，桌面升级为 Studio，发布常驻代理应用 Cue。",
       "body": "Cascade 按需加载专业能力，一种测试配置下比旧系统省 23.2% token、快 28.2%、成本降 32%（官方注明非全局均值）。Studio 加 Video Editor（含 Alchemy 模式）与 Game Dev；Automations 从定时扩展到事件触发；Cue 每个代理带邮箱、电话、钱包、电脑，邀请码内测。",
-      "refs": ["manus2", "manus2-help"]
+      "refs": [
+        "manus2",
+        "manus2-help"
+      ]
     },
     {
       "id": "independent",
@@ -148,7 +248,10 @@
       "title": "恢复独立运营",
       "summary": "官方宣布以独立代理实验室身份继续运营，结束并入 Meta 后的过渡期。",
       "body": "2025 年 12 月 29 日官方曾宣布 Manus 加入 Meta，8 月 11 日发《A Note to Our Users》，9 月 1 日宣布恢复独立运营。三篇均只核到标题、日期与摘要级内容。",
-      "refs": ["independent", "bloglist"]
+      "refs": [
+        "independent",
+        "bloglist"
+      ]
     },
     {
       "id": "plan-mode",
@@ -157,7 +260,9 @@
       "title": "Plan Mode 发布",
       "summary": "官方推出先规划再执行的工作方式。",
       "body": "仅核到官方博客列表的标题与日期，正文未读，机制细节未核实。",
-      "refs": ["bloglist"]
+      "refs": [
+        "bloglist"
+      ]
     },
     {
       "id": "branch",
@@ -166,7 +271,9 @@
       "title": "Branch 上下文分支",
       "summary": "同一上下文分出多个并行方向，替代反复重开任务。",
       "body": "仅核到官方博客列表的标题与日期，正文未读，分支间合并语义未核实。",
-      "refs": ["bloglist"]
+      "refs": [
+        "bloglist"
+      ]
     },
     {
       "id": "schedules2",
@@ -175,7 +282,9 @@
       "title": "定时任务带上下文运行",
       "summary": "定时运行可选择留在同一任务里续跑，复用其文件与历史。",
       "body": "旧版每次跑成独立新任务，用户要重建上下文；2.0 起可选同任务续跑或独立任务，可挂 Project 复用共享配置，可给 Manus 建的网页应用加计划动作，可信流程可跳过逐次确认，高级设置能选代理与 Cloud Computer。",
-      "refs": ["schedules2"]
+      "refs": [
+        "schedules2"
+      ]
     },
     {
       "id": "projects-learn",
@@ -184,7 +293,9 @@
       "title": "Project 从任务中学习",
       "summary": "Manus 可回顾会话提出更新项目指令、文件与技能，批准后生效。",
       "body": "官方建议把“每次任务后检查项目是否该更新”写进项目节奏；未经批准不改项目上下文；更新只作用于该 Project，不影响其他工作区。",
-      "refs": ["projects-learn"]
+      "refs": [
+        "projects-learn"
+      ]
     },
     {
       "id": "skills-open",
@@ -193,7 +304,10 @@
       "title": "接入开放 Agent Skills 标准",
       "summary": "以文件系统化的 Skills 承载可复用工作流。",
       "body": "Skills 三层渐进披露：启动只载约 100 token 元数据，触发时载 SKILL.md（<5k token），资源按需读。可 GitHub 导入，社区件需审计。",
-      "refs": ["skills-doc", "bloglist"]
+      "refs": [
+        "skills-doc",
+        "bloglist"
+      ]
     },
     {
       "id": "meta-join",
@@ -202,7 +316,9 @@
       "title": "宣布加入 Meta",
       "summary": "官方公告 Manus 加入 Meta，2026 年 9 月恢复独立。",
       "body": "仅核到官方博客列表的标题与日期；交易细节与影响未读原文，不作展开。",
-      "refs": ["bloglist"]
+      "refs": [
+        "bloglist"
+      ]
     },
     {
       "id": "projects-launch",
@@ -211,7 +327,10 @@
       "title": "Manus Projects 上线",
       "summary": "持久工作区承载主指令与知识库，新任务自动继承。",
       "body": "项目与任务默认私有；协作者可见共享指令与知识库，但只能见自己建的任务。",
-      "refs": ["projects-doc", "bloglist"]
+      "refs": [
+        "projects-doc",
+        "bloglist"
+      ]
     },
     {
       "id": "context-blog",
@@ -220,27 +339,42 @@
       "title": "上下文工程方法论公开",
       "summary": "确立 KV 缓存、掩码工具、文件系统外存、todo 复述等核心设计。",
       "body": "输入输出 token 比约 100:1，缓存与否成本差 10 倍；代理框架此前已重写四次；该框架在 2.0 由 Cascade 接棒。",
-      "refs": ["context-eng"]
+      "refs": [
+        "context-eng"
+      ]
     }
   ],
   "trends": {
     "day": {
-      "summary": "昨日（12 月 31 日）博客分类页无新条目，最近一篇为 12 月 28 日的模型评估工程博客；本轮更正上一轮「11 月起无官方更新」的判断，11 月 6 日起确有条目。",
+      "summary": "2027-01-01 无法确认有新条目：可读的最新一篇仍是 12-28 模型评测，博客列表与分类页渲染滞后，属覆盖缺口而非确认无更新。",
       "events": [],
       "refs": [
-      "bloglist",
-      "blog-eval"
+        "blog-eval",
+        "knowledge-limit"
       ]
     },
     "month": {
       "summary": "近 30 天未核到官方带日期的更新条目：博客列表最新仍是 10 月 30 日。2.0 帮助文档约在 12 月中旬有过更新但无精确日期；第三方站点称 12 月有 Research 垂直检索与 Creations 视图，未获官方证实，不计入。",
       "events": [],
-      "refs": ["bloglist", "manus2-help"]
+      "refs": [
+        "bloglist",
+        "manus2-help"
+      ]
     },
     "half": {
       "summary": "近半年一条主线三个阶段：7 月 Branch 与 Plan Mode 补上上下文复用与先规划后执行；9 月 1 日恢复独立运营，9 月 28 日发布 2.0，Cascade 重架构加 Studio、Automations 事件触发与常驻代理应用 Cue；10 月 30 日公开内部人机协作复盘。5 月的定时任务 2.0 与 Project 自学习早于窗口起点，只作历史保留。",
-      "events": ["branch", "plan-mode", "independent", "manus2", "rebuilding"],
-      "refs": ["manus2", "rebuilding", "bloglist"]
+      "events": [
+        "branch",
+        "plan-mode",
+        "independent",
+        "manus2",
+        "rebuilding"
+      ],
+      "refs": [
+        "manus2",
+        "rebuilding",
+        "bloglist"
+      ]
     }
   },
   "topics": [
@@ -267,7 +401,10 @@
           "text": "官方反对清理失败轨迹：模型看到报错与堆栈会自行调整先验，减少重蹈覆辙。另一极端是 few-shot 陷阱——上下文里全是相似动作对时代理会机械模仿，批量简历筛选这类重复决策会漂移；对策是往动作与观测里注入少量序列化模板、措辞与顺序上的结构化变异。这两条与 2.0 无关，仍是理解 Manus 行为的关键。"
         }
       ],
-      "refs": ["context-eng", "manus2"]
+      "refs": [
+        "context-eng",
+        "manus2"
+      ]
     },
     {
       "id": "memory-explicit",
@@ -292,7 +429,13 @@
           "text": "沙箱随任务擦除，意味着对话里说过的一切只有落进知识、Project 或产出文件才幸存。可复验：新任务里直接追问偏好是否生效；在知识管理里禁用某条再跑同类任务，观察行为是否变化；改一个项目文件后开新任务与在旧任务里发消息，验证官方描述的传播规则。知识条目如何检索匹配、是否过期，未见官方文档。"
         }
       ],
-      "refs": ["knowledge-limit", "projects-learn", "projects-doc", "skills-doc", "context-eng"]
+      "refs": [
+        "knowledge-limit",
+        "projects-learn",
+        "projects-doc",
+        "skills-doc",
+        "context-eng"
+      ]
     },
     {
       "id": "always-on",
@@ -317,7 +460,13 @@
           "text": "Cue 把常驻推到身份维度：每个代理有邮箱、电话、钱包、电脑，在预算内独立办事、组队交接。官方内部复盘同时给出反面教材：一个没有成功判定的自主循环一个周末造出 200 多个待决项——人做决定的速度赶不上无约束循环制造决定的速度。自主的前提是结果可校验，否则必须人来收尾。"
         }
       ],
-      "refs": ["knowledge-limit", "schedules2", "manus2", "manus2-help", "rebuilding"]
+      "refs": [
+        "knowledge-limit",
+        "schedules2",
+        "manus2",
+        "manus2-help",
+        "rebuilding"
+      ]
     }
   ],
   "insight": {
@@ -325,13 +474,30 @@
     "lead": "假设：Project 的批准式自更新能把团队决策稳定带进后续任务，但收益取决于用户是否主动触发回顾；不触发时漂移与没有该功能时几乎相同。",
     "scenario": "团队在同一 Project 里做每周竞品报告，第 2 周敲定了新的来源标准与图表格式但没人点回顾。第 3 周新任务若仍按旧格式产出，说明学习不会自动发生——这与官方“未经批准不更新”的设计一致。反面证据：主指令改动下一条消息即生效，若团队直接把结论手改进主指令，效果可能不比回顾机制差，还少一步确认。",
     "groups": [
-      {"name": "A 不回顾", "text": "同一 Project 连续 5 个任务，从不触发会话回顾，记录第 2 周决策在后续任务中被重新解释的次数。"},
-      {"name": "B 每任务回顾", "text": "每个任务结束让 Manus 回顾并提出项目更新、批准后继续，对比重述率与任务时长。"},
-      {"name": "C 手动维护", "text": "不用回顾机制，由人直接改主指令与文件，与 B 比较一致性与维护耗时。"},
-      {"name": "D 无 Project 对照", "text": "每个任务独立开，测没有共享上下文时的基线成本。"}
+      {
+        "name": "A 不回顾",
+        "text": "同一 Project 连续 5 个任务，从不触发会话回顾，记录第 2 周决策在后续任务中被重新解释的次数。"
+      },
+      {
+        "name": "B 每任务回顾",
+        "text": "每个任务结束让 Manus 回顾并提出项目更新、批准后继续，对比重述率与任务时长。"
+      },
+      {
+        "name": "C 手动维护",
+        "text": "不用回顾机制，由人直接改主指令与文件，与 B 比较一致性与维护耗时。"
+      },
+      {
+        "name": "D 无 Project 对照",
+        "text": "每个任务独立开，测没有共享上下文时的基线成本。"
+      }
     ],
     "criteria": "B 的重述率显著低于 A 且与 C 相当，说明机制有效且可替代部分人工维护；B 批准后仍出旧格式，先核对是否踩中“文件更新只影响新任务”的传播规则——该实验同时能验证官方文档描述的生效边界。官方未公布该功能的效果数字，以上为待执行方案。",
     "server": "服务器侧机会：知识条目按相关性作为事件注入，可测检索命中带来的 token 增量与首字延迟；同任务续跑相对新开任务省下的 Project 上下文重复装载量；Cloud Computer 常驻成本与按需沙箱冷启动耗时的盈亏平衡点（按每天运行次数估算）。",
-    "refs": ["projects-learn", "projects-doc", "schedules2", "knowledge-limit"]
+    "refs": [
+      "projects-learn",
+      "projects-doc",
+      "schedules2",
+      "knowledge-limit"
+    ]
   }
 }
