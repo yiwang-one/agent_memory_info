@@ -1,6 +1,172 @@
 {
  "records": [
   {
+   "title": "[Bug]: 模型额度耗尽后，重建索引任务长时间占用资源目录锁，重启后仍阻塞文件操作",
+   "url": "https://github.com/volcengine/OpenViking/issues/10311",
+   "date": "2027-01-01T15:50:29Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。问题描述 在测试 OpenViking 时发现，模型套餐额度耗尽后，针对 viking://resources 的重建索引任务长时间处于 running 状态，任务中心进度停留在 45%。此时尝试复制资源子目录，服务返回 CONFLICT: Resource is being processed ，重启服务后问题仍然存在。 进一步排查发现，向量队列已经记录明确的额度耗尽错误，但后续消息仍反复重新入队，重建任务持续等待并占用整个资源目录的锁。手动取消重建任务后，在未恢复模型额度的情况下，目录复制恢复正常。 复现步骤 基于测试时最新的 main 进行测试， commit id 为 f44da40a",
+   "topics": []
+  },
+  {
+   "title": "[Bug] SearchConfig accepts zero/negative limit when constructed directly",
+   "url": "https://github.com/getzep/graphiti/issues/2466",
+   "date": "2027-01-01T15:07:12Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：bug、needs-info。build search config() rejects limit = 1 invariant as build search config . Minimal repro: SearchConfig(limit=-1) succeeds today; build search config(scopes=[SearchScope.edges], limit=-1) raises ValueError: limit must be at least 1 . I have a fix ready and will open a PR referencing this issue.",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: Desktop boot hangs forever on analytics track() when the telemetry endpoint never settles — IPC handlers never register, UI fully unresponsive",
+   "url": "https://github.com/volcengine/OpenViking/issues/10306",
+   "date": "2027-01-01T15:05:17Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。标签：bug。Issue Origin Observed or reproduced in a real environment Bug Description On macOS (Apple Silicon), OpenViking Desktop 1.0.67 opens its window but everything inside is dead: every renderer IPC call fails with No handler registered for 'aml-desktop-kit:ipc:request' . The main-process NestJS microserv",
+   "topics": []
+  },
+  {
+   "title": "[Bug] Codex 26.1218 on Windows: all openviking-memory hooks fail (cmd /C outer-quote on quoted PLUGIN ROOT); ov-memory-doctor reports no problems",
+   "url": "https://github.com/volcengine/OpenViking/issues/10304",
+   "date": "2027-01-01T13:37:15Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed and reproduced in a real Windows environment (Codex Desktop 26.1218.14179.0, bundled CLI 0.180.0-alpha.5.1). Bug Description After Codex updated to 26.1218 (codex-cli 0.180.0-alpha.5.1, built 2026-12-29), every hook of the openviking-memory Codex plugin fails on Windows — Sessi",
+   "topics": []
+  },
+  {
+   "title": "Self-hosted 0.0.9: compose.yaml drops OPENAI BASE URL, so another provider's key is sent to OpenAI",
+   "url": "https://github.com/supermemoryai/supermemory/issues/2079",
+   "date": "2027-01-01T11:43:24Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "开放中的问题。What happens: the compose.yaml published with server 0.0.9 lists OPENAI API KEY under environment , but not OPENAI BASE URL or OPENAI MODEL . With all three in .env , only the key reaches the container, and the server sends it to OpenAI. Steps 1. Download compose.yaml from the 0.0.9 release. 2. Crea",
+   "topics": []
+  },
+  {
+   "title": "[Feature]: Document DSH workspace opt-out and migration from autoRecall/autoCapture to privacy mode off",
+   "url": "https://github.com/volcengine/OpenViking/issues/10299",
+   "date": "2027-01-01T11:36:04Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment Problem Statement Could the DSH integration guide include a migration example for turning OpenViking off for one workspace while keeping it enabled for another in the same DSH Web process? On Windows 11 with / .",
+   "topics": [
+    "记忆检索",
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "[Feature] Keep resolved alternative names as entity aliases so merged entities do not split again",
+   "url": "https://github.com/getzep/graphiti/issues/2465",
+   "date": "2027-01-01T10:46:18Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。标签：scope:core。Before you file I searched existing issues and did not find an existing proposal. I read the contributing guide and will not open a feature pull request until the Graphiti team has discussed this issue and added rfc-approved . Affected component graphiti-core Size Unsure User problem When deduplicat",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "mem0 CLI：base url 漏写 http(s):// 时未做校验，所有命令报原始协议错误并误报 Could not validate API key (network issue)",
+   "url": "https://github.com/mem0ai/mem0/issues/8535",
+   "date": "2027-01-01T10:38:21Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python、integrations、plugin。Component Other（mem0 CLI， mem0-cli 0.2.13 Python 版； --json / --agent 模式同样受影响） 问题描述 摘要 ： mem0 CLI 允许通过 --base-url 、环境变量 MEM0 BASE URL 和 mem0 config set platform.base url 指定 API 地址，但 不校验 URL 格式 。用户漏写协议头（例如写成 api.mem0.ai ，而 README/ --help 的示例是 https://api.mem0.ai 、 https://custom.api.mem0.ai ）时： - 设置阶段",
+   "topics": []
+  },
+  {
+   "title": "emgena/agent memory pii redaction prewrite teaser",
+   "url": "https://huggingface.co/datasets/emgena/agent_memory_pii_redaction_prewrite_teaser",
+   "date": "2027-01-01",
+   "type": "benchmark",
+   "project": "agent_memory_pii_redaction_prewrite_teaser",
+   "summary": "数据集新建，下载 27 次，点赞 0 次：Agent Memory Pre-Write PII Redaction Guard MCP (50-Sample Open-Core Teaser) Domain: Graph & Cross-Session Memory SafetyLicense: CC-BY-NC-4.0 (Non-Commercial Evaluation & Research Teaser — 50 samples)",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "emgena/agent memory write size quota guard teaser",
+   "url": "https://huggingface.co/datasets/emgena/agent_memory_write_size_quota_guard_teaser",
+   "date": "2027-01-01",
+   "type": "benchmark",
+   "project": "agent_memory_write_size_quota_guard_teaser",
+   "summary": "数据集新建，下载 18 次，点赞 0 次：Agent Memory Write-Size & Rate Quota Guard MCP (50-Sample Open-Core Teaser) Domain: Graph & Cross-Session Memory SafetyLicense: CC-BY-NC-4.0 (Non-Commercial Evaluation & Research Teaser — 50 samples)",
+   "topics": [
+    "记忆评测与基准",
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "emgena/agent memory ttl retention enforcer teaser",
+   "url": "https://huggingface.co/datasets/emgena/agent_memory_ttl_retention_enforcer_teaser",
+   "date": "2027-01-01",
+   "type": "benchmark",
+   "project": "agent_memory_ttl_retention_enforcer_teaser",
+   "summary": "数据集新建，下载 25 次，点赞 0 次：Agent Memory TTL & GDPR-Retention Guard MCP (50-Sample Open-Core Teaser) Domain: Graph & Cross-Session Memory SafetyLicense: CC-BY-NC-4.0 (Non-Commercial Evaluation & Research Teaser — 50 samples) Thi",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "emgena/agent memory tenant namespace guard teaser",
+   "url": "https://huggingface.co/datasets/emgena/agent_memory_tenant_namespace_guard_teaser",
+   "date": "2027-01-01",
+   "type": "benchmark",
+   "project": "agent_memory_tenant_namespace_guard_teaser",
+   "summary": "数据集新建，下载 18 次，点赞 0 次：Agent Memory Tenant-Namespace Guard MCP (50-Sample Open-Core Teaser) Domain: Graph & Cross-Session Memory SafetyLicense: CC-BY-NC-4.0 (Non-Commercial Evaluation & Research Teaser — 50 samples) This re",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "jdongbot/courier-agent-memory",
+   "url": "https://huggingface.co/datasets/jdongbot/courier-agent-memory",
+   "date": "2027-01-01",
+   "type": "benchmark",
+   "project": "courier-agent-memory",
+   "summary": "数据集新建，下载 38 次，点赞 0 次：Outdated records and AI courier routes in 16 towns A bridge closed for 12 shifts, then reopened without an announcement. Did old records of the closure change which route couriers took? These 16 paire",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
+   "title": "[Docs] Explain which facts survive remove episode and whether earlier facts become current again",
+   "url": "https://github.com/getzep/graphiti/issues/2463",
+   "date": "2026-12-31T19:10:54Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Before you file I searched existing issues and did not find a duplicate. Documentation location graphiti core/graphiti.py , Graphiti.remove episode docstring. Problem type Missing documentation What needs to change? The docstring says the operation removes related nodes and edges. A caller cannot te",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
+   "title": "[memos-local-plugin] Expose knowledge base / local document ingestion for standalone local deployment",
+   "url": "https://github.com/MemTensor/MemOS/issues/2866",
+   "date": "2026-12-31T17:47:30Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：area:plugin、status:needs-triage。Summary MemOS core/cloud already supports a knowledge base with text chunking and original-text recall (see #924, #1008, #1134), but the self-contained memos-local-plugin standalone deployment only captures conversational memory (traces, policies, world models, skills). There is no way to ingest and",
+   "topics": [
+    "经验复用与自我改进",
+    "记忆写入与更新",
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "docs(cookbook): OpenAI tool-calls cookbook uses gpt-5-mini, shut down 11 Dec 2026",
+   "url": "https://github.com/mem0ai/mem0/issues/8529",
+   "date": "2026-12-31T17:15:23Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。维护类：标签：documentation。Description Description docs/cookbooks/integrations/openai-tool-calls.mdx uses model: \"gpt-5-mini\" in its Responses API examples (four occurrences, each with tools: [{ type: \"web search preview\" }, ...] ). OpenAI shut down gpt-5-mini (and its dated snapshot) on the standard API on 11 December 2026 —",
+   "topics": []
+  },
+  {
    "title": "[Bug] NeptuneDriver.delete all indexes returns an unawaited coroutine and deletes no AOSS indices",
    "url": "https://github.com/getzep/graphiti/issues/2460",
    "date": "2026-12-31T11:17:31Z",
@@ -1086,6 +1252,15 @@
    ]
   },
   {
+   "title": "[Bug]: HTML loader glues words together when extracting element text",
+   "url": "https://github.com/topoteretes/cognee/issues/7444",
+   "date": "2026-12-26T03:30:34Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description The BeautifulSoup HTML loader extracts an element's text with element.get text(strip=True) . BeautifulSoup strips every text node and concatenates the pieces with no separator, so the whitespace the author wrote between inline elements — and the boundary between block elements in min",
+   "topics": []
+  },
+  {
    "title": "MemoryStoreManager.search()/asearch() return the \"default\" memory for any empty page, so pagination never ends and filters are ignored",
    "url": "https://github.com/langchain-ai/langmem/issues/245",
    "date": "2026-12-26T03:14:20Z",
@@ -1812,6 +1987,18 @@
    "topics": []
   },
   {
+   "title": "Telemetry insights: 2026-12-16 — 1.6.13 SDK recall: 4.9% fail \"dataset not found\"",
+   "url": "https://github.com/topoteretes/cognee/issues/7208",
+   "date": "2026-12-16T05:42:00Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。旧问题近期有更新（2026-12-31）。标签：telemetry-insights。Simply put | # | Problem | Fix | |---|---|---| | 1 | On the newest release, one in twenty memory searches from code fails with \"dataset not found\", across 13 installs. | Find which change makes searches name a missing dataset, fix it, and watch these failures drop. | | 2 | About ten installs on an o",
+   "topics": [
+    "记忆评测与基准",
+    "记忆检索"
+   ]
+  },
+  {
    "title": "[Bug]: TaskTracker cleanup loop aborts with AGFSNotADirectoryError when a stray file exists in the storage root",
    "url": "https://github.com/volcengine/OpenViking/issues/9432",
    "date": "2026-12-16T02:17:30Z",
@@ -2006,6 +2193,17 @@
    ]
   },
   {
+   "title": "Self-hosted 0.0.9: ingestion blocks the event loop (every request stalls for minutes), a filtered /list/memories blocks 17–31 s, and a document can wedge at queued with DELETE refused",
+   "url": "https://github.com/supermemoryai/supermemory/issues/1856",
+   "date": "2026-10-29T14:21:48Z",
+   "type": "discussion",
+   "project": "Supermemory",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-31）。Three problems in supermemory-server 0.0.9, found while backfilling ~1,200 documents (23.7k memories) into a dedicated instance. They share one root, the server doing heavy work on its main thread, so I'm filing them together. Happy to split if you'd rather track them separately. Setup - supermemory",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
    "title": "[Bug] Field(max length=N) on a list attribute is applied as a per-string length cap, dropping valid values",
    "url": "https://github.com/getzep/graphiti/issues/2067",
    "date": "2026-10-24T15:34:59Z",
@@ -2196,6 +2394,38 @@
    ]
   },
   {
+   "title": "feat(plugins): add native GitHub Copilot CLI integration",
+   "url": "https://github.com/mem0ai/mem0/issues/7377",
+   "date": "2026-09-18T15:24:49Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "已关闭的问题。旧问题近期有更新（2027-01-01）。标签：stale、plugin。Component Plugin Description Use Case Developers using GitHub Copilot CLI in the terminal lose session context, project patterns, and debugging lessons between sessions. Currently, Mem0 provides native coding-agent plugins for Claude Code, Cursor, Codex, Kimi, and Antigravity, but there is no native",
+   "topics": []
+  },
+  {
+   "title": "docs: Python multimodal examples recreate clients with vision disabled",
+   "url": "https://github.com/mem0ai/mem0/issues/7352",
+   "date": "2026-09-17T03:44:41Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "已关闭的问题。旧问题近期有更新（2027-01-01）。维护类：标签：documentation、sdk-python、stale。Component Other — OSS Python documentation Description Summary The OSS multimodal guide explains that Python requires enable vision=True , but its four standalone Python examples subsequently initialize client = Memory() . This replaces the vision-enabled client, so image content is skipped during p",
+   "topics": [
+    "多模态记忆"
+   ]
+  },
+  {
+   "title": "[Bug] Turn-start skill retrieval bypasses getSkill() entirely — recordUse/recordTrial (and candidate graduation) never fire for the primary skill-consumption path",
+   "url": "https://github.com/MemTensor/MemOS/issues/2366",
+   "date": "2026-09-14T21:10:19Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "已关闭的问题。旧问题近期有更新（2026-12-31）。标签：types:bug、status:stale、area:core、status:needs-product-review。Pre-submission checklist I have searched existing issues and this hasn't been mentioned before I have read the project documentation and confirmed this issue doesn't already exist This issue is specific to MemOS and not a general software issue Bug Description Summary Skill graduation ( candidate →",
+   "topics": [
+    "经验复用与自我改进",
+    "记忆检索"
+   ]
+  },
+  {
    "title": "[Feature]: 支持从 Session 对话内容抽取并持久化 title",
    "url": "https://github.com/volcengine/OpenViking/issues/4969",
    "date": "2026-09-13T03:11:01Z",
@@ -2282,6 +2512,17 @@
    ]
   },
   {
+   "title": "Bug: Edge invalidation searches the whole graph, so unrelated facts retire each other",
+   "url": "https://github.com/getzep/graphiti/issues/1728",
+   "date": "2026-08-04T01:40:20Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。旧问题近期有更新（2027-01-01）。Environment - Graphiti version : based on 0.29.3. Line numbers below are from a fork with unrelated local patches, so they may be off by a few lines from stock 0.29.3, but the code quoted is unmodified. - Database backend : FalkorDB - LLM provider : Google Gemini (small model used for the dedupe/con",
+   "topics": [
+    "知识图谱记忆"
+   ]
+  },
+  {
    "title": "feat: Add native OpenCode local plugin support",
    "url": "https://github.com/MemTensor/MemOS/issues/2188",
    "date": "2026-07-30T01:53:02Z",
@@ -2300,6 +2541,15 @@
    "topics": [
     "记忆检索"
    ]
+  },
+  {
+   "title": "AWS Bedrock: tool calls send malformed Converse requests for amazon and cohere models",
+   "url": "https://github.com/mem0ai/mem0/issues/6563",
+   "date": "2026-07-24T07:40:13Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2027-01-01）。标签：bug、sdk-python、P1-high、accepted。In \\ AWSBedrockLLM. generate with tools\\ (mem0/llms/aws bedrock.py), the message formatting is wrong for the non-Anthropic providers that support tools (amazon and cohere), so the request sent to the Bedrock Converse API is malformed. Problem Converse requires the system prompt via the top-level \\ s",
+   "topics": []
   },
   {
    "title": "Security: OWASP Agent Memory Guard for memory poisoning defense (ASI06)",

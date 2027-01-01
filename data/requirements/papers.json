@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2026-12-31",
-    "last_published_at": "2026-12-30",
-    "last_run_at": "2026-12-31T16:34:03.401Z",
+    "updated_at": "2027-01-01",
+    "last_published_at": "2026-12-31",
+    "last_run_at": "2027-01-01T16:28:22.517Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-30"
+      "until": "2026-12-31"
     },
-    "total_papers": 184,
+    "total_papers": 201,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,28 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2027-01-01T16:28:22.517Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 11,
+        "attached": 9,
+        "created": [],
+        "small": 2,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2027-01-01T04:17:45.421Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-29",
+        "fetched": 6,
+        "attached": 6,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T16:34:03.401Z",
         "mode": "incremental-llm",
@@ -509,8 +531,20 @@
         "生命周期治理"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-29",
+      "last_published": "2026-12-30",
       "papers": [
+        {
+          "arxiv_id": "2612.47747",
+          "title": "Placement, Not Variance: Redefining the Axis of Security for Multi-Agent AI Systems",
+          "url": "https://arxiv.org/abs/2612.47747",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Zakaria Elghazzali",
+            "Kenneth Eaton"
+          ],
+          "role": "support",
+          "note": "把多智能体系统里假信息（提示注入、错误信息、坏工具输出）的传播风险建成接触图上的流行病阈值问题，理论和部署系统实测都发现：同样平均抵抗力，高易感代理摆在哪里比抵抗力方差更能决定传播走向和幅度（影响最多大 4 倍），给记忆投毒在多智能体间扩散的风险评估提供了建模工具。"
+        },
         {
           "arxiv_id": "2612.47304",
           "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
@@ -1038,8 +1072,35 @@
         "长程 Agent"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-30",
       "papers": [
+        {
+          "arxiv_id": "2612.48925",
+          "title": "Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts",
+          "url": "https://arxiv.org/abs/2612.48925",
+          "published_at": "2026-12-30",
+          "authors": [
+            "William Watson",
+            "Nicole Cho"
+          ],
+          "local_slug": "2026/12/2612-48925",
+          "role": "core",
+          "note": "把'压缩上下文时该留什么'建模成固定预算下的在线准入/驱逐问题：每条新记忆要么拒收要么顶掉一条旧记忆。SAVOR 策略一次性联合打分全部 B+1 种移除方案，用轨迹结束后的一步事后回看（看剩余记忆还能支撑多少未来任务）产生监督信号，推理时保持因果；在 LoCoMo、PersonaMem-v2、PerLTQA 上分别关闭 37.8%/39.3%/59.4% 的 random-to-oracle 差距，且证明没有一条固定启发式能在三个数据流上都靠得住。"
+        },
+        {
+          "arxiv_id": "2612.48137",
+          "title": "AgentSession: A Session Protocol for Low-Overhead LLM Agent Serving",
+          "url": "https://arxiv.org/abs/2612.48137",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Di Hu",
+            "Yi-Ge Xue",
+            "Shan Yang",
+            "Xin-Wei Zheng"
+          ],
+          "role": "support",
+          "note": "AgentSession 把 agent 会话当成服务端一等公民，定义消息增量（含 tool-call JSON）、ContextLease 生命周期、token 回显校验和确定性重同步，让每轮只传增量而不是重发整段越滚越长的历史；实测单卡上客户端传输量降 72.2 倍、中位 TTFT 降 35.1%，20 个 BFCL v4 多轮任务全部状态正常零重同步。"
+        },
         {
           "arxiv_id": "2612.44876",
           "title": "OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws",
@@ -1358,6 +1419,39 @@
       "last_published": "2026-12-30",
       "papers": [
         {
+          "arxiv_id": "2612.48189",
+          "title": "TraCo: Trajectory Compilation for Recognizing Emerging Information Needs in LLM Agents",
+          "url": "https://arxiv.org/abs/2612.48189",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Qiu-Tong Chen",
+            "Ting-Jie Wu",
+            "Xin-Rui Yang",
+            "Jia-Ning Geng",
+            "Zhe-Li Liu",
+            "Carl Yang"
+          ],
+          "role": "support",
+          "note": "TraCo 借增量程序分析里'编译器在局部修改后回查受影响代码'的思路，把搜索轨迹按跨步依赖组织起来，让结构分析识别出哪些早期结论值得回头复核、语义分析判断该验证什么，从而在 Agent 主动去搜之前就发现新冒出来的信息需求。在三个基准、两个 LLM 上比最强基线最多高出 10.45 个百分点，还能为同一个问题找到重访的新理由，给这条'多轮找证据、自己判断够不够'的线补了一个何时回查的触发机制。"
+        },
+        {
+          "arxiv_id": "2612.48131",
+          "title": "LGMem: Lightweight Graph Memory for Long-Term Conversational Agents",
+          "url": "https://arxiv.org/abs/2612.48131",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Zhi-Peng Zhang",
+            "Hao-Ran Xiong",
+            "Yang Yang",
+            "Jun-Bo Wang",
+            "Yi-Peng Yu",
+            "Guo-Qing Chao"
+          ],
+          "local_slug": "2026/12/2612-48131",
+          "role": "core",
+          "note": "LGMem 建记忆全程不调大模型：只用轻量实体和关键词抽取，靠共享锚点把原始句子连成图，原始对话证据原样保留；查询时先做局部图传播拿候选证据，再用带状态的反思找出证据缺口、迭代改查询补齐，在 LongMemEval-S 上比最强基线相对提升 2.5% 还省了生成 token。"
+        },
+        {
           "arxiv_id": "2612.47959",
           "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
           "url": "https://arxiv.org/abs/2612.47959",
@@ -1370,6 +1464,22 @@
           "local_slug": "2026/12/2612-47959",
           "role": "core",
           "note": "SparseMem 不调用 LLM，把每轮对话编码成稀疏加权的语义单元：共享单元抓话题间的长程关系、相邻轮的互补单元抓局部关系，查询时靠联想检索加局部上下文匹配，捞回那些跟问题字面不相似的间接证据并按预算组织；在 LoCoMo 和 BEAM 100K 上证据召回平均相对提升 9.4%。它正好补上这条线里'相似度不够、结构信息又要靠 LLM 高成本提取'的缺口。"
+        },
+        {
+          "arxiv_id": "2612.47877",
+          "title": "From Static Knowledge to Adaptive Decisions: Knowledge-Augmented LLM Decision-Making in StarCraft II",
+          "url": "https://arxiv.org/abs/2612.47877",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Sen-Hao Yang",
+            "Chen Huang",
+            "Hao-Xi Wang",
+            "Le-Xiang Wang",
+            "Ya-Qing Wang",
+            "Jin-Ling Jiang"
+          ],
+          "role": "support",
+          "note": "K2DAgent 把静态领域事实存成知识图谱，决策时由不同角色按当前观察和候选任务从固定图里挑相关关系和文字描述来注入，强调检索到相关内容不等于知道知识该怎么服务任务；在 StarCraft II 上跨模型、难度和种族组合都有提升。"
         },
         {
           "arxiv_id": "2612.46736",
@@ -1695,8 +1805,25 @@
         "经验编译"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-29",
+      "last_published": "2026-12-30",
       "papers": [
+        {
+          "arxiv_id": "2612.48281",
+          "title": "What Should LLM Agents Learn from Their Peers? Selective Experience Transfer with FLEET",
+          "url": "https://arxiv.org/abs/2612.48281",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Rui-Yi Yang",
+            "Du Yin",
+            "Zechen Li",
+            "Li-Huan Li",
+            "Bai-Yu Chen",
+            "Ji-Ru Wang"
+          ],
+          "local_slug": "2026/12/2612-48281",
+          "role": "core",
+          "note": "FLEET 研究跨 Agent 的经验迁移该挑什么学：发现策略冲突时直接照搬同伴的成功演示反而比没记忆更糟，于是免训练地屏蔽与策略相关的动作及其结果，只在轨迹、成功重试或测试报告有证据时才把失败写成条件规则。例子加规则在 11 个程序性迁移设定里 10 个超过单用，六个 Qwen 设定上平均超过 Memp，在没人解出的 AppWorld 场景里测试报告把 Qwen 完成率抬了 11 个百分点，直接回应了'经验格式、验证与何时别信一条经验'这条线。"
+        },
         {
           "arxiv_id": "2612.45911",
           "title": "Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents",
@@ -2381,8 +2508,53 @@
         "多模态组织"
       ],
       "first_published": "2026-12-09",
-      "last_published": "2026-12-29",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.51000",
+          "title": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
+          "url": "https://arxiv.org/abs/2612.51000",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Haoran Luo",
+            "Yifan Zhu",
+            "Mohan Zhu",
+            "Kaiwen Xue",
+            "Fangyu Hao",
+            "Yu Feng",
+            "Luu Anh Tuan"
+          ],
+          "local_slug": "2026/12/2612-51000",
+          "role": "core",
+          "note": "SuperMem 用两层超边组织全模态记忆：一层超边把每个单元的文本和原生媒体（图/音/视频）绑在一起，二层事件超边再嵌套单元，全程不加额外 LLM 调用；召回时按每个模态自己的查询中位数计分、整单元带原始媒体返回，更新时保守合并重复、用取代标记处理修订而不删除任何单元，在九个基准上对 13 个记忆基线平均领先 9.5 分。"
+        },
+        {
+          "arxiv_id": "2612.49497",
+          "title": "Protocol and Agreement State for Multi-Agent LLM Conflict Resolution",
+          "url": "https://arxiv.org/abs/2612.49497",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Wissam Merhi",
+            "A. Härmä"
+          ],
+          "local_slug": "2026/12/2612-49497",
+          "role": "support",
+          "note": "给多智能体谈判补了一块共享结构化状态：一个冲突解决协议加一个共享 agreement state，专门记哪些议题已谈拢、哪些还开着，免得已达成的共识因为上下文窗口装不下而丢失重谈。11 个产品规划场景里 104/104 进入分歧的谈判全部收敛，token 用量比基线省约 77%。"
+        },
+        {
+          "arxiv_id": "2612.47907",
+          "title": "SoulStage: Interactive AI Companions in a Simulated Society",
+          "url": "https://arxiv.org/abs/2612.47907",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Zhao-Qi Wang",
+            "Zi-Jian Zhang",
+            "Jia-Mou Liu"
+          ],
+          "local_slug": "2026/12/2612-47907",
+          "role": "support",
+          "note": "把 AI 伴侣放进模拟社会里持续交互：它配了一个持久记忆层级，用图来检索相关经历，并通过固化与反思不断更新行为倾向和有向社交关系，算是多智能体社交场景下的图式记忆组织实践；附带模块级自改进，让运行故障诊断自动生成并验证补丁。"
+        },
         {
           "arxiv_id": "2612.46302",
           "title": "HYPER-MACNET: Task-Aware Hypergraphs for Collective Intelligence in Multi-Agent LLMs",
@@ -2641,8 +2813,25 @@
         "状态维护"
       ],
       "first_published": "2026-12-11",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-30",
       "papers": [
+        {
+          "arxiv_id": "2612.48125",
+          "title": "Harnessing mmWave Language Models to Reason over Long-Horizon Human Behavior",
+          "url": "https://arxiv.org/abs/2612.48125",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Duo Zhang",
+            "Zhe-Hui Yin",
+            "Jian-Yu Sun",
+            "Zhe-Yang Li",
+            "Xu-Sheng Zhang",
+            "Hong-Liu Yang"
+          ],
+          "local_slug": "2026/12/2612-48125",
+          "role": "support",
+          "note": "mmHarness 用分层记忆把毫米波模型分窗感知的内容组织起来，把小时级问题拆成秒级感知加基于记忆的精确计算，工具不够还能回头看证据；为了隐私让小模型（蒸馏到 2B/4B/9B）在家本地规划，并发布首个小时级毫米波推理基准 mmHourQA（19 人 110 条序列），单轮准确率比长上下文、RAG 和通用 Agent 高 21-37 分。"
+        },
         {
           "arxiv_id": "2612.44430",
           "title": "Enoch-Muse: A Testbed for Longitudinal Studies of Persistent Multi-Agent Interaction",
@@ -2835,8 +3024,25 @@
         "组织孤岛"
       ],
       "first_published": "2026-12-18",
-      "last_published": "2026-12-19",
+      "last_published": "2026-12-30",
       "papers": [
+        {
+          "arxiv_id": "2612.48754",
+          "title": "Beyond Shared Context: Infrastructuring Human-Agent Work",
+          "url": "https://arxiv.org/abs/2612.48754",
+          "published_at": "2026-12-30",
+          "authors": [
+            "Siân Lindley",
+            "L. Tankelevitch",
+            "Advait Sarkar",
+            "Jack Williams",
+            "Richard Banks",
+            "Christian Poelitz"
+          ],
+          "local_slug": "2026/12/2612-48754",
+          "role": "context",
+          "note": "对仓库式人机协作环境 Assembly 做了九个月的反思性案例研究：人和 Agent 共用一份人机都可读的文件库，虽然方便各自搭工具、复用工作流，但光有共享文件并不能保证大家理解一致，还要靠协商约定、维护文件没写清的依赖和持续梳理表示之间的关系。这给多用户共享记忆为什么需要治理补上了真实组织层面的证据。"
+        },
         {
           "arxiv_id": "2612.32428",
           "title": "Measuring Trust in Persistent AI Memory: Access, Currency, Recall, and Private Memory for Teams of People and Agents",
@@ -2895,8 +3101,21 @@
         "多层评估"
       ],
       "first_published": "2026-12-20",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.49782",
+          "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
+          "url": "https://arxiv.org/abs/2612.49782",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Unmesa Ray",
+            "Jee-Woong Park"
+          ],
+          "local_slug": "2026/12/2612-49782",
+          "role": "core",
+          "note": "控制变量实验证明：同样的经历原始存还是压缩后存，检索命中率（Hit@3 都是 87.06%）和下游准确率几乎不变，但检索到的证据被大幅重排，导致决策不稳定——跨条件决策不一致比同一份记忆重复跑还高 5.24 个百分点。这说明评记忆不能只看检索指标，要看它实际支撑的决策稳不稳，正好补上这个需求里'别只看下游结果'的评测缺口。"
+        },
         {
           "arxiv_id": "2612.45009",
           "title": "RTS-Bench for Measuring Repeatability and Transfer After First Success in Open-Weight LLMs",
@@ -3026,8 +3245,25 @@
         "端到端评测"
       ],
       "first_published": "2026-12-22",
-      "last_published": "2026-12-27",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.49604",
+          "title": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+          "url": "https://arxiv.org/abs/2612.49604",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Yiyi Lu",
+            "Jiayi Qiu",
+            "Wanru Shao",
+            "Ruihan Zhu",
+            "Saisai Hu",
+            "Xander Zhang"
+          ],
+          "local_slug": "2026/12/2612-49604",
+          "role": "core",
+          "note": "提出 ICME，把记忆编辑器本身训练出来：用有限比特的反馈通道，从同一批任务改前改后的评测里学每条记忆修改，评估时看对整个记忆库的影响（执行模型和检索器固定不动），并给出反馈容量与记忆库性能高估上界之间的联系，专门防重复用反馈导致的过拟合。Qwen3-14B 上比 Auto-Dreamer 在未见过的 ALFWorld 任务上高 3.9 个百分点、ScienceWorld 上高 5.9 个百分点。"
+        },
         {
           "arxiv_id": "2612.43997",
           "title": "Memory Self-Play: Self-Evolving Memory Agents That Learn from Raw Conversations Alone",
@@ -3221,8 +3457,22 @@
         "实时检索"
       ],
       "first_published": "2026-12-23",
-      "last_published": "2026-12-23",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.50633",
+          "title": "EasyMem: Making Long-Term Conversational Memory Easier for Smaller Language Models",
+          "url": "https://arxiv.org/abs/2612.50633",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Beichen Huang",
+            "Zongxi Li",
+            "Haoran Xie"
+          ],
+          "local_slug": "2026/12/2612-50633",
+          "role": "core",
+          "note": "发现五个已发表记忆系统放到小模型上大多跑不过原始轮次检索（50 组对比里 39 组更差，1.7B-4B 档 15 组里 13 组更差）；EasyMem 把逐字存储、检索控制、形式验证全交给确定性模块，小模型只做轻量语义解释，Qwen3-4B 在 LoCoMo 拿到 84.6% 档位上的 81.3%，超过所有被测 8B 外部基线。这和'记忆重活不叫大模型'的路线完全一致，把零 LLM 记忆操作从小设备场景推广到了一般小本地模型。"
+        },
         {
           "arxiv_id": "2612.39825",
           "title": "HandyMem: A Live Conversational Memory System for Edge Devices",
@@ -3337,6 +3587,20 @@
   ],
   "small_papers": [
     {
+      "arxiv_id": "2612.49454",
+      "title": "Failed Jailbreaks Can Still Break Your LLM",
+      "url": "https://arxiv.org/abs/2612.49454",
+      "published_at": "2026-12-30",
+      "authors": [
+        "Chengzhi Martin Hu",
+        "Yan Scholten",
+        "Stephan Günnemann",
+        "Leo Schwinn"
+      ],
+      "direction": "governance",
+      "plain": "失败的越狱攻击不代表没事：即使攻击没让模型照做，留在交互里的攻击痕迹也会让后续正常请求的表现明显变差；论文在 7 个 LLM、3 个基准上系统测了失败攻击的后遗症，给检测这类攻击后副作用打了底子，和记忆投毒残留是同一条治理线索。"
+    },
+    {
       "arxiv_id": "2612.48363",
       "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
       "url": "https://arxiv.org/abs/2612.48363",
@@ -3353,6 +3617,20 @@
       "local_slug": "2026/12/2612-48363",
       "direction": "application",
       "plain": "这篇做了 MICAR-bench：1000 条中文车载 Agent 任务，配带 500 个逻辑车控工具、动态车况和持久记忆的模拟器，45000 次运行显示重复执行可靠性很难（最好配置也只有 75.2% 任务五次全对），还发现小模型在保留对话记忆时会复述早前回复、谎称已完成而不实际执行。"
+    },
+    {
+      "arxiv_id": "2612.47629",
+      "title": "AgMSim: A Simulation Testbed for Agentic Mobility Systems with Human and Machine Agency",
+      "url": "https://arxiv.org/abs/2612.47629",
+      "published_at": "2026-12-30",
+      "authors": [
+        "Cheng-Bo Zhang",
+        "Ji-Yao Wang",
+        "Yun-Biao Wang",
+        "Jiang-Bo Yu"
+      ],
+      "direction": "application",
+      "plain": "AgMSim 做了一个出行交通领域的 Agent 仿真测试台，让人类出行者和 LLM 机器代理在同一平台里处理委托、文本目标等代理式决策，非代理引擎与 MATSim 2025.0 对齐验证，并用蒙特利尔 24 小时实验看人和机器代理怎么影响效率、公平和排放，与记忆研究关系不大，属于垂直场景的仿真平台。"
     },
     {
       "arxiv_id": "2612.46468",

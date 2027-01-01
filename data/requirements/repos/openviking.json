@@ -3,14 +3,14 @@
     "repo": "volcengine/OpenViking",
     "repo_name": "OpenViking",
     "repo_url": "https://github.com/volcengine/OpenViking",
-    "updated_at": "2026-12-31",
-    "last_merged_at": "2026-12-31",
-    "last_run_at": "2026-12-31T16:29:53.023Z",
+    "updated_at": "2027-01-01",
+    "last_merged_at": "2027-01-01",
+    "last_run_at": "2027-01-01T16:21:05.714Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-31"
+      "until": "2027-01-01"
     },
-    "total_merged": 340,
+    "total_merged": 362,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -62,6 +62,34 @@
     "description": "字节跳动开源的 Agent 记忆与上下文数据层：把会话、资源和文件编译成可检索、可复用的长期记忆。",
     "order": 1,
     "runs": [
+      {
+        "at": "2027-01-01T16:21:05.714Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 22,
+        "attached": 1,
+        "created": [
+          "superagent-setup-three-questions",
+          "docs-ui-palette",
+          "docs-sidebar-one-line",
+          "docs-theme-follow",
+          "ovsa-dsh-command-removal"
+        ],
+        "small": 14,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2027-01-01T04:14:34.738Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T16:29:53.023Z",
         "mode": "incremental-llm",
@@ -5904,9 +5932,490 @@
           "note": "新增原生 append 绑定与 VikingFS.append_file_bytes 等上层封装，S3FS 支持追加，保留路径拒绝追加，为会话消息增量写入铺路"
         }
       ]
+    },
+    {
+      "id": "superagent-setup-three-questions",
+      "module": "runtime",
+      "icon": "zap",
+      "stage": "shipped",
+      "title": "SuperAgent 首次配置瘦身：13 个问题砍到 3 个，飞书授权必须 Owner 明确同意",
+      "one_liner": "以前 ovsa setup 要连答 13 个问题机器才动起来，现在机器能连上 OpenViking 就自动答掉前两个，只剩一个必须 Owner 亲自表态的飞书读写授权，没有默认值。",
+      "want": "我装好 SuperAgent 只想尽快让机器人跑起来：不想在终端里一口气回答十几个配置问题，也不希望软件替我默认决定它能不能读写我的飞书账号。",
+      "problem": "原来的首次设置在助手还没为 Owner 做过任何事之前就抛出 13 个问题，第一屏的飞书二维码在大多数终端窗口里都显示不全，配置门槛高，隐私授权也说得含糊。",
+      "delivered": [
+        "设置问题从 13 个减到 3 个，机器上已有可用的 OpenViking 连接时前两个自动作答",
+        "第 3 问是机器人能否以 Owner 身份读写飞书 / Lark：只有同意、不同意两个选项，没有默认值",
+        "全新机器才会多问一个 API Key，其余配置全部走默认值，之后随时可改",
+        "CLI 的 setup.mjs / privacy-consent.mjs 与控制台的 instance-create、channel-flow 网页表单共用同一套提问代码",
+        "docs 与 superagent/docs 同步更新；跟进 PR 把只锁文案和布局的设置测试从 279 个精简到 268 个，12 个文件少了 187 行"
+      ],
+      "boundary": "改动集中在 SuperAgent 首次设置流程、控制台表单和配套文档；隐私同意没有默认值，Owner 不表态就无法获得飞书读写授权；只锁精确文案和菜单布局的旧测试已被删除，依赖这些文案快照的外部脚本需要自己适配。",
+      "why": [
+        "单条 PR 改动 112 个文件、增删约 1.1 万行，规模远超普通修复",
+        "解决的是「首次配置太重」这个独立的用户问题，已有需求列表里没有覆盖",
+        "CLI 和控制台两条入口在同一套代码上统一了提问逻辑，构成一条完整的引导体验改进线"
+      ],
+      "audience": "第一次部署 SuperAgent 的个人用户、帮团队写上手指引的运维，以及关心机器人隐私授权边界的 Owner",
+      "tags": [
+        "ovsa setup",
+        "首次配置",
+        "隐私同意",
+        "飞书授权",
+        "SuperAgent"
+      ],
+      "first_merged": "2027-01-01",
+      "last_merged": "2027-01-01",
+      "prs": [
+        {
+          "number": 10278,
+          "title": "test(superagent): drop setup tests that only pinned wording or layout",
+          "url": "https://github.com/volcengine/OpenViking/pull/10278",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 185,
+          "deletions": 372,
+          "changed_files": 12,
+          "type": "test",
+          "type_label": "测试",
+          "role": "support",
+          "note": "删掉或合并只锁死文案、菜单布局和已废弃字段的设置测试，把长文本快照改成检查命令、链接、名称或状态这类关键点，纯测试不改生产代码"
+        },
+        {
+          "number": 10167,
+          "title": "feat(superagent): a three-question setup",
+          "url": "https://github.com/volcengine/OpenViking/pull/10167",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 6800,
+          "deletions": 4660,
+          "changed_files": 112,
+          "type": "feat",
+          "type_label": "新功能",
+          "role": "core",
+          "note": "把首次设置从 13 问减到 3 问，新增飞书 / Lark 读写的隐私同意（无默认值），CLI 与控制台共用同一套提问代码，文档同步更新"
+        }
+      ]
+    },
+    {
+      "id": "docs-ui-palette",
+      "module": "docs",
+      "icon": "sparkles",
+      "stage": "shipped",
+      "title": "文档站与博客套上产品同款配色：字体瘦身到两套，页面明显变轻",
+      "one_liner": "文档和博客统一改用 OpenViking UI 的配色（主色 #5252ff），中文和代码改用系统字体，字体下载从 1.4MB 级降到几十 KB。",
+      "want": "我看文档和博客时，希望它们跟 OpenViking 产品界面是一套视觉，打开页面也别为了几套字体先下载一两 MB 的文件，中文和代码的显示别拖慢首屏。",
+      "problem": "原来文档站自带一摞自托管字体，中文页光字体就要下 20 个文件、1.8MB，博客首页 21 个、1.4MB；配色和产品 UI 不是一套，行内代码看起来还像链接，侧边栏的字体许可页点开是 404。",
+      "delivered": [
+        "文档站和博客统一取用 frontend theme.css 里的 OpenViking UI 配色：白色表面、冷灰文字和边框、主色 #5252ff，深色模式同步适配。",
+        "字体只保留 Halant（标题）和 Inter（正文）两套，中文和代码改用系统字体，自托管的 Noto Sans SC、Paper Mono、Maple Mono 全部下掉。",
+        "中文 CLI 页字体下载从 20 个文件 1.8MB 降到 4 个 186KB，博客首页从 21 个 1.4MB 降到 2 个 65KB。",
+        "修好侧边栏字体许可链接被前端路由劫持成 404 的问题，行内代码改用正文颜色，不再长得像链接。"
+      ],
+      "boundary": "macOS、Windows 和手机上中文与代码会用该系统自己的字体显示，这几端尚未实测；博客封面图和文章内的分类颜色保持不变；导航栏不再自带一套独立配色。",
+      "why": [
+        "两条 PR 分别覆盖文档站与博客，合计删掉 3500+ 行旧样式、改 290+ 个文件，是一次成体系的视觉换装，不是零碎修补。",
+        "解决的问题（视觉与产品 UI 统一、字体下载减负）和已收录的 docs-typography（当时铺开四套自托管字体）不是同一个诉求，属于对字体策略的一次调整。",
+        "用户价值能独立讲清：页面更轻、观感与产品一致，两个 PR 合起来才构成完整的全站换装。"
+      ],
+      "audience": "所有看文档站和博客的用户，以及负责文档样式维护的贡献者。",
+      "tags": [
+        "文档配色",
+        "字体瘦身",
+        "系统字体",
+        "OpenViking UI",
+        "5252ff"
+      ],
+      "first_merged": "2027-01-01",
+      "last_merged": "2027-01-01",
+      "prs": [
+        {
+          "number": 10283,
+          "title": "docs(blog): take colors from OpenViking UI and keep two web fonts",
+          "url": "https://github.com/volcengine/OpenViking/pull/10283",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 83,
+          "deletions": 1667,
+          "changed_files": 142,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "博客同步套用 OpenViking UI 配色并精简字体，首页字体下载从 21 个文件 1.4MB 降到 2 个 65KB，代码块、浏览器主题色和 web manifest 跟着改。"
+        },
+        {
+          "number": 10282,
+          "title": "docs: take colors from OpenViking UI and keep two web fonts",
+          "url": "https://github.com/volcengine/OpenViking/pull/10282",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 56,
+          "deletions": 1928,
+          "changed_files": 151,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "文档站套用 OpenViking UI 配色，字体瘦身到 Halant + Inter，中文 CLI 页字体下载从 20 个文件 1.8MB 降到 4 个 186KB，并修复字体许可页 404。"
+        }
+      ]
+    },
+    {
+      "id": "docs-sidebar-one-line",
+      "module": "docs",
+      "icon": "layers",
+      "stage": "shipped",
+      "title": "文档侧边栏一行一条：全站页面标题瘦身，VikingBot 挪进 SuperAgent 分组",
+      "one_liner": "侧边栏条目不再折行，VikingBot 文档搬进 SuperAgent 分组，旧链接自动重定向。",
+      "want": "我打开文档站想从侧边栏挑页面，中文英文条目整整齐齐一行一条，扫一眼就知道有什么；找 VikingBot 文档时直接去 SuperAgent 分组就能找到，收藏的旧链接也不会失效。",
+      "problem": "以前 4 条中文、22 条英文侧边栏条目外加一个英文分组标题在桌面端会折成两行，侧边栏看着乱；VikingBot 文档挂在 Agents 分组下，和它现在的 SuperAgent 归属对不上。",
+      "delivered": [
+        "侧边栏每个条目和分组标题在中英文桌面端都保持一行，之前共有 27 处会折行（4 条中文、22 条英文条目加 1 个英文分组标题）",
+        "侧边栏显示的是每页 H1，所以全站页面标题集体改短，站内引用旧标题做文字的链接一并更新",
+        "VikingBot 文档从 agents/vikingbot 挪到 superagent/vikingbot 并单独成组，旧 URL 自动重定向，老的编号 URL 直达新页面",
+        "在 Chromium 里按 1440 / 1100 / 390 px 三档宽度、中英文两种语言逐一实测，0 处折行",
+        "标题长度限制和新位置写进 CONTRIBUTING.md，后来改文档有据可依"
+      ],
+      "boundary": "除 VikingBot 外文件路径不变，但不少页面的 H1 标题变短了，按旧标题找页面的读者需要适应新命名；自动重定向主要覆盖 VikingBot 的新旧路径，其他页面靠站内链接同步更新。",
+      "why": [
+        "一个 PR 同时解决两个读者可见的导航问题（条目折行、VikingBot 归位），横跨 93 个文件，是一次全站信息架构整理而不是零散小修",
+        "与已有的 docs-typography（字体排版）、docs-ui-palette（配色）解决的不是同一个问题，这条线管的是导航结构和标题长度规范",
+        "有明确的验收方式（三档宽度 0 折行）和沉淀下来的规范（CONTRIBUTING 记录长度限制），能独立讲清用户价值"
+      ],
+      "audience": "文档站读者、参与写文档的维护者",
+      "tags": [
+        "文档导航",
+        "侧边栏",
+        "页面标题",
+        "VikingBot",
+        "URL 重定向"
+      ],
+      "first_merged": "2027-01-01",
+      "last_merged": "2027-01-01",
+      "prs": [
+        {
+          "number": 10294,
+          "title": "docs: keep sidebar entries on one line and move VikingBot to SuperAgent",
+          "url": "https://github.com/volcengine/OpenViking/pull/10294",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 174,
+          "deletions": 171,
+          "changed_files": 93,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "把全站页面标题改短让侧边栏每条一行放得下，并把 VikingBot 文档挪进 SuperAgent 分组、旧链接自动重定向"
+        }
+      ]
+    },
+    {
+      "id": "docs-theme-follow",
+      "module": "docs",
+      "icon": "sparkles",
+      "stage": "shipped",
+      "title": "文档站明暗主题跟着浏览器走：没选过就跟随，选过才记住",
+      "one_liner": "不选就始终跟随浏览器的明暗设置，只有亲手点过切换按钮才保存选择，Docs 和 Blog 共享同一份。",
+      "want": "我系统用深色模式、白天切回浅色，文档站应该一直跟着我变，而不是死守第一次访问时被偷偷记下的那个主题。",
+      "problem": "以前文档站只在第一次访问时探测浏览器主题，然后把它当成「你选过的」存进全站 cookie 存一年，之后浏览器怎么换主题文档站都不理。",
+      "delivered": [
+        "没做过选择时，页面在首次绘制前就开始跟随浏览器主题，打开期间持续跟随",
+        "只有点击主题切换按钮才会保存选择，Docs 和 Blog 共享这一个选择",
+        "切回「跟随浏览器」就恢复自动跟随",
+        "旧版本存下的主题记录一律忽略，因为分不清是探测的还是真选的",
+        "点击仍会同步旧的 openviking-preferences 记录；官网选的主题不再自动带到 Docs / Blog，要官网侧点击写入 openviking-theme-preference 才共享",
+        "theme-preference.js 和 85 条契约测试在 Docs 与 Blog 保持完全一致"
+      ],
+      "boundary": "旧版本保存的主题会被忽略，之前真选过主题的读者需要再点一次切换；配套的 blog 侧 PR 任意顺序合并，两边都上线后选择才真正共享。",
+      "why": [
+        "解决的是一个完整的行为问题：探测到的主题被误当用户选择长期保存，之后浏览器主题变化全部失效",
+        "443 行改动、9 个文件，重构主题判定与存储逻辑并带 85 条契约测试，规模超出小修范畴",
+        "与 docs-ui-palette 的配色方案、docs-typography 的字体排版讲的是不同的事，是主题跟随与偏好存储这条独立线"
+      ],
+      "audience": "文档站和博客的读者",
+      "tags": [
+        "明暗主题",
+        "跟随浏览器",
+        "主题偏好",
+        "Docs 与 Blog 共享",
+        "契约测试"
+      ],
+      "first_merged": "2027-01-01",
+      "last_merged": "2027-01-01",
+      "prs": [
+        {
+          "number": 10296,
+          "title": "docs(blog): follow the browser theme unless the reader picks one",
+          "url": "https://github.com/volcengine/OpenViking/pull/10296",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 227,
+          "deletions": 129,
+          "changed_files": 8,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "博客侧落地同一套「没选过就跟随浏览器」逻辑：只有亲手点过切换按钮才保存主题选择，并让 Docs 和 Blog 共用同一份 theme-preference.js 和契约测试；旧版本存下的主题记录不再被当成用户选择。"
+        },
+        {
+          "number": 10295,
+          "title": "docs: follow the browser theme unless the reader picks one",
+          "url": "https://github.com/volcengine/OpenViking/pull/10295",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 246,
+          "deletions": 197,
+          "changed_files": 9,
+          "type": "docs",
+          "type_label": "文档",
+          "role": "core",
+          "note": "重构主题偏好逻辑：没选过就始终跟随浏览器，点过切换按钮才保存，并让 Docs 与 Blog 共享同一份选择"
+        }
+      ]
+    },
+    {
+      "id": "ovsa-dsh-command-removal",
+      "module": "runtime",
+      "icon": "terminal",
+      "stage": "shipped",
+      "title": "ovsa dsh 命令下线：DSH 配置统一走 setup 和实例文件",
+      "one_liner": "删掉 ovsa dsh 这套专用命令，模型、网关、密钥的改动统一走 ovsa setup 或直接改实例 DSH home 里的文件，DSH 运行时本身不受影响。",
+      "want": "我用 ovsa setup 配好了 DSH，之后想加个模型、换个网关地址或换把密钥，不想再单独记一套 ovsa dsh 子命令，希望配置入口一个就够。",
+      "problem": "以前 ovsa dsh 带着一堆 model 子命令是独立的一套入口，和 ovsa setup 里问的问题重复，提示和文档也分散在两处，命令不好记还容易和 setup 的说法对不上。",
+      "delivered": [
+        "ovsa dsh 命令连同全部 ovsa dsh model 子命令删除，净删约 6700 行，再输 ovsa dsh 会像未知命令一样提示",
+        "提示、报错和文档改指向 ovsa setup 或实例 DSH home 里的文件，dsh-runtime.md 写清了配好后怎么加模型、换网关、换密钥",
+        "DSH 本身没动：ovsa setup 问的问题一样，/runtime dsh、/model 和控制台照常能用，setup 和控制台的行为有专门测试覆盖（3422 个测试里 3403 通过）"
+      ],
+      "boundary": "破坏性变更：ovsa dsh 彻底不可用，脚本和文档里的用法要改成 ovsa setup 或直接改文件；原来只有这条命令能做的 Pi models.json 导入和坏 settings 文档修复，现在没有替代入口。",
+      "why": [
+        "改动规模远超门槛：净删约 6700 行、涉及 24 个文件，且标题带 ! 破坏性变更标记，是一次完整的命令下线",
+        "用户价值能独立讲清：命令入口收敛成 setup 加文件编辑，少一套要记的东西",
+        "和已有需求的改进线不重合：superagent-runtime 是修模型发现和进程问题，api-slim 是 OpenViking 公开接口做减法，这条是 SuperAgent CLI 专属命令的下线"
+      ],
+      "audience": "用 SuperAgent 配 DSH 运行时的用户，以及把 ovsa dsh 写进脚本或自动化流程的维护者",
+      "tags": [
+        "ovsa dsh",
+        "命令下线",
+        "DSH 配置",
+        "ovsa setup",
+        "破坏性变更"
+      ],
+      "first_merged": "2027-01-01",
+      "last_merged": "2027-01-01",
+      "prs": [
+        {
+          "number": 10305,
+          "title": "refactor(superagent)!: remove the ovsa dsh command",
+          "url": "https://github.com/volcengine/OpenViking/pull/10305",
+          "merged_at": "2027-01-01",
+          "author": "ZaynJarvis",
+          "additions": 312,
+          "deletions": 6999,
+          "changed_files": 24,
+          "type": "refactor",
+          "type_label": "重构",
+          "role": "core",
+          "note": "删除 ovsa dsh 命令及其全部 model 子命令，提示与文档改指向 ovsa setup 和实例 DSH home 文件，DSH 运行时、/runtime dsh、/model 和控制台行为不变"
+        }
+      ]
     }
   ],
   "small_prs": [
+    {
+      "number": 10303,
+      "title": "docs(blog): give previous/next posts covers and always show two",
+      "url": "https://github.com/volcengine/OpenViking/pull/10303",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 63,
+      "deletions": 21,
+      "changed_files": 4,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客文章底部的上一篇/下一篇卡片升级成带封面、日期和标题的卡片，且始终显示两张（最新和最旧的文章补一张标 More），页脚对齐和卡片间距顺手修了。"
+    },
+    {
+      "number": 10301,
+      "title": "docs(blog): keep posts on one grid beside the chat panel",
+      "url": "https://github.com/volcengine/OpenViking/pull/10301",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 49,
+      "deletions": 42,
+      "changed_files": 3,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "打开聊天面板后博客文章排版散架：现在正文栏够宽（1084px 以上）就保留、标签和上下篇卡片与标题对齐、页脚占满整页，布局改按页面自身宽度自适应，390–2475px 都验过。"
+    },
+    {
+      "number": 10298,
+      "title": "docs(blog): let Safari clicks reach the language menu",
+      "url": "https://github.com/volcengine/OpenViking/pull/10298",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 2,
+      "deletions": 1,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客语言菜单在 Safari 里点不动：Safari 点击按钮不聚焦，focusout 把菜单提前关了；现在只有焦点真移出菜单才关闭，外点、Tab、Esc 照旧能关。"
+    },
+    {
+      "number": 10297,
+      "title": "docs: let Safari clicks reach the language menu",
+      "url": "https://github.com/volcengine/OpenViking/pull/10297",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 2,
+      "deletions": 1,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "修了 Safari 里打开语言菜单后点语言没反应的问题：菜单只在焦点真正移出去时才收起，外点、Tab 移出、Esc 等关闭方式照旧。"
+    },
+    {
+      "number": 10293,
+      "title": "docs(blog): open topbar menus over the chat panel",
+      "url": "https://github.com/volcengine/OpenViking/pull/10293",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 9,
+      "deletions": 0,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客页也有同样问题：顶栏语言菜单被聊天面板挡住；这次让顶栏菜单浮在面板上方，手机端聊天依旧从底部弹出、可正常关闭。"
+    },
+    {
+      "number": 10292,
+      "title": "docs: open navbar menus and search over the chat panel",
+      "url": "https://github.com/volcengine/OpenViking/pull/10292",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 7,
+      "deletions": 0,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站聊天面板打开时，导航栏的语言菜单和搜索框被面板挡住点不了；现在把面板层级压到导航栏之下，菜单和搜索能正常浮在面板上方，手机端聊天仍是底部抽屉不变。"
+    },
+    {
+      "number": 10291,
+      "title": "docs: fix the ChatGPT and Claude logos in the copy menu",
+      "url": "https://github.com/volcengine/OpenViking/pull/10291",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 2,
+      "deletions": 2,
+      "changed_files": 1,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站「Copy markdown」菜单里 ChatGPT 和 Claude 的图标 SVG 路径画坏了（Claude 明显变形跑偏），直接换成仓库里现成的矢量图标，保持 16px 大小并继续跟随明暗主题。"
+    },
+    {
+      "number": 10290,
+      "title": "fix(docs-tos): compare files one by one instead of listing the bucket",
+      "url": "https://github.com/volcengine/OpenViking/pull/10290",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 57,
+      "deletions": 32,
+      "changed_files": 2,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "docs",
+      "plain": "文档站部署卡死 48 分钟没输出：上传脚本每次先整桶列表，而旧构建从不删除、列表永远跑不完，231 个新文件一个都没传上去。现在改成逐个文件并发 head_object 查 ETag、只传缺失的文件，加上短超时和进度日志，上传步骤限时 20 分钟（手动 full 跑 45 分钟），超时就报错、下次部署接着补传。"
+    },
+    {
+      "number": 10287,
+      "title": "ci(docs): skip UI tests when deploying docs",
+      "url": "https://github.com/volcengine/OpenViking/pull/10287",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 10,
+      "deletions": 0,
+      "changed_files": 3,
+      "type": "other",
+      "type_label": "改动",
+      "module": "docs",
+      "plain": "文档部署构建 UI 文档时不再重复跑 lint、类型检查和测试（最近几次部署光测试就要 8-13 分钟，而这些检查 UI 工作流在每次碰 frontend 的 PR 和 push 上本来就会跑）：给 build-ui 动作加了 checks 开关（默认开启），只在 TOS 和 GitHub Pages 两个文档部署里关掉，测试一个没删，UI 工作流的失败照样会红。"
+    },
+    {
+      "number": 10286,
+      "title": "ci(docs-tos): upload only the files that changed",
+      "url": "https://github.com/volcengine/OpenViking/pull/10286",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 203,
+      "deletions": 112,
+      "changed_files": 2,
+      "type": "other",
+      "type_label": "改动",
+      "module": "docs",
+      "plain": "文档站部署不再每次全量重传：新增脚本先拉一次桶清单、逐个对比已发布文件的 ETag（含 8MB 以上大文件的分片 ETag），只上传内容变了的文件（32 线程并发，先传资源再传引用它们的 HTML），两次连续提交的部署量从 323MB / 3947 个对象缩到 51MB / 542 个；列不出桶时自动回退全量上传，手动触发还能用 full 参数强制全传。"
+    },
+    {
+      "number": 10285,
+      "title": "docs(blog): link the AGPLv3 license instead of font licenses",
+      "url": "https://github.com/volcengine/OpenViking/pull/10285",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 3,
+      "deletions": 5,
+      "changed_files": 2,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客页脚同样把许可链接改成 AGPLv3 并去掉字体许可入口，已有外链不会失效。"
+    },
+    {
+      "number": 10284,
+      "title": "docs: link the AGPLv3 license instead of font licenses",
+      "url": "https://github.com/volcengine/OpenViking/pull/10284",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 3,
+      "deletions": 7,
+      "changed_files": 2,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站侧边栏和首页页脚的许可链接从没人看的字体许可页改成 AGPLv3，字体许可页保留但不再有入口指向它。"
+    },
+    {
+      "number": 10280,
+      "title": "docs(blog): keep the topbar whole beside the chat and follow its links in place",
+      "url": "https://github.com/volcengine/OpenViking/pull/10280",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 14,
+      "deletions": 9,
+      "changed_files": 3,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "博客页打开 AI 聊天面板时顶栏保持完整，文章目录列在聊天打开时隐藏，回答里指向其他文章的链接在博客内直接跳转而不是另开新标签页。"
+    },
+    {
+      "number": 10279,
+      "title": "docs: keep the navbar whole beside the chat and follow its links in place",
+      "url": "https://github.com/volcengine/OpenViking/pull/10279",
+      "merged_at": "2027-01-01",
+      "author": "ZaynJarvis",
+      "additions": 27,
+      "deletions": 61,
+      "changed_files": 3,
+      "type": "docs",
+      "type_label": "文档",
+      "module": "docs",
+      "plain": "文档站打开 AI 聊天面板时导航栏保持完整不再被挤扁，目录大纲在聊天打开时隐藏，回答里指向其他文档页的链接走站内路由直接跳转，聊天不中断。"
+    },
     {
       "number": 10262,
       "title": "docs(blog): restore the VikingBot chat widget",

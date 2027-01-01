@@ -6,9 +6,9 @@
     "repo_slug": "langgraph",
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
-    "updated_at": "2026-12-31",
+    "updated_at": "2027-01-01",
     "last_merged_at": "2026-12-31",
-    "last_run_at": "2026-12-31T16:31:55.637Z",
+    "last_run_at": "2027-01-01T16:21:22.194Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-31"
@@ -54,6 +54,28 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2027-01-01T16:21:22.194Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2027-01-01T04:14:40.733Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T16:31:55.637Z",
         "mode": "incremental-llm",

@@ -6,15 +6,15 @@
     "repo_slug": "mem0",
     "description": "面向 Agent 的通用记忆层，主打自动抽取、更新与跨会话检索记忆。",
     "order": 3,
-    "updated_at": "2026-12-31",
-    "last_merged_at": "2026-12-16",
-    "last_run_at": "2026-12-31T16:31:39.116Z",
+    "updated_at": "2027-01-01",
+    "last_merged_at": "2027-01-01",
+    "last_run_at": "2027-01-01T16:21:18.181Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-16"
+      "until": "2027-01-01"
     },
-    "total_merged": 3,
-    "mode": "manual-backfill",
+    "total_merged": 4,
+    "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
       {
@@ -48,6 +48,28 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2027-01-01T16:21:18.181Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-18",
+        "fetched": 1,
+        "attached": 0,
+        "created": [],
+        "small": 1,
+        "fallback": 0,
+        "failed": []
+      },
+      {
+        "at": "2027-01-01T04:14:36.925Z",
+        "mode": "manual-backfill",
+        "since": "2026-12-18",
+        "fetched": 0,
+        "attached": 0,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2026-12-31T16:31:39.116Z",
         "mode": "manual-backfill",
@@ -228,6 +250,20 @@
   },
   "requirements": [],
   "small_prs": [
+    {
+      "number": 8515,
+      "title": "fix(security): resolve medium Dependabot vulnerabilities (axios, mongoose, mongodb, semver, protobufjs)",
+      "url": "https://github.com/mem0ai/mem0/pull/8515",
+      "merged_at": "2027-01-01",
+      "author": "harshgupta-mem0",
+      "additions": 175,
+      "deletions": 373,
+      "changed_files": 14,
+      "type": "fix",
+      "type_label": "修复",
+      "module": "sdk",
+      "plain": "把 axios、mongoose、mongodb、semver、protobufjs 这几个 TypeScript 相关依赖升级到修掉中危安全漏洞的新版本，只改依赖配置和锁文件，不动源码。"
+    },
     {
       "number": 8333,
       "title": "fix(ts): release owned vector stores on reset and Memory.close()",

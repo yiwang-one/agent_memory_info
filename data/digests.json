@@ -1,5 +1,73 @@
 [
   {
+    "issue": 40,
+    "date": "2027-01-02 00:29",
+    "lead": "本期新增 3 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
+        "text": "SuperMem 用一级超边绑定单元文本与原生媒体、二级情节超边嵌套单元，构建全模态 Agent 记忆；召回按各模态查询内中位数计分并返回原始媒体，更新时合并重复、以修订取代旧版且不删除单元。在三个冻结骨干、九个基准上对比 13 个记忆基线平均领先 9.5 分，为记忆架构走向全模态提供可行方案。",
+        "url": "https://arxiv.org/abs/2612.51000"
+      },
+      {
+        "label": "EasyMem: Making Long-Term Conversational Memory Easier for Smaller Language Models",
+        "text": "主流会话记忆系统依赖强 LLM 做历史改写与检索规划，在小模型上普遍失效：三个开源家族十个设置中，五个已发布系统在 50 项对比里 39 次不及逐轮检索。EasyMem 把逐字存储、检索控制与符号验证交给确定性模块，小模型只做有界语义解释，较逐轮检索提升 2.2-13.2 个百分点，LoCoMo 最高 84.6%。",
+        "url": "https://arxiv.org/abs/2612.50633"
+      },
+      {
+        "label": "Decision instability beyond retrieval metrics in consolidated agent memory",
+        "text": "该文证明压缩整合后的 Agent 记忆即使检索指标不降（两组 Hit@3 均为 87.06%）、下游准确率几乎不变，其支持的决策仍会出现超出重复方差的不稳定变化；交叉对照显示检索到的经验身份变化比表示形式变化的影响更大，提示仅用检索保留率评测记忆整合并不充分。",
+        "url": "https://arxiv.org/abs/2612.49782"
+      }
+    ],
+    "points": [
+      "**SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents** SuperMem 用一级超边绑定单元文本与原生媒体、二级情节超边嵌套单元，构建全模态 Agent 记忆；召回按各模态查询内中位数计分并返回原始媒体，更新时合并重复、以修订取代旧版且不删除单元。在三个冻结骨干、九个基准上对比 13 个记忆基线平均领先 9.5 分，为记忆架构走向全模态提供可行方案。",
+      "**EasyMem: Making Long-Term Conversational Memory Easier for Smaller Language Models** 主流会话记忆系统依赖强 LLM 做历史改写与检索规划，在小模型上普遍失效：三个开源家族十个设置中，五个已发布系统在 50 项对比里 39 次不及逐轮检索。EasyMem 把逐字存储、检索控制与符号验证交给确定性模块，小模型只做有界语义解释，较逐轮检索提升 2.2-13.2 个百分点，LoCoMo 最高 84.6%。",
+      "**Decision instability beyond retrieval metrics in consolidated agent memory** 该文证明压缩整合后的 Agent 记忆即使检索指标不降（两组 Hit@3 均为 87.06%）、下游准确率几乎不变，其支持的决策仍会出现超出重复方差的不稳定变化；交叉对照显示检索到的经验身份变化比表示形式变化的影响更大，提示仅用检索保留率评测记忆整合并不充分。"
+    ],
+    "counts": {
+      "total": 3,
+      "papers": 3,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
+    "issue": 39,
+    "date": "2027-01-01 12:18",
+    "lead": "本期新增 4 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+        "text": "提出ICME：以有限比特反馈信道训练记忆编辑器，按对整个记忆库的影响评估每次编辑，执行模型与检索器保持固定，抑制重复反馈造成的过拟合与有害经验写入；训练后无需评估反馈即可更新新记忆库。Qwen3-14B上，ALFWorld未见任务与ScienceWorld分别超Auto-Dreamer 3.9与5.9个百分点，并给出反馈容量与过估计界的理论联系。",
+        "url": "https://arxiv.org/abs/2612.49604"
+      },
+      {
+        "label": "LGMem: Lightweight Graph Memory for Long-Term Conversational Agents",
+        "text": "LGMem 面向长期对话智能体提出轻量图记忆框架：构建阶段以实体与关键词抽取、经共享锚点增量连接原始句子，不调用 LLM 即保留细粒度对话证据；查询时用局部图传播跨会话取证，并以有状态反思识别证据缺口、迭代改写查询补齐。多基准 QA 一致提升，LongMemEval-S 较最强基线相对提高 2.5% 且降低生成 token 消耗。",
+        "url": "https://arxiv.org/abs/2612.48131"
+      },
+      {
+        "label": "Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts",
+        "text": "该工作将长程 Agent 上下文压缩建模为固定预算下的在线记忆留存：新记忆到达须淘汰旧条目，而未来任务未知。SAVOR 联合打分全部 B+1 种淘汰方案，用轨迹结束后的一步 hindsight 产生成对监督、推理保持因果。在 LoCoMo、PersonaMem-v2、PerLTQA 上无跨流通用的固定规则，SAVOR 分别关闭 37.8%、39.3%、59.4% 的随机到 oracle 差距，优于最佳启发式与 Gemini 评分。",
+        "url": "https://arxiv.org/abs/2612.48925"
+      }
+    ],
+    "points": [
+      "**Information-Constrained Memory Evolution for Self-Improving Language Agents** 提出ICME：以有限比特反馈信道训练记忆编辑器，按对整个记忆库的影响评估每次编辑，执行模型与检索器保持固定，抑制重复反馈造成的过拟合与有害经验写入；训练后无需评估反馈即可更新新记忆库。Qwen3-14B上，ALFWorld未见任务与ScienceWorld分别超Auto-Dreamer 3.9与5.9个百分点，并给出反馈容量与过估计界的理论联系。",
+      "**LGMem: Lightweight Graph Memory for Long-Term Conversational Agents** LGMem 面向长期对话智能体提出轻量图记忆框架：构建阶段以实体与关键词抽取、经共享锚点增量连接原始句子，不调用 LLM 即保留细粒度对话证据；查询时用局部图传播跨会话取证，并以有状态反思识别证据缺口、迭代改写查询补齐。多基准 QA 一致提升，LongMemEval-S 较最强基线相对提高 2.5% 且降低生成 token 消耗。",
+      "**Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts** 该工作将长程 Agent 上下文压缩建模为固定预算下的在线记忆留存：新记忆到达须淘汰旧条目，而未来任务未知。SAVOR 联合打分全部 B+1 种淘汰方案，用轨迹结束后的一步 hindsight 产生成对监督、推理保持因果。在 LoCoMo、PersonaMem-v2、PerLTQA 上无跨流通用的固定规则，SAVOR 分别关闭 37.8%、39.3%、59.4% 的随机到 oracle 差距，优于最佳启发式与 Gemini 评分。"
+    ],
+    "counts": {
+      "total": 4,
+      "papers": 4,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 38,
     "date": "2027-01-01 00:35",
     "lead": "本期新增 6 条记录。",
@@ -763,35 +831,6 @@
     "counts": {
       "total": 1,
       "papers": 1,
-      "repos": 0,
-      "news": 0
-    }
-  },
-  {
-    "issue": 10,
-    "date": "2026-12-15 11:46",
-    "lead": "本期新增 25 条条目。",
-    "points": [],
-    "counts": {
-      "total": 25,
-      "papers": 21,
-      "repos": 4,
-      "news": 0
-    }
-  },
-  {
-    "issue": 9,
-    "date": "2026-12-12 12:38",
-    "lead": "记忆领域双线推进：**RoMem** 定义多智能体角色私有记忆，**ExperienceReaderBench** 揭示经验应用短板。",
-    "points": [
-      "**RoMem** 为多智能体系统提出角色私有记忆框架，各 Agent 拥有独立记忆池，并以 SegmentGraph 建模协作轨迹。",
-      "**RoMem** 将高频协作模式沉淀为私有、成对、子团队三级洞察，检索时原始记录仅所有者可访问，图跳检索对外提供受控视图。",
-      "**ExperienceReaderBench** 聚焦经验应用环节，评测模型能否从案例推断规则并判断适用性：GPT-5.2 显式规则下达 78.9%，仅给案例时跌至 34.6%。",
-      "评测揭示趋势：经验检索质量决定应用上限，精确检索相关案例可使表现超 90%，记忆系统需打通检索与应用闭环。"
-    ],
-    "counts": {
-      "total": 2,
-      "papers": 2,
       "repos": 0,
       "news": 0
     }
