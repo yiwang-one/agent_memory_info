@@ -3,14 +3,14 @@
     "source": "arxiv",
     "title": "论文需求雷达",
     "description": "每天从最新 Agent 记忆论文里归纳研究需求：来源与「论文」栏目一致（arXiv 关键词检索 + Semantic Scholar 锚点引用链），把围绕同一研究缺口的论文归成一组，用大白话写清想要什么、现有做法哪里不够、这批论文给了什么。",
-    "updated_at": "2027-01-01",
+    "updated_at": "2027-01-02",
     "last_published_at": "2026-12-31",
-    "last_run_at": "2027-01-01T16:28:22.517Z",
+    "last_run_at": "2027-01-02T04:21:46.255Z",
     "window": {
       "since": "2026-12-08",
       "until": "2026-12-31"
     },
-    "total_papers": 201,
+    "total_papers": 209,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读 2026-12-08 至 2026-12-17 站点已收录的 62 篇论文后整理；之后由 scripts/paper-requirements.mjs 每日按「论文」栏目同源（arXiv 关键词检索 + Semantic Scholar 锚点引用链、arxiv.days 时间窗）增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -50,6 +50,17 @@
       "context": "背景参考"
     },
     "runs": [
+      {
+        "at": "2027-01-02T04:21:46.255Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 8,
+        "attached": 6,
+        "created": [],
+        "small": 2,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2027-01-01T16:28:22.517Z",
         "mode": "incremental-llm",
@@ -316,8 +327,21 @@
         "实体消歧"
       ],
       "first_published": "2026-12-08",
-      "last_published": "2026-12-29",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.50226",
+          "title": "When Memory Misleads: Learning Task-Conditioned Applicability for Reliable Conversational Memory",
+          "url": "https://arxiv.org/abs/2612.50226",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Bei-Chen Huang",
+            "Zong-Xi Li",
+            "Hao-Ran Xie"
+          ],
+          "role": "core",
+          "note": "它发现语义相似不等于记忆还能用：所有权、参与人或修订一变，检索回来的记忆就会误导。提出的 TCAL 在 reranker 中间层训练分支给记忆分类七种语用角色、只放行适用的并触发共享主干验证器处理偏好撤回，把 Qwen3.5-27B 在 BenchPreS 上的误用率从 76.5% 压到 2.8%，只多 11.6 毫秒开销。"
+        },
         {
           "arxiv_id": "2612.46553",
           "title": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
@@ -1416,8 +1440,37 @@
         "多模态检索"
       ],
       "first_published": "2026-12-10",
-      "last_published": "2026-12-30",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.51072",
+          "title": "Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access",
+          "url": "https://arxiv.org/abs/2612.51072",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Achira Lin",
+            "Chao Zhang"
+          ],
+          "local_slug": "2026/12/2612-51072",
+          "role": "core",
+          "note": "这篇论文把长期记忆访问拆成 Retrieve、Expand、Decide 三个可独立设计、可跨系统复用的单元，并主张评测要测固定上游输入下的候选池和最终交付完整度，而不是只看会混淆各阶段的 QA 准确率；用它重设计 HippoRAG 2 和 SimpleMem 后 QA 反超原系统、构建加查询的 API 成本降 92% 以上，18 种跨系统组合里 R/E/D 主效应解释了 88.8% 的交付方差，多跳查询上 ReFind 式扩展稳定胜过更深检索。"
+        },
+        {
+          "arxiv_id": "2612.50514",
+          "title": "COAT: Co-Optimizing Agent Trajectory Retrieval",
+          "url": "https://arxiv.org/abs/2612.50514",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Hai-Kai Zhao",
+            "Hai-Sheng Fu",
+            "Zhen Zhang",
+            "Zheng-Jie Miao",
+            "Zhen-Man Fang"
+          ],
+          "local_slug": "2026/12/2612-50514",
+          "role": "support",
+          "note": "把 Agent 跨向量库、图库、关系库捞历史轨迹当作查询计划优化问题，提出 COAT：将查询计划和配置嵌进连续潜空间，用设计空间剪枝加结构空间高斯过程，在有限预算下搜出质量、token、延迟的 Pareto 前沿，省掉每个候选计划都要完整跑一遍 Agent 的评估成本。"
+        },
         {
           "arxiv_id": "2612.48189",
           "title": "TraCo: Trajectory Compilation for Recognizing Emerging Information Needs in LLM Agents",
@@ -2529,6 +2582,20 @@
           "note": "SuperMem 用两层超边组织全模态记忆：一层超边把每个单元的文本和原生媒体（图/音/视频）绑在一起，二层事件超边再嵌套单元，全程不加额外 LLM 调用；召回时按每个模态自己的查询中位数计分、整单元带原始媒体返回，更新时保守合并重复、用取代标记处理修订而不删除任何单元，在九个基准上对 13 个记忆基线平均领先 9.5 分。"
         },
         {
+          "arxiv_id": "2612.50332",
+          "title": "Ontology World Models",
+          "url": "https://arxiv.org/abs/2612.50332",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Jing-Yuan Wang",
+            "Dayan Pan",
+            "Lin William Cong",
+            "Xiao-Jian Wang"
+          ],
+          "role": "support",
+          "note": "把本体从数据和知识的语义层升级成 Agent 可达世界的显式模型：用 World Vocabulary、World Grammar、World Semantics 三层分别描述实体资源、允许的动作转移和约束含义，还显式标出哪些落在 Agent 能力边界之外，和这条线用超图、知识图谱等结构化表示组织 Agent 知识的思路同路。"
+        },
+        {
           "arxiv_id": "2612.49497",
           "title": "Protocol and Agreement State for Multi-Agent LLM Conflict Resolution",
           "url": "https://arxiv.org/abs/2612.49497",
@@ -3104,6 +3171,20 @@
       "last_published": "2026-12-31",
       "papers": [
         {
+          "arxiv_id": "2612.50504",
+          "title": "What Aggregate Accuracy Hides in Multimodal Agent Memory",
+          "url": "https://arxiv.org/abs/2612.50504",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Cong-Wen Liang",
+            "Quan Zhou",
+            "Yao-Yu Jiang",
+            "Zi-Jun Long"
+          ],
+          "role": "core",
+          "note": "提出 MM-MemAudit：反对只看一个端到端平均准确率，用对齐截断、统一预算、控制图片加载、直接喂真实历史等干预手段，把多模态记忆的失败定位到存储、检索、推理各阶段；发现 5 个 8B 摘要型 Agent 多花 3-4 倍写入 token 仍打不过保留原始记录的 LiteReopen，而检索阶段原始帧平均只抬 0.6 个百分点准确率却翻转了 20.8% 的答案，把'直接评记忆本身'这条线扩到了多模态。"
+        },
+        {
           "arxiv_id": "2612.49782",
           "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
           "url": "https://arxiv.org/abs/2612.49782",
@@ -3333,8 +3414,20 @@
         "权限控制平面"
       ],
       "first_published": "2026-12-24",
-      "last_published": "2026-12-28",
+      "last_published": "2026-12-31",
       "papers": [
+        {
+          "arxiv_id": "2612.50241",
+          "title": "XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents",
+          "url": "https://arxiv.org/abs/2612.50241",
+          "published_at": "2026-12-31",
+          "authors": [
+            "Zeng-Hui Guan"
+          ],
+          "local_slug": "2026/12/2612-50241",
+          "role": "support",
+          "note": "它把常驻 Agent 的治理做成一个纯 Go 单二进制微内核：零 token 准入门禁、带 SHA-256 目标指纹的审批状态机、禁止对不确定结果盲目重试的三阶段副作用台账；针对记忆投毒则用 Markdown 即事实源的本地知识飞轮替代不透明向量库，和'执行前用控制平面拦截'是同一条研究线。"
+        },
         {
           "arxiv_id": "2612.45209",
           "title": "Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments",
@@ -3586,6 +3679,36 @@
     }
   ],
   "small_papers": [
+    {
+      "arxiv_id": "2612.50677",
+      "title": "Pareto Optimization with Agents: A Comparison of Reward Representations in Two Materials Design Tasks",
+      "url": "https://arxiv.org/abs/2612.50677",
+      "published_at": "2026-12-31",
+      "authors": [
+        "Satanu Ghosh",
+        "Collin Holgate",
+        "Neal R. Brodnik",
+        "Doug Downey",
+        "S. Daly",
+        "T. Pollock"
+      ],
+      "direction": "application",
+      "plain": "这篇论文不碰记忆：它比较了做科学发现的 LLM Agent 在超合金设计和分子设计两个多目标优化任务里，标量分数、多目标分数向量、LLM 写的文字反馈、向量加文字这四种反馈哪种最能帮它探索 Pareto 前沿；结论是所有设置下多目标反馈都胜过标量化反馈，多变量分数向量最稳，但哪种最好还取决于模型和任务。"
+    },
+    {
+      "arxiv_id": "2612.50396",
+      "title": "CytoMemOmics: A Memory-Augmented Virtual Cell Agent for Multi-Omics Cytokine Perturbation Response Prediction",
+      "url": "https://arxiv.org/abs/2612.50396",
+      "published_at": "2026-12-31",
+      "authors": [
+        "Yuan-Peng Gao",
+        "Cheng-Peng Hu",
+        "C. Chen"
+      ],
+      "local_slug": "2026/12/2612-50396",
+      "direction": "application",
+      "plain": "把记忆增强 Agent 用到虚拟细胞：机制记忆从生物先验提炼共享信号通路并按细胞语境适配传播，实验记忆检索汇总跨供体、跨扰动条件的历史实验响应，在七个数据集上联合预测细胞因子扰动后的转录组、表面蛋白组和分泌组反应，还能凭实验证据修正预测并回头更新机制记忆。"
+    },
     {
       "arxiv_id": "2612.49454",
       "title": "Failed Jailbreaks Can Still Break Your LLM",

@@ -6,14 +6,14 @@
     "repo_slug": "langgraph",
     "description": "LangChain 的 Agent 编排框架：用检查点与持久化状态支撑有状态、可恢复的长程 Agent。",
     "order": 5,
-    "updated_at": "2027-01-01",
-    "last_merged_at": "2026-12-31",
-    "last_run_at": "2027-01-01T16:21:22.194Z",
+    "updated_at": "2027-01-02",
+    "last_merged_at": "2027-01-01",
+    "last_run_at": "2027-01-02T04:11:45.700Z",
     "window": {
       "since": "2026-12-08",
-      "until": "2026-12-31"
+      "until": "2027-01-01"
     },
-    "total_merged": 73,
+    "total_merged": 74,
     "mode": "incremental-llm",
     "run_note": "首期由人工通读该时间窗内全部已合并 PR 后整理；之后由 scripts/repo-requirements.mjs 每日增量抓取、判断并合并进本文件。",
     "criteria": [
@@ -54,6 +54,17 @@
       "other": "改动"
     },
     "runs": [
+      {
+        "at": "2027-01-02T04:11:45.700Z",
+        "mode": "incremental-llm",
+        "since": "2026-12-30",
+        "fetched": 1,
+        "attached": 1,
+        "created": [],
+        "small": 0,
+        "fallback": 0,
+        "failed": []
+      },
       {
         "at": "2027-01-01T16:21:22.194Z",
         "mode": "incremental-llm",
@@ -593,8 +604,22 @@
         "依赖迁移"
       ],
       "first_merged": "2026-12-10",
-      "last_merged": "2026-12-31",
+      "last_merged": "2027-01-01",
       "prs": [
+        {
+          "number": 10381,
+          "title": "chore(deps): bump js-yaml in /libs/cli/js-examples",
+          "url": "https://github.com/langchain-ai/langgraph/pull/10381",
+          "merged_at": "2027-01-01",
+          "author": "robin-agent[bot]",
+          "additions": 10,
+          "deletions": 10,
+          "changed_files": 2,
+          "type": "chore",
+          "type_label": "杂项",
+          "role": "support",
+          "note": "把 CLI 的 JavaScript 示例里 js-yaml 从 3.15.2/4.3.2 升到 3.15.3/4.3.3，只改了 package.json 和 yarn.lock 两个文件。和之前 minimatch 的升级一样，属于把 CLI 相关依赖保持最新、减少安全隐患的常规动作。"
+        },
         {
           "number": 10376,
           "title": "chore(deps): bump minimatch from 11.0.10 to 11.0.25 in /libs/cli/js-examples",

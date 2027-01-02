@@ -1,6 +1,125 @@
 {
  "records": [
   {
+   "title": "fix: a memory deleted while async add is still processing it comes back",
+   "url": "https://github.com/MemTensor/MemOS/issues/2868",
+   "date": "2027-01-02T03:21:40Z",
+   "type": "discussion",
+   "project": "MemOS",
+   "summary": "开放中的问题。标签：area:core、status:needs-triage。Pre-submission checklist | 提交前检查 I have searched existing issues and this hasn't been mentioned before | 我已搜索现有问题，确认此问题尚未被提及 I have read the project documentation and confirmed this issue doesn't already exist | 我已阅读项目文档并确认此问题尚未存在 This issue is specific to MemOS and not a general software issue | 该问",
+   "topics": []
+  },
+  {
+   "title": "[Feature]: DSH memory plugin — opt-in on-demand MCP tool loading (toolLoading: \"on-demand\")",
+   "url": "https://github.com/volcengine/OpenViking/issues/10325",
+   "date": "2027-01-02T03:17:57Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。[Feature]: DSH memory plugin — opt-in on-demand MCP tool loading ( toolLoading: \"on-demand\" ) Summary The DSH memory plugin always mounts /dsh-mcp-client in its default eager mode, so the full JSON schemas of every OpenViking MCP tool are sent with every model request — even when no Open",
+   "topics": []
+  },
+  {
+   "title": "feat: Git-style memory diff & rollback for debugging agent memory updates",
+   "url": "https://github.com/mem0ai/mem0/issues/8541",
+   "date": "2027-01-02T02:37:37Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：enhancement、sdk-python。Component Python SDK Description Problem When debugging multi-turn AI agents using Mem0, it's difficult to see which conversation turn added, modified, or deleted specific memories—or to roll back a bad memory write. Proposed Solution Add a lightweight memory snapshot/diff & rollback capability (or",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
+   "title": "bug(client): delete users() ignores all but the first entity ID when several are passed",
+   "url": "https://github.com/mem0ai/mem0/issues/8539",
+   "date": "2027-01-02T01:53:54Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。标签：sdk-python。背景 MemoryClient.delete users() and AsyncMemoryClient.delete users() accept user id, agent id, app id, and run id so callers can delete named entities. Both implementations use an if/elif chain that selects only the first truthy ID, so delete users(user id='u1', agent id='a1') deletes the user entity",
+   "topics": []
+  },
+  {
+   "title": "[Bug] REST server Dockerfile installs uv in a root-only path but starts as app",
+   "url": "https://github.com/getzep/graphiti/issues/2470",
+   "date": "2027-01-01T23:31:13Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。Before you file I searched existing issues and did not find an open duplicate. I read the contributing guide and included a minimal reproduction. Affected component CI, Docker, or release (FastAPI REST server image, root Dockerfile ). Bug description The current root Dockerfile installs uv as root i",
+   "topics": [
+    "多模态记忆"
+   ]
+  },
+  {
+   "title": "[Bug] OpenAIRerankerClient.rank() crashes when a response has no logprobs",
+   "url": "https://github.com/getzep/graphiti/issues/2468",
+   "date": "2027-01-01T19:06:21Z",
+   "type": "discussion",
+   "project": "Graphiti",
+   "summary": "开放中的问题。OpenAIRerankerClient.rank() crashes the whole rerank when any single response carries no usable logprobs: - logprobs=None or content=None : that passage is skipped in scores , so zip(passages, scores, strict=True) raises ValueError: zip() argument 2 is shorter than argument 1 . - choices=[] or conte",
+   "topics": [
+    "记忆检索"
+   ]
+  },
+  {
+   "title": "[Bug]: StreamingBatcher.submit()/close() race causes un-cancellable deadlock and global streaming registries share loop-bound locks across event loops",
+   "url": "https://github.com/volcengine/OpenViking/issues/10317",
+   "date": "2027-01-01T18:01:58Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。Issue Origin Observed or reproduced in a real environment Summary Two related concurrency and lifecycle bugs affect the streaming memory/policy batching pipeline on main ( b912aedeb ): 1. Un-cancellable permanent deadlock & silent payload loss in StreamingBatcher.submit() / close() ( openviking/sess",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: get document ids for user ignores role/tenant ACL grants and omits tenant id scoping",
+   "url": "https://github.com/topoteretes/cognee/issues/7507",
+   "date": "2027-01-01T17:03:37Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description get document ids for user() in cognee/modules/users/permissions/methods/get document ids for user.py (lines 28–40) queries only direct ACL.principal id == user id grants and omits both role/tenant-inherited grants and a Dataset.tenant id filter: python readable dataset ids = ( await",
+   "topics": [
+    "记忆评测与基准",
+    "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "[Bug]: StorePrincipalConfigurationPayloadDTO uses Form() tuple defaults on JSON body fields, causing 500 instead of 422 when omitted",
+   "url": "https://github.com/topoteretes/cognee/issues/7506",
+   "date": "2027-01-01T17:03:36Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description StorePrincipalConfigurationPayloadDTO in cognee/api/v1/users/routers/get configuration router.py (lines 22–39) defines default=(Form(...),) tuples on JSON body Field(...) declarations: python class StorePrincipalConfigurationPayloadDTO(InDTO): name: str = Field( default=(Form(..., de",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: RedisAdapter.get agent trace session() crashes on end=None and returns full list on start=0, end=0",
+   "url": "https://github.com/topoteretes/cognee/issues/7505",
+   "date": "2027-01-01T17:03:13Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description RedisAdapter.get agent trace session() in cognee/infrastructure/databases/cache/redis/RedisAdapter.py (lines 689–693) has two slicing bugs when start is provided: python if start is not None: return [ SessionAgentTraceEntry( entry) for entry in await self. load entries(trace key, sta",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: SqlAlchemyAdapter.get data() fails on list filters, Row indexing, and unvalidated identifiers",
+   "url": "https://github.com/topoteretes/cognee/issues/7504",
+   "date": "2027-01-01T17:03:11Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description SqlAlchemyAdapter.get data() in cognee/infrastructure/databases/relational/sqlalchemy/SqlAlchemyAdapter.py (lines 593–615) has three bugs that break filtered queries and expose unvalidated SQL interpolation: 1. List filters always fail with StatementError : When a filter value is a l",
+   "topics": []
+  },
+  {
+   "title": "[Bug]: run pipeline as background process deadlocks when datasets is omitted and user has multiple datasets",
+   "url": "https://github.com/topoteretes/cognee/issues/7503",
+   "date": "2027-01-01T17:02:01Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。Bug Description run pipeline as background process in cognee/modules/pipelines/layers/pipeline execution mode.py deadlocks when datasets is omitted from params and the user has 2 or more writable datasets. Root Cause In cognee/modules/pipelines/layers/pipeline execution mode.py : 1. Lines 94–102 res",
+   "topics": [
+    "记忆评测与基准"
+   ]
+  },
+  {
    "title": "[Bug]: 模型额度耗尽后，重建索引任务长时间占用资源目录锁，重启后仍阻塞文件操作",
    "url": "https://github.com/volcengine/OpenViking/issues/10311",
    "date": "2027-01-01T15:50:29Z",
@@ -1608,6 +1727,17 @@
    ]
   },
   {
+   "title": "NANDHAKRISHNANNK/gmi：Governed Memory Infrastructure (GMI) - permissioned, bitemporal, traceable, and recoverable memory governance layer for AI agents",
+   "url": "https://github.com/NANDHAKRISHNANNK/gmi",
+   "date": "2026-12-22T09:15:38Z",
+   "type": "product",
+   "project": "gmi",
+   "summary": "新建开源仓库，35 星，Python：Governed Memory Infrastructure (GMI) - permissioned, bitemporal, traceable, and recoverable memory governance layer for AI agents",
+   "topics": [
+    "记忆治理与安全"
+   ]
+  },
+  {
    "title": "OpenViking SuperAgent 0.5.8-final-preview.2",
    "url": "https://github.com/volcengine/OpenViking/releases/tag/openviking-superagent%400.5.8-final-preview.2",
    "date": "2026-12-22T07:20:54Z",
@@ -2215,6 +2345,17 @@
    ]
   },
   {
+   "title": "[Bug]: Google Drive connector misses files inside a subfolder that is moved into or out of the synced folder",
+   "url": "https://github.com/topoteretes/cognee/issues/6245",
+   "date": "2026-10-22T19:42:02Z",
+   "type": "discussion",
+   "project": "Cognee",
+   "summary": "开放中的问题。旧问题近期有更新（2027-01-02）。标签：bug。Bug Description With include subfolders on, which is the default, the incremental sync in cognee/tasks/ingestion/connectors/google drive.py does not notice files whose subfolder moves: - A subfolder moved out of the synced folder: its files stay in memory and stay in known ids, so they are never for",
+   "topics": [
+    "记忆写入与更新"
+   ]
+  },
+  {
    "title": "[Bug]: strands and claude-agent-sdk pinned to cognee<=1.1.2, mis-render 1.6 recall",
    "url": "https://github.com/topoteretes/cognee/issues/5890",
    "date": "2026-10-15T06:03:17Z",
@@ -2246,6 +2387,17 @@
     "记忆写入与更新",
     "记忆检索",
     "长期记忆"
+   ]
+  },
+  {
+   "title": "bug(vector stores/qdrant): \"Payload indexes have no effect\" warning on default config; entity store treats shared local client as remote",
+   "url": "https://github.com/mem0ai/mem0/issues/7527",
+   "date": "2026-10-01T14:17:04Z",
+   "type": "discussion",
+   "project": "Mem0",
+   "summary": "开放中的问题。旧问题近期有更新（2027-01-02）。标签：sdk-python、stale、vector-store。Component Vector Store Description Summary On the default config (local Qdrant at a path), every process prints this the first time the entity store is used: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes. Memory.entity store reu",
+   "topics": [
+    "工程与性能"
    ]
   },
   {
@@ -2560,6 +2712,17 @@
    "summary": "已关闭的问题。旧问题近期有更新（2026-12-25）。标签：enhancement、stale。AI Disclosure This issue was written entirely by a human This issue was written with AI assistance (e.g. Copilot, ChatGPT, Claude) and reviewed and edited by a human I have read the AI Policy and agree to its terms Human Verification I have read the AI policy and I confirm this issue was reviewed by",
    "topics": [
     "记忆治理与安全"
+   ]
+  },
+  {
+   "title": "[Feature] Improve embedder model migration experience",
+   "url": "https://github.com/volcengine/OpenViking/issues/1523",
+   "date": "2026-04-17T05:15:03Z",
+   "type": "discussion",
+   "project": "OpenViking",
+   "summary": "开放中的问题。旧问题近期有更新（2027-01-02）。Problem Switching the embedding model in OpenViking requires manual, error-prone steps with no validation and no batch tooling. The process overwrites vectors in-place, causing search quality degradation visible to end-users during the migration window. A blue-green migration strategy would eliminat",
+   "topics": [
+    "经验复用与自我改进"
    ]
   },
   {

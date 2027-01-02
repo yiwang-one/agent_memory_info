@@ -1,5 +1,39 @@
 [
   {
+    "issue": 41,
+    "date": "2027-01-02 12:22",
+    "lead": "本期新增 3 条记录。",
+    "headline": "",
+    "picks": [
+      {
+        "label": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+        "text": "提出 Sapience 混合架构：固定 transformer 阅读器搭配持久化、带版本记录的记忆存储。存储在摄入时抽取事实、记录值替换历史，按需选取少量事实供给阅读器；以约 700 token 替代约 959K 原始窗口将 3-hop 准确率从 34.4% 提至 66.7%，存储回放可降低持续学习遗忘，为长上下文推理与持续学习提供了可检验的记忆分层机制。",
+        "url": "https://arxiv.org/abs/2612.51130"
+      },
+      {
+        "label": "Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access",
+        "text": "论文提出RED框架，将长期记忆访问分解为Retrieve、Expand、Decide三个独立可设计、可复用的单元，并以候选池与交付完整度替代QA准确率做分阶段归因。重构HippoRAG 2与SimpleMem超越原系统且API成本降超92%；18个跨系统组合中三阶段主效应解释88.8%的交付方差，ReFind式扩展在多跳查询上最有效。",
+        "url": "https://arxiv.org/abs/2612.51072"
+      },
+      {
+        "label": "COAT: Co-Optimizing Agent Trajectory Retrieval",
+        "text": "论文针对 Agent 跨向量、图、关系库检索历史轨迹作情景记忆：检索计划结构与参数会改变取回的记忆，影响任务质量、token 开销与延迟，而评估候选需全流程 rollout、代价高。COAT 将查询计划与配置嵌入连续隐空间联合优化，用设计空间剪枝与结构空间高斯过程在有限预算下求质量-令牌-延迟 Pareto 前沿。",
+        "url": "https://arxiv.org/abs/2612.50514"
+      }
+    ],
+    "points": [
+      "**Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning** 提出 Sapience 混合架构：固定 transformer 阅读器搭配持久化、带版本记录的记忆存储。存储在摄入时抽取事实、记录值替换历史，按需选取少量事实供给阅读器；以约 700 token 替代约 959K 原始窗口将 3-hop 准确率从 34.4% 提至 66.7%，存储回放可降低持续学习遗忘，为长上下文推理与持续学习提供了可检验的记忆分层机制。",
+      "**Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access** 论文提出RED框架，将长期记忆访问分解为Retrieve、Expand、Decide三个独立可设计、可复用的单元，并以候选池与交付完整度替代QA准确率做分阶段归因。重构HippoRAG 2与SimpleMem超越原系统且API成本降超92%；18个跨系统组合中三阶段主效应解释88.8%的交付方差，ReFind式扩展在多跳查询上最有效。",
+      "**COAT: Co-Optimizing Agent Trajectory Retrieval** 论文针对 Agent 跨向量、图、关系库检索历史轨迹作情景记忆：检索计划结构与参数会改变取回的记忆，影响任务质量、token 开销与延迟，而评估候选需全流程 rollout、代价高。COAT 将查询计划与配置嵌入连续隐空间联合优化，用设计空间剪枝与结构空间高斯过程在有限预算下求质量-令牌-延迟 Pareto 前沿。"
+    ],
+    "counts": {
+      "total": 3,
+      "papers": 3,
+      "repos": 0,
+      "news": 0
+    }
+  },
+  {
     "issue": 40,
     "date": "2027-01-02 00:29",
     "lead": "本期新增 3 条记录。",
@@ -814,23 +848,6 @@
     "counts": {
       "total": 2,
       "papers": 2,
-      "repos": 0,
-      "news": 0
-    }
-  },
-  {
-    "issue": 11,
-    "date": "2026-12-15 12:03",
-    "lead": "本周期焦点：**DEC-MEM** 用反事实探测为 ML 工程师 Agent 记忆去混杂，防止有效假设被误降级。",
-    "points": [
-      "针对 ML 工程师 Agent 按回合最终结果对假设简单升降级所引发的因果混杂问题，**DEC-MEM** 提出「先归因、后写入」的去混杂记忆机制。",
-      "当 R&D 回合失败时，**DEC-MEM** 先在最小计算预算内进行反事实探测，定位失败的真实原因，而非仅凭结果否定假设。",
-      "其写策略将假设连同归因原因与证据一并写入记忆，避免有效假设因混杂被误降级丢弃，保证后续检索复用的经验可解释、可追溯。",
-      "趋势上，Agent 记忆研究正从「存什么」转向「何时可信地写」，因果推理开始介入记忆写入环节的质量控制。"
-    ],
-    "counts": {
-      "total": 1,
-      "papers": 1,
       "repos": 0,
       "news": 0
     }
